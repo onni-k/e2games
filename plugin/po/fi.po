@@ -33,11 +33,7 @@ msgstr "Kerroin"
 msgid "Controls"
 msgstr "Ohjaus"
 
-msgid "LEFT / RED: left flipper"
-msgstr "VASEN / PUNAINEN: vasen maila"
 
-msgid "RIGHT / BLUE: right flipper"
-msgstr "OIKEA / SININEN: oikea maila"
 
 msgid "UP: both flippers"
 msgstr "YLÖS: molemmat mailat"
@@ -162,8 +158,6 @@ msgstr "VASEN / OIKEA: tähtää (pidä pohjassa)"
 msgid "OK / UP: shoot"
 msgstr "OK / YLÖS: ammu"
 
-msgid "DOWN / BLUE: swap with the next bubble"
-msgstr "ALAS / SININEN: vaihda seuraavaan kuplaan"
 
 msgid "Join three or more bubbles of the same colour to pop them. Bubbles left hanging fall down for extra points."
 msgstr "Yhdistä kolme tai useampi samanvärinen kupla, niin ne puhkeavat. Irti jäävät kuplat putoavat ja antavat lisäpisteitä."
@@ -500,3 +494,21 @@ msgstr "KELTAINEN: valitse luola"
 
 msgid "Collect enough gems to open the exit, then get out before the time runs out. Falling rocks and gems are dangerous. Fireflies and butterflies explode when they touch you; butterflies turn into gems."
 msgstr "Kerää tarpeeksi timantteja, niin uloskäynti aukeaa, ja pääse ulos ennen kuin aika loppuu. Putoavat kivet ja timantit ovat vaarallisia. Tulikärpäset ja perhoset räjähtävät koskettaessaan sinua; perhoset muuttuvat timanteiksi."
+
+msgid "LEFT: left flipper"
+msgstr "VASEN: vasen maila"
+
+msgid "RIGHT: right flipper"
+msgstr "OIKEA: oikea maila"
+
+msgid "RED: left flipper"
+msgstr "PUNAINEN: vasen maila"
+
+msgid "BLUE: right flipper"
+msgstr "SININEN: oikea maila"
+
+msgid "DOWN: swap with the next bubble"
+msgstr "ALAS: vaihda seuraavaan kuplaan"
+
+msgid "BLUE: swap with the next bubble"
+msgstr "SININEN: vaihda seuraavaan kuplaan"

@@ -11,6 +11,7 @@ from Tools.Directories import resolveFilename, SCOPE_PLUGINS
 from Tools.LoadPixmap import LoadPixmap
 
 from . import _
+from .keyhelp import keyHeight, keyLabels, keySkin
 from .solitaire_engine import Klondike
 
 # Layout on a 1280x720 screen (scaled by 1.5 for FHD skins)
@@ -28,6 +29,7 @@ TOP_COLS = (0, 1, 3, 4, 5, 6)   # column above which each top pile sits
 
 class E2Solitaire(Screen, HelpableScreen):
 	def __init__(self, session):
+		self.colorKeys = {"red": _("RED: undo"), "green": _("GREEN: card to the foundation"), "yellow": _("YELLOW: new game"), "blue": _("BLUE: turn a card from the stock")}
 		fhd = getDesktop(0).size().width() >= 1920
 		self.cardScale = 1.5 if fhd else 1.0
 		self.cardDir = resolveFilename(SCOPE_PLUGINS, "Extensions/E2games/images/%s/cards/" % ("fhd" if fhd else "hd"))
@@ -70,7 +72,8 @@ class E2Solitaire(Screen, HelpableScreen):
 		label("timeCaption", 1090, 130, 160, 28, 21, "#a0d0b0")
 		label("time", 1090, 158, 160, 42, 34, "#ffffff")
 		label("message", 930, 215, 320, 80, 25, "#ffd23c")
-		label("help", 930, 310, 330, 400, 19, "#e0f0e4", valign="top")
+		label("help", 930, 310, 330, 400 - keyHeight(self.colorKeys, 330, 19), 19, "#e0f0e4", valign="top")
+		parts.append(keySkin(self.colorKeys, 930, 710, 330, 19, v))
 		parts.append("</screen>")
 		self.skin = "\n".join(parts)
 
@@ -94,13 +97,11 @@ class E2Solitaire(Screen, HelpableScreen):
 			_("OK: pick up cards / place them"),
 			_("OK twice on a card: send it to the foundation"),
 			_("OK on the stock: turn a new card"),
-			"",
-			_("RED: undo"),
-			_("GREEN: card to the foundation"),
-			_("YELLOW: new game"),
-			_("BLUE: turn a card from the stock"),
 			_("EXIT: cancel selection / back to menu"),
 			_("HELP: remote control help"))))
+		keyLabels(self, self.colorKeys)
+
+
 
 		self["actions"] = HelpableActionMap(self, "OkCancelActions", {
 			"ok": (self.keyOk, _("Pick up or place cards")),

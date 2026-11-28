@@ -17,6 +17,7 @@ from Tools.Directories import resolveFilename, SCOPE_PLUGINS
 from Tools.LoadPixmap import LoadPixmap
 
 from . import _
+from .keyhelp import keyHeight, keyLabels, keySkin
 from . import pinball_engine as pe
 
 FRAMES = 9                    # flipper animation frames (see tools/make_assets.py)
@@ -74,6 +75,7 @@ def tableHints():
 
 class E2Pinball(Screen, HelpableScreen):
 	def __init__(self, session, table=0):
+		self.colorKeys = {"red": _("RED: left flipper"), "yellow": _("YELLOW: change table (between games)"), "blue": _("BLUE: right flipper")}
 		self.tableIndex = table if 0 <= table < len(pe.TABLES) else 0
 		spec = pe.TABLES[self.tableIndex]
 		fhd = getDesktop(0).size().width() >= 1920
@@ -135,7 +137,8 @@ class E2Pinball(Screen, HelpableScreen):
 		label("mult", 220, 430, 180, 44, 34, "#5aff82")
 		label("helpCaption", 890, 30, 350, 36, 26, "#96d7ff")
 		parts.append('<widget name="help" position="%d,%d" size="%d,%d" font="Regular;%d" halign="left" valign="top" foregroundColor="#c8cce0" backgroundColor="#000000" transparent="1" zPosition="8" />' % (
-			v(890), v(80), v(360), v(620), v(20)))
+			v(890), v(80), v(360), v(620 - keyHeight(self.colorKeys, 360, 20)), v(20)))
+		parts.append(keySkin(self.colorKeys, 890, 700, 360, 20, v))
 		label("message", TABLE_X + 20, TABLE_Y + 335, 340, 100, 26, "#ffffff", "center", 'borderWidth="2" borderColor="#000000" ')
 		parts.append("</screen>")
 		self.skin = "\n".join(parts)
@@ -159,15 +162,15 @@ class E2Pinball(Screen, HelpableScreen):
 		self["mult"] = Label("")
 		self["helpCaption"] = Label(_("Controls"))
 		self["help"] = Label("\n".join((
-			_("LEFT / RED: left flipper"),
-			_("RIGHT / BLUE: right flipper"),
+			_("LEFT: left flipper"),
+			_("RIGHT: right flipper"),
 			_("UP: both flippers"),
 			_("OK / DOWN: hold and release to launch the ball"),
-			_("YELLOW: change table (between games)"),
 			_("EXIT: back to menu"),
 			_("HELP: remote control help"),
 			"",
 			tableHints()[self.tableIndex])))
+		keyLabels(self, self.colorKeys)
 		self["message"] = Label("")
 
 		self["actions"] = HelpableActionMap(self, "OkCancelActions", {

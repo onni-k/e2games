@@ -17,6 +17,7 @@ from Tools.Directories import resolveFilename, SCOPE_PLUGINS
 from Tools.LoadPixmap import LoadPixmap
 
 from . import _
+from .keyhelp import keyHeight, keyLabels, keySkin
 from . import blocks_engine as be
 
 CELL = 32
@@ -68,6 +69,7 @@ def previewCells(piece):
 
 class E2Blocks(Screen, HelpableScreen):
 	def __init__(self, session):
+		self.colorKeys = {"red": _("RED: turn the other way"), "green": _("GREEN: hold the piece for later"), "yellow": _("YELLOW: new game"), "blue": _("BLUE: pause")}
 		fhd = getDesktop(0).size().width() >= 1920
 		self.wellScale = 1.5 if fhd else 1.0
 		self.imgDir = resolveFilename(SCOPE_PLUGINS, "Extensions/E2games/images/%s/blocks/" % ("fhd" if fhd else "hd"))
@@ -113,7 +115,8 @@ class E2Blocks(Screen, HelpableScreen):
 		label("holdCaption", HOLD_X, HOLD_Y - 40, BOX_W, 28, 21, "#8088b0", "center")
 		label("nextCaption", NEXT_X, NEXT_Y - 40, BOX_W, 28, 21, "#8088b0", "center")
 		label("helpCaption", 1010, 30, 250, 36, 26, "#96d7ff")
-		label("help", 1010, 80, 250, 620, 18, "#c8cce0", valign="top")
+		label("help", 1010, 80, 250, 620 - keyHeight(self.colorKeys, 250, 18), 18, "#c8cce0", valign="top")
+		parts.append(keySkin(self.colorKeys, 1010, 700, 250, 18, v))
 		label("message", WELL_X + 10, WELL_Y + 240, be.COLS * CELL - 20, 160, 28, "#ffffff", "center", "center", 'borderWidth="2" borderColor="#000000" ')
 		parts.append("</screen>")
 		self.skin = "\n".join(parts)
@@ -140,16 +143,13 @@ class E2Blocks(Screen, HelpableScreen):
 		self["help"] = Label("\n".join((
 			_("LEFT / RIGHT: move"),
 			_("UP: turn clockwise"),
-			_("RED: turn the other way"),
 			_("DOWN: drop faster (hold)"),
 			_("OK: drop at once"),
-			_("GREEN: hold the piece for later"),
-			_("BLUE: pause"),
-			_("YELLOW: new game"),
 			_("EXIT: back to menu"),
 			_("HELP: remote control help"),
 			"",
 			_("Fill whole rows to clear them. The more rows at once, the more points. Every ten rows the blocks fall faster."))))
+		keyLabels(self, self.colorKeys)
 		self["message"] = Label("")
 
 		self["actions"] = HelpableActionMap(self, "OkCancelActions", {

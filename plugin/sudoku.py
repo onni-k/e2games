@@ -14,6 +14,7 @@ from Tools.Directories import resolveFilename, SCOPE_PLUGINS
 from Tools.LoadPixmap import LoadPixmap
 
 from . import _
+from .keyhelp import keyHeight, keyLabels, keySkin
 from . import sudoku_engine as se
 
 BOARD_X = (1280 - se.BOARD) // 2
@@ -54,6 +55,7 @@ def saveBest(best):
 
 class E2Sudoku(Screen, HelpableScreen):
 	def __init__(self, session):
+		self.colorKeys = {"red": _("RED: undo"), "green": _("GREEN: hint"), "yellow": _("YELLOW: new game"), "blue": _("BLUE: difficulty of the next game")}
 		fhd = getDesktop(0).size().width() >= 1920
 		self.boardScale = 1.5 if fhd else 1.0
 		self.imgDir = resolveFilename(SCOPE_PLUGINS, "Extensions/E2games/images/%s/sudoku/" % ("fhd" if fhd else "hd"))
@@ -86,7 +88,8 @@ class E2Sudoku(Screen, HelpableScreen):
 		label("next", 40, 420, 290, 60, 21, "#c8cce0", valign="top")
 		label("message", 40, 500, 290, 180, 26, "#ffd23c", valign="top")
 		label("helpCaption", 950, 30, 300, 36, 26, "#96d7ff")
-		label("help", 950, 80, 300, 600, 19, "#c8cce0", valign="top")
+		label("help", 950, 80, 300, 600 - keyHeight(self.colorKeys, 300, 19), 19, "#c8cce0", valign="top")
+		parts.append(keySkin(self.colorKeys, 950, 680, 300, 19, v))
 		parts.append("</screen>")
 		self.skin = "\n".join(parts)
 
@@ -116,16 +119,15 @@ class E2Sudoku(Screen, HelpableScreen):
 			_("0: clear the cell"),
 			_("OK: next number in the cell"),
 			"",
-			_("RED: undo"),
-			_("GREEN: hint"),
-			_("YELLOW: new game"),
-			_("BLUE: difficulty of the next game"),
 			_("EXIT: save and back to menu"),
 			_("HELP: remote control help"),
 			"",
 			_("Fill every row, column and 3x3 box with the numbers 1-9. Numbers that clash are shown in red."),
 			"",
 			_("An unfinished game is saved and continues next time."))))
+		keyLabels(self, self.colorKeys)
+
+
 
 		self["actions"] = HelpableActionMap(self, "OkCancelActions", {
 			"ok": (self.keyOk, _("Next number in the cell")),

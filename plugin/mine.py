@@ -17,6 +17,7 @@ from Tools.Directories import resolveFilename, SCOPE_PLUGINS
 from Tools.LoadPixmap import LoadPixmap
 
 from . import _
+from .keyhelp import keyHeight, keyLabels, keySkin
 from . import mine_engine as me
 
 T = 48                        # tile size on a 1280x720 screen
@@ -55,6 +56,7 @@ def writeNumber(path, value):
 
 class E2Mine(Screen, HelpableScreen):
 	def __init__(self, session):
+		self.colorKeys = {"red": _("RED: give up the cave (costs a life)"), "yellow": _("YELLOW: choose a cave"), "blue": _("BLUE: pause")}
 		fhd = getDesktop(0).size().width() >= 1920
 		self.tileScale = 1.5 if fhd else 1.0
 		self.imgDir = resolveFilename(SCOPE_PLUGINS, "Extensions/E2games/images/%s/mine/" % ("fhd" if fhd else "hd"))
@@ -80,7 +82,8 @@ class E2Mine(Screen, HelpableScreen):
 		label("lives", x + 280, 204, 250, 44, 32, "#ff8070")
 		label("helpCaption", x, 280, 530, 36, 26, "#96d7ff")
 		parts.append('<widget name="help" position="%d,%d" size="%d,%d" font="Regular;%d" halign="left" valign="top" foregroundColor="#c8cce0" backgroundColor="#000000" transparent="1" zPosition="4" />' % (
-			v(x), v(326), v(530), v(370), v(19)))
+			v(x), v(326), v(530), v(370 - keyHeight(self.colorKeys, 530, 19)), v(19)))
+		parts.append(keySkin(self.colorKeys, x, 696, 530, 19, v))
 		parts.append('<widget name="message" position="%d,%d" size="%d,%d" font="Regular;%d" halign="center" valign="center" foregroundColor="#ffffff" backgroundColor="#000000" transparent="0" zPosition="6" />' % (
 			v(VIEW_X + 32), v(VIEW_Y + 162), v(VIEW_COLS * T - 64), v(300), v(28)))
 		parts.append("</screen>")
@@ -103,13 +106,11 @@ class E2Mine(Screen, HelpableScreen):
 		self["help"] = Label("\n".join((
 			_("Arrows: move (hold to keep walking)"),
 			_("OK + arrow: dig or collect without moving"),
-			_("RED: give up the cave (costs a life)"),
-			_("YELLOW: choose a cave"),
-			_("BLUE: pause"),
 			_("EXIT: back to menu"),
 			_("HELP: remote control help"),
 			"",
 			_("Collect enough gems to open the exit, then get out before the time runs out. Falling rocks and gems are dangerous. Fireflies and butterflies explode when they touch you; butterflies turn into gems."))))
+		keyLabels(self, self.colorKeys)
 		self["message"] = Label("")
 
 		self["actions"] = HelpableActionMap(self, "OkCancelActions", {

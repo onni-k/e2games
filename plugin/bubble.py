@@ -17,6 +17,7 @@ from Tools.Directories import resolveFilename, SCOPE_PLUGINS
 from Tools.LoadPixmap import LoadPixmap
 
 from . import _
+from .keyhelp import keyHeight, keyLabels, keySkin
 from . import bubble_engine as be
 
 FIELD_X, FIELD_Y = 464, 20    # field position on a 1280x720 screen
@@ -59,6 +60,7 @@ def writeNumber(path, value):
 
 class E2Bubble(Screen, HelpableScreen):
 	def __init__(self, session):
+		self.colorKeys = {"green": _("GREEN: change aim speed"), "yellow": _("YELLOW: new game"), "blue": _("BLUE: swap with the next bubble")}
 		fhd = getDesktop(0).size().width() >= 1920
 		self.fieldScale = 1.5 if fhd else 1.0
 		self.imgDir = resolveFilename(SCOPE_PLUGINS, "Extensions/E2games/images/%s/bubble/" % ("fhd" if fhd else "hd"))
@@ -110,7 +112,8 @@ class E2Bubble(Screen, HelpableScreen):
 		label("nextCaption", FIELD_X + 4, FIELD_Y + be.NEXT_POS[1] - 62, 100, 26, 18, "#8088b0", "center")
 		label("helpCaption", 860, 30, 390, 36, 26, "#96d7ff")
 		parts.append('<widget name="help" position="%d,%d" size="%d,%d" font="Regular;%d" halign="left" valign="top" foregroundColor="#c8cce0" backgroundColor="#000000" transparent="1" zPosition="9" />' % (
-			v(860), v(80), v(390), v(600), v(20)))
+			v(860), v(80), v(390), v(600 - keyHeight(self.colorKeys, 390, 20)), v(20)))
+		parts.append(keySkin(self.colorKeys, 860, 680, 390, 20, v))
 		label("message", FIELD_X + 10, FIELD_Y + 250, be.W - 20, 130, 28, "#ffffff", "center", 'borderWidth="2" borderColor="#000000" ')
 		parts.append("</screen>")
 		self.skin = "\n".join(parts)
@@ -138,15 +141,14 @@ class E2Bubble(Screen, HelpableScreen):
 		self["help"] = Label("\n".join((
 			_("LEFT / RIGHT: aim (hold to turn)"),
 			_("OK / UP: shoot"),
-			_("DOWN / BLUE: swap with the next bubble"),
-			_("GREEN: change aim speed"),
-			_("YELLOW: new game"),
+			_("DOWN: swap with the next bubble"),
 			_("EXIT: back to menu"),
 			_("HELP: remote control help"),
 			"",
 			_("Join three or more bubbles of the same colour to pop them. Bubbles left hanging fall down for extra points."),
 			"",
 			_("Each shot that pops nothing brings a new row closer. Do not let the bubbles cross the red line."))))
+		keyLabels(self, self.colorKeys)
 		self["message"] = Label("")
 
 		self["actions"] = HelpableActionMap(self, "OkCancelActions", {

@@ -19,6 +19,7 @@ from Tools.Directories import resolveFilename, SCOPE_PLUGINS
 from Tools.LoadPixmap import LoadPixmap
 
 from . import _
+from .keyhelp import keyHeight, keyLabels, keySkin
 from . import g2048_engine as ge
 
 BOARD_X = (1280 - ge.BOARD) // 2
@@ -48,6 +49,7 @@ def writeNumber(path, value):
 
 class E2Game2048(Screen, HelpableScreen):
 	def __init__(self, session):
+		self.colorKeys = {"red": _("RED: undo the last move"), "yellow": _("YELLOW: new game")}
 		fhd = getDesktop(0).size().width() >= 1920
 		self.boardScale = 1.5 if fhd else 1.0
 		self.imgDir = resolveFilename(SCOPE_PLUGINS, "Extensions/E2games/images/%s/2048/" % ("fhd" if fhd else "hd"))
@@ -76,7 +78,8 @@ class E2Game2048(Screen, HelpableScreen):
 		label("movesCaption", 40, 370, 300, 30, 22, "#a09080")
 		label("moves", 40, 400, 300, 44, 34, "#ffffff")
 		label("helpCaption", 950, 30, 300, 36, 26, "#f2b179")
-		label("help", 950, 80, 300, 600, 19, "#d8d0c8", valign="top")
+		label("help", 950, 80, 300, 600 - keyHeight(self.colorKeys, 300, 19), 19, "#d8d0c8", valign="top")
+		parts.append(keySkin(self.colorKeys, 950, 680, 300, 19, v))
 		# message on a black panel over the board, shown only while there is a message
 		parts.append('<widget name="message" position="%d,%d" size="%d,%d" font="Regular;%d" halign="center" valign="center" foregroundColor="#ffffff" backgroundColor="#000000" transparent="0" zPosition="6" />' % (
 			v(BOARD_X + 20), v(BOARD_Y + 190), v(ge.BOARD - 40), v(170), v(32)))
@@ -101,14 +104,13 @@ class E2Game2048(Screen, HelpableScreen):
 		self["helpCaption"] = Label(_("Controls"))
 		self["help"] = Label("\n".join((
 			_("Arrows: slide the tiles"),
-			_("RED: undo the last move"),
-			_("YELLOW: new game"),
 			_("EXIT: save and back to menu"),
 			_("HELP: remote control help"),
 			"",
 			_("Tiles with the same number join into one when they touch. Make a tile with 2048!"),
 			"",
 			_("An unfinished game is saved and continues next time."))))
+		keyLabels(self, self.colorKeys)
 		self["message"] = Label("")
 
 		self["actions"] = HelpableActionMap(self, "OkCancelActions", {
