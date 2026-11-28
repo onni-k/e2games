@@ -485,3 +485,18 @@ msgstr "Valitse luola painamalla OK"
 
 msgid "All caves cleared!"
 msgstr "Kaikki luolat läpäisty!"
+
+msgid "Arrows: move (hold to keep walking)"
+msgstr "Nuolet: liiku (pidä pohjassa, niin jatkat kävelyä)"
+
+msgid "OK + arrow: dig or collect without moving"
+msgstr "OK + nuoli: kaiva tai kerää liikkumatta"
+
+msgid "RED: give up the cave (costs a life)"
+msgstr "PUNAINEN: luovuta luola (maksaa elämän)"
+
+msgid "YELLOW: choose a cave"
+msgstr "KELTAINEN: valitse luola"
+
+msgid "Collect enough gems to open the exit, then get out before the time runs out. Falling rocks and gems are dangerous. Fireflies and butterflies explode when they touch you; butterflies turn into gems."
+msgstr "Kerää tarpeeksi timantteja, niin uloskäynti aukeaa, ja pääse ulos ennen kuin aika loppuu. Putoavat kivet ja timantit ovat vaarallisia. Tulikärpäset ja perhoset räjähtävät koskettaessaan sinua; perhoset muuttuvat timanteiksi."

@@ -45,7 +45,7 @@ Diamond Mine: arrows move (hold to keep walking), OK + arrow = dig or collect wi
 RED = give up the cave (costs a life), YELLOW = choose a cave, BLUE = pause, EXIT = back to the menu.
 Collect enough gems to open the exit. Falling rocks and gems are dangerous; fireflies and
 butterflies explode when they touch you, and butterflies turn into gems. Ten caves; every cleared
-cave unlocks the next one.
+cave unlocks the next one. The view is square and always keeps the player in the middle.
 
 ## Build
 

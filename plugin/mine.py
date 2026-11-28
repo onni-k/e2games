@@ -20,9 +20,9 @@ from . import _
 from . import mine_engine as me
 
 T = 48                        # tile size on a 1280x720 screen
-VIEW_COLS, VIEW_ROWS = 24, 13
-VIEW_X, VIEW_Y = 64, 72
-MARGIN_COLS, MARGIN_ROWS = 5, 3   # scroll when the player gets this close to the edge
+VIEW_COLS, VIEW_ROWS = 13, 13   # square view, odd so the player sits in the middle
+VIEW_X, VIEW_Y = 40, 48
+PANEL_X = 710                 # information and key help on the right
 TICK_MS = 40
 KEY_TIMEOUT = 0.6             # treat a key as released if no repeat arrives
 WALK_DELAY = 0.35             # a press moves one cell; holding longer than this keeps walking
@@ -69,16 +69,20 @@ class E2Mine(Screen, HelpableScreen):
 			parts.append('<widget name="%s" position="%d,%d" size="%d,%d" font="Regular;%d" halign="%s" valign="center" foregroundColor="%s" backgroundColor="#000000" transparent="1" zPosition="4" %s/>' % (
 				name, v(x), v(y), v(w), v(h), v(size), align, color, extra))
 
-		label("title", VIEW_X, 14, 330, 44, 30, "#ffffff")
-		label("cave", 380, 14, 170, 44, 26, "#96d7ff")
-		parts.append('<ePixmap pixmap="%sgem0.png" position="%d,%d" size="%d,%d" zPosition="3" alphatest="blend" />' % (
-			self.imgDir, v(560), v(12), v(T), v(T)))
-		label("gems", 612, 14, 170, 44, 28, "#ffd23c")
-		label("time", 790, 14, 130, 44, 28, "#ffffff")
-		label("score", 930, 14, 170, 44, 28, "#ffffff", "right")
-		label("lives", 1110, 14, 106, 44, 28, "#ff8070", "right")
+		x = PANEL_X
+		label("title", x, 40, 530, 50, 38, "#ffffff")
+		label("cave", x, 92, 530, 36, 26, "#96d7ff")
+		parts.append('<ePixmap pixmap="%sgem0.png" position="%d,%d" size="%d,%d" zPosition="3" />' % (
+			self.imgDir, v(x), v(146), v(T), v(T)))
+		label("gems", x + 58, 148, 200, 44, 32, "#ffd23c")
+		label("time", x + 280, 148, 250, 44, 32, "#ffffff")
+		label("score", x, 204, 270, 44, 32, "#ffffff")
+		label("lives", x + 280, 204, 250, 44, 32, "#ff8070")
+		label("helpCaption", x, 280, 530, 36, 26, "#96d7ff")
+		parts.append('<widget name="help" position="%d,%d" size="%d,%d" font="Regular;%d" halign="left" valign="top" foregroundColor="#c8cce0" backgroundColor="#000000" transparent="1" zPosition="4" />' % (
+			v(x), v(326), v(530), v(370), v(19)))
 		parts.append('<widget name="message" position="%d,%d" size="%d,%d" font="Regular;%d" halign="center" valign="center" foregroundColor="#ffffff" backgroundColor="#000000" transparent="0" zPosition="6" />' % (
-			v(VIEW_X + 252), v(VIEW_Y + 160), v(648), v(300), v(28)))
+			v(VIEW_X + 32), v(VIEW_Y + 162), v(VIEW_COLS * T - 64), v(300), v(28)))
 		parts.append("</screen>")
 		self.skin = "\n".join(parts)
 
@@ -95,6 +99,17 @@ class E2Mine(Screen, HelpableScreen):
 		self["time"] = Label("")
 		self["score"] = Label("")
 		self["lives"] = Label("")
+		self["helpCaption"] = Label(_("Controls"))
+		self["help"] = Label("\n".join((
+			_("Arrows: move (hold to keep walking)"),
+			_("OK + arrow: dig or collect without moving"),
+			_("RED: give up the cave (costs a life)"),
+			_("YELLOW: choose a cave"),
+			_("BLUE: pause"),
+			_("EXIT: back to menu"),
+			_("HELP: remote control help"),
+			"",
+			_("Collect enough gems to open the exit, then get out before the time runs out. Falling rocks and gems are dangerous. Fireflies and butterflies explode when they touch you; butterflies turn into gems."))))
 		self["message"] = Label("")
 
 		self["actions"] = HelpableActionMap(self, "OkCancelActions", {
@@ -285,6 +300,8 @@ class E2Mine(Screen, HelpableScreen):
 	# ---- drawing --------------------------------------------------------
 	def tileKey(self, r, c):
 		mine = self.mine
+		if not (0 <= r < me.HEIGHT and 0 <= c < me.WIDTH):
+			return None           # outside the cave: black
 		cell = mine.rows[r][c]
 		blink = (mine.steps // 2) % 2
 		if cell == me.EMPTY:
@@ -309,13 +326,10 @@ class E2Mine(Screen, HelpableScreen):
 		return None
 
 	def followPlayer(self):
+		# the player stays in the middle of the view and the cave moves around him
 		pr, pc = self.mine.player
-		if not (self.viewC + MARGIN_COLS <= pc < self.viewC + VIEW_COLS - MARGIN_COLS):
-			self.viewC = pc - VIEW_COLS // 2
-		if not (self.viewR + MARGIN_ROWS <= pr < self.viewR + VIEW_ROWS - MARGIN_ROWS):
-			self.viewR = pr - VIEW_ROWS // 2
-		self.viewC = max(0, min(me.WIDTH - VIEW_COLS, self.viewC))
-		self.viewR = max(0, min(me.HEIGHT - VIEW_ROWS, self.viewR))
+		self.viewR = pr - VIEW_ROWS // 2
+		self.viewC = pc - VIEW_COLS // 2
 
 	def setText(self, name, text):
 		if self.drawn.get(name) != text:
@@ -344,16 +358,16 @@ class E2Mine(Screen, HelpableScreen):
 						widget.show()
 		count = len(me.CAVES)
 		if selecting:
-			self.setText("cave", "")
 			self.setText("gems", "")
 			self.setText("time", "")
 			self.setText("score", "%s %d" % (_("Best"), self.bestScore) if self.bestScore else "")
+			self.setText("cave", "%s %d / %d" % (_("Cave"), self.choice + 1, count))
 			self.setText("lives", "")
 		else:
 			self.setText("cave", "%s %d/%d" % (_("Cave"), mine.cave + 1, count))
 			self.setText("gems", "%d/%d" % (mine.collected, mine.quota))
 			self.setText("time", "%d s" % int(mine.time_left + 0.99))
-			self.setText("score", str(mine.score))
+			self.setText("score", "%s %d" % (_("Score"), mine.score))
 			self.setText("lives", u"♥ %d" % max(0, mine.lives))
 		if selecting:
 			msg = "%s\n\n%s %d / %d\n\n%s\n%s" % (_("Diamond Mine"), _("Cave"), self.choice + 1, count,
