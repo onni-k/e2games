@@ -443,3 +443,45 @@ msgstr "Jatka pelaamista painamalla OK"
 
 msgid "No more moves"
 msgstr "Siirtoja ei ole enää"
+
+msgid "Diamond Mine"
+msgstr "Timanttikaivos"
+
+msgid "Cave"
+msgstr "Luola"
+
+msgid "Best"
+msgstr "Paras"
+
+msgid "Start the cave / hold with an arrow to dig without moving"
+msgstr "Aloita luola / pidä pohjassa nuolen kanssa: kaiva liikkumatta"
+
+msgid "Move left (choose cave)"
+msgstr "Liiku vasemmalle (valitse luola)"
+
+msgid "Move right (choose cave)"
+msgstr "Liiku oikealle (valitse luola)"
+
+msgid "Give up the cave (costs a life)"
+msgstr "Luovuta luola (maksaa elämän)"
+
+msgid "Choose a cave / new game"
+msgstr "Valitse luola / uusi peli"
+
+msgid "LEFT / RIGHT: choose a cave"
+msgstr "VASEN / OIKEA: valitse luola"
+
+msgid "OK: start"
+msgstr "OK: aloita"
+
+msgid "Cave cleared!"
+msgstr "Luola läpäisty!"
+
+msgid "Out of time!"
+msgstr "Aika loppui!"
+
+msgid "Press OK to choose a cave"
+msgstr "Valitse luola painamalla OK"
+
+msgid "All caves cleared!"
+msgstr "Kaikki luolat läpäisty!"

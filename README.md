@@ -1,8 +1,8 @@
 # E2games
 
-Games for Enigma2 receivers (developed for OpenViX). Games: **Pinball** (three tables), **Solitaire** (Klondike), **Bubble Shooter**, **Sudoku**, **Blocks** (falling blocks) and **2048**.
+Games for Enigma2 receivers (developed for OpenViX). Games: **Pinball** (three tables), **Solitaire** (Klondike), **Bubble Shooter**, **Sudoku**, **Blocks** (falling blocks), **2048** and **Diamond Mine** (a digging game in the style of the classic rocks-and-diamonds games, with its own rules code, graphics and caves).
 
-- Native Enigma2 plugin (no pygame/SDL needed): `plugin.py` (menu), one screen module per game (`pinball.py`, `solitaire.py`, `bubble.py`, `sudoku.py`, `blocks.py`, `g2048.py`) and a pure-Python engine for each (`pinball_engine.py`, `solitaire_engine.py`, `bubble_engine.py`, `sudoku_engine.py`, `blocks_engine.py`, `g2048_engine.py`).
+- Native Enigma2 plugin (no pygame/SDL needed): `plugin.py` (menu), one screen module per game (`pinball.py`, `solitaire.py`, `bubble.py`, `sudoku.py`, `blocks.py`, `g2048.py`, `mine.py`) and a pure-Python engine for each (`pinball_engine.py`, `solitaire_engine.py`, `bubble_engine.py`, `sudoku_engine.py`, `blocks_engine.py`, `g2048_engine.py`, `mine_engine.py`).
 - Languages: English (source) and Finnish (`plugin/po/fi.po`), chosen automatically from the system language.
 - HD (1280x720) and FHD (1920x1080) skins are supported.
 
@@ -41,6 +41,12 @@ YELLOW = new game, EXIT = back to the menu.
 2048: arrows slide the tiles, RED = undo the last move, YELLOW = new game, OK = keep playing after
 2048 / new game when no moves are left, EXIT = save and back to the menu.
 
+Diamond Mine: arrows move (hold to keep walking), OK + arrow = dig or collect without moving,
+RED = give up the cave (costs a life), YELLOW = choose a cave, BLUE = pause, EXIT = back to the menu.
+Collect enough gems to open the exit. Falling rocks and gems are dangerous; fireflies and
+butterflies explode when they touch you, and butterflies turn into gems. Ten caves; every cleared
+cave unlocks the next one.
+
 ## Build
 
     python3 tools/make_assets.py   # regenerate pinball graphics (needs Pillow)
@@ -49,12 +55,14 @@ YELLOW = new game, EXIT = back to the menu.
     python3 tools/make_sudoku.py   # regenerate sudoku graphics (needs Pillow)
     python3 tools/make_blocks.py   # regenerate falling blocks graphics (needs Pillow)
     python3 tools/make_2048.py     # regenerate 2048 graphics (needs Pillow)
+    python3 tools/make_mine.py     # regenerate Diamond Mine graphics (needs Pillow)
     python3 tools/test_engine.py   # pinball physics self-test
     python3 tools/test_solitaire.py  # solitaire rules self-test
     python3 tools/test_bubble.py   # bubble shooter rules self-test
     python3 tools/test_sudoku.py   # sudoku generator and rules self-test
     python3 tools/test_blocks.py   # falling blocks rules self-test
     python3 tools/test_2048.py     # 2048 rules self-test
+    python3 tools/test_mine.py     # Diamond Mine rules and caves self-test
     sh tools/build.sh              # compiles .mo and builds dist/*.ipk
 
 ## Releases
