@@ -18,7 +18,11 @@ def new(k):
 
 
 def save(img, k, s, outdir, name):
-	img.resize((int(round(T * s)), int(round(T * s))), Image.LANCZOS).save(os.path.join(outdir, name), optimize=True)
+	# tiles are opaque on black: a see-through pixel would show the TV picture
+	img = img.resize((int(round(T * s)), int(round(T * s))), Image.LANCZOS)
+	black = Image.new("RGBA", img.size, (0, 0, 0, 255))
+	black.alpha_composite(img)
+	black.convert("RGB").save(os.path.join(outdir, name), optimize=True)
 
 
 def circle(d, x, y, r, k, **kw):

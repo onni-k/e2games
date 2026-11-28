@@ -25,6 +25,8 @@ VIEW_X, VIEW_Y = 64, 72
 MARGIN_COLS, MARGIN_ROWS = 5, 3   # scroll when the player gets this close to the edge
 TICK_MS = 40
 KEY_TIMEOUT = 0.6             # treat a key as released if no repeat arrives
+WALK_DELAY = 0.35             # a press moves one cell; holding longer than this keeps walking
+REPEAT_GAP = 0.3              # longest pause between the remote's repeat messages
 PROGRESS_FILE = "/etc/enigma2/e2games_mine.progress"
 SCORE_FILE = "/etc/enigma2/e2games_mine.score"
 
@@ -121,6 +123,7 @@ class E2Mine(Screen, HelpableScreen):
 		self.viewR = 0
 		self.viewC = 0
 		self.dirKeys = []          # held direction keys, newest last
+		self.pressTimes = {}       # direction key -> time it was pressed
 		self.keyTimes = {}         # key code -> time of the last event
 		self.keysBound = False
 		self.lastTick = monotonic()
@@ -199,15 +202,19 @@ class E2Mine(Screen, HelpableScreen):
 						self.choice = (self.choice + step) % mine.unlocked
 						self.draw()
 					return 1
+				# A press moves exactly one cell. Walking on only starts when the
+				# key is still held (the remote keeps repeating) after WALK_DELAY.
 				if flag == 1:
 					if key in self.dirKeys:
 						self.dirKeys.remove(key)
 					self.keyTimes.pop(key, None)
+					self.pressTimes.pop(key, None)
 				else:
 					self.keyTimes[key] = now
 					if key not in self.dirKeys:
 						self.dirKeys.append(key)
-						mine.set_direction(KEY_DIRS[key])
+						self.pressTimes[key] = now
+						mine.queued = KEY_DIRS[key]
 				self.applyDirection()
 				return 1
 			if key in KEYS_OK:
@@ -231,7 +238,15 @@ class E2Mine(Screen, HelpableScreen):
 			return 0
 
 	def applyDirection(self):
-		held = KEY_DIRS[self.dirKeys[-1]] if self.dirKeys else None
+		held = None
+		if self.dirKeys:
+			key = self.dirKeys[-1]
+			now = monotonic()
+			pressed = self.pressTimes.get(key, now)
+			last = self.keyTimes.get(key, pressed)
+			# walk only while the remote keeps sending repeats for a held key
+			if now - pressed >= WALK_DELAY and last > pressed and now - last <= REPEAT_GAP:
+				held = KEY_DIRS[key]
 		self.mine.move_dir = held
 
 	# ---- main loop ------------------------------------------------------
@@ -258,7 +273,8 @@ class E2Mine(Screen, HelpableScreen):
 					self.mine.snap = False
 				elif key in self.dirKeys:
 					self.dirKeys.remove(key)
-					self.applyDirection()
+					self.pressTimes.pop(key, None)
+		self.applyDirection()
 		mine = self.mine
 		before = mine.state
 		mine.update(dt)
