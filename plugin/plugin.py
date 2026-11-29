@@ -11,7 +11,7 @@ from Screens.Screen import Screen
 
 from . import _
 
-VERSION = "0.4.006"
+VERSION = "0.5.000"
 
 
 def getScale():
