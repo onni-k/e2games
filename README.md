@@ -52,7 +52,9 @@ block above, YELLOW = new game, BLUE = pause, EXIT = back to the menu. Reach the
 each of the eight worlds; the screen scrolls on by itself (or the clock runs in timed worlds).
 Jump over gaps and flying shells, wait for flames to go out, ride the lifts, and hit blocks from
 below for a star (10 s invincible) or an extra life. After world 8 the next round starts, harder,
-with shells from round 2 and a hammer-throwing cloud from round 3.
+with shells from round 2 and a hammer-throwing cloud from round 3. Standing still, you are
+carried along by the left screen edge and fall only where there is nothing below. An extra life
+comes with every fourth cleared world. The game is saved on EXIT and continues next time.
 
 ## Build
 

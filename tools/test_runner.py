@@ -157,13 +157,44 @@ lives = g.lives
 for i in range(10):
 	g.update(DT)
 assert g.punch() and g.lives == lives + 1
-# the screen pushes an idle player off in scrolling worlds
+# the left edge pushes an idle player along; he falls at the first gap
 g.start_world()
-for i in range(int(20 / DT)):
+for i in range(int(40 / DT)):
 	g.update(DT)
 	if g.state != g.PLAY:
 		break
-assert g.state == g.DYING, "idle player should be pushed off the screen"
+	assert g.col >= g.view_col(), "the player must never be left behind the screen edge"
+assert g.state == g.DYING and g.col > 3, "idle player should be carried to a gap and fall"
+# carried along on a platform, he stays alive
+g.start_world()
+for c in g.cols:
+	c.plats = set([0]); c.lift = None; c.flame = None
+for i in range(int(15 / DT)):
+	g.update(DT)
+assert g.state == g.PLAY and g.col == g.view_col() > 5
+
+# saving and continuing
+import json
+g.start_world()
+g.lives = 4
+g.score = 1234
+g.walk(1)
+for i in range(10):
+	g.update(DT)
+data = json.loads(json.dumps(g.to_dict()))
+h = re_.Runner(random.Random(9))
+h.from_dict(data)
+assert (h.world, h.loop, h.score, h.lives, h.col, h.lvl) == (g.world, g.loop, g.score, 4, g.col, g.lvl) and h.score > 1234 and h.state == h.PLAY
+g._die()
+d = g.to_dict()
+assert d["lives"] == 3 and "col" not in d
+g.lives = 1
+assert g.to_dict() is None
+try:
+	h.from_dict({"world": 99, "loop": 0, "score": 0, "lives": 3})
+	assert False
+except ValueError:
+	pass
 
 # every world of the first two rounds can be finished by a careful player
 for loop in (0, 1):

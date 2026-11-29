@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
 # E2games - LCD Runner screen (Enigma2 front end for runner_engine).
+import json
+import os
 from time import time
 try:
 	from time import monotonic
@@ -33,6 +35,7 @@ TICK_MS = 40
 WALK_DELAY = 0.3              # holding LEFT / RIGHT keeps walking after this
 BUFFER_TIME = 0.25            # a key pressed during a move is done right after it
 SCORE_FILE = "/etc/enigma2/e2games_runner.score"
+SAVE_FILE = "/etc/enigma2/e2games_runner.json"
 
 # Linux input key codes
 KEY_LEFT, KEY_RIGHT, KEY_UP = 105, 106, 103
@@ -141,7 +144,9 @@ class E2Runner(Screen, HelpableScreen):
 			_("EXIT: back to menu"),
 			_("HELP: remote control help"),
 			"",
-			_("Run to the flag at the end of each world. Jump over gaps and flying shells, wait for the flames to go out and ride the lifts. Hit blocks from below for a star or an extra life."))))
+			_("Run to the flag at the end of each world. Jump over gaps and flying shells, wait for the flames to go out and ride the lifts. Hit blocks from below for a star or an extra life."),
+			"",
+			_("The game is saved when you leave and continues next time."))))
 		keyLabels(self, self.colorKeys)
 		self["message"] = Label("")
 
@@ -162,6 +167,7 @@ class E2Runner(Screen, HelpableScreen):
 		self.game = re_.Runner(highscore=readNumber(SCORE_FILE))
 		self.savedHigh = self.game.highscore
 		self.paused = False
+		self.resuming = False      # a saved game waits for OK
 		self.pixmaps = {}
 		self.drawn = {}
 		self.walkKeys = {}         # key -> [time pressed, time of last event]
@@ -192,6 +198,7 @@ class E2Runner(Screen, HelpableScreen):
 			self.pixmaps[name] = LoadPixmap(self.imgDir + name + ".png")
 		for name in self.spriteNames:
 			self[name].hide()
+		self.loadGame()
 		self.draw()
 		eActionMap.getInstance().bindAction("", -0x7FFFFFFF, self.rawKey)
 		self.keysBound = True
@@ -204,6 +211,28 @@ class E2Runner(Screen, HelpableScreen):
 			eActionMap.getInstance().unbindAction("", self.rawKey)
 			self.keysBound = False
 		self.storeHighscore()
+		self.saveGame()
+
+	def loadGame(self):
+		try:
+			with open(SAVE_FILE) as f:
+				self.game.from_dict(json.load(f))
+			self.paused = True
+			self.resuming = True
+		except Exception:
+			pass
+
+	def saveGame(self):
+		try:
+			data = self.game.to_dict()
+			if data is None:
+				if os.path.exists(SAVE_FILE):
+					os.remove(SAVE_FILE)
+			else:
+				with open(SAVE_FILE, "w") as f:
+					json.dump(data, f)
+		except Exception as err:
+			print("[E2games] runner save error: %s" % err)
 
 	def storeHighscore(self):
 		if self.game.highscore > self.savedHigh:
@@ -217,12 +246,15 @@ class E2Runner(Screen, HelpableScreen):
 	def keyNewGame(self):
 		self.storeHighscore()
 		self.paused = False
+		self.resuming = False
 		self.game.new_game()
 		self.draw()
 
 	def keyPause(self):
 		if self.game.state == self.game.PLAY:
 			self.paused = not self.paused
+			self.resuming = False
+			self.lastTick = monotonic()
 			self.draw()
 
 	def doAction(self, action):
@@ -264,7 +296,10 @@ class E2Runner(Screen, HelpableScreen):
 				return 1
 			if key in KEYS_JUMP or key == KEY_UP:
 				if flag == 0:
-					if game.state in (game.TITLE, game.OVER):
+					if self.resuming:
+						if key in KEYS_JUMP:
+							self.keyPause()        # continue the saved game
+					elif game.state in (game.TITLE, game.OVER):
 						if key in KEYS_JUMP:
 							self.keyNewGame()
 					else:
@@ -410,6 +445,8 @@ class E2Runner(Screen, HelpableScreen):
 
 		if game.state == game.TITLE:
 			msg = _("LCD Runner") + "\n\n" + _("Press OK to start")
+		elif self.resuming:
+			msg = "%s %d  %s %d" % (_("World"), game.world + 1, _("Round"), game.loop + 1) + "\n\n" + _("Press OK to continue")
 		elif self.paused:
 			msg = _("Paused") + "\n" + _("Press BLUE to continue")
 		elif game.state == game.OVER:

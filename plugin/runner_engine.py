@@ -15,6 +15,7 @@ LEVELS = 3
 WORLDS = 8
 LOOPS = 9
 LIVES = 3
+EXTRA_LIFE_WORLDS = 4        # an extra life after every fourth cleared world
 
 WALK_TIME = 0.16
 JUMP_TIME = 0.4
@@ -104,7 +105,7 @@ def build_course(world, loop, rng=None):
 			col.flame_phase = rng.random() * FLAME_PERIOD
 		elif rng.random() < spec["item"] and level < LEVELS - 1:
 			col.plats.add(level + 1)
-			col.items[level + 1] = "heart" if rng.random() < 0.25 else "star"
+			col.items[level + 1] = "heart" if rng.random() < 0.45 else "star"
 		# the next column goes up or down now and then
 		if rng.random() < spec["climb"]:
 			level = min(LEVELS - 1, level + 1) if rng.random() < 0.55 else max(0, level - 1 - (1 if rng.random() < 0.3 else 0))
@@ -304,9 +305,10 @@ class Runner(object):
 		end = max(0, len(self.cols) - VIEW)
 		if self.scrolling():
 			self.view = min(float(end), self.view + dt / self.scroll_step())
-			if self.col < self.view_col():
-				self._die()
-				return
+			if self.col < self.view_col() and self.action is None:
+				self._pushed()
+				if self.state != self.PLAY:
+					return
 		else:
 			self.time_left -= dt
 			if self.time_left <= 0.0:
@@ -347,6 +349,9 @@ class Runner(object):
 		if kind == "fall" and dst[1] < 0:
 			self._die()
 			return
+		if self.scrolling() and self.col < self.view_col():
+			self._pushed()
+			return
 		enemy = self._enemy_at(self.col, self.lvl)
 		if enemy is not None and kind != "punch":
 			if self._hit():
@@ -363,6 +368,15 @@ class Runner(object):
 			return
 		if self.cols[self.col].goal:
 			self._clear()
+
+	def _pushed(self):
+		"""The left edge of the screen pushes a player who stays behind: he is
+		carried along on his level and falls when there is nothing below him."""
+		self.col = self.view_col()
+		if self.cols[self.col].goal and self.plat(self.col, self.lvl):
+			self._clear()
+		elif not self.plat(self.col, self.lvl):
+			self._start_fall()
 
 	def _start_fall(self):
 		below = [l for l in range(self.lvl - 1, -1, -1) if self.plat(self.col, l)]
@@ -445,6 +459,9 @@ class Runner(object):
 	def _clear(self):
 		self.state = self.CLEARED
 		self.wait = CLEAR_TIME
+		if (self.loop * WORLDS + self.world + 1) % EXTRA_LIFE_WORLDS == 0:
+			self.lives += 1
+			self._note("life")
 		bonus = POINTS_WORLD * (self.loop + 1)
 		if not self.scrolling():
 			bonus += int(self.time_left) * 10
@@ -456,3 +473,47 @@ class Runner(object):
 			self.world = 0
 			self.loop = min(LOOPS - 1, self.loop + 1)
 		self.start_world()
+
+	# ---- saving -----------------------------------------------------------
+	def to_dict(self):
+		"""The game to continue later, or None when there is nothing to continue."""
+		if self.state == self.DYING:
+			if self.lives <= 1:
+				return None
+			return {"world": self.world, "loop": self.loop, "score": self.score, "lives": self.lives - 1}
+		if self.state == self.CLEARED:
+			world, loop = self.world + 1, self.loop
+			if world >= WORLDS:
+				world, loop = 0, min(LOOPS - 1, loop + 1)
+			return {"world": world, "loop": loop, "score": self.score, "lives": self.lives}
+		if self.state != self.PLAY:
+			return None
+		used = [[c, l] for c, col in enumerate(self.cols) for l in col.used]
+		return {"world": self.world, "loop": self.loop, "score": self.score, "lives": self.lives,
+			"col": self.col, "lvl": self.lvl, "facing": self.facing, "view": self.view, "clock": self.clock,
+			"time_left": self.time_left, "best_col": self.best_col, "star": self.star, "used": used}
+
+	def from_dict(self, data):
+		world, loop = int(data["world"]), int(data["loop"])
+		if not (0 <= world < WORLDS and 0 <= loop < LOOPS) or int(data["lives"]) < 1:
+			raise ValueError("bad saved game")
+		self.world, self.loop = world, loop
+		self.start_world()
+		self.score = int(data["score"])
+		self.lives = int(data["lives"])
+		self.new_highscore = False
+		if "col" not in data:
+			return                    # saved between worlds or after a lost life
+		col, lvl = int(data["col"]), int(data["lvl"])
+		view = float(data["view"])
+		for c, l in data.get("used", []):
+			if 0 <= c < len(self.cols):
+				self.cols[c].used.add(int(l))
+		self.clock = float(data.get("clock", 0.0))
+		if not (0 <= col < len(self.cols) and 0 <= lvl < LEVELS and self.plat(col, lvl) and 0.0 <= view <= col):
+			return                    # odd position: start the world from the beginning
+		self.col, self.lvl, self.view = col, lvl, view
+		self.facing = 1 if int(data.get("facing", 1)) >= 0 else -1
+		self.time_left = float(data.get("time_left", self.time_left))
+		self.best_col = int(data.get("best_col", col))
+		self.star = max(0.0, min(STAR_TIME, float(data.get("star", 0.0))))
