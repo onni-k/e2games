@@ -1,8 +1,8 @@
 # E2games
 
-Games for Enigma2 receivers (developed for OpenViX). Games: **Pinball** (three tables), **Solitaire** (Klondike), **Bubble Shooter**, **Sudoku**, **Blocks** (falling blocks), **2048** and **Diamond Mine** (a digging game in the style of the classic rocks-and-diamonds games, with its own rules code, graphics and caves).
+Games for Enigma2 receivers (developed for OpenViX). Games: **Pinball** (three tables), **Solitaire** (Klondike), **Bubble Shooter**, **Sudoku**, **Blocks** (falling blocks), **2048**, **Diamond Mine** (a digging game in the style of the classic rocks-and-diamonds games, with its own rules code, graphics and caves) and **LCD Runner** (a platform game in the style of the old handheld LCD games, with its own characters, graphics and courses).
 
-- Native Enigma2 plugin (no pygame/SDL needed): `plugin.py` (menu), one screen module per game (`pinball.py`, `solitaire.py`, `bubble.py`, `sudoku.py`, `blocks.py`, `g2048.py`, `mine.py`) and a pure-Python engine for each (`pinball_engine.py`, `solitaire_engine.py`, `bubble_engine.py`, `sudoku_engine.py`, `blocks_engine.py`, `g2048_engine.py`, `mine_engine.py`).
+- Native Enigma2 plugin (no pygame/SDL needed): `plugin.py` (menu), one screen module per game (`pinball.py`, `solitaire.py`, `bubble.py`, `sudoku.py`, `blocks.py`, `g2048.py`, `mine.py`, `runner.py`) and a pure-Python engine for each (`pinball_engine.py`, `solitaire_engine.py`, `bubble_engine.py`, `sudoku_engine.py`, `blocks_engine.py`, `g2048_engine.py`, `mine_engine.py`, `runner_engine.py`).
 - Languages: English (source) and Finnish (`plugin/po/fi.po`), chosen automatically from the system language.
 - HD (1280x720) and FHD (1920x1080) skins are supported.
 
@@ -47,6 +47,13 @@ Collect enough gems to open the exit. Falling rocks and gems are dangerous; fire
 butterflies explode when they touch you, and butterflies turn into gems. Ten caves; every cleared
 cave unlocks the next one. The view is square and always keeps the player in the middle.
 
+LCD Runner: LEFT / RIGHT = walk (hold to keep walking), OK = jump forward, UP = jump up and hit the
+block above, YELLOW = new game, BLUE = pause, EXIT = back to the menu. Reach the flag at the end of
+each of the eight worlds; the screen scrolls on by itself (or the clock runs in timed worlds).
+Jump over gaps and flying shells, wait for flames to go out, ride the lifts, and hit blocks from
+below for a star (10 s invincible) or an extra life. After world 8 the next round starts, harder,
+with shells from round 2 and a hammer-throwing cloud from round 3.
+
 ## Build
 
     python3 tools/make_assets.py   # regenerate pinball graphics (needs Pillow)
@@ -56,6 +63,7 @@ cave unlocks the next one. The view is square and always keeps the player in the
     python3 tools/make_blocks.py   # regenerate falling blocks graphics (needs Pillow)
     python3 tools/make_2048.py     # regenerate 2048 graphics (needs Pillow)
     python3 tools/make_mine.py     # regenerate Diamond Mine graphics (needs Pillow)
+    python3 tools/make_runner.py   # regenerate LCD Runner graphics (needs Pillow)
     python3 tools/test_engine.py   # pinball physics self-test
     python3 tools/test_solitaire.py  # solitaire rules self-test
     python3 tools/test_bubble.py   # bubble shooter rules self-test
@@ -63,6 +71,7 @@ cave unlocks the next one. The view is square and always keeps the player in the
     python3 tools/test_blocks.py   # falling blocks rules self-test
     python3 tools/test_2048.py     # 2048 rules self-test
     python3 tools/test_mine.py     # Diamond Mine rules and caves self-test
+    python3 tools/test_runner.py   # LCD Runner rules; a bot finishes every world of rounds 1-2
     sh tools/build.sh              # compiles .mo and builds dist/*.ipk
 
 ## Releases

@@ -512,3 +512,45 @@ msgstr "ALAS: vaihda seuraavaan kuplaan"
 
 msgid "BLUE: swap with the next bubble"
 msgstr "SININEN: vaihda seuraavaan kuplaan"
+
+msgid "LCD Runner"
+msgstr "LCD-juoksija"
+
+msgid "World"
+msgstr "Maailma"
+
+msgid "Round"
+msgstr "Kierros"
+
+msgid "LEFT / RIGHT: walk"
+msgstr "VASEN / OIKEA: kävele"
+
+msgid "OK: jump forward"
+msgstr "OK: hyppää eteenpäin"
+
+msgid "UP: jump up and hit the block above"
+msgstr "YLÖS: hyppää ylös ja lyö yllä olevaa lohkoa"
+
+msgid "Run to the flag at the end of each world. Jump over gaps and flying shells, wait for the flames to go out and ride the lifts. Hit blocks from below for a star or an extra life."
+msgstr "Juokse jokaisen maailman lopussa olevan lipun luo. Hyppää aukkojen ja lentävien ammusten yli, odota liekkien sammumista ja kulje hisseillä. Lyö lohkoja alhaalta, niin saat tähden tai lisäelämän."
+
+msgid "Jump forward / start"
+msgstr "Hyppää eteenpäin / aloita"
+
+msgid "Walk left"
+msgstr "Kävele vasemmalle"
+
+msgid "Walk right"
+msgstr "Kävele oikealle"
+
+msgid "Jump up and hit the block above"
+msgstr "Hyppää ylös ja lyö yllä olevaa lohkoa"
+
+msgid "Press OK to start"
+msgstr "Aloita painamalla OK"
+
+msgid "World cleared!"
+msgstr "Maailma läpäisty!"
+
+msgid "Beat the clock!"
+msgstr "Ehdi ennen ajan loppumista!"

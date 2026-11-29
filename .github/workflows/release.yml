@@ -24,6 +24,7 @@ jobs:
           python3 tools/test_blocks.py
           python3 tools/test_2048.py
           python3 tools/test_mine.py
+          python3 tools/test_runner.py
           sh tools/build.sh
       - name: Publish release
         env:
