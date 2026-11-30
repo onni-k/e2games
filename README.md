@@ -80,8 +80,9 @@ comes with every fourth cleared world. The game is saved on EXIT and continues n
 
 `bitbake/enigma2-plugin-extensions-e2games.bb` is a recipe for image builders (OE-Alliance,
 OpenPLi and other OpenEmbedded based images) who want to ship E2games in their feeds. It is
-pinned to a release (`SRCREV` = the commit of the release tag, `PV` = its version); when a new
-release is made, update both. The package is `allarch` (pure Python and PNG images), compiles
+pinned to a release (`SRCREV` = the commit of the release tag, `PV` = its version). The release
+workflow updates both after each release (`tools/update_recipe.sh`) and commits the change to
+`main`. The package is `allarch` (pure Python and PNG images), compiles
 the translations with `gettext-native`, and depends on `enigma2`, `python3-json` and
 `python3-math`.
 

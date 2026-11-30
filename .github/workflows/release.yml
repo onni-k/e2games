@@ -1,4 +1,5 @@
-# Builds the .ipk and publishes it as a GitHub release.
+# Builds the .ipk, publishes it as a GitHub release and points the bitbake
+# recipe at the release commit.
 # Runs when a version tag (v0.1.002, ...) is pushed, or manually from the Actions tab.
 name: Release
 
@@ -39,3 +40,32 @@ jobs:
           else
             gh release create "$TAG" "$IPK" --title "E2games $VERSION" --notes "$NOTES" --target "$GITHUB_SHA"
           fi
+      - name: Point the bitbake recipe at the release
+        run: |
+          VERSION=$(sed -n 's/^VERSION = "\(.*\)"/\1/p' plugin/plugin.py)
+          TAG="v$VERSION"
+          COMMIT=$(git ls-remote origin "refs/tags/$TAG^{}" | cut -f1)
+          [ -n "$COMMIT" ] || COMMIT=$(git ls-remote origin "refs/tags/$TAG" | cut -f1)
+          [ -n "$COMMIT" ] || { echo "::error::tag $TAG not found"; exit 1; }
+          git fetch --quiet --depth=200 origin main
+          if ! git merge-base --is-ancestor "$COMMIT" origin/main 2>/dev/null; then
+            echo "::warning::$TAG is not on main, the recipe was not updated"
+            exit 0
+          fi
+          git checkout --quiet -B recipe-update origin/main
+          if [ "$(sh tools/update_recipe.sh "$VERSION" "$COMMIT")" = unchanged ]; then
+            echo "The recipe already points at $TAG"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git commit --quiet -am "bitbake: point the recipe at $TAG"
+          for attempt in 1 2 3; do
+            if git push --quiet origin HEAD:main; then
+              echo "Recipe updated to $TAG ($COMMIT)"
+              exit 0
+            fi
+            git fetch --quiet --depth=200 origin main
+            git rebase --quiet origin/main
+          done
+          exit 1
