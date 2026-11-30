@@ -76,6 +76,15 @@ comes with every fourth cleared world. The game is saved on EXIT and continues n
     python3 tools/test_runner.py   # LCD Runner rules; a bot finishes every world of rounds 1-2
     sh tools/build.sh              # compiles .mo and builds dist/*.ipk
 
+## Bitbake recipe
+
+`bitbake/enigma2-plugin-extensions-e2games.bb` is a recipe for image builders (OE-Alliance,
+OpenPLi and other OpenEmbedded based images) who want to ship E2games in their feeds. It is
+pinned to a release (`SRCREV` = the commit of the release tag, `PV` = its version); when a new
+release is made, update both. The package is `allarch` (pure Python and PNG images), compiles
+the translations with `gettext-native`, and depends on `enigma2`, `python3-json` and
+`python3-math`.
+
 ## Releases
 
 The installable `.ipk` is attached to each GitHub release; it is not stored in the repository.
