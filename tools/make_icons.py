@@ -223,6 +223,51 @@ def four():
 	return img
 
 
+def maze_icon():
+	img, d = base((24, 34, 110), (8, 12, 50))
+	edge = (100, 150, 255)
+	for box in ((14, 14, 62, 40), (88, 14, 136, 40), (14, 110, 136, 136), (62, 62, 88, 88)):
+		d.rounded_rectangle([P(box[0]), P(box[1]), P(box[2]), P(box[3])], radius=P(4), outline=edge, width=P(3))
+	for x in range(28, 130, 16):
+		d.polygon([(P(x - 4), P(99)), (P(x + 4), P(99)), (P(x + 1), P(92))], fill=(255, 215, 80))
+	# mouse
+	grey = (200, 200, 210)
+	d.ellipse([P(20), P(54), P(52), P(80)], fill=grey)
+	d.polygon([(P(46), P(57)), (P(62), P(67)), (P(46), P(77))], fill=grey)
+	d.ellipse([P(26), P(44), P(42), P(60)], fill=(250, 160, 175))
+	d.ellipse([P(42), P(60), P(47), P(65)], fill=(20, 20, 20))
+	d.line([(P(22), P(70)), (P(10), P(62))], fill=(250, 160, 175), width=P(3))
+	# cat face
+	orange, dark = (235, 135, 40), (150, 80, 20)
+	d.polygon([(P(98), P(56)), (P(102), P(44)), (P(110), P(54))], fill=dark)
+	d.polygon([(P(132), P(56)), (P(128), P(44)), (P(120), P(54))], fill=dark)
+	d.ellipse([P(96), P(48), P(134), P(82)], fill=orange)
+	for x in (108, 122):
+		d.ellipse([P(x - 4), P(58), P(x + 4), P(68)], fill=(255, 255, 255))
+		d.ellipse([P(x - 4), P(61), P(x), P(65)], fill=(40, 120, 40))
+	return img
+
+
+def invaders_icon():
+	img, d = base((20, 20, 60), (4, 4, 20))
+	for x, y in ((20, 20), (120, 30), (40, 110), (130, 100), (75, 15)):
+		d.ellipse([P(x - 1.5), P(y - 1.5), P(x + 1.5), P(y + 1.5)], fill=(220, 220, 255))
+	# two jellyfish creatures
+	for cx in (48, 102):
+		d.chord([P(cx - 20), P(26), P(cx + 20), P(66)], 180, 360, fill=(90, 220, 255))
+		d.rectangle([P(cx - 20), P(45), P(cx + 20), P(48)], fill=(90, 220, 255))
+		for i, x in enumerate((-14, -5, 5, 14)):
+			d.line([(P(cx + x), P(48)), (P(cx + x + (3 if i % 2 else -3)), P(56)), (P(cx + x), P(63))], fill=(30, 120, 170), width=P(3))
+		for x in (-7, 7):
+			d.ellipse([P(cx + x - 3), P(34), P(cx + x + 3), P(41)], fill=(255, 255, 255))
+	# ship and shot
+	d.rectangle([P(73), P(74), P(77), P(92)], fill=(255, 255, 160))
+	d.polygon([(P(48), P(136)), (P(62), P(116)), (P(88), P(116)), (P(102), P(136))], fill=(80, 140, 230))
+	d.polygon([(P(75), P(98)), (P(83), P(114)), (P(83), P(136)), (P(67), P(136)), (P(67), P(114))], fill=(225, 230, 245))
+	d.ellipse([P(71), P(108), P(79), P(119)], fill=(70, 200, 255))
+	return img
+
+
 def other():
 	"""Installed game from another plugin: a simple game pad."""
 	img, d = base((70, 80, 110), (30, 35, 55))
@@ -247,7 +292,7 @@ def frame():
 
 
 ICONS = {"pinball": pinball, "solitaire": solitaire, "bubble": bubble, "sudoku": sudoku, "blocks": blocks,
-	"2048": g2048, "mine": diamond, "runner": runner, "snake": snake, "four": four, "other": other}
+	"2048": g2048, "mine": diamond, "runner": runner, "snake": snake, "four": four, "maze": maze_icon, "invaders": invaders_icon, "other": other}
 
 
 def save(img, size, path):

@@ -18,7 +18,7 @@ from Tools.LoadPixmap import LoadPixmap
 from . import _
 from .screenscale import screenScale
 
-VERSION = "0.5.002"
+VERSION = "0.5.003"
 
 
 def openPinball(session, table=None):
@@ -36,6 +36,8 @@ def gameList():
 	# (title, function that opens the game) - add new games here
 	from .blocks import E2Blocks
 	from .four import E2Four
+	from .invaders import E2Invaders
+	from .maze import E2Maze
 	from .snake import E2Snake
 	from .bubble import E2Bubble
 	from .g2048 import E2Game2048
@@ -54,11 +56,13 @@ def gameList():
 		(_("LCD Runner"), lambda session: session.open(E2Runner)),
 		(_("Snake"), lambda session: session.open(E2Snake)),
 		(_("Four in a Row"), lambda session: session.open(E2Four)),
+		(_("Mouse Maze"), lambda session: session.open(E2Maze)),
+		(_("Star Defense"), lambda session: session.open(E2Invaders)),
 	]
 
 
 # menu icon for each game in gameList(), same order
-OWN_ICONS = ("pinball", "solitaire", "bubble", "sudoku", "blocks", "2048", "mine", "runner", "snake", "four")
+OWN_ICONS = ("pinball", "solitaire", "bubble", "sudoku", "blocks", "2048", "mine", "runner", "snake", "four", "maze", "invaders")
 
 
 # folders of other game plugins that the menu offers when they are installed

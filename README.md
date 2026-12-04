@@ -1,8 +1,8 @@
 # E2games
 
-Games for Enigma2 receivers (developed for OpenViX). Games: **Pinball** (three tables), **Solitaire** (Klondike), **Bubble Shooter**, **Sudoku**, **Blocks** (falling blocks), **2048**, **Diamond Mine** (a digging game in the style of the classic rocks-and-diamonds games, with its own rules code, graphics and caves) and **LCD Runner** (a platform game in the style of the old handheld LCD games, with its own characters, graphics and courses), **Snake** and **Four in a Row** (against the computer on three levels, or two players).
+Games for Enigma2 receivers (developed for OpenViX). Games: **Pinball** (three tables), **Solitaire** (Klondike), **Bubble Shooter**, **Sudoku**, **Blocks** (falling blocks), **2048**, **Diamond Mine** (a digging game in the style of the classic rocks-and-diamonds games, with its own rules code, graphics and caves) and **LCD Runner** (a platform game in the style of the old handheld LCD games, with its own characters, graphics and courses), **Snake**, **Four in a Row** (against the computer on three levels, or two players), **Mouse Maze** (a maze chase game: a mouse, four cats and cheese, with its own mazes and characters) and **Star Defense** (a shoot-'em-up against marching space creatures, with its own creatures and graphics).
 
-- Native Enigma2 plugin (no pygame/SDL needed): `plugin.py` (menu), one screen module per game (`pinball.py`, `solitaire.py`, `bubble.py`, `sudoku.py`, `blocks.py`, `g2048.py`, `mine.py`, `runner.py`, `snake.py`, `four.py`) and a pure-Python engine for each (`pinball_engine.py`, `solitaire_engine.py`, `bubble_engine.py`, `sudoku_engine.py`, `blocks_engine.py`, `g2048_engine.py`, `mine_engine.py`, `runner_engine.py`, `snake_engine.py`, `four_engine.py`).
+- Native Enigma2 plugin (no pygame/SDL needed): `plugin.py` (menu), one screen module per game (`pinball.py`, `solitaire.py`, `bubble.py`, `sudoku.py`, `blocks.py`, `g2048.py`, `mine.py`, `runner.py`, `snake.py`, `four.py`, `maze.py`, `invaders.py`) and a pure-Python engine for each (`pinball_engine.py`, `solitaire_engine.py`, `bubble_engine.py`, `sudoku_engine.py`, `blocks_engine.py`, `g2048_engine.py`, `mine_engine.py`, `runner_engine.py`, `snake_engine.py`, `four_engine.py`, `maze_engine.py`, `invaders_engine.py`).
 - Languages: English (source) and Finnish (`plugin/po/fi.po`), chosen automatically from the system language.
 - HD (1280x720), FHD (1920x1080) and WQHD (2560x1440) skins are supported, with graphics made for each size; screens are centred on the desktop.
 - Start menu is a grid of game icons (arrows to choose, OK to play). Other game plugins that are installed separately (Chess, Uno, Pacman, Tetris and similar) are shown in the menu too, so they can be started from the same place; they are not part of this package.
@@ -66,6 +66,16 @@ Four in a Row: LEFT / RIGHT = choose a column, OK = drop the disc, RED = compute
 hard), GREEN = against the computer / two players, YELLOW = new game, EXIT = back to the menu.
 The players take turns to start; wins, losses and draws are kept for each computer level.
 
+Mouse Maze: arrows run (the mouse turns at the next corner), YELLOW = new game, BLUE = pause,
+OK = new game when the game is over, EXIT = back to the menu. Eat every cheese crumb; after a big
+piece of cheese the cats are scared and can be caught (200, 400, 800, 1600 points). A cake slice
+appears twice per level. Two mazes take turns; the cats get faster. An extra life every 10000 points.
+
+Star Defense: LEFT / RIGHT = move (hold), OK / UP = shoot (hold to keep shooting), YELLOW = new game,
+BLUE = pause, EXIT = back to the menu. One shot in the air at a time. The formation marches faster as
+it gets smaller; shields wear away from both sides; the saucer is worth 50-300 points. An extra
+life every 1500 points.
+
 ## Build
 
     python3 tools/make_assets.py   # regenerate pinball graphics (needs Pillow)
@@ -78,6 +88,8 @@ The players take turns to start; wins, losses and draws are kept for each comput
     python3 tools/make_runner.py   # regenerate LCD Runner graphics (needs Pillow)
     python3 tools/make_snake.py    # regenerate snake graphics (needs Pillow)
     python3 tools/make_four.py     # regenerate four in a row graphics (needs Pillow)
+    python3 tools/make_maze.py     # regenerate Mouse Maze graphics (needs Pillow)
+    python3 tools/make_invaders.py # regenerate Star Defense graphics (needs Pillow)
     python3 tools/make_icons.py    # regenerate start menu icons (needs Pillow)
     python3 tools/test_engine.py   # pinball physics self-test
     python3 tools/test_solitaire.py  # solitaire rules self-test
@@ -89,6 +101,8 @@ The players take turns to start; wins, losses and draws are kept for each comput
     python3 tools/test_runner.py   # LCD Runner rules; a bot finishes every world of rounds 1-2
     python3 tools/test_snake.py    # snake rules self-test
     python3 tools/test_four.py     # four in a row rules and computer player self-test
+    python3 tools/test_maze.py     # Mouse Maze rules; a bot clears both mazes
+    python3 tools/test_invaders.py # Star Defense rules; a bot clears waves
     sh tools/build.sh              # compiles .mo and builds dist/*.ipk
 
 ## Bitbake recipe

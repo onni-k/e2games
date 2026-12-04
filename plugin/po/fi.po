@@ -731,3 +731,66 @@ msgstr "Tietokone miettii..."
 
 msgid "Turn: %s"
 msgstr "Vuoro: %s"
+
+msgid "Mouse Maze"
+msgstr "Hiirisokkelo"
+
+msgid "Lives"
+msgstr "Elämät"
+
+msgid "Arrows: run (the mouse turns at the next corner)"
+msgstr "Nuolet: juokse (hiiri kääntyy seuraavasta kulmasta)"
+
+msgid "OK: new game when the game is over"
+msgstr "OK: uusi peli, kun peli on päättynyt"
+
+msgid "Eat all the cheese crumbs and keep away from the cats. After a big piece of cheese the cats are scared for a while and you can catch them. A cake slice now and then gives extra points."
+msgstr "Syö kaikki juustonmurut ja pysy kaukana kissoista. Ison juustopalan jälkeen kissat pelkäävät hetken, ja silloin voit napata ne. Välillä ilmestyvä kakkupala antaa lisäpisteitä."
+
+msgid "New game when the game is over"
+msgstr "Uusi peli, kun peli on päättynyt"
+
+msgid "Run left"
+msgstr "Juokse vasemmalle"
+
+msgid "Run right"
+msgstr "Juokse oikealle"
+
+msgid "Run up"
+msgstr "Juokse ylös"
+
+msgid "Run down"
+msgstr "Juokse alas"
+
+msgid "Ready!"
+msgstr "Valmiina!"
+
+msgid "Well done!"
+msgstr "Hienoa!"
+
+msgid "Star Defense"
+msgstr "Avaruuspuolustus"
+
+msgid "Wave"
+msgstr "Aalto"
+
+msgid "LEFT / RIGHT: move (hold)"
+msgstr "VASEN / OIKEA: liiku (pidä pohjassa)"
+
+msgid "OK / UP: shoot (hold to keep shooting)"
+msgstr "OK / YLÖS: ammu (pohjassa pitäen ampuu jatkuvasti)"
+
+msgid "Stop the creatures before they land. Hide behind the shields; they wear away from both sides. Hit the saucer for bonus points. An extra life every 1500 points."
+msgstr "Pysäytä otukset ennen kuin ne laskeutuvat. Suojaudu suojamuurien taakse – ne kuluvat molemmilta puolilta. Osuma lautaseen antaa lisäpisteitä. Lisäelämä joka 1500 pisteellä."
+
+msgid "Shoot (hold to keep shooting)"
+msgstr "Ammu (pohjassa pitäen ampuu jatkuvasti)"
+
+msgid "Move left (hold)"
+msgstr "Liiku vasemmalle (pidä pohjassa)"
+
+msgid "Move right (hold)"
+msgstr "Liiku oikealle (pidä pohjassa)"
+
+msgid "Wave cleared!"
+msgstr "Aalto torjuttu!"
