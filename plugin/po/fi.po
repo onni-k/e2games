@@ -1049,3 +1049,117 @@ msgstr "3/4 Kierre: VASEN / OIKEA, sitten OK"
 
 msgid "4/4 Power: press OK to throw"
 msgstr "4/4 Voima: heitä painamalla OK"
+
+msgid "RED: back to aiming"
+msgstr "PUNAINEN: takaisin tähtäämään"
+
+msgid "GREEN: spin (none / follow / draw)"
+msgstr "VIHREÄ: kierre (ei / seuraava / veto)"
+
+msgid "BLUE: opponent (computer level / two players)"
+msgstr "SININEN: vastustaja (tietokoneen taso / kaksi pelaajaa)"
+
+msgid "Billiards"
+msgstr "Biljardi"
+
+msgid "LEFT / RIGHT: aim"
+msgstr "VASEN / OIKEA: tähtää"
+
+msgid "UP / DOWN: aim finely"
+msgstr "YLÖS / ALAS: tähtää tarkasti"
+
+msgid "OK: then the power meter, OK again to shoot"
+msgstr "OK: voimamittari, uusi OK lyö"
+
+msgid "Ball in hand: arrows move the white ball, OK puts it down"
+msgstr "Pallo kädessä: nuolet siirtävät valkoista palloa, OK asettaa sen"
+
+msgid "Eight-ball: pot all your own balls (solids 1-7 or stripes 9-15), then the black 8."
+msgstr "Kasipallo: pussita kaikki omat pallosi (täysväriset 1-7 tai raidalliset 9-15) ja sitten musta 8."
+
+msgid "Power meter / shoot / put the ball down"
+msgstr "Voimamittari / lyö / aseta pallo"
+
+msgid "Aim left / move the ball"
+msgstr "Tähtää vasemmalle / siirrä palloa"
+
+msgid "Aim right / move the ball"
+msgstr "Tähtää oikealle / siirrä palloa"
+
+msgid "Aim finely / move the ball"
+msgstr "Tähtää tarkasti / siirrä palloa"
+
+msgid "Back to aiming"
+msgstr "Takaisin tähtäämään"
+
+msgid "Spin (none / follow / draw)"
+msgstr "Kierre (ei / seuraava / veto)"
+
+msgid "Player %d"
+msgstr "Pelaaja %d"
+
+msgid "wins"
+msgstr "voitot"
+
+msgid "Open table"
+msgstr "Avoin pöytä"
+
+msgid "Solids 1-7"
+msgstr "Täysväriset 1-7"
+
+msgid "Stripes 9-15"
+msgstr "Raidalliset 9-15"
+
+msgid "follow"
+msgstr "seuraava"
+
+msgid "draw"
+msgstr "veto"
+
+msgid "Spin: %s"
+msgstr "Kierre: %s"
+
+msgid "Aim: %.1f°"
+msgstr "Suunta: %.1f°"
+
+msgid "Break!"
+msgstr "Aloituslyönti!"
+
+msgid "Potted - shoot again"
+msgstr "Pussiin - lyö uudelleen"
+
+msgid "No ball potted - turn changes"
+msgstr "Ei pussitusta - vuoro vaihtuu"
+
+msgid "Foul: the white ball went in. Ball in hand."
+msgstr "Virhe: valkoinen pallo meni pussiin. Pallo kädessä."
+
+msgid "Foul: no ball was hit. Ball in hand."
+msgstr "Virhe: mihinkään palloon ei osuttu. Pallo kädessä."
+
+msgid "Foul: wrong ball hit first. Ball in hand."
+msgstr "Virhe: ensin osui väärä pallo. Pallo kädessä."
+
+msgid "The black went in"
+msgstr "Musta meni pussiin"
+
+msgid "The black went in too early"
+msgstr "Musta meni pussiin liian aikaisin"
+
+msgid "The black went in with a foul"
+msgstr "Musta meni pussiin virheen kanssa"
+
+msgid "Player %d wins!"
+msgstr "Pelaaja %d voitti!"
+
+msgid "%s: ball in hand"
+msgstr "%s: pallo kädessä"
+
+msgid "The computer is aiming..."
+msgstr "Tietokone tähtää..."
+
+msgid "%s: press OK to shoot"
+msgstr "%s: lyö painamalla OK"
+
+msgid "%s: aim and press OK"
+msgstr "%s: tähtää ja paina OK"
