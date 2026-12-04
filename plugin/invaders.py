@@ -26,6 +26,9 @@ PANEL_X, PANEL_W = 815, 430
 TICK_MS = 30
 BOOMS = 4
 KEY_TIMEOUT = 0.6             # treat a key as released if no repeat arrives
+SPEED_FILE = "/etc/enigma2/e2games_invaders.speed"
+GAME_SPEEDS = (0.4, 0.55, 0.7, 0.85, 1.0)   # share of full speed; 1.0 is the fastest
+SPEED_DEFAULT = 2
 SCORE_FILE = "/etc/enigma2/e2games_invaders.score"
 
 # Linux input key codes
@@ -51,7 +54,7 @@ def writeNumber(path, value):
 
 class E2Invaders(Screen, HelpableScreen):
 	def __init__(self, session):
-		self.colorKeys = {"yellow": _("YELLOW: new game"), "blue": _("BLUE: pause")}
+		self.colorKeys = {"green": _("GREEN: game speed"), "yellow": _("YELLOW: new game"), "blue": _("BLUE: pause")}
 		scale, res = screenScale()
 		self.fieldScale = scale
 		self.imgDir = resolveFilename(SCOPE_PLUGINS, "Extensions/E2games/images/%s/invaders/" % res)
@@ -94,6 +97,7 @@ class E2Invaders(Screen, HelpableScreen):
 		label("wave", PANEL_X, 258, 200, 44, 34, "#ffffff")
 		label("livesCaption", PANEL_X + 210, 230, 220, 30, 22, "#8088b0")
 		label("lives", PANEL_X + 210, 258, 220, 44, 34, "#ffffff")
+		label("speed", PANEL_X, 300, PANEL_W, 28, 20, "#c8cce0")
 		label("helpCaption", PANEL_X, 330, PANEL_W, 34, 24, "#96d7ff")
 		label("help", PANEL_X, 368, PANEL_W, 700 - 368 - keyHeight(self.colorKeys, PANEL_W, 18), 18, "#c8cce0", valign="top")
 		parts.append(keySkin(self.colorKeys, PANEL_X, 700, PANEL_W, 18, v))
@@ -123,6 +127,7 @@ class E2Invaders(Screen, HelpableScreen):
 		self["wave"] = Label("1")
 		self["livesCaption"] = Label(_("Lives"))
 		self["lives"] = Label("")
+		self["speed"] = Label("")
 		self["helpCaption"] = Label(_("Controls"))
 		self["help"] = Label("\n".join((
 			_("LEFT / RIGHT: move (hold)"),
@@ -144,12 +149,16 @@ class E2Invaders(Screen, HelpableScreen):
 			"up": (self.keyHelpOnly, _("Shoot")),
 		}, -1)
 		self["colorActions"] = HelpableActionMap(self, "ColorActions", {
+			"green": (self.keySpeed, _("Game speed")),
 			"yellow": (self.keyNewGame, _("New game")),
 			"blue": (self.keyPause, _("Pause")),
 		}, -1)
 
 		self.game = ie.Invaders(highscore=readNumber(SCORE_FILE))
 		self.savedHigh = self.game.highscore
+		self.speedIndex = readNumber(SPEED_FILE, SPEED_DEFAULT)
+		if not 0 <= self.speedIndex < len(GAME_SPEEDS):
+			self.speedIndex = SPEED_DEFAULT
 		self.pixmaps = {}
 		self.drawn = {}
 		self.keysHeld = {}          # key code -> time of the last event
@@ -205,6 +214,11 @@ class E2Invaders(Screen, HelpableScreen):
 		self.game.new_game()
 		self.draw()
 
+	def keySpeed(self):
+		self.speedIndex = (self.speedIndex + 1) % len(GAME_SPEEDS)
+		writeNumber(SPEED_FILE, self.speedIndex)
+		self.draw()
+
 	def keyPause(self):
 		self.game.toggle_pause()
 		self.draw()
@@ -255,7 +269,7 @@ class E2Invaders(Screen, HelpableScreen):
 			game = self.game
 			if any(k in self.keysHeld for k in KEYS_FIRE) and game.state == game.PLAY:
 				game.fire()                 # holding OK keeps shooting
-			game.update(dt)
+			game.update(dt * GAME_SPEEDS[self.speedIndex])
 			if game.state == game.OVER:
 				self.storeHighscore()
 			self.draw()
@@ -338,6 +352,7 @@ class E2Invaders(Screen, HelpableScreen):
 			self.setText("popup", text)
 		else:
 			self.setText("popup", "")
+		self.setText("speed", _("Speed: %d %%") % int(round(GAME_SPEEDS[self.speedIndex] * 100)) + "  " + _("(GREEN)"))
 		self.setText("score", str(game.score))
 		self.setText("high", str(game.highscore))
 		self.setText("wave", str(game.wave))

@@ -66,12 +66,14 @@ Four in a Row: LEFT / RIGHT = choose a column, OK = drop the disc, RED = compute
 hard), GREEN = against the computer / two players, YELLOW = new game, EXIT = back to the menu.
 The players take turns to start; wins, losses and draws are kept for each computer level.
 
-Mouse Maze: arrows run (the mouse turns at the next corner), YELLOW = new game, BLUE = pause,
+Mouse Maze: arrows run (the mouse turns at the next corner), GREEN = game speed (40-100 %, remembered),
+YELLOW = new game, BLUE = pause,
 OK = new game when the game is over, EXIT = back to the menu. Eat every cheese crumb; after a big
 piece of cheese the cats are scared and can be caught (200, 400, 800, 1600 points). A cake slice
 appears twice per level. Two mazes take turns; the cats get faster. An extra life every 10000 points.
 
-Star Defense: LEFT / RIGHT = move (hold), OK / UP = shoot (hold to keep shooting), YELLOW = new game,
+Star Defense: LEFT / RIGHT = move (hold), OK / UP = shoot (hold to keep shooting), GREEN = game speed
+(40-100 %, remembered), YELLOW = new game,
 BLUE = pause, EXIT = back to the menu. One shot in the air at a time. The formation marches faster as
 it gets smaller; shields wear away from both sides; the saucer is worth 50-300 points. An extra
 life every 1500 points.

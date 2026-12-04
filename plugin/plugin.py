@@ -18,7 +18,7 @@ from Tools.LoadPixmap import LoadPixmap
 from . import _
 from .screenscale import screenScale
 
-VERSION = "0.5.003"
+VERSION = "0.5.004"
 
 
 def openPinball(session, table=None):

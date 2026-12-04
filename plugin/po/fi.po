@@ -794,3 +794,15 @@ msgstr "Liiku oikealle (pidä pohjassa)"
 
 msgid "Wave cleared!"
 msgstr "Aalto torjuttu!"
+
+msgid "GREEN: game speed"
+msgstr "VIHREÄ: pelin nopeus"
+
+msgid "Game speed"
+msgstr "Pelin nopeus"
+
+msgid "Speed: %d %%"
+msgstr "Nopeus: %d %%"
+
+msgid "(GREEN)"
+msgstr "(VIHREÄ)"
