@@ -187,6 +187,42 @@ def runner():
 	return img
 
 
+def snake():
+	img, d = base((40, 110, 60), (14, 50, 26))
+	body = (100, 210, 95)
+	dark = (30, 100, 40)
+	path = [(28, 112), (28, 74), (74, 74), (74, 112), (118, 112), (118, 50), (80, 50)]
+	for w, c in ((22, dark), (17, body)):
+		d.line([(P(x), P(y)) for x, y in path], fill=c, width=P(w), joint="curve")
+		for x, y in path[:-1]:
+			d.ellipse([P(x - w / 2), P(y - w / 2), P(x + w / 2), P(y + w / 2)], fill=c)
+	# head at the end of the path, facing left
+	d.ellipse([P(64), P(38), P(92), P(62)], fill=dark)
+	d.ellipse([P(66), P(40), P(90), P(60)], fill=body)
+	for ey in (45, 55):
+		d.ellipse([P(70), P(ey - 3), P(76), P(ey + 3)], fill=(255, 255, 255))
+		d.ellipse([P(70), P(ey - 1.5), P(73), P(ey + 1.5)], fill=(20, 20, 20))
+	# apple
+	d.ellipse([P(26), P(24), P(50), P(48)], fill=(225, 45, 50))
+	d.line([P(38), P(26), P(41), P(17)], fill=(90, 60, 30), width=P(3))
+	d.ellipse([P(41), P(15), P(52), P(23)], fill=(70, 170, 60))
+	return img
+
+
+def four():
+	img, d = base((40, 90, 210), (18, 45, 130))
+	cols = [[1, 2, 1], [2, 1], [1, 2, 2, 1], [2, 1, 1], [1]]
+	colors = {1: (230, 50, 55), 2: (250, 205, 40)}
+	s = 22
+	for c in range(5):
+		for r in range(5):
+			cx, cy = 31 + c * s, 119 - r * s
+			v = cols[c][r] if r < len(cols[c]) else 0
+			fill = colors[v] if v else (10, 25, 80)
+			d.ellipse([P(cx - 9), P(cy - 9), P(cx + 9), P(cy + 9)], fill=fill)
+	return img
+
+
 def other():
 	"""Installed game from another plugin: a simple game pad."""
 	img, d = base((70, 80, 110), (30, 35, 55))
@@ -211,7 +247,7 @@ def frame():
 
 
 ICONS = {"pinball": pinball, "solitaire": solitaire, "bubble": bubble, "sudoku": sudoku, "blocks": blocks,
-	"2048": g2048, "mine": diamond, "runner": runner, "other": other}
+	"2048": g2048, "mine": diamond, "runner": runner, "snake": snake, "four": four, "other": other}
 
 
 def save(img, size, path):

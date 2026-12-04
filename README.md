@@ -1,8 +1,8 @@
 # E2games
 
-Games for Enigma2 receivers (developed for OpenViX). Games: **Pinball** (three tables), **Solitaire** (Klondike), **Bubble Shooter**, **Sudoku**, **Blocks** (falling blocks), **2048**, **Diamond Mine** (a digging game in the style of the classic rocks-and-diamonds games, with its own rules code, graphics and caves) and **LCD Runner** (a platform game in the style of the old handheld LCD games, with its own characters, graphics and courses).
+Games for Enigma2 receivers (developed for OpenViX). Games: **Pinball** (three tables), **Solitaire** (Klondike), **Bubble Shooter**, **Sudoku**, **Blocks** (falling blocks), **2048**, **Diamond Mine** (a digging game in the style of the classic rocks-and-diamonds games, with its own rules code, graphics and caves) and **LCD Runner** (a platform game in the style of the old handheld LCD games, with its own characters, graphics and courses), **Snake** and **Four in a Row** (against the computer on three levels, or two players).
 
-- Native Enigma2 plugin (no pygame/SDL needed): `plugin.py` (menu), one screen module per game (`pinball.py`, `solitaire.py`, `bubble.py`, `sudoku.py`, `blocks.py`, `g2048.py`, `mine.py`, `runner.py`) and a pure-Python engine for each (`pinball_engine.py`, `solitaire_engine.py`, `bubble_engine.py`, `sudoku_engine.py`, `blocks_engine.py`, `g2048_engine.py`, `mine_engine.py`, `runner_engine.py`).
+- Native Enigma2 plugin (no pygame/SDL needed): `plugin.py` (menu), one screen module per game (`pinball.py`, `solitaire.py`, `bubble.py`, `sudoku.py`, `blocks.py`, `g2048.py`, `mine.py`, `runner.py`, `snake.py`, `four.py`) and a pure-Python engine for each (`pinball_engine.py`, `solitaire_engine.py`, `bubble_engine.py`, `sudoku_engine.py`, `blocks_engine.py`, `g2048_engine.py`, `mine_engine.py`, `runner_engine.py`, `snake_engine.py`, `four_engine.py`).
 - Languages: English (source) and Finnish (`plugin/po/fi.po`), chosen automatically from the system language.
 - HD (1280x720), FHD (1920x1080) and WQHD (2560x1440) skins are supported, with graphics made for each size; screens are centred on the desktop.
 - Start menu is a grid of game icons (arrows to choose, OK to play). Other game plugins that are installed separately (Chess, Uno, Pacman, Tetris and similar) are shown in the menu too, so they can be started from the same place; they are not part of this package.
@@ -57,6 +57,15 @@ with shells from round 2 and a hammer-throwing cloud from round 3. Standing stil
 carried along by the left screen edge and fall only where there is nothing below. An extra life
 comes with every fourth cleared world. The game is saved on EXIT and continues next time.
 
+Snake: arrows turn, OK = start / new game, RED = speed (slow / normal / fast), GREEN = walls on / off
+(with walls off the snake goes through the edge), YELLOW = new game, BLUE = pause, EXIT = back to the
+menu. Every apple makes the snake longer and a little faster; after every fifth apple a star gives
+bonus points if caught quickly. High scores are kept for each speed and wall setting.
+
+Four in a Row: LEFT / RIGHT = choose a column, OK = drop the disc, RED = computer level (easy / normal /
+hard), GREEN = against the computer / two players, YELLOW = new game, EXIT = back to the menu.
+The players take turns to start; wins, losses and draws are kept for each computer level.
+
 ## Build
 
     python3 tools/make_assets.py   # regenerate pinball graphics (needs Pillow)
@@ -67,6 +76,8 @@ comes with every fourth cleared world. The game is saved on EXIT and continues n
     python3 tools/make_2048.py     # regenerate 2048 graphics (needs Pillow)
     python3 tools/make_mine.py     # regenerate Diamond Mine graphics (needs Pillow)
     python3 tools/make_runner.py   # regenerate LCD Runner graphics (needs Pillow)
+    python3 tools/make_snake.py    # regenerate snake graphics (needs Pillow)
+    python3 tools/make_four.py     # regenerate four in a row graphics (needs Pillow)
     python3 tools/make_icons.py    # regenerate start menu icons (needs Pillow)
     python3 tools/test_engine.py   # pinball physics self-test
     python3 tools/test_solitaire.py  # solitaire rules self-test
@@ -76,6 +87,8 @@ comes with every fourth cleared world. The game is saved on EXIT and continues n
     python3 tools/test_2048.py     # 2048 rules self-test
     python3 tools/test_mine.py     # Diamond Mine rules and caves self-test
     python3 tools/test_runner.py   # LCD Runner rules; a bot finishes every world of rounds 1-2
+    python3 tools/test_snake.py    # snake rules self-test
+    python3 tools/test_four.py     # four in a row rules and computer player self-test
     sh tools/build.sh              # compiles .mo and builds dist/*.ipk
 
 ## Bitbake recipe

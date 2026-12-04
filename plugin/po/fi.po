@@ -572,3 +572,162 @@ msgstr "Yläpuolinen peli"
 
 msgid "Game below"
 msgstr "Alapuolinen peli"
+
+msgid "Snake"
+msgstr "Matopeli"
+
+msgid "RED: speed (starts a new game)"
+msgstr "PUNAINEN: nopeus (aloittaa uuden pelin)"
+
+msgid "GREEN: walls on / off (starts a new game)"
+msgstr "VIHREÄ: seinät päälle / pois (aloittaa uuden pelin)"
+
+msgid "Arrows: turn"
+msgstr "Nuolet: käänny"
+
+msgid "OK: start / new game"
+msgstr "OK: aloita / uusi peli"
+
+msgid "Eat the apples to grow. Don't hit the walls or your own tail. Catch the star quickly for bonus points."
+msgstr "Syö omenoita, niin mato kasvaa. Älä törmää seiniin äläkä omaan häntään. Nappaa tähti nopeasti, niin saat lisäpisteitä."
+
+msgid "Start / new game"
+msgstr "Aloita / uusi peli"
+
+msgid "Turn left"
+msgstr "Käänny vasemmalle"
+
+msgid "Turn right"
+msgstr "Käänny oikealle"
+
+msgid "Turn up"
+msgstr "Käänny ylös"
+
+msgid "Turn down"
+msgstr "Käänny alas"
+
+msgid "Speed (starts a new game)"
+msgstr "Nopeus (aloittaa uuden pelin)"
+
+msgid "Walls on / off (starts a new game)"
+msgstr "Seinät päälle / pois (aloittaa uuden pelin)"
+
+msgid "slow"
+msgstr "hidas"
+
+msgid "normal"
+msgstr "normaali"
+
+msgid "fast"
+msgstr "nopea"
+
+msgid "Speed: %s"
+msgstr "Nopeus: %s"
+
+msgid "Walls: on"
+msgstr "Seinät: päällä"
+
+msgid "Walls: off (go through the edge)"
+msgstr "Seinät: pois (reunan läpi pääsee)"
+
+msgid "Bonus: %d"
+msgstr "Bonus: %d"
+
+msgid "Press an arrow or OK to start"
+msgstr "Aloita nuolella tai OK:lla"
+
+msgid "Four in a Row"
+msgstr "Neljän suora"
+
+msgid "RED: computer level (starts a new game)"
+msgstr "PUNAINEN: tietokoneen taso (aloittaa uuden pelin)"
+
+msgid "GREEN: against the computer / two players (starts a new game)"
+msgstr "VIHREÄ: tietokonetta vastaan / kaksi pelaajaa (aloittaa uuden pelin)"
+
+msgid "LEFT / RIGHT: choose a column"
+msgstr "VASEN / OIKEA: valitse sarake"
+
+msgid "OK: drop the disc"
+msgstr "OK: pudota nappula"
+
+msgid "Get four of your discs in a row - across, up and down or diagonally - before your opponent does. The players take turns to start."
+msgstr "Saa neljä omaa nappulaasi riviin – vaakaan, pystyyn tai vinoon – ennen vastustajaa. Pelaajat aloittavat vuorotellen."
+
+msgid "Drop the disc"
+msgstr "Pudota nappula"
+
+msgid "Column to the left"
+msgstr "Sarake vasemmalle"
+
+msgid "Column to the right"
+msgstr "Sarake oikealle"
+
+msgid "Computer level (starts a new game)"
+msgstr "Tietokoneen taso (aloittaa uuden pelin)"
+
+msgid "Against the computer / two players (starts a new game)"
+msgstr "Tietokonetta vastaan / kaksi pelaajaa (aloittaa uuden pelin)"
+
+msgid "easy"
+msgstr "helppo"
+
+msgid "hard"
+msgstr "vaikea"
+
+msgid "Two players"
+msgstr "Kaksi pelaajaa"
+
+msgid "Both players use the same remote"
+msgstr "Molemmat pelaavat samalla kaukosäätimellä"
+
+msgid "Against the computer"
+msgstr "Tietokonetta vastaan"
+
+msgid "Level: %s"
+msgstr "Taso: %s"
+
+msgid "Results on this level"
+msgstr "Tulokset tällä tasolla"
+
+msgid "Won:"
+msgstr "Voitot:"
+
+msgid "Lost:"
+msgstr "Häviöt:"
+
+msgid "Draw:"
+msgstr "Tasapelit:"
+
+msgid "Red"
+msgstr "Punainen"
+
+msgid "Yellow"
+msgstr "Keltainen"
+
+msgid "You (red)"
+msgstr "Sinä (punainen)"
+
+msgid "Computer (yellow)"
+msgstr "Tietokone (keltainen)"
+
+msgid "Draw!"
+msgstr "Tasapeli!"
+
+msgid "Red wins!"
+msgstr "Punainen voitti!"
+
+msgid "Yellow wins!"
+msgstr "Keltainen voitti!"
+
+msgid "You win!"
+msgstr "Voitit!"
+
+msgid "The computer wins"
+msgstr "Tietokone voitti"
+
+msgid "The computer is thinking..."
+msgstr "Tietokone miettii..."
+
+msgid "Turn: %s"
+msgstr "Vuoro: %s"
