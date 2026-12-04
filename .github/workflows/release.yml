@@ -30,6 +30,8 @@ jobs:
           python3 tools/test_four.py
           python3 tools/test_maze.py
           python3 tools/test_invaders.py
+          python3 tools/test_chess.py
+          python3 tools/test_backgammon.py
           sh tools/build.sh
       - name: Publish release
         env:

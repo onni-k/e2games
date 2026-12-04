@@ -806,3 +806,171 @@ msgstr "Nopeus: %d %%"
 
 msgid "(GREEN)"
 msgstr "(VIHREÄ)"
+
+msgid "RED: take back a move"
+msgstr "PUNAINEN: peru siirto"
+
+msgid "GREEN: opponent (computer level / two players)"
+msgstr "VIHREÄ: vastustaja (tietokoneen taso / kaksi pelaajaa)"
+
+msgid "BLUE: play with white / black (new game)"
+msgstr "SININEN: pelaa valkeilla / mustilla (uusi peli)"
+
+msgid "Chess"
+msgstr "Shakki"
+
+msgid "OK: pick up a piece, OK again on a marked square: move it"
+msgstr "OK: valitse nappula, OK merkityssä ruudussa: siirrä"
+
+msgid "When a pawn reaches the last row, choose the new piece with LEFT / RIGHT and OK. The game is saved and continues next time."
+msgstr "Kun sotilas pääsee viimeiselle riville, valitse uusi nappula VASEMMALLA / OIKEALLA ja OK:lla. Peli tallentuu ja jatkuu seuraavalla kerralla."
+
+msgid "Pick up / move a piece"
+msgstr "Valitse / siirrä nappula"
+
+msgid "Cursor up"
+msgstr "Kohdistin ylös"
+
+msgid "Take back a move"
+msgstr "Peru siirto"
+
+msgid "Opponent (computer level / two players)"
+msgstr "Vastustaja (tietokoneen taso / kaksi pelaajaa)"
+
+msgid "Play with white / black (new game)"
+msgstr "Pelaa valkeilla / mustilla (uusi peli)"
+
+msgid "White"
+msgstr "Valkea"
+
+msgid "Black"
+msgstr "Musta"
+
+msgid "Checkmate"
+msgstr "Shakkimatti"
+
+msgid "Stalemate"
+msgstr "Patti"
+
+msgid "Not enough pieces to mate"
+msgstr "Nappulat eivät riitä mattiin"
+
+msgid "50 moves without a capture or pawn move"
+msgstr "50 siirtoa ilman lyöntiä tai sotilaan siirtoa"
+
+msgid "Same position three times"
+msgstr "Sama asema kolme kertaa"
+
+msgid "Draw"
+msgstr "Tasapeli"
+
+msgid "White wins"
+msgstr "Valkea voitti"
+
+msgid "Black wins"
+msgstr "Musta voitti"
+
+msgid "Queen"
+msgstr "Kuningatar"
+
+msgid "Rook"
+msgstr "Torni"
+
+msgid "Bishop"
+msgstr "Lähetti"
+
+msgid "Knight"
+msgstr "Ratsu"
+
+msgid "New piece: %s"
+msgstr "Uusi nappula: %s"
+
+msgid "LEFT / RIGHT, OK"
+msgstr "VASEN / OIKEA, OK"
+
+msgid "%s to move"
+msgstr "Siirtovuorossa: %s"
+
+msgid "Your move"
+msgstr "Sinun siirtosi"
+
+msgid "Check!"
+msgstr "Shakki!"
+
+msgid "GREEN: opponent (computer level / two players), new game"
+msgstr "VIHREÄ: vastustaja (tietokoneen taso / kaksi pelaajaa), uusi peli"
+
+msgid "Backgammon"
+msgstr "Backgammon"
+
+msgid "OK: roll the dice"
+msgstr "OK: heitä nopat"
+
+msgid "LEFT / RIGHT: choose a checker, OK: pick it up"
+msgstr "VASEN / OIKEA: valitse nappula, OK: ota se"
+
+msgid "LEFT / RIGHT: choose where it goes, OK: move"
+msgstr "VASEN / OIKEA: valitse minne, OK: siirrä"
+
+msgid "You play white and move towards the bottom right corner; take all your checkers home and off the board first. A single checker can be hit and must start again from the bar."
+msgstr "Pelaat valkeilla ja siirrät kohti oikeaa alakulmaa. Vie kaikki nappulasi kotiin ja pois laudalta ensin. Yksinäisen nappulan voi lyödä, ja se aloittaa alusta keskipalkilta."
+
+msgid "Roll / pick up / move"
+msgstr "Heitä / ota / siirrä"
+
+msgid "Previous checker or place"
+msgstr "Edellinen nappula tai paikka"
+
+msgid "Next checker or place"
+msgstr "Seuraava nappula tai paikka"
+
+msgid "Opponent (computer level / two players), new game"
+msgstr "Vastustaja (tietokoneen taso / kaksi pelaajaa), uusi peli"
+
+msgid "Points: white %d, black %d"
+msgstr "Pisteet: valkea %d, musta %d"
+
+msgid "Points: you %d, computer %d"
+msgstr "Pisteet: sinä %d, tietokone %d"
+
+msgid "Pips: white %d, black %d"
+msgstr "Matkaa jäljellä: valkea %d, musta %d"
+
+msgid "You"
+msgstr "Sinä"
+
+msgid "Computer"
+msgstr "Tietokone"
+
+msgid "Press OK to roll for who starts"
+msgstr "Paina OK: heitetään kuka aloittaa"
+
+msgid "%s: roll the dice (OK)"
+msgstr "%s: heitä nopat (OK)"
+
+msgid "Computer rolls..."
+msgstr "Tietokone heittää..."
+
+msgid "%s: no possible moves"
+msgstr "%s: ei mahdollisia siirtoja"
+
+msgid "Computer moves..."
+msgstr "Tietokone siirtää..."
+
+msgid "%s: choose a checker"
+msgstr "%s: valitse nappula"
+
+msgid "%s: choose where to move"
+msgstr "%s: valitse minne siirrät"
+
+msgid "(gammon, 2 points)"
+msgstr "(gammon, 2 pistettä)"
+
+msgid "(backgammon, 3 points)"
+msgstr "(backgammon, 3 pistettä)"
+
+msgid "White wins!"
+msgstr "Valkea voitti!"
+
+msgid "Black wins!"
+msgstr "Musta voitti!"
