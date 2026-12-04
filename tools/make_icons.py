@@ -300,6 +300,26 @@ def backgammon_icon():
 	return img
 
 
+def bowling_icon():
+	img, d = base((60, 40, 110), (20, 12, 50))
+	# lane in perspective
+	d.polygon([(P(52), P(20)), (P(98), P(20)), (P(136), P(140)), (P(14), P(140))], fill=(214, 168, 110))
+	for x0, x1 in ((60, 30), (75, 75), (90, 120)):
+		d.line([(P(x0), P(20)), (P(x1), P(140))], fill=(190, 145, 90), width=P(1))
+	# pins
+	for x, y, s in ((60, 28, 0.8), (75, 28, 0.8), (90, 28, 0.8), (67, 38, 0.9), (83, 38, 0.9), (75, 48, 1.0)):
+		w, h = 6 * s, 20 * s
+		d.ellipse([P(x - w), P(y), P(x + w), P(y + h)], fill=(245, 245, 245))
+		d.ellipse([P(x - w * 0.6), P(y - h * 0.35), P(x + w * 0.6), P(y + h * 0.15)], fill=(245, 245, 245))
+		d.rectangle([P(x - w * 0.6), P(y + h * 0.12), P(x + w * 0.6), P(y + h * 0.2)], fill=(210, 30, 40))
+	# ball
+	d.ellipse([P(52), P(88), P(98), P(134)], fill=(30, 60, 160))
+	d.ellipse([P(60), P(96), P(72), P(106)], fill=(140, 180, 255))
+	for x, y in ((74, 102), (84, 102), (79, 112)):
+		d.ellipse([P(x - 3), P(y - 3), P(x + 3), P(y + 3)], fill=(10, 15, 40))
+	return img
+
+
 def other():
 	"""Installed game from another plugin: a simple game pad."""
 	img, d = base((70, 80, 110), (30, 35, 55))
@@ -324,7 +344,7 @@ def frame():
 
 
 ICONS = {"pinball": pinball, "solitaire": solitaire, "bubble": bubble, "sudoku": sudoku, "blocks": blocks,
-	"2048": g2048, "mine": diamond, "runner": runner, "snake": snake, "four": four, "maze": maze_icon, "invaders": invaders_icon, "chess": chess_icon, "backgammon": backgammon_icon, "other": other}
+	"2048": g2048, "mine": diamond, "runner": runner, "snake": snake, "four": four, "maze": maze_icon, "invaders": invaders_icon, "chess": chess_icon, "backgammon": backgammon_icon, "bowling": bowling_icon, "other": other}
 
 
 def save(img, size, path):

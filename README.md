@@ -1,8 +1,8 @@
 # E2games
 
-Games for Enigma2 receivers (developed for OpenViX). Games: **Pinball** (three tables), **Solitaire** (Klondike), **Bubble Shooter**, **Sudoku**, **Blocks** (falling blocks), **2048**, **Diamond Mine** (a digging game in the style of the classic rocks-and-diamonds games, with its own rules code, graphics and caves) and **LCD Runner** (a platform game in the style of the old handheld LCD games, with its own characters, graphics and courses), **Snake**, **Four in a Row** (against the computer on three levels, or two players), **Mouse Maze** (a maze chase game: a mouse, four cats and cheese, with its own mazes and characters) **Star Defense** (a shoot-'em-up against marching space creatures, with its own creatures and graphics), **Chess** and **Backgammon** (both against the computer or two players).
+Games for Enigma2 receivers (developed for OpenViX). Games: **Pinball** (three tables), **Solitaire** (Klondike), **Bubble Shooter**, **Sudoku**, **Blocks** (falling blocks), **2048**, **Diamond Mine** (a digging game in the style of the classic rocks-and-diamonds games, with its own rules code, graphics and caves) and **LCD Runner** (a platform game in the style of the old handheld LCD games, with its own characters, graphics and courses), **Snake**, **Four in a Row** (against the computer on three levels, or two players), **Mouse Maze** (a maze chase game: a mouse, four cats and cheese, with its own mazes and characters) **Star Defense** (a shoot-'em-up against marching space creatures, with its own creatures and graphics), **Chess**, **Backgammon** (both against the computer or two players) and **Bowling** (ten-pin, seen from above, with pin physics).
 
-- Native Enigma2 plugin (no pygame/SDL needed): `plugin.py` (menu), one screen module per game (`pinball.py`, `solitaire.py`, `bubble.py`, `sudoku.py`, `blocks.py`, `g2048.py`, `mine.py`, `runner.py`, `snake.py`, `four.py`, `maze.py`, `invaders.py`, `chess.py`, `backgammon.py`) and a pure-Python engine for each (`pinball_engine.py`, `solitaire_engine.py`, `bubble_engine.py`, `sudoku_engine.py`, `blocks_engine.py`, `g2048_engine.py`, `mine_engine.py`, `runner_engine.py`, `snake_engine.py`, `four_engine.py`, `maze_engine.py`, `invaders_engine.py`, `chess_engine.py`, `backgammon_engine.py`).
+- Native Enigma2 plugin (no pygame/SDL needed): `plugin.py` (menu), one screen module per game (`pinball.py`, `solitaire.py`, `bubble.py`, `sudoku.py`, `blocks.py`, `g2048.py`, `mine.py`, `runner.py`, `snake.py`, `four.py`, `maze.py`, `invaders.py`, `chess.py`, `backgammon.py`, `bowling.py`) and a pure-Python engine for each (`pinball_engine.py`, `solitaire_engine.py`, `bubble_engine.py`, `sudoku_engine.py`, `blocks_engine.py`, `g2048_engine.py`, `mine_engine.py`, `runner_engine.py`, `snake_engine.py`, `four_engine.py`, `maze_engine.py`, `invaders_engine.py`, `chess_engine.py`, `backgammon_engine.py`, `bowling_engine.py`).
 - Languages: English (source) and Finnish (`plugin/po/fi.po`), chosen automatically from the system language.
 - HD (1280x720), FHD (1920x1080) and WQHD (2560x1440) skins are supported, with graphics made for each size; screens are centred on the desktop.
 - Start menu is a grid of game icons (arrows to choose, OK to play). Other game plugins that are installed separately (Chess, Uno, Pacman, Tetris and similar) are shown in the menu too, so they can be started from the same place; they are not part of this package.
@@ -90,6 +90,12 @@ opponent (computer easy / normal, or two players; starts a new game), YELLOW = n
 and back to the menu. You play white. Full rules: hitting, the bar, bearing off, doubles, and using as
 many dice as possible (the larger one if only one fits). Gammons count 2 points and backgammons 3.
 
+Bowling: a throw has four steps, each ended with OK: where you stand (LEFT / RIGHT), direction
+(LEFT / RIGHT), spin (LEFT / RIGHT; the ball curves after the oiled part of the lane) and power (OK
+when the swinging meter is where you want it). RED = back a step, YELLOW = new game, EXIT = back to
+the menu. Ten frames with the usual scoring (strikes, spares, three balls in the tenth frame); the view
+follows the ball, the strip on the left shows the whole lane, and the best game is kept.
+
 ## Build
 
     python3 tools/make_assets.py   # regenerate pinball graphics (needs Pillow)
@@ -106,6 +112,7 @@ many dice as possible (the larger one if only one fits). Gammons count 2 points 
     python3 tools/make_invaders.py # regenerate Star Defense graphics (needs Pillow)
     python3 tools/make_chess.py    # regenerate chess graphics (needs Pillow)
     python3 tools/make_backgammon.py  # regenerate backgammon graphics (needs Pillow)
+    python3 tools/make_bowling.py  # regenerate bowling graphics (needs Pillow)
     python3 tools/make_icons.py    # regenerate start menu icons (needs Pillow)
     python3 tools/test_engine.py   # pinball physics self-test
     python3 tools/test_solitaire.py  # solitaire rules self-test
@@ -121,6 +128,7 @@ many dice as possible (the larger one if only one fits). Gammons count 2 points 
     python3 tools/test_invaders.py # Star Defense rules; a bot clears waves
     python3 tools/test_chess.py    # chess move generator (perft), rules and computer player
     python3 tools/test_backgammon.py  # backgammon rules and computer player
+    python3 tools/test_bowling.py  # bowling scoring and lane / pin physics
     sh tools/build.sh              # compiles .mo and builds dist/*.ipk
 
 ## Bitbake recipe

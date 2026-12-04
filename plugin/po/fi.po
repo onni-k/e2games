@@ -974,3 +974,78 @@ msgstr "Valkea voitti!"
 
 msgid "Black wins!"
 msgstr "Musta voitti!"
+
+msgid "RED: back to the previous step"
+msgstr "PUNAINEN: takaisin edelliseen vaiheeseen"
+
+msgid "Bowling"
+msgstr "Keilaus"
+
+msgid "Power"
+msgstr "Voima"
+
+msgid "A throw has four steps, each ended with OK: 1. LEFT / RIGHT: where you stand  2. LEFT / RIGHT: direction  3. LEFT / RIGHT: spin (the ball curves near the pins)  4. power: press OK when the meter is where you want it."
+msgstr "Heitossa on neljä vaihetta, kukin kuitataan OK:lla: 1. VASEN / OIKEA: heittopaikka  2. VASEN / OIKEA: suunta  3. VASEN / OIKEA: kierre (pallo kaartaa keilojen lähellä)  4. voima: paina OK, kun mittari on sopivassa kohdassa."
+
+msgid "EXIT: back to menu    HELP: remote control help"
+msgstr "EXIT: takaisin valikkoon    HELP: kaukosäätimen ohje"
+
+msgid "Tip: hit the pins just to one side of the front pin, and curve the ball in with a little spin."
+msgstr "Vinkki: osu hieman etummaisen keilan sivuun ja kaarra palloa sisään pienellä kierteellä."
+
+msgid "Next step / throw"
+msgstr "Seuraava vaihe / heitä"
+
+msgid "Move / turn left"
+msgstr "Siirrä / käännä vasemmalle"
+
+msgid "Move / turn right"
+msgstr "Siirrä / käännä oikealle"
+
+msgid "Back to the previous step"
+msgstr "Takaisin edelliseen vaiheeseen"
+
+msgid "Frame %d, ball %d"
+msgstr "Ruutu %d, heitto %d"
+
+msgid "Score: %d"
+msgstr "Pisteet: %d"
+
+msgid "High score: %d"
+msgstr "Ennätys: %d"
+
+msgid "STRIKE!"
+msgstr "KAATO!"
+
+msgid "SPARE!"
+msgstr "PAIKKO!"
+
+msgid "Gutter ball"
+msgstr "Rännipallo"
+
+msgid "1 pin"
+msgstr "1 keila"
+
+msgid "%d pins"
+msgstr "%d keilaa"
+
+msgid "1/4 Where you stand: LEFT / RIGHT, then OK"
+msgstr "1/4 Heittopaikka: VASEN / OIKEA, sitten OK"
+
+msgid "2/4 Direction: LEFT / RIGHT, then OK"
+msgstr "2/4 Suunta: VASEN / OIKEA, sitten OK"
+
+msgid "none"
+msgstr "ei"
+
+msgid "left"
+msgstr "vasen"
+
+msgid "right"
+msgstr "oikea"
+
+msgid "3/4 Spin: LEFT / RIGHT, then OK"
+msgstr "3/4 Kierre: VASEN / OIKEA, sitten OK"
+
+msgid "4/4 Power: press OK to throw"
+msgstr "4/4 Voima: heitä painamalla OK"
