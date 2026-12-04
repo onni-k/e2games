@@ -8,7 +8,7 @@ try:
 except ImportError:
 	monotonic = time
 
-from enigma import ePoint, eTimer, getDesktop
+from enigma import ePoint, eTimer
 
 from Components.ActionMap import HelpableActionMap
 from Components.Label import Label
@@ -19,6 +19,7 @@ from Tools.Directories import resolveFilename, SCOPE_PLUGINS
 from Tools.LoadPixmap import LoadPixmap
 
 from . import _
+from .screenscale import screenScale
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import g2048_engine as ge
 
@@ -50,12 +51,12 @@ def writeNumber(path, value):
 class E2Game2048(Screen, HelpableScreen):
 	def __init__(self, session):
 		self.colorKeys = {"red": _("RED: undo the last move"), "yellow": _("YELLOW: new game")}
-		fhd = getDesktop(0).size().width() >= 1920
-		self.boardScale = 1.5 if fhd else 1.0
-		self.imgDir = resolveFilename(SCOPE_PLUGINS, "Extensions/E2games/images/%s/2048/" % ("fhd" if fhd else "hd"))
+		scale, res = screenScale()
+		self.boardScale = scale
+		self.imgDir = resolveFilename(SCOPE_PLUGINS, "Extensions/E2games/images/%s/2048/" % res)
 		v = self.px
 		img = self.imgDir
-		parts = ['<screen name="E2Game2048" position="0,0" size="%d,%d" title="E2games" flags="wfNoBorder" backgroundColor="#14120f">' % (v(1280), v(720))]
+		parts = ['<screen name="E2Game2048" position="center,center" size="%d,%d" title="E2games" flags="wfNoBorder" backgroundColor="#14120f">' % (v(1280), v(720))]
 		parts.append('<ePixmap pixmap="%sboard.png" position="%d,%d" size="%d,%d" zPosition="1" alphatest="blend" />' % (
 			img, v(BOARD_X), v(BOARD_Y), v(ge.BOARD), v(ge.BOARD)))
 		for i in range(ge.CELLS):

@@ -1,0 +1,234 @@
+#!/usr/bin/env python3
+# Generates the start menu icons and selection frame (needs Pillow).
+# All pictures are drawn here from simple shapes - original artwork.
+# Usage: python3 tools/make_icons.py
+import math
+import os
+
+from PIL import Image, ImageDraw, ImageFont
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, "..", "plugin", "images")
+SS = 4                      # supersampling
+ICON = 150                  # icon size at 1280x720
+TILE = (250, 220)           # selection frame size at 1280x720
+BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+SANS = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+K = ICON * SS
+
+
+def P(x):
+	"""Icon units (0..150) to supersampled pixels."""
+	return int(round(x * SS))
+
+
+def base(top, bottom):
+	"""Rounded square with a vertical gradient."""
+	img = Image.new("RGBA", (K, K), (0, 0, 0, 0))
+	grad = Image.new("RGBA", (K, K))
+	gd = ImageDraw.Draw(grad)
+	for y in range(K):
+		t = y / (K - 1)
+		gd.line([(0, y), (K, y)], fill=tuple(int(top[i] + (bottom[i] - top[i]) * t) for i in range(3)) + (255,))
+	mask = Image.new("L", (K, K), 0)
+	ImageDraw.Draw(mask).rounded_rectangle([0, 0, K - 1, K - 1], radius=P(26), fill=255)
+	img.paste(grad, (0, 0), mask)
+	d = ImageDraw.Draw(img)
+	d.rounded_rectangle([P(2), P(2), K - P(2), K - P(2)], radius=P(24), outline=(255, 255, 255, 60), width=P(2))
+	return img, d
+
+
+def ball(d, cx, cy, r, color, shine=(255, 255, 255)):
+	d.ellipse([P(cx - r), P(cy - r), P(cx + r), P(cy + r)], fill=color)
+	dark = tuple(max(0, c - 60) for c in color[:3])
+	d.arc([P(cx - r), P(cy - r), P(cx + r), P(cy + r)], 20, 160, fill=dark, width=P(max(1, r / 6)))
+	h = r * 0.35
+	d.ellipse([P(cx - r * 0.45 - h / 2), P(cy - r * 0.45 - h / 2), P(cx - r * 0.45 + h / 2), P(cy - r * 0.45 + h / 2)], fill=shine + (200,))
+
+
+def flipper(d, x, y, length, angle, color):
+	a = math.radians(angle)
+	ex, ey = x + math.cos(a) * length, y + math.sin(a) * length
+	r1, r2 = 9, 5
+	nx, ny = -math.sin(a), math.cos(a)
+	poly = [(x + nx * r1, y + ny * r1), (ex + nx * r2, ey + ny * r2), (ex - nx * r2, ey - ny * r2), (x - nx * r1, y - ny * r1)]
+	d.polygon([(P(px), P(py)) for px, py in poly], fill=color)
+	d.ellipse([P(x - r1), P(y - r1), P(x + r1), P(y + r1)], fill=color)
+	d.ellipse([P(ex - r2), P(ey - r2), P(ex + r2), P(ey + r2)], fill=color)
+
+
+def pinball():
+	img, d = base((70, 30, 120), (25, 10, 60))
+	for cx, cy, c in ((48, 48, (255, 90, 160)), (102, 44, (90, 200, 255)), (75, 78, (255, 210, 60))):
+		d.ellipse([P(cx - 15), P(cy - 15), P(cx + 15), P(cy + 15)], fill=c)
+		d.ellipse([P(cx - 8), P(cy - 8), P(cx + 8), P(cy + 8)], fill=(255, 255, 255))
+	flipper(d, 32, 118, 40, 22, (240, 70, 70))
+	flipper(d, 118, 118, 40, 158, (240, 70, 70))
+	ball(d, 92, 100, 10, (215, 220, 230))
+	return img
+
+
+def card(d, x, y, w, h, suit, color, label):
+	d.rounded_rectangle([P(x), P(y), P(x + w), P(y + h)], radius=P(8), fill=(250, 250, 245), outline=(40, 40, 40), width=P(1.5))
+	f = ImageFont.truetype(BOLD, P(20))
+	d.text((P(x + 7), P(y + 4)), label, font=f, fill=color)
+	g = ImageFont.truetype(SANS, P(44))
+	d.text((P(x + w / 2), P(y + h / 2 + 8)), suit, font=g, fill=color, anchor="mm")
+
+
+def solitaire():
+	img, d = base((20, 120, 60), (8, 70, 32))
+	card(d, 22, 30, 66, 92, "♠", (25, 25, 25), "A")
+	card(d, 62, 40, 66, 92, "♥", (210, 30, 40), "K")
+	return img
+
+
+def bubble():
+	img, d = base((30, 90, 170), (12, 40, 90))
+	colors = [(240, 70, 70), (70, 200, 90), (255, 210, 60), (80, 160, 255), (200, 90, 230)]
+	r = 13
+	for row in range(3):
+		for col in range(4 - (row % 2)):
+			cx = 30 + col * 2 * r + (r if row % 2 else 0) + 2
+			cy = 30 + row * r * 1.75
+			ball(d, cx, cy, r - 1, colors[(row * 3 + col * 2) % 5])
+	d.line([P(75), P(128), P(96), P(92)], fill=(255, 255, 255), width=P(3))
+	d.polygon([(P(99), P(86)), (P(90), P(94)), (P(100), P(98))], fill=(255, 255, 255))
+	ball(d, 75, 128, 11, (255, 210, 60))
+	return img
+
+
+def sudoku():
+	img, d = base((235, 240, 250), (190, 200, 225))
+	x0, y0, s = 24, 24, 34
+	f = ImageFont.truetype(BOLD, P(24))
+	nums = {(0, 0): "5", (1, 1): "3", (2, 0): "9", (0, 2): "7", (2, 2): "1", (1, 0): "", (2, 1): "4"}
+	for (cx, cy), n in nums.items():
+		if n:
+			d.text((P(x0 + cx * s + s / 2), P(y0 + cy * s + s / 2)), n, font=f, fill=(30, 50, 110) if n != "4" else (220, 80, 60), anchor="mm")
+	for i in range(4):
+		w = P(3) if i in (0, 3) else P(1.5)
+		d.line([P(x0 + i * s), P(y0), P(x0 + i * s), P(y0 + 3 * s)], fill=(30, 40, 70), width=w)
+		d.line([P(x0), P(y0 + i * s), P(x0 + 3 * s), P(y0 + i * s)], fill=(30, 40, 70), width=w)
+	return img
+
+
+def block(d, x, y, s, color):
+	d.rectangle([P(x), P(y), P(x + s - 1), P(y + s - 1)], fill=color)
+	light = tuple(min(255, c + 70) for c in color)
+	dark = tuple(max(0, c - 70) for c in color)
+	d.polygon([(P(x), P(y)), (P(x + s - 1), P(y)), (P(x + s - 5), P(y + 4)), (P(x + 4), P(y + 4))], fill=light)
+	d.polygon([(P(x), P(y + s - 1)), (P(x + s - 1), P(y + s - 1)), (P(x + s - 5), P(y + s - 5)), (P(x + 4), P(y + s - 5))], fill=dark)
+
+
+def blocks():
+	img, d = base((40, 40, 60), (15, 15, 25))
+	s = 20
+	cells = [((2, 0), (240, 160, 40)), ((3, 0), (240, 160, 40)), ((3, 1), (240, 160, 40)), ((3, 2), (240, 160, 40)),
+		((0, 4), (60, 190, 230)), ((1, 4), (60, 190, 230)), ((2, 4), (60, 190, 230)), ((3, 4), (60, 190, 230)),
+		((0, 5), (230, 70, 80)), ((1, 5), (230, 70, 80)), ((1, 3), (120, 210, 80)), ((0, 3), (120, 210, 80)),
+		((4, 5), (170, 90, 220)), ((5, 5), (170, 90, 220)), ((5, 4), (170, 90, 220)), ((4, 4), (170, 90, 220)),
+		((2, 5), (230, 70, 80)), ((3, 5), (240, 220, 60))]
+	for (cx, cy), c in cells:
+		block(d, 15 + cx * s, 15 + cy * s, s, c)
+	return img
+
+
+def g2048():
+	img, d = base((250, 248, 239), (205, 193, 180))
+	d.rounded_rectangle([P(18), P(18), P(132), P(132)], radius=P(14), fill=(237, 194, 46))
+	f = ImageFont.truetype(BOLD, P(36))
+	d.text((P(75), P(75)), "2048", font=f, fill=(255, 255, 255), anchor="mm")
+	return img
+
+
+def gem(d, cx, cy, w, h, color):
+	top = cy - h * 0.45
+	mid = cy - h * 0.1
+	bot = cy + h * 0.55
+	outline = [(cx - w * 0.3, top), (cx + w * 0.3, top), (cx + w * 0.5, mid), (cx, bot), (cx - w * 0.5, mid)]
+	d.polygon([(P(x), P(y)) for x, y in outline], fill=color)
+	light = tuple(min(255, c + 90) for c in color)
+	dark = tuple(max(0, c - 70) for c in color)
+	d.polygon([(P(cx - w * 0.3), P(top)), (P(cx + w * 0.3), P(top)), (P(cx + w * 0.15), P(mid)), (P(cx - w * 0.15), P(mid))], fill=light)
+	d.polygon([(P(cx + w * 0.15), P(mid)), (P(cx + w * 0.5), P(mid)), (P(cx), P(bot))], fill=dark)
+	d.line([(P(cx - w * 0.15), P(mid)), (P(cx), P(bot))], fill=light, width=P(1.5))
+
+
+def diamond():
+	img, d = base((110, 75, 45), (50, 32, 20))
+	for x, y in ((18, 108), (40, 120), (118, 112), (104, 126)):
+		d.ellipse([P(x - 12), P(y - 9), P(x + 12), P(y + 9)], fill=(140, 120, 100))
+	gem(d, 75, 68, 90, 80, (60, 200, 240))
+	for x, y in ((30, 30), (122, 40)):
+		d.line([P(x - 6), P(y), P(x + 6), P(y)], fill=(255, 255, 255), width=P(2))
+		d.line([P(x), P(y - 6), P(x), P(y + 6)], fill=(255, 255, 255), width=P(2))
+	return img
+
+
+def runner():
+	img, d = base((190, 200, 170), (150, 160, 130))
+	ink = (40, 45, 35)
+	d.rectangle([P(10), P(118), P(140), P(122)], fill=ink)
+	d.rectangle([P(88), P(118), P(110), P(122)], fill=(150, 160, 130))
+	# little running figure
+	d.ellipse([P(52), P(28), P(70), P(46)], fill=ink)
+	d.line([P(60), P(46), P(54), P(80)], fill=ink, width=P(7))
+	d.line([P(57), P(56), P(76), P(66)], fill=ink, width=P(5))
+	d.line([P(57), P(56), P(40), P(62)], fill=ink, width=P(5))
+	d.line([P(54), P(80), P(70), P(96)], fill=ink, width=P(6))
+	d.line([P(70), P(96), P(66), P(114)], fill=ink, width=P(6))
+	d.line([P(54), P(80), P(40), P(100)], fill=ink, width=P(6))
+	d.line([P(40), P(100), P(28), P(104)], fill=ink, width=P(6))
+	# coin and a flying shot
+	d.ellipse([P(100), P(36), P(120), P(56)], outline=ink, width=P(4))
+	d.rounded_rectangle([P(104), P(84), P(132), P(94)], radius=P(5), fill=ink)
+	return img
+
+
+def other():
+	"""Installed game from another plugin: a simple game pad."""
+	img, d = base((70, 80, 110), (30, 35, 55))
+	pad = (225, 230, 240)
+	d.rounded_rectangle([P(18), P(50), P(132), P(104)], radius=P(26), fill=pad)
+	d.ellipse([P(14), P(70), P(60), P(124)], fill=pad)
+	d.ellipse([P(90), P(70), P(136), P(124)], fill=pad)
+	ink = (50, 55, 75)
+	d.rectangle([P(36), P(70), P(46), P(98)], fill=ink)
+	d.rectangle([P(27), P(79), P(55), P(89)], fill=ink)
+	for cx, cy, c in ((104, 72, (230, 70, 80)), (118, 84, (70, 190, 90)), (104, 96, (80, 150, 255)), (90, 84, (240, 200, 50))):
+		d.ellipse([P(cx - 6), P(cy - 6), P(cx + 6), P(cy + 6)], fill=c)
+	return img
+
+
+def frame():
+	w, h = TILE[0] * SS, TILE[1] * SS
+	img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+	d = ImageDraw.Draw(img)
+	d.rounded_rectangle([0, 0, w - 1, h - 1], radius=P(20), fill=(90, 150, 255, 70), outline=(140, 200, 255, 255), width=P(4))
+	return img
+
+
+ICONS = {"pinball": pinball, "solitaire": solitaire, "bubble": bubble, "sudoku": sudoku, "blocks": blocks,
+	"2048": g2048, "mine": diamond, "runner": runner, "other": other}
+
+
+def save(img, size, path):
+	img.resize(size, Image.LANCZOS).save(path, optimize=True)
+
+
+def main():
+	pics = dict((name, fn()) for name, fn in ICONS.items())
+	sel = frame()
+	for name, s in (("hd", 1.0), ("fhd", 1.5), ("wqhd", 2.0)):
+		outdir = os.path.join(OUT, name, "menu")
+		os.makedirs(outdir, exist_ok=True)
+		n = int(round(ICON * s))
+		for key, img in pics.items():
+			save(img, (n, n), os.path.join(outdir, "%s.png" % key))
+		save(sel, (int(round(TILE[0] * s)), int(round(TILE[1] * s))), os.path.join(outdir, "select.png"))
+	print("menu icons written")
+
+
+if __name__ == "__main__":
+	main()

@@ -6,7 +6,7 @@ try:
 except ImportError:
 	monotonic = time
 
-from enigma import eActionMap, eTimer, getDesktop
+from enigma import eActionMap, eTimer
 
 from Components.ActionMap import HelpableActionMap
 from Components.Label import Label
@@ -17,6 +17,7 @@ from Tools.Directories import resolveFilename, SCOPE_PLUGINS
 from Tools.LoadPixmap import LoadPixmap
 
 from . import _
+from .screenscale import screenScale
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import mine_engine as me
 
@@ -57,11 +58,11 @@ def writeNumber(path, value):
 class E2Mine(Screen, HelpableScreen):
 	def __init__(self, session):
 		self.colorKeys = {"red": _("RED: give up the cave (costs a life)"), "yellow": _("YELLOW: choose a cave"), "blue": _("BLUE: pause")}
-		fhd = getDesktop(0).size().width() >= 1920
-		self.tileScale = 1.5 if fhd else 1.0
-		self.imgDir = resolveFilename(SCOPE_PLUGINS, "Extensions/E2games/images/%s/mine/" % ("fhd" if fhd else "hd"))
+		scale, res = screenScale()
+		self.tileScale = scale
+		self.imgDir = resolveFilename(SCOPE_PLUGINS, "Extensions/E2games/images/%s/mine/" % res)
 		v = self.px
-		parts = ['<screen name="E2Mine" position="0,0" size="%d,%d" title="E2games" flags="wfNoBorder" backgroundColor="#000000">' % (v(1280), v(720))]
+		parts = ['<screen name="E2Mine" position="center,center" size="%d,%d" title="E2games" flags="wfNoBorder" backgroundColor="#000000">' % (v(1280), v(720))]
 		for r in range(VIEW_ROWS):
 			for c in range(VIEW_COLS):
 				parts.append('<widget name="v%d_%d" position="%d,%d" size="%d,%d" zPosition="2" />' % (

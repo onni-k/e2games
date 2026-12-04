@@ -6,7 +6,7 @@ try:
 except ImportError:
 	monotonic = time
 
-from enigma import eActionMap, ePoint, eTimer, getDesktop
+from enigma import eActionMap, ePoint, eTimer
 
 from Components.ActionMap import HelpableActionMap
 from Components.Label import Label
@@ -17,6 +17,7 @@ from Tools.Directories import resolveFilename, SCOPE_PLUGINS
 from Tools.LoadPixmap import LoadPixmap
 
 from . import _
+from .screenscale import screenScale
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import pinball_engine as pe
 
@@ -78,12 +79,12 @@ class E2Pinball(Screen, HelpableScreen):
 		self.colorKeys = {"red": _("RED: left flipper"), "yellow": _("YELLOW: change table (between games)"), "blue": _("BLUE: right flipper")}
 		self.tableIndex = table if 0 <= table < len(pe.TABLES) else 0
 		spec = pe.TABLES[self.tableIndex]
-		fhd = getDesktop(0).size().width() >= 1920
-		self.tableScale = s = 1.5 if fhd else 1.0
-		self.imgdir = resolveFilename(SCOPE_PLUGINS, "Extensions/E2games/images/%s/" % ("fhd" if fhd else "hd"))
+		scale, res = screenScale()
+		self.tableScale = s = scale
+		self.imgdir = resolveFilename(SCOPE_PLUGINS, "Extensions/E2games/images/%s/" % res)
 		v = self.px
 		img = self.imgdir
-		parts = ['<screen name="E2Pinball" position="0,0" size="%d,%d" title="E2games" flags="wfNoBorder" backgroundColor="#000000">' % (v(1280), v(720))]
+		parts = ['<screen name="E2Pinball" position="center,center" size="%d,%d" title="E2games" flags="wfNoBorder" backgroundColor="#000000">' % (v(1280), v(720))]
 		parts.append('<ePixmap pixmap="%stable%d.png" position="%d,%d" size="%d,%d" zPosition="1" />' % (img, self.tableIndex + 1, v(TABLE_X), v(TABLE_Y), v(pe.W), v(pe.H)))
 
 		def pix(name, png, x, y, w, h, z):

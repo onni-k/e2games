@@ -560,3 +560,15 @@ msgstr "Jatka painamalla OK"
 
 msgid "The game is saved when you leave and continues next time."
 msgstr "Peli tallentuu, kun poistut, ja jatkuu seuraavalla kerralla."
+
+msgid "Previous game"
+msgstr "Edellinen peli"
+
+msgid "Next game"
+msgstr "Seuraava peli"
+
+msgid "Game above"
+msgstr "Yläpuolinen peli"
+
+msgid "Game below"
+msgstr "Alapuolinen peli"

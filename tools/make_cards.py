@@ -70,7 +70,7 @@ def slot(k, symbol=None):
 
 
 def main():
-	for name, s in (("hd", 1.0), ("fhd", 1.5)):
+	for name, s in (("hd", 1.0), ("fhd", 1.5), ("wqhd", 2.0)):
 		outdir = os.path.join(PLUGIN, "images", name, "cards")
 		os.makedirs(outdir, exist_ok=True)
 		k = SS * s

@@ -8,7 +8,7 @@ try:
 except ImportError:
 	monotonic = time
 
-from enigma import eActionMap, ePoint, eTimer, getDesktop
+from enigma import eActionMap, ePoint, eTimer
 
 from Components.ActionMap import HelpableActionMap
 from Components.Label import Label
@@ -19,6 +19,7 @@ from Tools.Directories import resolveFilename, SCOPE_PLUGINS
 from Tools.LoadPixmap import LoadPixmap
 
 from . import _
+from .screenscale import screenScale
 from . import runner_engine as re_
 from .keyhelp import keyHeight, keyLabels, keySkin
 
@@ -70,12 +71,12 @@ def levelTop(level):
 class E2Runner(Screen, HelpableScreen):
 	def __init__(self, session):
 		self.colorKeys = {"yellow": _("YELLOW: new game"), "blue": _("BLUE: pause")}
-		fhd = getDesktop(0).size().width() >= 1920
-		self.lcdScale = 1.5 if fhd else 1.0
-		self.imgDir = resolveFilename(SCOPE_PLUGINS, "Extensions/E2games/images/%s/runner/" % ("fhd" if fhd else "hd"))
+		scale, res = screenScale()
+		self.lcdScale = scale
+		self.imgDir = resolveFilename(SCOPE_PLUGINS, "Extensions/E2games/images/%s/runner/" % res)
 		v = self.px
 		img = self.imgDir
-		parts = ['<screen name="E2Runner" position="0,0" size="%d,%d" title="E2games" flags="wfNoBorder" backgroundColor="#000000">' % (v(1280), v(720))]
+		parts = ['<screen name="E2Runner" position="center,center" size="%d,%d" title="E2games" flags="wfNoBorder" backgroundColor="#000000">' % (v(1280), v(720))]
 		parts.append('<ePixmap pixmap="%spanel.png" position="%d,%d" size="%d,%d" zPosition="1" alphatest="blend" />' % (
 			img, v(PANEL_X), v(PANEL_Y), v(PANEL_W), v(PANEL_H)))
 

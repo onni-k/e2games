@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # E2games - Klondike solitaire screen (Enigma2 front end for solitaire_engine).
-from enigma import ePoint, eSize, eTimer, getDesktop
+from enigma import ePoint, eSize, eTimer
 
 from Components.ActionMap import HelpableActionMap
 from Components.Label import Label
@@ -11,6 +11,7 @@ from Tools.Directories import resolveFilename, SCOPE_PLUGINS
 from Tools.LoadPixmap import LoadPixmap
 
 from . import _
+from .screenscale import screenScale
 from .keyhelp import keyHeight, keyLabels, keySkin
 from .solitaire_engine import Klondike
 
@@ -30,12 +31,12 @@ TOP_COLS = (0, 1, 3, 4, 5, 6)   # column above which each top pile sits
 class E2Solitaire(Screen, HelpableScreen):
 	def __init__(self, session):
 		self.colorKeys = {"red": _("RED: undo"), "green": _("GREEN: card to the foundation"), "yellow": _("YELLOW: new game"), "blue": _("BLUE: turn a card from the stock")}
-		fhd = getDesktop(0).size().width() >= 1920
-		self.cardScale = 1.5 if fhd else 1.0
-		self.cardDir = resolveFilename(SCOPE_PLUGINS, "Extensions/E2games/images/%s/cards/" % ("fhd" if fhd else "hd"))
+		scale, res = screenScale()
+		self.cardScale = scale
+		self.cardDir = resolveFilename(SCOPE_PLUGINS, "Extensions/E2games/images/%s/cards/" % res)
 		v = self.px
 		img = self.cardDir
-		parts = ['<screen name="E2Solitaire" position="0,0" size="%d,%d" title="E2games" flags="wfNoBorder" backgroundColor="#0b5a2a">' % (v(1280), v(720))]
+		parts = ['<screen name="E2Solitaire" position="center,center" size="%d,%d" title="E2games" flags="wfNoBorder" backgroundColor="#0b5a2a">' % (v(1280), v(720))]
 
 		def static(png, x, y):
 			parts.append('<ePixmap pixmap="%s%s" position="%d,%d" size="%d,%d" zPosition="1" alphatest="blend" />' % (img, png, v(x), v(y), v(CW), v(CH)))

@@ -6,7 +6,7 @@ try:
 except ImportError:
 	monotonic = time
 
-from enigma import eActionMap, ePoint, eTimer, getDesktop
+from enigma import eActionMap, ePoint, eTimer
 
 from Components.ActionMap import HelpableActionMap
 from Components.Label import Label
@@ -17,6 +17,7 @@ from Tools.Directories import resolveFilename, SCOPE_PLUGINS
 from Tools.LoadPixmap import LoadPixmap
 
 from . import _
+from .screenscale import screenScale
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import bubble_engine as be
 
@@ -61,12 +62,12 @@ def writeNumber(path, value):
 class E2Bubble(Screen, HelpableScreen):
 	def __init__(self, session):
 		self.colorKeys = {"green": _("GREEN: change aim speed"), "yellow": _("YELLOW: new game"), "blue": _("BLUE: swap with the next bubble")}
-		fhd = getDesktop(0).size().width() >= 1920
-		self.fieldScale = 1.5 if fhd else 1.0
-		self.imgDir = resolveFilename(SCOPE_PLUGINS, "Extensions/E2games/images/%s/bubble/" % ("fhd" if fhd else "hd"))
+		scale, res = screenScale()
+		self.fieldScale = scale
+		self.imgDir = resolveFilename(SCOPE_PLUGINS, "Extensions/E2games/images/%s/bubble/" % res)
 		v = self.px
 		img = self.imgDir
-		parts = ['<screen name="E2Bubble" position="0,0" size="%d,%d" title="E2games" flags="wfNoBorder" backgroundColor="#000000">' % (v(1280), v(720))]
+		parts = ['<screen name="E2Bubble" position="center,center" size="%d,%d" title="E2games" flags="wfNoBorder" backgroundColor="#000000">' % (v(1280), v(720))]
 		parts.append('<ePixmap pixmap="%sfield.png" position="%d,%d" size="%d,%d" zPosition="1" />' % (
 			img, v(FIELD_X - BORDER), v(FIELD_Y - BORDER), v(be.W + 2 * BORDER), v(be.H + 2 * BORDER)))
 

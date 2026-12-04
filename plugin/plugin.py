@@ -1,21 +1,23 @@
 # -*- coding: utf-8 -*-
 # E2games - a small collection of games for Enigma2 receivers.
-from enigma import getDesktop
+import os
+import time
+
+from enigma import ePoint, eTimer
 
 from Components.ActionMap import HelpableActionMap
 from Components.Label import Label
-from Components.MenuList import MenuList
+from Components.Pixmap import Pixmap
 from Plugins.Plugin import PluginDescriptor
 from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
+from Tools.Directories import resolveFilename, SCOPE_PLUGINS
+from Tools.LoadPixmap import LoadPixmap
 
 from . import _
+from .screenscale import screenScale
 
-VERSION = "0.5.000"
-
-
-def getScale():
-	return 1.5 if getDesktop(0).size().width() >= 1920 else 1.0
+VERSION = "0.5.001"
 
 
 def openPinball(session, table=None):
@@ -50,41 +52,151 @@ def gameList():
 	]
 
 
+# menu icon for each game in gameList(), same order
+OWN_ICONS = ("pinball", "solitaire", "bubble", "sudoku", "blocks", "2048", "mine", "runner")
+
+
+# folders of other game plugins that the menu offers when they are installed
+OTHER_GAMES = ("Backgammon", "Battleship", "Bowling", "Chess", "ConnectFour", "Dame", "Halma", "Lemmings",
+	"Ludo", "Mastermind", "Minesweeper", "Muehle", "Pacman", "Schiffe", "Snake", "Sokoban", "Solitaire",
+	"SpaceInvaders", "Sudoku", "TankWars", "Tetris", "Uno", "Yahtzee")
+COLS, ROWS = 4, 2
+TILE_W, TILE_H, GAP_X, GAP_Y, TOP = 250, 220, 30, 25, 120
+ICON = 150
+
+
+def otherGames():
+	"""(title, open function) for game plugins installed separately."""
+	found = []
+	try:
+		from Components.PluginComponent import plugins
+		seen = set()
+		for p in plugins.getPlugins(PluginDescriptor.WHERE_PLUGINMENU):
+			folder = os.path.basename((p.path or "").rstrip("/"))
+			if folder in OTHER_GAMES and folder not in seen:
+				seen.add(folder)
+				name = p.name if p.name and p.name != "movex" else folder
+				found.append((name, lambda session, p=p: p(session=session)))
+	except Exception:
+		pass
+	return sorted(found, key=lambda g: g[0].lower())
+
+
 class E2gamesMenu(Screen, HelpableScreen):
 	def __init__(self, session):
-		s = getScale()
-		v = lambda x: int(round(x * s))
-		dw, dh = getDesktop(0).size().width(), getDesktop(0).size().height()
-		w, h = v(560), v(500)
-		self.skin = """
-		<screen name="E2gamesMenu" position="%d,%d" size="%d,%d" title="E2games" flags="wfNoBorder" backgroundColor="#101430">
-			<widget name="title" position="%d,%d" size="%d,%d" font="Regular;%d" halign="center" valign="center" foregroundColor="#ffffff" backgroundColor="#101430" transparent="1" />
-			<widget name="subtitle" position="%d,%d" size="%d,%d" font="Regular;%d" halign="center" valign="center" foregroundColor="#96d7ff" backgroundColor="#101430" transparent="1" />
-			<widget name="menu" position="%d,%d" size="%d,%d" font="Regular;%d" itemHeight="%d" backgroundColor="#101430" scrollbarMode="showOnDemand" />
-			<widget name="hint" position="%d,%d" size="%d,%d" font="Regular;%d" halign="center" valign="center" foregroundColor="#8088b0" backgroundColor="#101430" transparent="1" />
-		</screen>""" % (
-			(dw - w) // 2, (dh - h) // 2, w, h,
-			v(20), v(15), v(520), v(50), v(36),
-			v(20), v(68), v(520), v(32), v(22),
-			v(40), v(115), v(480), v(320), v(26), v(40),
-			v(20), v(450), v(520), v(34), v(19))
+		scale, res = screenScale()
+		v = lambda x: int(round(x * scale))
+		self.iconDir = resolveFilename(SCOPE_PLUGINS, "Extensions/E2games/images/%s/menu/" % res)
+		self.games = [(t, f, icon) for (t, f), icon in zip(gameList(), OWN_ICONS)] + [(t, f, "other") for t, f in otherGames()]
+		self.tilePos = []
+		x0 = (1280 - COLS * TILE_W - (COLS - 1) * GAP_X) // 2
+		for i in range(COLS * ROWS):
+			self.tilePos.append((x0 + (i % COLS) * (TILE_W + GAP_X), TOP + (i // COLS) * (TILE_H + GAP_Y)))
+		bg = "#0c1633"
+		parts = ['<screen name="E2gamesMenu" position="center,center" size="%d,%d" title="E2games" flags="wfNoBorder" backgroundColor="%s">' % (v(1280), v(720), bg),
+			'<widget name="title" position="%d,%d" size="%d,%d" font="Regular;%d" halign="left" valign="center" foregroundColor="#ffffff" backgroundColor="%s" transparent="1" />' % (v(70), v(30), v(600), v(60), v(44), bg),
+			'<widget name="clock" position="%d,%d" size="%d,%d" font="Regular;%d" halign="right" valign="center" foregroundColor="#ffffff" backgroundColor="%s" transparent="1" />' % (v(910), v(30), v(300), v(60), v(36), bg),
+			'<widget name="select" position="%d,%d" size="%d,%d" zPosition="1" alphatest="blend" />' % (v(self.tilePos[0][0]), v(self.tilePos[0][1]), v(TILE_W), v(TILE_H))]
+		for i, (x, y) in enumerate(self.tilePos):
+			parts.append('<widget name="icon%d" position="%d,%d" size="%d,%d" zPosition="2" alphatest="blend" />' % (i, v(x + (TILE_W - ICON) // 2), v(y + 14), v(ICON), v(ICON)))
+			parts.append('<widget name="name%d" position="%d,%d" size="%d,%d" font="Regular;%d" halign="center" valign="center" foregroundColor="#e8eeff" backgroundColor="%s" transparent="1" zPosition="2" />' % (i, v(x + 6), v(y + 168), v(TILE_W - 12), v(46), v(24), bg))
+		parts.append('<widget name="hint" position="%d,%d" size="%d,%d" font="Regular;%d" halign="left" valign="center" foregroundColor="#8796c4" backgroundColor="%s" transparent="1" />' % (v(70), v(640), v(900), v(40), v(21), bg))
+		parts.append('<widget name="page" position="%d,%d" size="%d,%d" font="Regular;%d" halign="right" valign="center" foregroundColor="#8796c4" backgroundColor="%s" transparent="1" />' % (v(990), v(640), v(220), v(40), v(21), bg))
+		parts.append('</screen>')
+		self.skin = "\n".join(parts)
+		self.toPx = v
 		Screen.__init__(self, session)
 		HelpableScreen.__init__(self)
 		self.setTitle("E2games")
-		self.games = gameList()
+		self.index = 0
+		self.pageShown = -1
 		self["title"] = Label("E2games")
-		self["subtitle"] = Label(_("Select a game"))
-		self["menu"] = MenuList([g[0] for g in self.games])
+		self["clock"] = Label("")
+		self["select"] = Pixmap()
+		for i in range(COLS * ROWS):
+			self["icon%d" % i] = Pixmap()
+			self["name%d" % i] = Label("")
 		self["hint"] = Label(_("OK: play    EXIT: close") + "    v" + VERSION)
+		self["page"] = Label("")
 		self["actions"] = HelpableActionMap(self, "OkCancelActions", {
 			"ok": (self.keyOk, _("Play the selected game")),
 			"cancel": (self.close, _("Close")),
 		}, -1)
+		self["directions"] = HelpableActionMap(self, "DirectionActions", {
+			"left": (self.keyLeft, _("Previous game")),
+			"right": (self.keyRight, _("Next game")),
+			"up": (self.keyUp, _("Game above")),
+			"down": (self.keyDown, _("Game below")),
+		}, -1)
+		self.clockTimer = eTimer()
+		self.clockTimer.callback.append(self.updateClock)
+		self.icons = {}
+		self.onLayoutFinish.append(self.layoutDone)
+		self.onClose.append(self.clockTimer.stop)
+
+	def layoutDone(self):
+		self["select"].instance.setPixmap(LoadPixmap(self.iconDir + "select.png"))
+		self.updateClock()
+		self.clockTimer.start(10000)
+		self.refresh()
+
+	def updateClock(self):
+		self["clock"].setText(time.strftime("%H:%M"))
+
+	def icon(self, name):
+		if name not in self.icons:
+			self.icons[name] = LoadPixmap(self.iconDir + name + ".png")
+		return self.icons[name]
+
+	def refresh(self):
+		per = COLS * ROWS
+		page = self.index // per
+		if page != self.pageShown:
+			self.pageShown = page
+			for i in range(per):
+				n = page * per + i
+				if n < len(self.games):
+					self["icon%d" % i].instance.setPixmap(self.icon(self.games[n][2]))
+					self["icon%d" % i].show()
+					self["name%d" % i].setText(self.games[n][0])
+				else:
+					self["icon%d" % i].hide()
+					self["name%d" % i].setText("")
+			pages = (len(self.games) + per - 1) // per
+			self["page"].setText("%d / %d" % (page + 1, pages) if pages > 1 else "")
+		x, y = self.tilePos[self.index % per]
+		self["select"].instance.move(ePoint(self.toPx(x), self.toPx(y)))
+
+	def keyLeft(self):
+		self.index = (self.index - 1) % len(self.games)
+		self.refresh()
+
+	def keyRight(self):
+		self.index = (self.index + 1) % len(self.games)
+		self.refresh()
+
+	def keyUp(self):
+		if self.index >= COLS:
+			self.index -= COLS
+		else:
+			# wrap to the same column in the last row that has a game there
+			last = len(self.games) - 1
+			n = self.index + (last - self.index) // COLS * COLS
+			self.index = n
+		self.refresh()
+
+	def keyDown(self):
+		if self.index + COLS < len(self.games):
+			self.index += COLS
+		elif self.index // COLS < (len(self.games) - 1) // COLS:
+			self.index = len(self.games) - 1      # last row is short: go to its last game
+		else:
+			self.index %= COLS                    # wrap to the top
+		self.refresh()
 
 	def keyOk(self):
-		index = self["menu"].getSelectedIndex()
-		if 0 <= index < len(self.games):
-			self.games[index][1](self.session)
+		if 0 <= self.index < len(self.games):
+			self.games[self.index][1](self.session)
 
 
 def main(session, **kwargs):

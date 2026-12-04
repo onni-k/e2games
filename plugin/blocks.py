@@ -6,7 +6,7 @@ try:
 except ImportError:
 	monotonic = time
 
-from enigma import eActionMap, ePoint, eTimer, getDesktop
+from enigma import eActionMap, ePoint, eTimer
 
 from Components.ActionMap import HelpableActionMap
 from Components.Label import Label
@@ -17,6 +17,7 @@ from Tools.Directories import resolveFilename, SCOPE_PLUGINS
 from Tools.LoadPixmap import LoadPixmap
 
 from . import _
+from .screenscale import screenScale
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import blocks_engine as be
 
@@ -70,12 +71,12 @@ def previewCells(piece):
 class E2Blocks(Screen, HelpableScreen):
 	def __init__(self, session):
 		self.colorKeys = {"red": _("RED: turn the other way"), "green": _("GREEN: hold the piece for later"), "yellow": _("YELLOW: new game"), "blue": _("BLUE: pause")}
-		fhd = getDesktop(0).size().width() >= 1920
-		self.wellScale = 1.5 if fhd else 1.0
-		self.imgDir = resolveFilename(SCOPE_PLUGINS, "Extensions/E2games/images/%s/blocks/" % ("fhd" if fhd else "hd"))
+		scale, res = screenScale()
+		self.wellScale = scale
+		self.imgDir = resolveFilename(SCOPE_PLUGINS, "Extensions/E2games/images/%s/blocks/" % res)
 		v = self.px
 		img = self.imgDir
-		parts = ['<screen name="E2Blocks" position="0,0" size="%d,%d" title="E2games" flags="wfNoBorder" backgroundColor="#000000">' % (v(1280), v(720))]
+		parts = ['<screen name="E2Blocks" position="center,center" size="%d,%d" title="E2games" flags="wfNoBorder" backgroundColor="#000000">' % (v(1280), v(720))]
 		for png, x, y, w, h in (("well.png", WELL_X, WELL_Y, be.COLS * CELL, be.VISIBLE * CELL),
 				("hold.png", HOLD_X, HOLD_Y, BOX_W, HOLD_H), ("next.png", NEXT_X, NEXT_Y, BOX_W, NEXT_H)):
 			parts.append('<ePixmap pixmap="%s%s" position="%d,%d" size="%d,%d" zPosition="1" />' % (
