@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+# SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - 2048 screen (Enigma2 front end for g2048_engine).
 import json
 import os

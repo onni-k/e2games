@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
 # Generates all E2games pinball graphics from the engine geometry (needs Pillow).
 # Usage: python3 tools/make_assets.py
 import math

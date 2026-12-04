@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
 # Generates the falling blocks graphics (needs Pillow).
 # Usage: python3 tools/make_blocks.py
 import os

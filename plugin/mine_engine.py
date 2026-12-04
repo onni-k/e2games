@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+# SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - "Diamond Mine": a digging game in the style of the classic
 # rocks-and-diamonds games.  Original rules code, graphics and caves.
 # Pure Python, no Enigma2 imports, so it can be tested on any machine.

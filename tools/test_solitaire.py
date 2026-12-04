@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
 # Self-test for the solitaire rules: random legal play, undo and auto-finish.
 import os
 import random

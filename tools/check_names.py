@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
 # Fails if a plugin screen class uses an attribute or method name that the
 # Enigma2 Screen base class already owns (taken from OpenViX Screens/Screen.py).
 import re

@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+# SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - LCD Runner screen (Enigma2 front end for runner_engine).
 import json
 import os

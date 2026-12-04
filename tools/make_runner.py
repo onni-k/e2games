@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
 # Generates the LCD Runner graphics (needs Pillow): an LCD panel with faint
 # "ghost" segments at every position, and dark LCD sprites.
 # Usage: python3 tools/make_runner.py

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
 # Self-test for the pinball physics: a simple bot plays every table and the
 # ball must stay inside the cabinet, never get stuck, and hit each target type.
 import math

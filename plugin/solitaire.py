@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+# SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - Klondike solitaire screen (Enigma2 front end for solitaire_engine).
 from enigma import ePoint, eSize, eTimer
 

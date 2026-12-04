@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
 # Generates the Diamond Mine tile graphics (needs Pillow).
 # Usage: python3 tools/make_mine.py
 import math

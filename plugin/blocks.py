@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+# SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - falling blocks screen (Enigma2 front end for blocks_engine).
 from time import time
 try:

@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+# SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - Diamond Mine screen (Enigma2 front end for mine_engine).
 from time import time
 try:

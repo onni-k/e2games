@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+# SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - "LCD Runner": a platform game in the style of the old handheld
 # LCD games.  Original rules code, characters, graphics and courses.
 # Pure Python, no Enigma2 imports, so it can be tested on any machine.

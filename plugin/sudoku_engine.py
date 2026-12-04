@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+# SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - sudoku generator, solver and game state.
 # Pure Python, no Enigma2 imports, so it can be tested on any machine.
 # A board is a list of 81 numbers, 0 = empty, read row by row.

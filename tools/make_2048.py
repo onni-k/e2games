@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
 # Generates the 2048 graphics (needs Pillow).
 # Usage: python3 tools/make_2048.py
 import os

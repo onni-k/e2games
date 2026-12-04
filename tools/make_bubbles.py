@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
 # Generates the bubble shooter graphics (needs Pillow).
 # Usage: python3 tools/make_bubbles.py
 import math

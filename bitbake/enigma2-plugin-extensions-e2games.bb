@@ -4,7 +4,7 @@ Blocks, 2048, Diamond Mine and LCD Runner. English and Finnish, chosen from the 
 system language. HD and FHD skins."
 HOMEPAGE = "https://github.com/onni-k/e2games"
 SECTION = "extra"
-LICENSE = "GPL-3.0-only"
+LICENSE = "GPL-3.0-or-later"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=1ebbd3e34237af26da5dc08a4e440464"
 
 # Pinned to a release tag commit (v0.5.000); update SRCREV and PV together.

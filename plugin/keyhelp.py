@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+# SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - colour key help: one line per colour button, written in that
 # colour, at the bottom of a screen's help text and in the remote's order.
 from Components.Label import Label

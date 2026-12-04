@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
 # Self-test for the bubble shooter rules: bots play many games and the board
 # must always stay consistent (valid cells, nothing floating, no lost bubbles).
 import math

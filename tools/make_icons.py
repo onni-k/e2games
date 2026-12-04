@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
 # Generates the start menu icons and selection frame (needs Pillow).
 # All pictures are drawn here from simple shapes - original artwork.
 # Usage: python3 tools/make_icons.py

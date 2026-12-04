@@ -16,6 +16,8 @@ Section: extra
 Priority: optional
 Architecture: all
 Maintainer: E2games
+License: GPL-3.0-or-later
+Homepage: https://github.com/onni-k/e2games
 Depends: enigma2
 Description: E2games - games for Enigma2 receivers (pinball, solitaire, bubble shooter, sudoku, blocks, 2048, diamond mine, LCD runner)
 CTL

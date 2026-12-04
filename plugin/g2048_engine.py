@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+# SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - 2048 rules.
 # Pure Python, no Enigma2 imports, so it can be tested on any machine.
 # The board is a list of SIZE * SIZE numbers read row by row, 0 = empty.

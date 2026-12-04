@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
 # Self-test for LCD Runner: every course of every round can be finished by a
 # careful player (a bot that knows the rules), and the rules behave.
 import os

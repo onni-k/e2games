@@ -95,5 +95,5 @@ Pushing a version tag (for example `v0.1.002`) builds the package and publishes 
 
 ## License
 
-E2games is free software, licensed under the GNU General Public License version 3.
+E2games is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version (SPDX: `GPL-3.0-or-later`).
 See [LICENSE](LICENSE) for the full text.
