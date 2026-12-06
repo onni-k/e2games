@@ -13,12 +13,12 @@ from Plugins.Plugin import PluginDescriptor
 from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
 from Tools.Directories import resolveFilename, SCOPE_PLUGINS
-from Tools.LoadPixmap import LoadPixmap
 
 from . import _
 from .screenscale import screenScale
+from .imageload import attachSkinImages, loadImage, prepareSkin
 
-VERSION = "0.6.000"
+VERSION = "0.6.001"
 
 
 def openPinball(session, table=None):
@@ -122,7 +122,9 @@ class E2gamesMenu(Screen, HelpableScreen):
 		parts.append('</screen>')
 		self.skin = "\n".join(parts)
 		self.toPx = v
+		self.skin, lateImages = prepareSkin(self.skin)
 		Screen.__init__(self, session)
+		attachSkinImages(self, lateImages)
 		HelpableScreen.__init__(self)
 		self.setTitle("E2games")
 		self.index = 0
@@ -152,7 +154,7 @@ class E2gamesMenu(Screen, HelpableScreen):
 		self.onClose.append(self.clockTimer.stop)
 
 	def layoutDone(self):
-		self["select"].instance.setPixmap(LoadPixmap(self.iconDir + "select.png"))
+		self["select"].instance.setPixmap(loadImage(self.iconDir + "select.png"))
 		self.updateClock()
 		self.clockTimer.start(10000)
 		self.refresh()
@@ -162,7 +164,7 @@ class E2gamesMenu(Screen, HelpableScreen):
 
 	def icon(self, name):
 		if name not in self.icons:
-			self.icons[name] = LoadPixmap(self.iconDir + name + ".png")
+			self.icons[name] = loadImage(self.iconDir + name + ".png")
 		return self.icons[name]
 
 	def refresh(self):

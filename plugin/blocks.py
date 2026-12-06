@@ -15,10 +15,10 @@ from Components.Pixmap import Pixmap
 from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
 from Tools.Directories import resolveFilename, SCOPE_PLUGINS
-from Tools.LoadPixmap import LoadPixmap
 
 from . import _
 from .screenscale import screenScale
+from .imageload import attachSkinImages, loadImage, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import blocks_engine as be
 
@@ -123,7 +123,9 @@ class E2Blocks(Screen, HelpableScreen):
 		parts.append("</screen>")
 		self.skin = "\n".join(parts)
 
+		self.skin, lateImages = prepareSkin(self.skin)
 		Screen.__init__(self, session)
+		attachSkinImages(self, lateImages)
 		HelpableScreen.__init__(self)
 		self.setTitle("E2games - " + _("Blocks"))
 
@@ -194,9 +196,9 @@ class E2Blocks(Screen, HelpableScreen):
 	# ---- start / stop -------------------------------------------------
 	def gameStart(self):
 		for piece in be.PIECES:
-			self.pixmaps[piece] = LoadPixmap(self.imgDir + "cell_%s.png" % piece)
-		self.pixmaps["ghost"] = LoadPixmap(self.imgDir + "ghost.png")
-		self.pixmaps["flash"] = LoadPixmap(self.imgDir + "flash.png")
+			self.pixmaps[piece] = loadImage(self.imgDir + "cell_%s.png" % piece)
+		self.pixmaps["ghost"] = loadImage(self.imgDir + "ghost.png")
+		self.pixmaps["flash"] = loadImage(self.imgDir + "flash.png")
 		for name in self.cellNames:
 			self[name].hide()
 		self.game.new_game()

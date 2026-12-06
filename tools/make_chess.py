@@ -76,7 +76,8 @@ def main():
 		pics["b" + kind] = piece(kind, False)
 	for kind in ("cursor", "selected", "last", "check", "dot", "ring"):
 		pics[kind] = overlay(kind)
-	for name, s in (("hd", 1.0), ("fhd", 1.5), ("wqhd", 2.0)):
+	# only wqhd: the plugin makes hd and fhd copies when it runs (plugin/imageload.py)
+	for name, s in (("wqhd", 2.0),):
 		outdir = os.path.join(PLUGIN, "images", name, "chess")
 		os.makedirs(outdir, exist_ok=True)
 		for key, img in pics.items():

@@ -199,7 +199,8 @@ def save(img, s, path):
 def main():
 	pics = pictures()
 	boards = {"board_walls": board(True), "board_open": board(False)}
-	for name, s in (("hd", 1.0), ("fhd", 1.5), ("wqhd", 2.0)):
+	# only wqhd: the plugin makes hd and fhd copies when it runs (plugin/imageload.py)
+	for name, s in (("wqhd", 2.0),):
 		outdir = os.path.join(PLUGIN, "images", name, "snake")
 		os.makedirs(outdir, exist_ok=True)
 		for key, img in list(pics.items()) + list(boards.items()):

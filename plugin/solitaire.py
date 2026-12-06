@@ -9,10 +9,10 @@ from Components.Pixmap import Pixmap
 from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
 from Tools.Directories import resolveFilename, SCOPE_PLUGINS
-from Tools.LoadPixmap import LoadPixmap
 
 from . import _
 from .screenscale import screenScale
+from .imageload import attachSkinImages, loadImage, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from .solitaire_engine import Klondike
 
@@ -79,7 +79,9 @@ class E2Solitaire(Screen, HelpableScreen):
 		parts.append("</screen>")
 		self.skin = "\n".join(parts)
 
+		self.skin, lateImages = prepareSkin(self.skin)
 		Screen.__init__(self, session)
+		attachSkinImages(self, lateImages)
 		HelpableScreen.__init__(self)
 		self.setTitle("E2games - " + _("Solitaire"))
 
@@ -147,8 +149,8 @@ class E2Solitaire(Screen, HelpableScreen):
 		d = self.cardDir
 		for suit in range(4):
 			for rank in range(1, 14):
-				self.cardPixmaps[(rank, suit)] = LoadPixmap(d + "c%02d%s.png" % (rank, SUIT_KEYS[suit]))
-		self.cardPixmaps["back"] = LoadPixmap(d + "back.png")
+				self.cardPixmaps[(rank, suit)] = loadImage(d + "c%02d%s.png" % (rank, SUIT_KEYS[suit]))
+		self.cardPixmaps["back"] = loadImage(d + "back.png")
 		self.resetCursor()
 		self.redraw()
 		self.clockTimer.start(1000, False)

@@ -15,10 +15,10 @@ from Components.Pixmap import Pixmap
 from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
 from Tools.Directories import resolveFilename, SCOPE_PLUGINS
-from Tools.LoadPixmap import LoadPixmap
 
 from . import _
 from .screenscale import screenScale
+from .imageload import attachSkinImages, loadImage, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import bubble_engine as be
 
@@ -120,7 +120,9 @@ class E2Bubble(Screen, HelpableScreen):
 		parts.append("</screen>")
 		self.skin = "\n".join(parts)
 
+		self.skin, lateImages = prepareSkin(self.skin)
 		Screen.__init__(self, session)
+		attachSkinImages(self, lateImages)
 		HelpableScreen.__init__(self)
 		self.setTitle("E2games - " + _("Bubble Shooter"))
 
@@ -198,11 +200,11 @@ class E2Bubble(Screen, HelpableScreen):
 	def gameStart(self):
 		d = self.imgDir
 		for i in range(be.COLORS):
-			self.pixmaps[i] = LoadPixmap(d + "b%d.png" % i)
-		self.pixmaps["pop"] = LoadPixmap(d + "pop.png")
-		self.pixmaps["dot"] = LoadPixmap(d + "dot.png")
+			self.pixmaps[i] = loadImage(d + "b%d.png" % i)
+		self.pixmaps["pop"] = loadImage(d + "pop.png")
+		self.pixmaps["dot"] = loadImage(d + "dot.png")
 		for i in range(ARROW_FRAMES):
-			self.pixmaps["arrow%d" % i] = LoadPixmap(d + "arrow%02d.png" % i)
+			self.pixmaps["arrow%d" % i] = loadImage(d + "arrow%02d.png" % i)
 		for name in self.spriteNames:
 			self[name].hide()
 		self.game.new_game()

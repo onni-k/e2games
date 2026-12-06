@@ -17,10 +17,10 @@ from Components.Pixmap import Pixmap
 from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
 from Tools.Directories import resolveFilename, SCOPE_PLUGINS
-from Tools.LoadPixmap import LoadPixmap
 
 from . import _
 from .screenscale import screenScale
+from .imageload import attachSkinImages, loadImage, prepareSkin
 from . import runner_engine as re_
 from .keyhelp import keyHeight, keyLabels, keySkin
 
@@ -124,7 +124,9 @@ class E2Runner(Screen, HelpableScreen):
 		parts.append("</screen>")
 		self.skin = "\n".join(parts)
 
+		self.skin, lateImages = prepareSkin(self.skin)
 		Screen.__init__(self, session)
+		attachSkinImages(self, lateImages)
 		HelpableScreen.__init__(self)
 		self.setTitle("E2games - " + _("LCD Runner"))
 
@@ -197,7 +199,7 @@ class E2Runner(Screen, HelpableScreen):
 			for pose in ("stand", "run", "jump", "fall"):
 				names.append("player_%s%s" % (pose, side))
 		for name in names:
-			self.pixmaps[name] = LoadPixmap(self.imgDir + name + ".png")
+			self.pixmaps[name] = loadImage(self.imgDir + name + ".png")
 		for name in self.spriteNames:
 			self[name].hide()
 		self.loadGame()

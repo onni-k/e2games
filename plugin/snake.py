@@ -16,10 +16,10 @@ from Components.Pixmap import Pixmap
 from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
 from Tools.Directories import resolveFilename, SCOPE_PLUGINS
-from Tools.LoadPixmap import LoadPixmap
 
 from . import _
 from .screenscale import screenScale
+from .imageload import attachSkinImages, loadImage, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import snake_engine as se
 
@@ -82,7 +82,9 @@ class E2Snake(Screen, HelpableScreen):
 		parts.append("</screen>")
 		self.skin = "\n".join(parts)
 
+		self.skin, lateImages = prepareSkin(self.skin)
 		Screen.__init__(self, session)
+		attachSkinImages(self, lateImages)
 		HelpableScreen.__init__(self)
 		self.setTitle("E2games - " + _("Snake"))
 
@@ -147,7 +149,7 @@ class E2Snake(Screen, HelpableScreen):
 		names += ["head_" + d for d in se.DIRS] + ["tail_" + d for d in se.DIRS]
 		names += ["body_" + s for s in ("ud", "lr", "ul", "ur", "dl", "dr")]
 		for name in names:
-			self.pixmaps[name] = LoadPixmap(self.imgDir + name + ".png")
+			self.pixmaps[name] = loadImage(self.imgDir + name + ".png")
 		for r in range(se.ROWS):
 			for c in range(se.COLS):
 				self["c%d_%d" % (c, r)].hide()

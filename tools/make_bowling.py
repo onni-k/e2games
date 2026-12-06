@@ -197,7 +197,8 @@ def main():
 		pics["lying%d" % i] = pin_lying(i * 22.5)
 	for f in range(4):
 		pics["ball%d" % f] = ball(f)
-	for name, s in (("hd", 1.0), ("fhd", 1.5), ("wqhd", 2.0)):
+	# only wqhd: the plugin makes hd and fhd copies when it runs (plugin/imageload.py)
+	for name, s in (("wqhd", 2.0),):
 		outdir = os.path.join(PLUGIN, "images", name, "bowling")
 		os.makedirs(outdir, exist_ok=True)
 		for key, img in pics.items():

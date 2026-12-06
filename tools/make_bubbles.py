@@ -108,7 +108,8 @@ def dot(k):
 
 def main():
 	frames = int(round(2 * be.MAX_ANGLE / ARROW_STEP)) + 1
-	for name, s in (("hd", 1.0), ("fhd", 1.5), ("wqhd", 2.0)):
+	# only wqhd: the plugin makes hd and fhd copies when it runs (plugin/imageload.py)
+	for name, s in (("wqhd", 2.0),):
 		outdir = os.path.join(PLUGIN, "images", name, "bubble")
 		os.makedirs(outdir, exist_ok=True)
 		k = SS * s

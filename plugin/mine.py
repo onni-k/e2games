@@ -15,10 +15,10 @@ from Components.Pixmap import Pixmap
 from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
 from Tools.Directories import resolveFilename, SCOPE_PLUGINS
-from Tools.LoadPixmap import LoadPixmap
 
 from . import _
 from .screenscale import screenScale
+from .imageload import attachSkinImages, loadImage, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import mine_engine as me
 
@@ -91,7 +91,9 @@ class E2Mine(Screen, HelpableScreen):
 		parts.append("</screen>")
 		self.skin = "\n".join(parts)
 
+		self.skin, lateImages = prepareSkin(self.skin)
 		Screen.__init__(self, session)
+		attachSkinImages(self, lateImages)
 		HelpableScreen.__init__(self)
 		self.setTitle("E2games - " + _("Diamond Mine"))
 
@@ -163,7 +165,7 @@ class E2Mine(Screen, HelpableScreen):
 		for name in ("dirt", "wall", "steel", "rock", "gem0", "gem1", "exit0", "exit1", "exit2",
 				"playerR0", "playerR1", "playerL0", "playerL1", "firefly0", "firefly1",
 				"butterfly0", "butterfly1", "boom0", "boom1", "boom2"):
-			self.pixmaps[name] = LoadPixmap(self.imgDir + name + ".png")
+			self.pixmaps[name] = loadImage(self.imgDir + name + ".png")
 		for r in range(VIEW_ROWS):
 			for c in range(VIEW_COLS):
 				self["v%d_%d" % (r, c)].hide()

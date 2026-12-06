@@ -123,7 +123,8 @@ def main():
 	for n in range(16):
 		pics["ball%d" % n] = ball(n, BALL)
 		pics["icon%d" % n] = ball(n, ICON)
-	for name, s in (("hd", 1.0), ("fhd", 1.5), ("wqhd", 2.0)):
+	# only wqhd: the plugin makes hd and fhd copies when it runs (plugin/imageload.py)
+	for name, s in (("wqhd", 2.0),):
 		outdir = os.path.join(PLUGIN, "images", name, "billiards")
 		os.makedirs(outdir, exist_ok=True)
 		for key, img in pics.items():

@@ -4,7 +4,11 @@ Games for Enigma2 receivers (developed for OpenViX). Games: **Pinball** (three t
 
 - Native Enigma2 plugin (no pygame/SDL needed): `plugin.py` (menu), one screen module per game (`pinball.py`, `solitaire.py`, `bubble.py`, `sudoku.py`, `blocks.py`, `g2048.py`, `mine.py`, `runner.py`, `snake.py`, `four.py`, `maze.py`, `invaders.py`, `chess.py`, `backgammon.py`, `bowling.py`, `billiards.py`) and a pure-Python engine for each (`pinball_engine.py`, `solitaire_engine.py`, `bubble_engine.py`, `sudoku_engine.py`, `blocks_engine.py`, `g2048_engine.py`, `mine_engine.py`, `runner_engine.py`, `snake_engine.py`, `four_engine.py`, `maze_engine.py`, `invaders_engine.py`, `chess_engine.py`, `backgammon_engine.py`, `bowling_engine.py`, `billiards_engine.py`).
 - Languages: English (source) and Finnish (`plugin/po/fi.po`), chosen automatically from the system language.
-- HD (1280x720), FHD (1920x1080) and WQHD (2560x1440) skins are supported, with graphics made for each size; screens are centred on the desktop.
+- HD (1280x720), FHD (1920x1080) and WQHD (2560x1440) skins are supported; screens are centred on the desktop.
+  Only the WQHD pictures are installed (`images/wqhd`): on smaller skins `plugin/imageload.py` makes
+  each picture smaller with Enigma2's own picture loader when it is first needed. A picture that should
+  look different at a smaller size can still be given its own file in `images/hd` or `images/fhd`;
+  such a file is always used first.
 - Start menu is a grid of game icons (arrows to choose, OK to play). Other game plugins that are installed separately (Chess, Uno, Pacman, Tetris and similar) are shown in the menu too, so they can be started from the same place; they are not part of this package.
 
 ## Install
