@@ -107,17 +107,27 @@ def prepareSkin(skin):
 	return _pixmapAttr.sub(change, skin), late
 
 
+class _SkinImages(object):
+	"""Sets the pictures of a screen's skin widgets once the screen is laid out."""
+
+	def __init__(self, screen, late):
+		self.screen = screen
+		self.late = late
+
+	def apply(self):
+		for name, path in self.late:
+			pixmap = loadImage(path)
+			if pixmap is not None and self.screen[name].instance:
+				self.screen[name].instance.setPixmap(pixmap)
+
+
 def attachSkinImages(screen, late):
 	"""Call after Screen.__init__: makes the widgets and sets their pictures when shown."""
 	from Components.Pixmap import Pixmap
 	for name, path in late:
 		if name not in screen:
 			screen[name] = Pixmap()
-
-	def setImages():
-		for name, path in late:
-			pixmap = loadImage(path)
-			if pixmap is not None and screen[name].instance:
-				screen[name].instance.setPixmap(pixmap)
-
-	screen.onLayoutFinish.insert(0, setImages)
+	if late:
+		# Enigma2 runs anything in onLayoutFinish that is not a bound method with
+		# exec(), as code text: so this must be a method, not a plain function
+		screen.onLayoutFinish.insert(0, _SkinImages(screen, late).apply)
