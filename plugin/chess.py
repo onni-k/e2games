@@ -343,7 +343,8 @@ class E2Chess(Screen, HelpableScreen):
 	# ---- drawing --------------------------------------------------------
 	def place(self, name, key, col=None, row=None):
 		pos = None if col is None else self.screenXY(col, row)
-		state = (key, pos)
+		# a hidden widget has no place: it must be moved again when it is shown
+		state = (key, pos if key is not None else None)
 		old = self.drawn.get(name)
 		if old == state:
 			return

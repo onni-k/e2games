@@ -231,7 +231,8 @@ class E2Maze(Screen, HelpableScreen):
 	# ---- drawing --------------------------------------------------------
 	def sprite(self, name, key, pos=None):
 		"""Show picture `key` centred on tile position pos, or hide (key None)."""
-		state = (key, pos)
+		# a hidden widget has no place: it must be moved again when it is shown
+		state = (key, pos if key is not None else None)
 		old = self.drawn.get(name)
 		if old == state:
 			return

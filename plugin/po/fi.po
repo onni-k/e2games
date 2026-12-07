@@ -1163,3 +1163,192 @@ msgstr "%s: lyö painamalla OK"
 
 msgid "%s: aim and press OK"
 msgstr "%s: tähtää ja paina OK"
+
+msgid "%s is playing..."
+msgstr "%s pelaa..."
+
+msgid "%s wins the match"
+msgstr "%s voitti ottelun"
+
+msgid "%s won the round"
+msgstr "%s voitti kierroksen"
+
+msgid "+%d points"
+msgstr "+%d pistettä"
+
+msgid "A hit gives another shot."
+msgstr "Osuma antaa uuden laukauksen."
+
+msgid "Arrows: move the ship / the aim"
+msgstr "Nuolet: siirrä laivaa / tähtäintä"
+
+msgid "BLUE: computer level (new game)"
+msgstr "SININEN: tietokoneen taso (uusi peli)"
+
+msgid "Choose a colour: LEFT / RIGHT, OK"
+msgstr "Valitse väri: VASEN / OIKEA, OK"
+
+msgid "Computer %d"
+msgstr "Tietokone %d"
+
+msgid "Computer level (new game)"
+msgstr "Tietokoneen taso (uusi peli)"
+
+msgid "Computer level (new match)"
+msgstr "Tietokoneen taso (uusi ottelu)"
+
+msgid "Computer: %s - %s"
+msgstr "Tietokone: %s - %s"
+
+msgid "Deck: %d cards"
+msgstr "Pakka: %d korttia"
+
+msgid "Down"
+msgstr "Alas"
+
+msgid "GREEN: number of computer players (new match)"
+msgstr "VIHREÄ: tietokonepelaajien määrä (uusi ottelu)"
+
+msgid "GREEN: place the whole fleet at random"
+msgstr "VIHREÄ: koko laivasto satunnaisesti"
+
+msgid "Games won: you %d, computer %d"
+msgstr "Voitetut pelit: sinä %d, tietokone %d"
+
+msgid "It cannot go here"
+msgstr "Laiva ei mahdu tähän"
+
+msgid "LEFT / RIGHT: choose a card or the deck, OK: play / draw. Match the colour or the symbol. First to %d points wins."
+msgstr "VASEN / OIKEA: valitse kortti tai pakka, OK: pelaa / nosta. Laita sama väri tai sama merkki. Ensimmäinen %d pisteeseen voittaa."
+
+msgid "Last Card"
+msgstr "Viimeinen kortti"
+
+msgid "Last card!"
+msgstr "Viimeinen kortti!"
+
+msgid "Left"
+msgstr "Vasemmalle"
+
+msgid "New match"
+msgstr "Uusi ottelu"
+
+msgid "Next card"
+msgstr "Seuraava kortti"
+
+msgid "No card fits - choose the deck to draw"
+msgstr "Mikään kortti ei sovi - nosta pakasta"
+
+msgid "Number of computer players (new match)"
+msgstr "Tietokonepelaajien määrä (uusi ottelu)"
+
+msgid "OK: put the ship down / fire"
+msgstr "OK: aseta laiva / ammu"
+
+msgid "Place the whole fleet at random"
+msgstr "Koko laivasto satunnaisesti"
+
+msgid "Place your ship of %d"
+msgstr "Aseta %d ruudun laivasi"
+
+msgid "Play the card / draw / next round"
+msgstr "Pelaa kortti / nosta / seuraava kierros"
+
+msgid "Play the card you drew, or choose the deck to keep it"
+msgstr "Pelaa nostamasi kortti tai valitse pakka pitääksesi sen"
+
+msgid "Points (to %d)"
+msgstr "Pisteet (%d voittaa)"
+
+msgid "Press OK for a new match"
+msgstr "Paina OK aloittaaksesi uuden ottelun"
+
+msgid "Press OK for the next round"
+msgstr "Paina OK seuraavaan kierrokseen"
+
+msgid "Previous card"
+msgstr "Edellinen kortti"
+
+msgid "Put the ship down / fire"
+msgstr "Aseta laiva / ammu"
+
+msgid "RED: computer level (new match)"
+msgstr "PUNAINEN: tietokoneen taso (uusi ottelu)"
+
+msgid "RED: turn the ship"
+msgstr "PUNAINEN: käännä laivaa"
+
+msgid "Right"
+msgstr "Oikealle"
+
+msgid "Sea Battle"
+msgstr "Laivanupotus"
+
+msgid "Ships afloat: %d"
+msgstr "Laivoja pinnalla: %d"
+
+msgid "Ships may not touch each other,"
+msgstr "Laivat eivät saa koskea toisiaan,"
+
+msgid "Ships to place: %s"
+msgstr "Asetettavat laivat: %s"
+
+msgid "The computer's sea"
+msgstr "Tietokoneen meri"
+
+msgid "The water round a sunk ship"
+msgstr "Upotetun laivan ympärillä oleva"
+
+msgid "Turn the ship"
+msgstr "Käännä laivaa"
+
+msgid "Up"
+msgstr "Ylös"
+
+msgid "YELLOW: new match"
+msgstr "KELTAINEN: uusi ottelu"
+
+msgid "You win the match!"
+msgstr "Voitit ottelun!"
+
+msgid "You won the round!"
+msgstr "Voitit kierroksen!"
+
+msgid "You: %s - %s"
+msgstr "Sinä: %s - %s"
+
+msgid "Your sea"
+msgstr "Oma meri"
+
+msgid "Your turn - colour: %s"
+msgstr "Sinun vuorosi - väri: %s"
+
+msgid "Your turn: aim and press OK"
+msgstr "Sinun vuorosi: tähtää ja paina OK"
+
+msgid "blue"
+msgstr "sininen"
+
+msgid "green"
+msgstr "vihreä"
+
+msgid "hit and sunk!"
+msgstr "osui ja upposi!"
+
+msgid "hit!"
+msgstr "osui!"
+
+msgid "is marked for you."
+msgstr "vesi merkitään valmiiksi."
+
+msgid "miss"
+msgstr "ohi"
+
+msgid "not even at the corners."
+msgstr "eivät edes kulmittain."
+
+msgid "red"
+msgstr "punainen"
+
+msgid "yellow"
+msgstr "keltainen"

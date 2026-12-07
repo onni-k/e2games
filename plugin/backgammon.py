@@ -345,7 +345,8 @@ class E2Backgammon(Screen, HelpableScreen):
 	# ---- drawing --------------------------------------------------------
 	def place(self, name, key, x=None, y=None):
 		pos = None if x is None else (self.px(x), self.px(y))
-		state = (key, pos)
+		# a hidden widget has no place: it must be moved again when it is shown
+		state = (key, pos if key is not None else None)
 		old = self.drawn.get(name)
 		if old == state:
 			return
