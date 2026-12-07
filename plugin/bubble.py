@@ -14,11 +14,10 @@ from Components.Label import Label
 from Components.Pixmap import Pixmap
 from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
-from Tools.Directories import resolveFilename, SCOPE_PLUGINS
 
 from . import _
 from .screenscale import screenScale
-from .imageload import attachSkinImages, loadImage, prepareSkin
+from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import bubble_engine as be
 
@@ -65,7 +64,7 @@ class E2Bubble(Screen, HelpableScreen):
 		self.colorKeys = {"green": _("GREEN: change aim speed"), "yellow": _("YELLOW: new game"), "blue": _("BLUE: swap with the next bubble")}
 		scale, res = screenScale()
 		self.fieldScale = scale
-		self.imgDir = resolveFilename(SCOPE_PLUGINS, "Extensions/E2games/images/%s/bubble/" % res)
+		self.imgDir = imageFolder("bubble")
 		v = self.px
 		img = self.imgDir
 		parts = ['<screen name="E2Bubble" position="center,center" size="%d,%d" title="E2games" flags="wfNoBorder" backgroundColor="#000000">' % (v(1280), v(720))]

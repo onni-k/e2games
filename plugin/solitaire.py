@@ -8,11 +8,10 @@ from Components.Label import Label
 from Components.Pixmap import Pixmap
 from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
-from Tools.Directories import resolveFilename, SCOPE_PLUGINS
 
 from . import _
 from .screenscale import screenScale
-from .imageload import attachSkinImages, loadImage, prepareSkin
+from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from .solitaire_engine import Klondike
 
@@ -34,7 +33,7 @@ class E2Solitaire(Screen, HelpableScreen):
 		self.colorKeys = {"red": _("RED: undo"), "green": _("GREEN: card to the foundation"), "yellow": _("YELLOW: new game"), "blue": _("BLUE: turn a card from the stock")}
 		scale, res = screenScale()
 		self.cardScale = scale
-		self.cardDir = resolveFilename(SCOPE_PLUGINS, "Extensions/E2games/images/%s/cards/" % res)
+		self.cardDir = imageFolder("cards")
 		v = self.px
 		img = self.cardDir
 		parts = ['<screen name="E2Solitaire" position="center,center" size="%d,%d" title="E2games" flags="wfNoBorder" backgroundColor="#0b5a2a">' % (v(1280), v(720))]

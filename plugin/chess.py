@@ -10,11 +10,10 @@ from Components.Label import Label
 from Components.Pixmap import Pixmap
 from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
-from Tools.Directories import resolveFilename, SCOPE_PLUGINS
 
 from . import _
 from .screenscale import screenScale
-from .imageload import attachSkinImages, loadImage, prepareSkin
+from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import chess_engine as ce
 
@@ -50,7 +49,7 @@ class E2Chess(Screen, HelpableScreen):
 			"yellow": _("YELLOW: new game"), "blue": _("BLUE: play with white / black (new game)")}
 		scale, res = screenScale()
 		self.boardScale = scale
-		self.imgDir = resolveFilename(SCOPE_PLUGINS, "Extensions/E2games/images/%s/chess/" % res)
+		self.imgDir = imageFolder("chess")
 		v = self.px
 		bg = "#141a2a"
 		parts = ['<screen name="E2Chess" position="center,center" size="%d,%d" title="E2games" flags="wfNoBorder" backgroundColor="%s">' % (v(1280), v(720), bg),

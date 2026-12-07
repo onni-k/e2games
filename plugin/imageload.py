@@ -76,10 +76,15 @@ def loadImage(path):
 	return pixmap
 
 
+PLUGIN_DIR = os.path.dirname(os.path.abspath(__file__))
+
+
 def imageFolder(sub=""):
-	"""Folder of the pictures for the current screen size (they may come from wqhd)."""
-	from Tools.Directories import resolveFilename, SCOPE_PLUGINS
-	return resolveFilename(SCOPE_PLUGINS, "Extensions/E2games/images/%s/%s" % (screenScale()[1], sub))
+	"""Folder of the pictures for the current screen size, always ending in "/".
+	(Not resolveFilename(): Enigma2 only adds the final "/" to folders that exist,
+	and the hd and fhd folders usually do not.)"""
+	path = os.path.join(PLUGIN_DIR, "images", screenScale()[1], sub)
+	return path.rstrip("/") + "/"
 
 
 # ---- pictures named in a skin ----------------------------------------------------

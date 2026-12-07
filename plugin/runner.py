@@ -16,11 +16,10 @@ from Components.Label import Label
 from Components.Pixmap import Pixmap
 from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
-from Tools.Directories import resolveFilename, SCOPE_PLUGINS
 
 from . import _
 from .screenscale import screenScale
-from .imageload import attachSkinImages, loadImage, prepareSkin
+from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
 from . import runner_engine as re_
 from .keyhelp import keyHeight, keyLabels, keySkin
 
@@ -74,7 +73,7 @@ class E2Runner(Screen, HelpableScreen):
 		self.colorKeys = {"yellow": _("YELLOW: new game"), "blue": _("BLUE: pause")}
 		scale, res = screenScale()
 		self.lcdScale = scale
-		self.imgDir = resolveFilename(SCOPE_PLUGINS, "Extensions/E2games/images/%s/runner/" % res)
+		self.imgDir = imageFolder("runner")
 		v = self.px
 		img = self.imgDir
 		parts = ['<screen name="E2Runner" position="center,center" size="%d,%d" title="E2games" flags="wfNoBorder" backgroundColor="#000000">' % (v(1280), v(720))]

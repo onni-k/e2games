@@ -14,11 +14,10 @@ from Components.Label import Label
 from Components.Pixmap import Pixmap
 from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
-from Tools.Directories import resolveFilename, SCOPE_PLUGINS
 
 from . import _
 from .screenscale import screenScale
-from .imageload import attachSkinImages, loadImage, prepareSkin
+from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import maze_engine as me
 
@@ -55,7 +54,7 @@ class E2Maze(Screen, HelpableScreen):
 		self.colorKeys = {"green": _("GREEN: game speed"), "yellow": _("YELLOW: new game"), "blue": _("BLUE: pause")}
 		scale, res = screenScale()
 		self.mazeScale = scale
-		self.imgDir = resolveFilename(SCOPE_PLUGINS, "Extensions/E2games/images/%s/maze/" % res)
+		self.imgDir = imageFolder("maze")
 		v = self.px
 		mw, mh = me.COLS * TILE, me.ROWS * TILE
 		parts = ['<screen name="E2Maze" position="center,center" size="%d,%d" title="E2games" flags="wfNoBorder" backgroundColor="#000000">' % (v(1280), v(720)),

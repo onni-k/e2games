@@ -12,13 +12,12 @@ from Components.Pixmap import Pixmap
 from Plugins.Plugin import PluginDescriptor
 from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
-from Tools.Directories import resolveFilename, SCOPE_PLUGINS
 
 from . import _
 from .screenscale import screenScale
-from .imageload import attachSkinImages, loadImage, prepareSkin
+from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
 
-VERSION = "0.6.002"
+VERSION = "0.6.003"
 
 
 def openPinball(session, table=None):
@@ -103,7 +102,7 @@ class E2gamesMenu(Screen, HelpableScreen):
 	def __init__(self, session):
 		scale, res = screenScale()
 		v = lambda x: int(round(x * scale))
-		self.iconDir = resolveFilename(SCOPE_PLUGINS, "Extensions/E2games/images/%s/menu/" % res)
+		self.iconDir = imageFolder("menu")
 		self.games = [(t, f, icon) for (t, f), icon in zip(gameList(), OWN_ICONS)] + [(t, f, "other") for t, f in otherGames()]
 		self.tilePos = []
 		x0 = (1280 - COLS * TILE_W - (COLS - 1) * GAP_X) // 2

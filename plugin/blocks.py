@@ -14,11 +14,10 @@ from Components.Label import Label
 from Components.Pixmap import Pixmap
 from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
-from Tools.Directories import resolveFilename, SCOPE_PLUGINS
 
 from . import _
 from .screenscale import screenScale
-from .imageload import attachSkinImages, loadImage, prepareSkin
+from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import blocks_engine as be
 
@@ -74,7 +73,7 @@ class E2Blocks(Screen, HelpableScreen):
 		self.colorKeys = {"red": _("RED: turn the other way"), "green": _("GREEN: hold the piece for later"), "yellow": _("YELLOW: new game"), "blue": _("BLUE: pause")}
 		scale, res = screenScale()
 		self.wellScale = scale
-		self.imgDir = resolveFilename(SCOPE_PLUGINS, "Extensions/E2games/images/%s/blocks/" % res)
+		self.imgDir = imageFolder("blocks")
 		v = self.px
 		img = self.imgDir
 		parts = ['<screen name="E2Blocks" position="center,center" size="%d,%d" title="E2games" flags="wfNoBorder" backgroundColor="#000000">' % (v(1280), v(720))]

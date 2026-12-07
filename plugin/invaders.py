@@ -14,11 +14,10 @@ from Components.Label import Label
 from Components.Pixmap import Pixmap
 from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
-from Tools.Directories import resolveFilename, SCOPE_PLUGINS
 
 from . import _
 from .screenscale import screenScale
-from .imageload import attachSkinImages, loadImage, prepareSkin
+from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import invaders_engine as ie
 
@@ -57,7 +56,7 @@ class E2Invaders(Screen, HelpableScreen):
 		self.colorKeys = {"green": _("GREEN: game speed"), "yellow": _("YELLOW: new game"), "blue": _("BLUE: pause")}
 		scale, res = screenScale()
 		self.fieldScale = scale
-		self.imgDir = resolveFilename(SCOPE_PLUGINS, "Extensions/E2games/images/%s/invaders/" % res)
+		self.imgDir = imageFolder("invaders")
 		v = self.px
 		parts = ['<screen name="E2Invaders" position="center,center" size="%d,%d" title="E2games" flags="wfNoBorder" backgroundColor="#000000">' % (v(1280), v(720)),
 			'<ePixmap pixmap="%sfield.png" position="%d,%d" size="%d,%d" zPosition="1" />' % (self.imgDir, v(ie.FIELD_X), v(ie.FIELD_Y), v(ie.FIELD_W), v(ie.FIELD_H))]

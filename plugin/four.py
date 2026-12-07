@@ -10,11 +10,10 @@ from Components.Label import Label
 from Components.Pixmap import Pixmap
 from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
-from Tools.Directories import resolveFilename, SCOPE_PLUGINS
 
 from . import _
 from .screenscale import screenScale
-from .imageload import attachSkinImages, loadImage, prepareSkin
+from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import four_engine as fe
 
@@ -57,7 +56,7 @@ class E2Four(Screen, HelpableScreen):
 		self.colorKeys = {"red": _("RED: computer level (starts a new game)"), "green": _("GREEN: against the computer / two players (starts a new game)"), "yellow": _("YELLOW: new game")}
 		scale, res = screenScale()
 		self.boardScale = scale
-		self.imgDir = resolveFilename(SCOPE_PLUGINS, "Extensions/E2games/images/%s/four/" % res)
+		self.imgDir = imageFolder("four")
 		v = self.px
 		img = self.imgDir
 		bw, bh = fe.COLS * CELL + 2 * PAD, fe.ROWS * CELL + 2 * PAD

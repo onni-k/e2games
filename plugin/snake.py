@@ -15,11 +15,10 @@ from Components.Label import Label
 from Components.Pixmap import Pixmap
 from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
-from Tools.Directories import resolveFilename, SCOPE_PLUGINS
 
 from . import _
 from .screenscale import screenScale
-from .imageload import attachSkinImages, loadImage, prepareSkin
+from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import snake_engine as se
 
@@ -53,7 +52,7 @@ class E2Snake(Screen, HelpableScreen):
 		self.colorKeys = {"red": _("RED: speed (starts a new game)"), "green": _("GREEN: walls on / off (starts a new game)"), "yellow": _("YELLOW: new game"), "blue": _("BLUE: pause")}
 		scale, res = screenScale()
 		self.boardScale = scale
-		self.imgDir = resolveFilename(SCOPE_PLUGINS, "Extensions/E2games/images/%s/snake/" % res)
+		self.imgDir = imageFolder("snake")
 		v = self.px
 		bw, bh = se.COLS * CELL + 2 * BORDER, se.ROWS * CELL + 2 * BORDER
 		parts = ['<screen name="E2Snake" position="center,center" size="%d,%d" title="E2games" flags="wfNoBorder" backgroundColor="#000000">' % (v(1280), v(720)),

@@ -10,11 +10,10 @@ from Components.Label import Label
 from Components.Pixmap import Pixmap
 from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
-from Tools.Directories import resolveFilename, SCOPE_PLUGINS
 
 from . import _
 from .screenscale import screenScale
-from .imageload import attachSkinImages, loadImage, prepareSkin
+from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import backgammon_engine as be
 
@@ -68,7 +67,7 @@ class E2Backgammon(Screen, HelpableScreen):
 			"yellow": _("YELLOW: new game")}
 		scale, res = screenScale()
 		self.boardScale = scale
-		self.imgDir = resolveFilename(SCOPE_PLUGINS, "Extensions/E2games/images/%s/backgammon/" % res)
+		self.imgDir = imageFolder("backgammon")
 		v = self.px
 		bg = "#101418"
 		parts = ['<screen name="E2Backgammon" position="center,center" size="%d,%d" title="E2games" flags="wfNoBorder" backgroundColor="%s">' % (v(1280), v(720), bg),

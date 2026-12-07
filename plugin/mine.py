@@ -14,11 +14,10 @@ from Components.Label import Label
 from Components.Pixmap import Pixmap
 from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
-from Tools.Directories import resolveFilename, SCOPE_PLUGINS
 
 from . import _
 from .screenscale import screenScale
-from .imageload import attachSkinImages, loadImage, prepareSkin
+from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import mine_engine as me
 
@@ -61,7 +60,7 @@ class E2Mine(Screen, HelpableScreen):
 		self.colorKeys = {"red": _("RED: give up the cave (costs a life)"), "yellow": _("YELLOW: choose a cave"), "blue": _("BLUE: pause")}
 		scale, res = screenScale()
 		self.tileScale = scale
-		self.imgDir = resolveFilename(SCOPE_PLUGINS, "Extensions/E2games/images/%s/mine/" % res)
+		self.imgDir = imageFolder("mine")
 		v = self.px
 		parts = ['<screen name="E2Mine" position="center,center" size="%d,%d" title="E2games" flags="wfNoBorder" backgroundColor="#000000">' % (v(1280), v(720))]
 		for r in range(VIEW_ROWS):

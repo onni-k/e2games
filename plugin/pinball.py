@@ -14,11 +14,10 @@ from Components.Label import Label
 from Components.Pixmap import Pixmap
 from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
-from Tools.Directories import resolveFilename, SCOPE_PLUGINS
 
 from . import _
 from .screenscale import screenScale
-from .imageload import attachSkinImages, loadImage, prepareSkin
+from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import pinball_engine as pe
 
@@ -82,7 +81,7 @@ class E2Pinball(Screen, HelpableScreen):
 		spec = pe.TABLES[self.tableIndex]
 		scale, res = screenScale()
 		self.tableScale = s = scale
-		self.imgdir = resolveFilename(SCOPE_PLUGINS, "Extensions/E2games/images/%s/" % res)
+		self.imgdir = imageFolder("")
 		v = self.px
 		img = self.imgdir
 		parts = ['<screen name="E2Pinball" position="center,center" size="%d,%d" title="E2games" flags="wfNoBorder" backgroundColor="#000000">' % (v(1280), v(720))]

@@ -16,11 +16,10 @@ from Components.Label import Label
 from Components.Pixmap import Pixmap
 from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
-from Tools.Directories import resolveFilename, SCOPE_PLUGINS
 
 from . import _
 from .screenscale import screenScale
-from .imageload import attachSkinImages, loadImage, prepareSkin
+from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import billiards_engine as be
 
@@ -64,7 +63,7 @@ class E2Billiards(Screen, HelpableScreen):
 			"yellow": _("YELLOW: new game"), "blue": _("BLUE: opponent (computer level / two players)")}
 		scale, res = screenScale()
 		self.tableScale = scale
-		self.imgDir = resolveFilename(SCOPE_PLUGINS, "Extensions/E2games/images/%s/billiards/" % res)
+		self.imgDir = imageFolder("billiards")
 		v = self.px
 		bg = "#0f1418"
 		parts = ['<screen name="E2Billiards" position="center,center" size="%d,%d" title="E2games" flags="wfNoBorder" backgroundColor="%s">' % (v(1280), v(720), bg),

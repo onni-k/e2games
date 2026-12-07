@@ -16,11 +16,10 @@ from Components.Label import Label
 from Components.Pixmap import Pixmap
 from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
-from Tools.Directories import resolveFilename, SCOPE_PLUGINS
 
 from . import _
 from .screenscale import screenScale
-from .imageload import attachSkinImages, loadImage, prepareSkin
+from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import bowling_engine as be
 
@@ -74,7 +73,7 @@ class E2Bowling(Screen, HelpableScreen):
 		self.colorKeys = {"red": _("RED: back to the previous step"), "yellow": _("YELLOW: new game")}
 		scale, res = screenScale()
 		self.laneScale = scale
-		self.imgDir = resolveFilename(SCOPE_PLUGINS, "Extensions/E2games/images/%s/bowling/" % res)
+		self.imgDir = imageFolder("bowling")
 		v = self.px
 		bg = "#0e1220"
 		parts = ['<screen name="E2Bowling" position="center,center" size="%d,%d" title="E2games" flags="wfNoBorder" backgroundColor="%s">' % (v(1280), v(720), bg)]
