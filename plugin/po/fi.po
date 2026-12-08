@@ -1352,3 +1352,78 @@ msgstr "punainen"
 
 msgid "yellow"
 msgstr "keltainen"
+
+msgid "100 coins: an extra balloon."
+msgstr "100 kolikkoa: lisäpallo."
+
+msgid "Balloon Flight"
+msgstr "Kuumailmapallo"
+
+msgid "Burner (hold down)"
+msgstr "Poltin (pidä pohjassa)"
+
+msgid "Burner (hold down) / start"
+msgstr "Poltin (pidä pohjassa) / aloita"
+
+msgid "Coins: %d / %d"
+msgstr "Kolikot: %d / %d"
+
+msgid "Collect the coins and keep"
+msgstr "Kerää kolikot ja väistä"
+
+msgid "Countryside"
+msgstr "Maaseutu"
+
+msgid "DOWN: sink faster"
+msgstr "ALAS: laskeudu nopeammin"
+
+msgid "Evening countryside"
+msgstr "Iltainen maaseutu"
+
+msgid "Factory hall"
+msgstr "Tehdashalli"
+
+msgid "GREEN: speed"
+msgstr "VIHREÄ: nopeus"
+
+msgid "LEFT / RIGHT: start level"
+msgstr "VASEN / OIKEA: aloitustaso"
+
+msgid "Let hot air out (hold down)"
+msgstr "Päästä kuumaa ilmaa ulos (pidä pohjassa)"
+
+msgid "Level %d cleared!"
+msgstr "Taso %d läpäisty!"
+
+msgid "OK held down: burner, rise"
+msgstr "OK pohjassa: poltin, nouse"
+
+msgid "OK up: the balloon sinks"
+msgstr "OK ylhäällä: pallo laskee"
+
+msgid "Press OK"
+msgstr "Paina OK"
+
+msgid "Press RED or OK to continue"
+msgstr "Jatka painamalla PUNAINEN tai OK"
+
+msgid "RED: pause"
+msgstr "PUNAINEN: tauko"
+
+msgid "Speed"
+msgstr "Nopeus"
+
+msgid "Start level down"
+msgstr "Aloitustaso alas"
+
+msgid "Start level up"
+msgstr "Aloitustaso ylös"
+
+msgid "Start level: %d (LEFT / RIGHT)"
+msgstr "Aloitustaso: %d (VASEN / OIKEA)"
+
+msgid "You flew through every level!"
+msgstr "Lensit kaikkien tasojen läpi!"
+
+msgid "clear of everything in the way."
+msgstr "kaikki esteet."

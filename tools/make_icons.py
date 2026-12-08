@@ -375,6 +375,28 @@ def seabattle_icon():
 	return img
 
 
+def balloon_icon():
+	img, d = base((110, 180, 240), (200, 230, 250))
+	d.polygon([(P(0), P(150)), (P(0), P(122)), (P(40), P(108)), (P(80), P(120)), (P(120), P(104)), (P(150), P(116)), (P(150), P(150))], fill=(100, 170, 100))
+	cx, cy, r = 75, 52, 34
+	pts = []
+	for i in range(0, 361, 6):
+		a = math.radians(i)
+		x, y = cx + math.sin(a) * r, cy - math.cos(a) * r
+		if math.cos(a) < 0:
+			t = -math.cos(a)
+			x, y = cx + math.sin(a) * r * (1 - 0.62 * t ** 1.6), cy + t * (r + 8)
+		pts.append((P(x), P(y)))
+	d.polygon(pts, fill=(220, 50, 50))
+	d.polygon([(P(64), P(20)), (P(75), P(18)), (P(78), P(93)), (P(72), P(93))], fill=(255, 210, 60))
+	d.line([(P(66), P(92)), (P(68), P(104))], fill=(70, 50, 30), width=P(2))
+	d.line([(P(84), P(92)), (P(82), P(104))], fill=(70, 50, 30), width=P(2))
+	d.rounded_rectangle([P(66), P(104), P(84), P(118)], radius=P(2), fill=(170, 120, 60))
+	for x, y in ((112, 40), (124, 62)):
+		d.ellipse([P(x - 8), P(y - 8), P(x + 8), P(y + 8)], fill=(240, 180, 30), outline=(160, 100, 10), width=P(2))
+	return img
+
+
 def other():
 	"""Installed game from another plugin: a simple game pad."""
 	img, d = base((70, 80, 110), (30, 35, 55))
@@ -399,7 +421,7 @@ def frame():
 
 
 ICONS = {"pinball": pinball, "solitaire": solitaire, "bubble": bubble, "sudoku": sudoku, "blocks": blocks,
-	"2048": g2048, "mine": diamond, "runner": runner, "snake": snake, "four": four, "maze": maze_icon, "invaders": invaders_icon, "chess": chess_icon, "backgammon": backgammon_icon, "bowling": bowling_icon, "billiards": billiards_icon, "lastcard": lastcard_icon, "seabattle": seabattle_icon, "other": other}
+	"2048": g2048, "mine": diamond, "runner": runner, "snake": snake, "four": four, "maze": maze_icon, "invaders": invaders_icon, "chess": chess_icon, "backgammon": backgammon_icon, "bowling": bowling_icon, "billiards": billiards_icon, "lastcard": lastcard_icon, "seabattle": seabattle_icon, "balloon": balloon_icon, "other": other}
 
 
 def save(img, size, path):
