@@ -212,7 +212,7 @@ class E2Mahjong(Screen, HelpableScreen):
 
 	def keyOk(self):
 		game = self.game
-		if game.state == game.WON:
+		if game.state in (game.WON, game.LOST):
 			self.keyNewGame()
 			return
 		if game.state == game.STUCK:
@@ -341,6 +341,8 @@ class E2Mahjong(Screen, HelpableScreen):
 			msg += "\n" + _("Press OK for a new game")
 		elif game.state == game.STUCK:
 			msg = _("No pairs left to take.") + "\n" + _("Press OK to shuffle the tiles")
+		elif game.state == game.LOST:
+			msg = _("The tiles that are left can not be cleared.") + "\n" + _("RED: undo, OK: new game")
 		else:
 			msg = ""
 		self.setText("message", msg)

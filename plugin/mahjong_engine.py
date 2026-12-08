@@ -144,7 +144,7 @@ def solvable_deal(board, pairs, rng, present=None, tries=200):
 
 
 class Game(object):
-	PLAY, WON, STUCK = "play", "won", "stuck"
+	PLAY, WON, STUCK, LOST = "play", "won", "stuck", "lost"
 
 	def __init__(self, layout=0, seed=None):
 		self.rng = random.Random(seed)
@@ -242,6 +242,9 @@ class Game(object):
 				pairs.append((faces[k], faces[k + 1]))
 		faces = solvable_deal(self.board, pairs, self.rng, self.present)
 		if faces is None:
+			# the tiles that are left lie so that no deal can clear them
+			# (for example two on top of each other): the game is lost
+			self.state = self.LOST
 			return False
 		for i in idx:
 			self.faces[i] = faces[i]

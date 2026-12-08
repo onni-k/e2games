@@ -439,6 +439,37 @@ def dots_icon():
 	return img
 
 
+def slide_icon():
+	img, d = base((50, 70, 110), (20, 28, 50))
+	n = 0
+	for r in range(3):
+		for c in range(3):
+			n += 1
+			if n == 9:
+				continue
+			x, y = 18 + c * 39, 18 + r * 39
+			d.rounded_rectangle([P(x), P(y), P(x + 35), P(y + 35)], radius=P(5), fill=(70, 130, 210))
+			f = ImageFont.truetype(BOLD, P(22))
+			s = str(n if n != 8 else 8)
+			box = d.textbbox((0, 0), s, font=f)
+			d.text((P(x + 17.5) - (box[2] - box[0]) / 2 - box[0], P(y + 17.5) - (box[3] - box[1]) / 2 - box[1]), s, font=f, fill=(255, 255, 255))
+	d.line([(P(98), P(113)), (P(118), P(113))], fill=(255, 210, 60), width=P(4))
+	d.polygon([(P(118), P(105)), (P(128), P(113)), (P(118), P(121))], fill=(255, 210, 60))
+	return img
+
+
+def hockey_icon():
+	img, d = base((220, 236, 246), (180, 200, 220))
+	d.line([(P(75), P(8)), (P(75), P(142))], fill=(210, 60, 60), width=P(3))
+	d.ellipse([P(50), P(50), P(100), P(100)], outline=(210, 60, 60), width=P(3))
+	d.ellipse([P(18), P(52), P(64), P(98)], fill=(220, 50, 50), outline=(140, 20, 20), width=P(3))
+	d.ellipse([P(31), P(65), P(51), P(85)], fill=(240, 90, 90), outline=(140, 20, 20), width=P(2))
+	d.ellipse([P(88), P(40), P(114), P(66)], fill=(30, 30, 36))
+	for k in range(3):
+		d.line([(P(80 - k * 6), P(70 + k * 5)), (P(92 - k * 6), P(62 + k * 5))], fill=(120, 130, 150), width=P(2))
+	return img
+
+
 def other():
 	"""Installed game from another plugin: a simple game pad."""
 	img, d = base((70, 80, 110), (30, 35, 55))
@@ -463,7 +494,7 @@ def frame():
 
 
 ICONS = {"pinball": pinball, "solitaire": solitaire, "bubble": bubble, "sudoku": sudoku, "blocks": blocks,
-	"2048": g2048, "mine": diamond, "runner": runner, "snake": snake, "four": four, "maze": maze_icon, "invaders": invaders_icon, "chess": chess_icon, "backgammon": backgammon_icon, "bowling": bowling_icon, "billiards": billiards_icon, "lastcard": lastcard_icon, "seabattle": seabattle_icon, "balloon": balloon_icon, "minigolf": minigolf_icon, "mahjong": mahjong_icon, "dots": dots_icon, "other": other}
+	"2048": g2048, "mine": diamond, "runner": runner, "snake": snake, "four": four, "maze": maze_icon, "invaders": invaders_icon, "chess": chess_icon, "backgammon": backgammon_icon, "bowling": bowling_icon, "billiards": billiards_icon, "lastcard": lastcard_icon, "seabattle": seabattle_icon, "balloon": balloon_icon, "minigolf": minigolf_icon, "mahjong": mahjong_icon, "dots": dots_icon, "slide": slide_icon, "hockey": hockey_icon, "other": other}
 
 
 def save(img, size, path):

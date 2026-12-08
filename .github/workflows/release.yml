@@ -40,6 +40,7 @@ jobs:
           python3 tools/test_minigolf.py
           python3 tools/test_mahjong.py
           python3 tools/test_dots.py
+          python3 tools/test_slide_hockey.py
           sh tools/build.sh
       - name: Publish release
         env:

@@ -1718,3 +1718,132 @@ msgstr "ei ole mitään ja sen vasen tai"
 
 msgid "square must be filled."
 msgstr "jokainen ruutu on täytettävä."
+
+msgid "(the tile moves the way of the arrow)"
+msgstr "(laatta liikkuu nuolen suuntaan)"
+
+msgid "Air Hockey"
+msgstr "Ilmakiekko"
+
+msgid "Arrows (hold down): move your"
+msgstr "Nuolet (pidä pohjassa): liikuta"
+
+msgid "Arrows: slide a tile into the empty square"
+msgstr "Nuolet: liu'uta laatta tyhjään ruutuun"
+
+msgid "Best: %d moves, %s"
+msgstr "Paras: %d siirtoa, %s"
+
+msgid "Board size"
+msgstr "Pelilaudan koko"
+
+msgid "Computer: %s"
+msgstr "Tietokone: %s"
+
+msgid "First to %d goals"
+msgstr "Ensimmäinen %d maaliin voittaa"
+
+msgid "GREEN: board size"
+msgstr "VIHREÄ: pelilaudan koko"
+
+msgid "GREEN: computer level (new game)"
+msgstr "VIHREÄ: tietokoneen taso (uusi peli)"
+
+msgid "Games won:"
+msgstr "Voitetut pelit:"
+
+msgid "Goal!"
+msgstr "Maali!"
+
+msgid "Hit the puck into the computer's"
+msgstr "Lyö kiekko oikealla olevaan"
+
+msgid "Move down (hold down)"
+msgstr "Liiku alas (pidä pohjassa)"
+
+msgid "Move left (hold down)"
+msgstr "Liiku vasemmalle (pidä pohjassa)"
+
+msgid "Move right (hold down)"
+msgstr "Liiku oikealle (pidä pohjassa)"
+
+msgid "Move up (hold down)"
+msgstr "Liiku ylös (pidä pohjassa)"
+
+msgid "Moves: %d"
+msgstr "Siirtoja: %d"
+
+msgid "New game when solved"
+msgstr "Uusi peli, kun ratkaistu"
+
+msgid "Numbers or picture"
+msgstr "Numerot tai kuva"
+
+msgid "OK: new game when solved"
+msgstr "OK: uusi peli, kun ratkaistu"
+
+msgid "OK: start / go on"
+msgstr "OK: aloita / jatka"
+
+msgid "Put the tiles in order: 1 at the top left,"
+msgstr "Järjestä laatat: 1 vasempaan yläkulmaan,"
+
+msgid "RED: numbers or picture"
+msgstr "PUNAINEN: numerot tai kuva"
+
+msgid "Slide a tile down"
+msgstr "Liu'uta laatta alas"
+
+msgid "Slide a tile left"
+msgstr "Liu'uta laatta vasemmalle"
+
+msgid "Slide a tile right"
+msgstr "Liu'uta laatta oikealle"
+
+msgid "Slide a tile up"
+msgstr "Liu'uta laatta ylös"
+
+msgid "Sliding Puzzle"
+msgstr "Liukupalapeli"
+
+msgid "Start / go on"
+msgstr "Aloita / jatka"
+
+msgid "The computer scored"
+msgstr "Tietokone teki maalin"
+
+msgid "Tiles in place: %d / %d"
+msgstr "Laattoja paikallaan: %d / %d"
+
+msgid "You scored"
+msgstr "Teit maalin"
+
+msgid "balloon picture"
+msgstr "kuumailmapallokuva"
+
+msgid "goal on the right. The first to"
+msgstr "tietokoneen maaliin. Seitsemään"
+
+msgid "lake picture"
+msgstr "järvikuva"
+
+msgid "numbers"
+msgstr "numerot"
+
+msgid "red paddle, also on a slant"
+msgstr "punaista mailaa, myös vinottain"
+
+msgid "seven goals wins."
+msgstr "maaliin ensin päässyt voittaa."
+
+msgid "the empty square at the bottom right."
+msgstr "tyhjä ruutu oikeaan alakulmaan."
+
+msgid "you %d, computer %d"
+msgstr "sinä %d, tietokone %d"
+
+msgid "RED: undo, OK: new game"
+msgstr "PUNAINEN: peru, OK: uusi peli"
+
+msgid "The tiles that are left can not be cleared."
+msgstr "Jäljellä olevia laattoja ei voi poistaa."
