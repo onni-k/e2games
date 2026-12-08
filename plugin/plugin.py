@@ -17,7 +17,7 @@ from . import _
 from .screenscale import screenScale
 from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
 
-VERSION = "0.6.006"
+VERSION = "0.6.007"
 
 
 def openPinball(session, table=None):

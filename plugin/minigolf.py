@@ -340,7 +340,7 @@ class E2Minigolf(Screen, HelpableScreen):
 			self.drawn[name] = text
 			self[name].setText(text)
 
-	def show(self, name, on):
+	def setVisible(self, name, on):
 		if self.drawn.get("vis_" + name) != on:
 			self.drawn["vis_" + name] = on
 			if on:
@@ -443,16 +443,16 @@ class E2Minigolf(Screen, HelpableScreen):
 			msg = who + "\n" + msg + "\n" + _("Press OK")
 		self.setText("message", msg)
 		self.place("panel", "panel" if msg else None, (mg.W - PANEL_W) // 2, (mg.H - PANEL_H) // 2)
-		self.show("message", bool(msg))
+		self.setVisible("message", bool(msg))
 		self.drawCard()
 
 	def drawCard(self):
 		game = self.game
 		on = self.showCard or game.state == game.OVER
 		self.place("card", "scorepanel" if on else None, CARD_X, CARD_Y)
-		self.show("cardTitle", on)
+		self.setVisible("cardTitle", on)
 		for name in self.cardNames:
-			self.show(name, on)
+			self.setVisible(name, on)
 		if not on:
 			return
 		if game.state == game.OVER:
