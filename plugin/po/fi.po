@@ -1586,3 +1586,135 @@ msgstr "Siksak"
 
 msgid "a hole ends at 7 strokes."
 msgstr "väylä päättyy 7 lyöntiin."
+
+msgid "%d x %d, puzzle %d"
+msgstr "%d x %d, tehtävä %d"
+
+msgid "A tile is free when nothing lies"
+msgstr "Laatta on vapaa, jos sen päällä"
+
+msgid "All joined - now fill every square"
+msgstr "Kaikki yhdistetty - täytä vielä kaikki ruudut"
+
+msgid "All tiles cleared!"
+msgstr "Kaikki laatat poistettu!"
+
+msgid "Arrows: move between free tiles"
+msgstr "Nuolet: liiku vapaiden laattojen välillä"
+
+msgid "BLUE: hint"
+msgstr "SININEN: vihje"
+
+msgid "BLUE: next layout (new game)"
+msgstr "SININEN: seuraava asetelma (uusi peli)"
+
+msgid "Best time: %s"
+msgstr "Paras aika: %s"
+
+msgid "Connect Dots"
+msgstr "Yhdistä pisteet"
+
+msgid "Fortress"
+msgstr "Linnoitus"
+
+msgid "GREEN: grid size"
+msgstr "VIHREÄ: ruudukon koko"
+
+msgid "Grid size"
+msgstr "Ruudukon koko"
+
+msgid "Hints used: %d"
+msgstr "Vihjeitä käytetty: %d"
+
+msgid "Join the two dots of each colour."
+msgstr "Yhdistä saman väriset pisteet."
+
+msgid "Lines joined: %d / %d"
+msgstr "Viivoja yhdistetty: %d / %d"
+
+msgid "Lines may not cross, and every"
+msgstr "Viivat eivät saa risteytyä, ja"
+
+msgid "Mahjong"
+msgstr "Mahjong"
+
+msgid "Next layout (new game)"
+msgstr "Seuraava asetelma (uusi peli)"
+
+msgid "Next puzzle"
+msgstr "Seuraava tehtävä"
+
+msgid "No pairs left to take."
+msgstr "Poistettavia pareja ei ole enää."
+
+msgid "OK on a dot: start a line,"
+msgstr "OK pisteessä: aloita viiva,"
+
+msgid "OK on a line: go on from there"
+msgstr "OK viivalla: jatka siitä"
+
+msgid "OK: pick a tile, then its pair"
+msgstr "OK: valitse laatta ja sitten sen pari"
+
+msgid "Pairs to take now: %d"
+msgstr "Poistettavia pareja nyt: %d"
+
+msgid "Pick a tile / continue"
+msgstr "Valitse laatta / jatka"
+
+msgid "Press OK for the next puzzle"
+msgstr "Paina OK seuraavaan tehtävään"
+
+msgid "Press OK to shuffle the tiles"
+msgstr "Sekoita laatat painamalla OK"
+
+msgid "Pyramid"
+msgstr "Pyramidi"
+
+msgid "RED: take a line away"
+msgstr "PUNAINEN: poista viiva"
+
+msgid "Solved at this size: %d"
+msgstr "Ratkaistu tässä koossa: %d"
+
+msgid "Squares filled: %d %%"
+msgstr "Ruutuja täytetty: %d %%"
+
+msgid "Start / stop drawing"
+msgstr "Aloita / lopeta piirtäminen"
+
+msgid "Take a line away"
+msgstr "Poista viiva"
+
+msgid "Take away pairs of free tiles."
+msgstr "Poista vapaita laattapareja."
+
+msgid "Tiles left: %d"
+msgstr "Laattoja jäljellä: %d"
+
+msgid "Time: %s"
+msgstr "Aika: %s"
+
+msgid "Turtle"
+msgstr "Kilpikonna"
+
+msgid "Wall"
+msgstr "Muuri"
+
+msgid "YELLOW: next puzzle"
+msgstr "KELTAINEN: seuraava tehtävä"
+
+msgid "and any two seasons."
+msgstr "vuodenajat käyvät keskenään pareiksi."
+
+msgid "arrows draw it, OK stops drawing"
+msgstr "nuolet piirtävät, OK lopettaa"
+
+msgid "is open. Any two flowers match,"
+msgstr "oikea reuna on auki. Kukat ja"
+
+msgid "on it and its left or right side"
+msgstr "ei ole mitään ja sen vasen tai"
+
+msgid "square must be filled."
+msgstr "jokainen ruutu on täytettävä."

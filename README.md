@@ -1,8 +1,8 @@
 # E2games
 
-Games for Enigma2 receivers (developed for OpenViX). Games: **Pinball** (three tables), **Solitaire** (Klondike), **Bubble Shooter**, **Sudoku**, **Blocks** (falling blocks), **2048**, **Diamond Mine** (a digging game in the style of the classic rocks-and-diamonds games, with its own rules code, graphics and caves) and **LCD Runner** (a platform game in the style of the old handheld LCD games, with its own characters, graphics and courses), **Snake**, **Four in a Row** (against the computer on three levels, or two players), **Mouse Maze** (a maze chase game: a mouse, four cats and cheese, with its own mazes and characters) **Star Defense** (a shoot-'em-up against marching space creatures, with its own creatures and graphics), **Chess**, **Backgammon** (both against the computer or two players) **Bowling** (ten-pin, seen from above, with pin physics) **Billiards** (eight-ball pool against the computer or two players), **Last Card** (a shedding card game against one to three computer players, with its own cards) **Sea Battle** (place your fleet and sink the computer's, with its own graphics) **Balloon Flight** (a hot air balloon side-scroller over the countryside, through caves and factory halls, with its own graphics) and **Minigolf** (18 holes for one to four players, with sand, water, slopes, bumpers, a windmill and a moving gate).
+Games for Enigma2 receivers (developed for OpenViX). Games: **Pinball** (three tables), **Solitaire** (Klondike), **Bubble Shooter**, **Sudoku**, **Blocks** (falling blocks), **2048**, **Diamond Mine** (a digging game in the style of the classic rocks-and-diamonds games, with its own rules code, graphics and caves) and **LCD Runner** (a platform game in the style of the old handheld LCD games, with its own characters, graphics and courses), **Snake**, **Four in a Row** (against the computer on three levels, or two players), **Mouse Maze** (a maze chase game: a mouse, four cats and cheese, with its own mazes and characters) **Star Defense** (a shoot-'em-up against marching space creatures, with its own creatures and graphics), **Chess**, **Backgammon** (both against the computer or two players) **Bowling** (ten-pin, seen from above, with pin physics) **Billiards** (eight-ball pool against the computer or two players), **Last Card** (a shedding card game against one to three computer players, with its own cards) **Sea Battle** (place your fleet and sink the computer's, with its own graphics) **Balloon Flight** (a hot air balloon side-scroller over the countryside, through caves and factory halls, with its own graphics) **Minigolf** (18 holes for one to four players, with sand, water, slopes, bumpers, a windmill and a moving gate), **Mahjong** (mahjong solitaire on four layouts, with its own tiles; every deal can be cleared) and **Connect Dots** (join the dots of each colour with lines that fill the grid; endless puzzles from 5 x 5 to 10 x 10).
 
-- Native Enigma2 plugin (no pygame/SDL needed): `plugin.py` (menu), one screen module per game (`pinball.py`, `solitaire.py`, `bubble.py`, `sudoku.py`, `blocks.py`, `g2048.py`, `mine.py`, `runner.py`, `snake.py`, `four.py`, `maze.py`, `invaders.py`, `chess.py`, `backgammon.py`, `bowling.py`, `billiards.py`, `lastcard.py`, `seabattle.py`, `balloon.py`, `minigolf.py`) and a pure-Python engine for each (`pinball_engine.py`, `solitaire_engine.py`, `bubble_engine.py`, `sudoku_engine.py`, `blocks_engine.py`, `g2048_engine.py`, `mine_engine.py`, `runner_engine.py`, `snake_engine.py`, `four_engine.py`, `maze_engine.py`, `invaders_engine.py`, `chess_engine.py`, `backgammon_engine.py`, `bowling_engine.py`, `billiards_engine.py`, `lastcard_engine.py`, `seabattle_engine.py`, `balloon_engine.py`, `minigolf_engine.py`).
+- Native Enigma2 plugin (no pygame/SDL needed): `plugin.py` (menu), one screen module per game (`pinball.py`, `solitaire.py`, `bubble.py`, `sudoku.py`, `blocks.py`, `g2048.py`, `mine.py`, `runner.py`, `snake.py`, `four.py`, `maze.py`, `invaders.py`, `chess.py`, `backgammon.py`, `bowling.py`, `billiards.py`, `lastcard.py`, `seabattle.py`, `balloon.py`, `minigolf.py`, `mahjong.py`, `dots.py`) and a pure-Python engine for each (`pinball_engine.py`, `solitaire_engine.py`, `bubble_engine.py`, `sudoku_engine.py`, `blocks_engine.py`, `g2048_engine.py`, `mine_engine.py`, `runner_engine.py`, `snake_engine.py`, `four_engine.py`, `maze_engine.py`, `invaders_engine.py`, `chess_engine.py`, `backgammon_engine.py`, `bowling_engine.py`, `billiards_engine.py`, `lastcard_engine.py`, `seabattle_engine.py`, `balloon_engine.py`, `minigolf_engine.py`, `mahjong_engine.py`, `dots_engine.py`).
 - Languages: English (source) and Finnish (`plugin/po/fi.po`), chosen automatically from the system language.
 - HD (1280x720), FHD (1920x1080) and WQHD (2560x1440) skins are supported; screens are centred on the desktop.
   Only the WQHD pictures are installed (`images/wqhd`): on smaller skins `plugin/imageload.py` makes
@@ -35,6 +35,20 @@ bounce). OK starts the power meter and OK again putts; RED = back to aiming. Eac
 hole to the end in turn; water costs a penalty stroke and the ball goes back, and a hole ends at
 seven strokes. GREEN = number of players (1-4, new game), YELLOW = new game, BLUE = scorecard,
 EXIT = back to the menu. The best one-player total is kept.
+
+Mahjong: arrows move between the free tiles (tiles that can not be taken yet are a little darker),
+OK picks a tile and OK on a matching free tile takes the pair away. A tile is free when nothing
+lies on it and its left or right side is open; any two flowers match, and any two seasons. RED =
+undo, GREEN = hint, YELLOW = new game, BLUE = next layout (Turtle, Pyramid, Wall, Fortress), EXIT =
+back to the menu. When no pair can be taken, OK shuffles the tiles that are left (so that they can
+still be cleared). The best time for every layout is kept.
+
+Connect Dots: arrows move; OK on a dot starts a line, the arrows draw it and it ends at the other
+dot of its colour (OK stops drawing before that). OK on a line goes on from that square; drawing
+over another line cuts it. A puzzle is solved when every pair is joined and every square is filled.
+RED = take a line away, GREEN = grid size (5 x 5 to 10 x 10), YELLOW = next puzzle, BLUE = hint
+(draws one line), EXIT = back to the menu. Puzzles are made from one path through the whole grid,
+so they can always be solved; your place at every size is kept.
 Tables: Classic (stand-up targets), Target Bank (drop targets and a saucer), Star Lanes (rollover lanes,
 posts and a saucer). Each table keeps its own high score.
 
@@ -156,6 +170,8 @@ EXIT = back to the menu.
     python3 tools/make_seabattle.py  # regenerate Sea Battle graphics (needs Pillow)
     python3 tools/make_balloon.py  # regenerate Balloon Flight graphics (needs Pillow)
     python3 tools/make_minigolf.py  # regenerate minigolf course pictures (needs Pillow)
+    python3 tools/make_mahjong.py  # regenerate mahjong tiles (needs Pillow and Noto Sans CJK)
+    python3 tools/make_dots.py  # regenerate Connect Dots graphics (needs Pillow)
     python3 tools/make_icons.py    # regenerate start menu icons (needs Pillow)
     python3 tools/test_engine.py   # pinball physics self-test
     python3 tools/test_solitaire.py  # solitaire rules self-test
@@ -177,6 +193,8 @@ EXIT = back to the menu.
     python3 tools/test_seabattle.py  # Sea Battle placing, shooting and computer player
     python3 tools/test_balloon.py  # Balloon Flight levels can be flown through (automatic pilot)
     python3 tools/test_minigolf.py  # minigolf physics, rules, and every hole can be played
+    python3 tools/test_mahjong.py  # mahjong layouts, rules, and every deal can be cleared
+    python3 tools/test_dots.py  # Connect Dots puzzles and drawing lines
     sh tools/build.sh              # compiles .mo and builds dist/*.ipk
 
 ## Bitbake recipe

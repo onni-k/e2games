@@ -38,6 +38,8 @@ jobs:
           python3 tools/test_seabattle.py
           python3 tools/test_balloon.py
           python3 tools/test_minigolf.py
+          python3 tools/test_mahjong.py
+          python3 tools/test_dots.py
           sh tools/build.sh
       - name: Publish release
         env:

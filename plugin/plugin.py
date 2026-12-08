@@ -17,7 +17,7 @@ from . import _
 from .screenscale import screenScale
 from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
 
-VERSION = "0.6.007"
+VERSION = "0.6.008"
 
 
 def openPinball(session, table=None):
@@ -45,6 +45,8 @@ def gameList():
 	from .seabattle import E2SeaBattle
 	from .balloon import E2Balloon
 	from .minigolf import E2Minigolf
+	from .mahjong import openMahjong
+	from .dots import openDots
 	from .snake import E2Snake
 	from .bubble import E2Bubble
 	from .g2048 import E2Game2048
@@ -73,11 +75,13 @@ def gameList():
 		(_("Sea Battle"), lambda session: session.open(E2SeaBattle)),
 		(_("Balloon Flight"), lambda session: session.open(E2Balloon)),
 		(_("Minigolf"), lambda session: session.open(E2Minigolf)),
+		(_("Mahjong"), openMahjong),
+		(_("Connect Dots"), openDots),
 	]
 
 
 # menu icon for each game in gameList(), same order
-OWN_ICONS = ("pinball", "solitaire", "bubble", "sudoku", "blocks", "2048", "mine", "runner", "snake", "four", "maze", "invaders", "chess", "backgammon", "bowling", "billiards", "lastcard", "seabattle", "balloon", "minigolf")
+OWN_ICONS = ("pinball", "solitaire", "bubble", "sudoku", "blocks", "2048", "mine", "runner", "snake", "four", "maze", "invaders", "chess", "backgammon", "bowling", "billiards", "lastcard", "seabattle", "balloon", "minigolf", "mahjong", "dots")
 
 
 # folders of other game plugins that the menu offers when they are installed
