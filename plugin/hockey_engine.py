@@ -13,19 +13,21 @@ W, H = 900, 500
 GOAL = 170                    # goal mouth width
 PUCK_R = 17
 PADDLE_R = 30
-PUCK_MAX = 1150.0
+PUCK_MAX = 1000.0
 PUCK_FRICTION = 0.12          # part of the speed lost every second
 WALL_BOUNCE = 0.9
 PADDLE_BOUNCE = 0.85
 PADDLE_ACCEL = 4200.0
-PADDLE_SPEED = 620.0
+PADDLE_SPEED = 620.0          # the computer's paddle at most
+PLAYER_SPEED = (480.0, 300.0)   # your paddle: across and up / down (slower, easier to stop)
+PLAYER_ACCEL = 2600.0
 WIN = 7
 SERVE_TIME = 1.0
 GOAL_TIME = 1.6
 CORNER = 70                   # rounded corners of the table
 STALL_TIME = 5.0              # a puck that does not move for this long is served again
 # computer levels: top speed, reaction (how far ahead it guesses), aim noise
-LEVELS = ((320.0, 0.08, 70.0), (460.0, 0.10, 35.0), (600.0, 0.10, 15.0))
+LEVELS = ((220.0, 0.05, 90.0), (340.0, 0.08, 55.0), (440.0, 0.10, 30.0))
 
 
 class Disc(object):
@@ -118,16 +120,18 @@ class Game(object):
 	def move_player(self, h, keys):
 		p = self.player
 		dx, dy = keys
-		if dx or dy:
-			L = math.hypot(dx, dy)
-			self.accelerate(p, dx / L * PADDLE_ACCEL, dy / L * PADDLE_ACCEL, h, PADDLE_SPEED)
-		else:
-			# stop quickly when no key is held
-			s = p.speed()
-			if s > 0:
-				f = max(0.0, s - PADDLE_ACCEL * 1.5 * h) / s
-				p.vx *= f
-				p.vy *= f
+		sx, sy = PLAYER_SPEED
+		# each direction on its own: a key held speeds up, no key stops at once
+		for axis, d, top in (("vx", dx, sx), ("vy", dy, sy)):
+			v = getattr(p, axis)
+			if d:
+				v += d * PLAYER_ACCEL * h
+				v = max(-top, min(top, v))
+				if v * d < 0:
+					v = 0.0          # turning: stop first
+			else:
+				v = 0.0
+			setattr(p, axis, v)
 		self.slide_paddle(p, h, 0)
 
 	def slide_paddle(self, p, h, side):

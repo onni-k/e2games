@@ -84,13 +84,21 @@ def hockey_tests():
 			won[g.winner] += 1
 		results.append(won[1])
 	assert results[2] >= results[0], results
+	# your paddle moves slower up and down than across
+	g = he.Game(1, seed=4)
+	g.state = g.PLAY
+	for i in range(30):
+		g.update(1 / 30.0, (0, 1))
+	assert abs(g.player.vy) <= he.PLAYER_SPEED[1] + 0.01
+	g.update(1 / 30.0, (0, 0))
+	assert g.player.vy == 0
 	return results
 
 
 def main():
 	slide_tests()
 	r = hockey_tests()
-	print("sliding puzzle and air hockey engines ok (computer won %s of 3 at each level)" % r)
+	print("sliding puzzle and air hockey engines ok (computer won %s of 3 against the test player at each level)" % r)
 
 
 if __name__ == "__main__":
