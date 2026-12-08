@@ -1427,3 +1427,162 @@ msgstr "Lensit kaikkien tasojen läpi!"
 
 msgid "clear of everything in the way."
 msgstr "kaikki esteet."
+
+msgid "%d strokes - the hole is over"
+msgstr "%d lyöntiä - väylä päättyi"
+
+msgid "%s wins!"
+msgstr "%s voitti!"
+
+msgid "%s: stroke %d"
+msgstr "%s: lyönti %d"
+
+msgid "18 holes. Water costs a stroke;"
+msgstr "18 väylää. Vesi: +1 lyönti;"
+
+msgid "A tie!"
+msgstr "Tasapeli!"
+
+msgid "Aim finely left"
+msgstr "Tähtää tarkasti vasemmalle"
+
+msgid "Aim finely right"
+msgstr "Tähtää tarkasti oikealle"
+
+msgid "Aim left"
+msgstr "Tähtää vasemmalle"
+
+msgid "Aim right"
+msgstr "Tähtää oikealle"
+
+msgid "Albatross!"
+msgstr "Albatrossi!"
+
+msgid "BLUE: scorecard"
+msgstr "SININEN: tuloskortti"
+
+msgid "Best total: %d"
+msgstr "Paras tulos: %d"
+
+msgid "Birdie!"
+msgstr "Birdie!"
+
+msgid "Bogey"
+msgstr "Bogi"
+
+msgid "Bowl"
+msgstr "Kulho"
+
+msgid "Bridge"
+msgstr "Silta"
+
+msgid "Bumpers"
+msgstr "Puskurit"
+
+msgid "Corner"
+msgstr "Kulma"
+
+msgid "Eagle!"
+msgstr "Eagle!"
+
+msgid "Finale"
+msgstr "Finaali"
+
+msgid "Funnel"
+msgstr "Suppilo"
+
+msgid "GREEN: number of players (new game)"
+msgstr "VIHREÄ: pelaajien määrä (uusi peli)"
+
+msgid "Gate"
+msgstr "Portti"
+
+msgid "Hairpin"
+msgstr "Hiusneulamutka"
+
+msgid "Hole"
+msgstr "Väylä"
+
+msgid "Hole %d / %d"
+msgstr "Väylä %d / %d"
+
+msgid "Hole in one!"
+msgstr "Hole in one!"
+
+msgid "In with %d strokes"
+msgstr "Reiässä %d lyönnillä"
+
+msgid "Maze"
+msgstr "Labyrintti"
+
+msgid "Minigolf"
+msgstr "Minigolf"
+
+msgid "New best!"
+msgstr "Uusi ennätys!"
+
+msgid "Number of players (new game)"
+msgstr "Pelaajien määrä (uusi peli)"
+
+msgid "OK: back to the game"
+msgstr "OK: takaisin peliin"
+
+msgid "OK: new game"
+msgstr "OK: uusi peli"
+
+msgid "OK: next hole"
+msgstr "OK: seuraava väylä"
+
+msgid "OK: power meter, OK again: putt"
+msgstr "OK: voimamittari, OK uudelleen: lyö"
+
+msgid "Par"
+msgstr "Par"
+
+msgid "Par %d"
+msgstr "Par %d"
+
+msgid "Pocket"
+msgstr "Tasku"
+
+msgid "Pond"
+msgstr "Lampi"
+
+msgid "Power meter / putt / continue"
+msgstr "Voimamittari / lyö / jatka"
+
+msgid "Press OK to putt"
+msgstr "Lyö painamalla OK"
+
+msgid "Sand ring"
+msgstr "Hiekkarengas"
+
+msgid "Sand trap"
+msgstr "Hiekkaeste"
+
+msgid "Scorecard"
+msgstr "Tuloskortti"
+
+msgid "Straight"
+msgstr "Suora"
+
+msgid "Total"
+msgstr "Yht."
+
+msgid "Total %d (par %d)"
+msgstr "Yhteensä %d (par %d)"
+
+msgid "Uphill"
+msgstr "Ylämäki"
+
+msgid "Water! One penalty stroke."
+msgstr "Vettä! Yksi rangaistuslyönti."
+
+msgid "Windmill"
+msgstr "Tuulimylly"
+
+msgid "Zigzag"
+msgstr "Siksak"
+
+msgid "a hole ends at 7 strokes."
+msgstr "väylä päättyy 7 lyöntiin."

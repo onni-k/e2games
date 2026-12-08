@@ -37,6 +37,7 @@ jobs:
           python3 tools/test_lastcard.py
           python3 tools/test_seabattle.py
           python3 tools/test_balloon.py
+          python3 tools/test_minigolf.py
           sh tools/build.sh
       - name: Publish release
         env:
