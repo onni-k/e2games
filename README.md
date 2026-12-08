@@ -223,7 +223,9 @@ the translations with `gettext-native`, and depends on `enigma2`, `python3-json`
 ## Releases
 
 The installable `.ipk` is attached to each GitHub release; it is not stored in the repository.
-Pushing a version tag (for example `v0.1.002`) builds the package and publishes the release automatically.
+Pushing a version tag (for example `v0.1.002`), or running the release workflow on `main`, builds the
+package and publishes the release automatically; the release notes come from `CHANGELOG.md`.
+See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
 
 ## License
 
