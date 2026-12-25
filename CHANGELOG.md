@@ -33,6 +33,8 @@ Translations:
 - Italian, Portuguese, Spanish and Finnish speak to the player in the informal way everywhere, as German and Swedish do
 - Descriptions that were cut into single lines are whole sentences now (Mahjong, Air Hockey, Balloon Flight, Connect Dots, Minigolf, Sea Battle, Sliding Puzzle)
 - The score list of the dominoes has room for four players
+- Help texts, titles and names get a font size at which they fit, also with wide skin fonts (Open Sans): lines are counted as they are really broken
+- Four in a Row, Snake, Turning Rings, Sea Battle and Sliding Puzzle: status texts that only show during the game are no longer cut off
 - Quiz: the questions in Finnish
 - Finnish texts of the new games looked over
 

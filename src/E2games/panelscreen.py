@@ -7,9 +7,12 @@
 # instead of colourKeys(), keyOk(), keyMove() and keyNumber(), and newGame().
 from time import monotonic
 
+from enigma import gFont
+
 from . import _
 from . import theme
 from .gamescreen import GameScreen
+from .imageload import fittingSize
 
 ROWS = 5
 SLICE = 0.04                  # seconds of thinking at a time
@@ -136,6 +139,7 @@ class PanelScreen(GameScreen):
 				name, title, values = options[i]
 				value = "<  %s  >" % dict(values)[self.panelNow[name]]
 			self.setText("panelName%d" % i, title)
+			self["panelName%d" % i].instance.setFont(gFont("Regular", self.px(fittingSize(title, self.PANEL_W // 2 - 24, 40, 23))))
 			self.setText("panelValue%d" % i, value)
 
 	# ---- a computer player thinks --------------------------------------------------

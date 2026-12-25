@@ -230,14 +230,41 @@ def prepareSkin(skin):
 _helpLabel = re.compile(r'<widget name="(help|title|game)" position="[^"]*" size="(\d+),(\d+)" font="Regular;(\d+)"')
 
 
+# widths of the characters as parts of the font size, a little on the safe side
+# (Open Sans, the widest of the usual skin fonts)
+_THIN = frozenset(" .,:;!|'()-/ijlftIJ\u00ec\u00ed\u00ee\u00ef\u00cc\u00cd\u0399\u038a\u03b9\u03af\u03ca\u0390")
+_WIDE = frozenset("mwMWOQ%@\u00d3\u00d4\u00d6\u0398\u039c\u039f\u03a6\u03a8\u03a9\u038f\u03c6\u03c8\u03c9\u03ce")
+LINE_HEIGHT = 1.36
+
+
+def _textWidth(text):
+	return sum(0.3 if c in _THIN else 0.82 if c in _WIDE else 0.68 if c.isupper() else 0.57 for c in text)
+
+
+def _lineCount(words, width):
+	"""Lines a paragraph needs, broken between words; words are their widths."""
+	lines, used = 1, 0.0
+	for word in words:
+		if used and used + 0.3 + word > width:
+			lines += 1
+			used = word
+		else:
+			used += word + (0.3 if used else 0)
+	return lines
+
+
+def textLines(text, width, size):
+	"""Lines a text needs at this font size (labels wrap long lines)."""
+	return sum(_lineCount([_textWidth(word) for word in part.split()], 0.97 * width / size) for part in text.split("\n"))
+
+
 def fittingSize(text, width, height, size):
-	"""A font size (at most `size`) at which the text roughly fits the label:
+	"""A font size (at most `size`) at which the text fits the label:
 	labels wrap long lines, so count the lines it needs."""
 	smallest = int(size * 0.66)
+	longest = max([_textWidth(word) for word in text.split()] or [0])
 	while size > smallest:
-		per_line = max(8, int(width / (size * 0.5)))
-		lines = sum(max(1, -(-len(part) // per_line)) for part in text.split("\n"))
-		if lines * size * 1.3 <= height:
+		if longest * size <= width and (textLines(text, width, size) * LINE_HEIGHT - 0.1) * size <= height:
 			break
 		size -= 1
 	return size

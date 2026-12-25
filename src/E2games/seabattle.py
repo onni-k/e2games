@@ -66,7 +66,7 @@ class E2SeaBattle(Drawing, Screen, HelpableScreen):
 		pix("cursor", 5)
 		label("title", 20, 8, 400, 50, 38, "#ffffff")
 		label("game", 20, 56, 400, 34, 24, "#96d7ff")
-		label("status", PANEL_X, 30, PANEL_W, 90, 24, "#ffd23c", valign="top")
+		label("status", PANEL_X, 30, PANEL_W, 90, 20, "#ffd23c", valign="top")
 		label("info", PANEL_X, 128, PANEL_W, 80, 19, "#c8cce0", valign="top")
 		label("helpCaption", PANEL_X, 216, PANEL_W, 32, 22, "#96d7ff")
 		label("help", PANEL_X, 252, PANEL_W, 700 - 252 - keyHeight(self.colorKeys, PANEL_W, 16), 16, "#c8cce0", valign="top")

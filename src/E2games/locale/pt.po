@@ -3724,7 +3724,7 @@ msgid "high: 8 to king"
 msgstr "alta: 8 a rei"
 
 msgid "hit and sunk!"
-msgstr "atingido e afundado!"
+msgstr "afundado!"
 
 msgid "hit!"
 msgstr "atingido!"

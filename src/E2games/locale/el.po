@@ -153,7 +153,7 @@ msgstr "Ο %s κέρδισε τον γύρο"
 
 #, python-format
 msgid "%s: %d cards drawn"
-msgstr "%s: τραβήχτηκαν %d κάρτες"
+msgstr "%s: τραβήχτηκαν %d φύλλα"
 
 #, python-format
 msgid "%s: %d men, %d to place"
@@ -245,7 +245,7 @@ msgstr "0: μοίρασμα νέων φύλλων"
 
 #, python-format
 msgid "0: everybody passes the hand on. 7: swap hands with a player of your choice. Match the colour or the symbol. First to %d points wins."
-msgstr "0: όλοι δίνουν τα φύλλα τους στον επόμενο. 7: ανταλλάξτε φύλλα με όποιον θέλετε. Ταιριάξτε χρώμα ή σύμβολο. Κερδίζει όποιος φτάσει πρώτος τους %d πόντους."
+msgstr "0: όλοι δίνουν τα φύλλα στον επόμενο. 7: ανταλλαγή φύλλων με όποιον θέλετε. Ταιριάξτε χρώμα ή σύμβολο. Κερδίζει όποιος φτάσει πρώτος τους %d πόντους."
 
 msgid "0: fields / the lines between them"
 msgstr "0: πεδία/γραμμές ανάμεσα"
@@ -2348,7 +2348,7 @@ msgid "Place a man"
 msgstr "Τοποθετήστε πούλι"
 
 msgid "Place the barricade, then OK"
-msgstr "Τοποθετήστε το οδόφραγμα και μετά OK"
+msgstr "Βάλτε το οδόφραγμα και μετά OK"
 
 msgid "Place the whole fleet at random"
 msgstr "Τυχαία τοποθέτηση ολόκληρου του στόλου"

@@ -3,18 +3,14 @@
 # colour, at the bottom of a screen's help text and in the remote's order.
 from Components.Label import Label
 
+from .imageload import textLines
+
 COLORS = (("red", "#ff5a5a"), ("green", "#4cd964"), ("yellow", "#ffd23c"), ("blue", "#4a9dff"))
 LINE = 1.4                    # line height as a multiple of the font size
 
 
-def _lines(text, width, size):
-	"""Rough number of lines a text needs (labels wrap long lines)."""
-	per_line = max(10, int(width / (size * 0.52)))
-	return sum(max(1, -(-len(part) // per_line)) for part in text.split("\n"))
-
-
 def _height(text, width, size):
-	return int(round(_lines(text, width, size) * size * LINE))
+	return int(round(textLines(text, width, size) * size * LINE))
 
 
 def keyHeight(entries, width, size):

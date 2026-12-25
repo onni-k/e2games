@@ -54,7 +54,7 @@ class E2Snake(Drawing, Screen, HelpableScreen):
 		label("score", PANEL_X, 164, 140, 52, 42, "#ffd23c")
 		label("highCaption", PANEL_X + 150, 136, 140, 30, 22, "#8088b0")
 		label("high", PANEL_X + 150, 164, 140, 52, 42, "#ffffff")
-		label("mode", PANEL_X, 226, PANEL_W, 60, 20, "#c8cce0", valign="top")
+		label("mode", PANEL_X, 226, PANEL_W, 60, 18, "#c8cce0", valign="top")
 		label("bonus", PANEL_X, 288, PANEL_W, 30, 22, "#ffd23c")
 		label("helpCaption", PANEL_X, 330, PANEL_W, 34, 24, "#96d7ff")
 		label("help", PANEL_X, 368, PANEL_W, 700 - 368 - keyHeight(self.colorKeys, PANEL_W, 18), 18, "#c8cce0", valign="top")

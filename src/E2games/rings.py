@@ -63,7 +63,7 @@ class E2Rings(Drawing, Screen, HelpableScreen):
 		for name in self.linkNames:
 			pix(name, CX, CY, 40, 40, 4)
 		parts.append('<widget name="messageBack" position="%d,%d" size="%d,%d" backgroundColor="#0c1020" zPosition="9" />' % (v(SIDE_X), v(470), v(SIDE_W - 20), v(110)))
-		label("message", SIDE_X + 10, 475, SIDE_W - 40, 100, 24, "#ffffff", "center", z=10)
+		label("message", SIDE_X + 10, 475, SIDE_W - 40, 100, 20, "#ffffff", "center", z=10)
 		x = SIDE_X
 		label("title", x, 30, SIDE_W, 46, 34, "#ffffff")
 		label("level", x, 80, SIDE_W, 30, 22, "#ffd28c")

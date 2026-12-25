@@ -305,7 +305,7 @@ msgid "100 coins: an extra balloon."
 msgstr "100 monete: una mongolfiera in più."
 
 msgid "18 holes. Water costs a stroke; a hole ends at 7 strokes."
-msgstr "18 buche. L'acqua costa un colpo; una buca termina a 7 colpi."
+msgstr "18 buche. L'acqua costa un colpo; una buca finisce a 7 colpi."
 
 msgid "2/4 Direction: LEFT / RIGHT, then OK"
 msgstr "2/4 Direzione: SINISTRA / DESTRA, poi OK"
@@ -481,14 +481,14 @@ msgid "Arrow Escape"
 msgstr "Fuga delle frecce"
 
 msgid "Arrows (hold down): move your red paddle, also on a slant"
-msgstr "Frecce (tieni premute): muovi la tua racchetta rossa, anche in diagonale"
+msgstr "Frecce (tieni premuto): muovi la tua racchetta rossa, anche in diagonale"
 
 #, python-format
 msgid "Arrows left: %d"
 msgstr "Frecce rimaste: %d"
 
 msgid "Arrows: change - OK: start - EXIT: back to the game"
-msgstr "Frecce: cambia - OK: inizia - ESCI: torna al gioco"
+msgstr "Frecce: cambia - OK: inizia - EXIT: torna al gioco"
 
 msgid "Arrows: choose a letter"
 msgstr "Frecce: scegli una lettera"
@@ -560,7 +560,7 @@ msgid "BLUE: hint"
 msgstr "BLU: suggerimento"
 
 msgid "BLUE: house rules 0 and 7 (new match)"
-msgstr "BLU: regole 0 e 7 (nuova partita)"
+msgstr "BLU: regole 0 e 7 (nuovo incontro)"
 
 msgid "BLUE: next layout (new game)"
 msgstr "BLU: disposizione successiva (nuova partita)"
@@ -956,7 +956,7 @@ msgid "Collect enough gems to open the exit, then get out before the time runs o
 msgstr "Raccogli abbastanza gemme per aprire l'uscita, poi esci prima che scada il tempo. Le rocce e le gemme che cadono sono pericolose. Lucciole e farfalle esplodono se ti toccano; le farfalle si trasformano in gemme."
 
 msgid "Collect the coins and keep clear of everything in the way."
-msgstr "Raccogli le monete ed evita tutto ciò che ti ostacola."
+msgstr "Raccogli le monete e sta' alla larga da ogni ostacolo."
 
 msgid "Colour by number"
 msgstr "Colore con il numero"
@@ -1000,7 +1000,7 @@ msgid "Computer moves..."
 msgstr "Il computer muove..."
 
 msgid "Computer players"
-msgstr "Avversari computer"
+msgstr "Giocatori del computer"
 
 msgid "Computer rolls..."
 msgstr "Il computer tira i dadi..."
@@ -1050,7 +1050,7 @@ msgid "Cursor up / select more cards"
 msgstr "Cursore su / seleziona più carte"
 
 msgid "DOWN (hold down): brake"
-msgstr "GIÙ (tenere premuto): frena"
+msgstr "GIÙ (tieni premuto): frena"
 
 msgid "DOWN: crouch / climb down"
 msgstr "GIÙ: abbassati / scendi"
@@ -1524,7 +1524,7 @@ msgid "Home page: %s"
 msgstr "Pagina web: %s"
 
 msgid "House rules 0 and 7 (new match)"
-msgstr "Regole 0 e 7 (nuova partita)"
+msgstr "Regole 0 e 7 (nuovo incontro)"
 
 #, python-format
 msgid "House rules: %s"
@@ -1588,10 +1588,10 @@ msgid "LCD Runner"
 msgstr "Corridore LCD"
 
 msgid "LEFT / RIGHT (hold down): move the bat"
-msgstr "SINISTRA / DESTRA (tenere premuto): muovi la racchetta"
+msgstr "SINISTRA / DESTRA (tieni premuto): muovi la racchetta"
 
 msgid "LEFT / RIGHT (hold down): steer"
-msgstr "SINISTRA / DESTRA (tenere premuto): sterza"
+msgstr "SINISTRA / DESTRA (tieni premuto): sterza"
 
 msgid "LEFT / RIGHT, OK"
 msgstr "SINISTRA / DESTRA, OK"
@@ -2059,7 +2059,7 @@ msgid "OK held down: burner, rise"
 msgstr "OK premuto: bruciatore, sali"
 
 msgid "OK on a dot: start a line, arrows draw it, OK stops drawing"
-msgstr "OK su un punto: inizia una linea, le frecce la disegnano, OK la termina"
+msgstr "OK su un punto: inizia una linea, le frecce la tracciano, OK la conclude"
 
 msgid "OK on a line: go on from there"
 msgstr "OK su una linea: riprendi da lì"
@@ -2203,7 +2203,7 @@ msgid "OK: roll the die"
 msgstr "OK: tira il dado"
 
 msgid "OK: roll the die / move"
-msgstr "OK: lancia il dado / muovi"
+msgstr "OK: tira il dado / muovi"
 
 msgid "OK: roll the die / move the man"
 msgstr "OK: tira il dado / muovi la pedina"
@@ -2657,7 +2657,7 @@ msgid "Race %d of %d"
 msgstr "Gara %d di %d"
 
 msgid "Random puzzle"
-msgstr "Rompicapo casuale"
+msgstr "Puzzle casuale"
 
 msgid "Ready!"
 msgstr "Pronti!"
@@ -2795,7 +2795,7 @@ msgid "Ships afloat: %d"
 msgstr "Navi a galla: %d"
 
 msgid "Ships may not touch each other, not even at the corners."
-msgstr "Le navi non possono toccarsi tra loro, nemmeno agli angoli."
+msgstr "Le navi non possono toccarsi, nemmeno agli angoli."
 
 #, python-format
 msgid "Ships to place: %s"
@@ -2994,7 +2994,7 @@ msgstr "Sudoku"
 
 #, python-format
 msgid "Swap hands with: %s (LEFT / RIGHT, OK)"
-msgstr "Scambia le carte con: %s (SINISTRA/DESTRA, OK)"
+msgstr "Scambia le carte con: %s (SINISTRA / DESTRA, OK)"
 
 msgid "Swap with the next bubble"
 msgstr "Scambia con la bolla successiva"
@@ -3012,7 +3012,7 @@ msgid "Take away groups of equal stones. The bigger the group, the more points: 
 msgstr "Togli i gruppi di pietre uguali. Più grande è il gruppo, più punti ottieni: 2 pietre danno 2, 10 pietre 90. Un tabellone vuoto ne dà altri 1000."
 
 msgid "Take away pairs of free tiles. A tile is free when nothing lies on it and its left or right side is open. Any two flowers match, and any two seasons."
-msgstr "Togli le coppie di tessere libere. Una tessera è libera quando non ha nulla sopra e il suo lato sinistro o destro è aperto. Due fiori qualsiasi formano una coppia, e così due stagioni qualsiasi."
+msgstr "Togli coppie di tessere libere. Una tessera è libera se non ha nulla sopra e il suo lato sinistro o destro è aperto. Si abbinano due fiori qualsiasi e due stagioni qualsiasi."
 
 msgid "Take back a move"
 msgstr "Ritira una mossa"
@@ -3325,7 +3325,7 @@ msgid "Twos"
 msgstr "Due"
 
 msgid "UP / DOWN (hold down): move the bat"
-msgstr "SU / GIÙ (tenere premuto): muovi la racchetta"
+msgstr "SU / GIÙ (tieni premuto): muovi la racchetta"
 
 msgid "UP / DOWN or 1-4: choose an answer"
 msgstr "SU / GIÙ o 1-4: scegli una risposta"
@@ -3621,7 +3621,7 @@ msgid "Your turn"
 msgstr "Il tuo turno"
 
 msgid "Your turn - RED: discard"
-msgstr "Tocca a te - ROSSO: scarta"
+msgstr "Il tuo turno - ROSSO: scarta"
 
 msgid "Your turn - UP / DOWN: the other end, OK: play"
 msgstr "Il tuo turno - SU / GIÙ: l'altro capo, OK: gioca"
@@ -3761,7 +3761,7 @@ msgid "new game"
 msgstr "nuova partita"
 
 msgid "new puzzle"
-msgstr "nuovo rompicapo"
+msgstr "nuovo puzzle"
 
 msgid "new word"
 msgstr "nuova parola"
@@ -3803,7 +3803,7 @@ msgid "one man out"
 msgstr "una pedina fuori"
 
 msgid "one, two or four suits (new game)"
-msgstr "uno, due o quattro semi (nuovo)"
+msgstr "uno, due o quattro semi (nuova partita)"
 
 msgid "open"
 msgstr "scoperto"
@@ -3822,7 +3822,7 @@ msgid "pays %d to 1"
 msgstr "paga %d a 1"
 
 msgid "pictures / random puzzles"
-msgstr "immagini / rompicapi casuali"
+msgstr "immagini / puzzle casuali"
 
 msgid "players (new game)"
 msgstr "giocatori (nuova partita)"
