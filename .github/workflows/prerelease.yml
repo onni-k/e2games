@@ -35,13 +35,10 @@ jobs:
       - name: Test and build
         run: |
           sudo apt-get -q update
-          sudo apt-get install -y gettext fonts-dejavu-core
+          sudo apt-get install -y gettext fonts-dejavu-core fonts-open-sans
           python3 -m venv /tmp/venv
           /tmp/venv/bin/pip install -q pillow resvg-py fonttools setuptools
-          for test in tools/test_*.py tools/check_po.py; do
-            echo "== $test"
-            /tmp/venv/bin/python "$test" > /tmp/out.txt 2>&1 || { cat /tmp/out.txt; exit 1; }
-          done
+          /tmp/venv/bin/python tools/check_all.py /tmp/screens
           python3 tools/build_ipk.py
       - name: Publish pre-release
         env:

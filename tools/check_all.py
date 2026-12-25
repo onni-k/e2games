@@ -2,7 +2,9 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Runs every check at once: the tests (tools/test_*.py), the names and the
 # translations (check_names.py, check_po.py) and every screen in hd, fhd and
-# wqhd (tools/preview.py, needs Pillow and resvg_py).
+# wqhd in every language (tools/preview.py, needs Pillow and resvg_py).  The
+# screens are measured with Open Sans, the font of OpenViX (Debian/Ubuntu:
+# fonts-open-sans), so that a translation too long for its place shows here.
 # Usage: python3 tools/check_all.py [OUTDIR for the pictures]
 import glob
 import os
@@ -32,7 +34,12 @@ def main():
 	screens = [p for p in sorted(glob.glob(os.path.join(HERE, "..", "src", "E2games", "*.py"))) if not p.endswith("_engine.py")]
 	jobs.append(("check_names.py", [os.path.join(HERE, "check_names.py")] + screens))
 	jobs.append(("check_po.py", [os.path.join(HERE, "check_po.py")]))
-	for lang in ("en", "de"):
+	locale = os.path.join(HERE, "..", "src", "E2games", "locale")
+	languages = ["en"] + sorted(os.path.basename(p)[:-3] for p in glob.glob(os.path.join(locale, "*.po")))
+	import e2sim
+	if not os.path.exists(e2sim.FONTS[0]):
+		print("warning: %s is missing, the screens are measured with another font" % e2sim.FONTS[0])
+	for lang in languages:
 		for size in ("hd", "fhd", "wqhd"):
 			jobs.append(("preview %s %s" % (size, lang), [os.path.join(HERE, "preview.py"), out, size, lang, "menu:shot,right,down,w1,shot,green,shot"] + games))
 	slow = ("test_balloon", "test_bubble", "test_four", "test_engine", "test_minigolf", "test_solitaire", "test_chess", "test_screens")
