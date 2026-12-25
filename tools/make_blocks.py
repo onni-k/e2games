@@ -64,7 +64,7 @@ def frame(w, h, k, grid=False):
 	d.rounded_rectangle((0, 0, img.size[0] - 1, img.size[1] - 1), radius=8 * k, fill=(70, 90, 140))
 	d.rectangle((BORDER * k, BORDER * k, (w + BORDER) * k - 1, (h + BORDER) * k - 1), fill=(10, 14, 30))
 	if grid:
-		for c in range(1, be.COLS):
+		for c in range(1, w // CELL):
 			x = (BORDER + c * CELL) * k
 			d.line((x, BORDER * k, x, (h + BORDER) * k), fill=(24, 30, 52), width=int(k))
 		for r in range(1, be.VISIBLE):
@@ -83,6 +83,7 @@ def main():
 		save(ghost(k), k, s, outdir, "ghost.png")
 		save(flash(k), k, s, outdir, "flash.png")
 		save(frame(be.COLS * CELL, be.VISIBLE * CELL, k, True), k, s, outdir, "well.png")
+		save(frame(be.WIDE * CELL, be.VISIBLE * CELL, k, True), k, s, outdir, "wide.png")
 		save(frame(BOX_W, HOLD_H, k), k, s, outdir, "hold.png")
 		save(frame(BOX_W, NEXT_H, k), k, s, outdir, "next.png")
 

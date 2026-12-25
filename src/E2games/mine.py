@@ -13,6 +13,7 @@ from Screens.Screen import Screen
 from . import _
 from .registry import gameName
 from .drawing import Drawing
+from .glide import HELD, LOST_KEY
 from .screenscale import screenScale
 from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
@@ -25,8 +26,6 @@ VIEW_COLS, VIEW_ROWS = 13, 13   # square view, odd so the player sits in the mid
 VIEW_X, VIEW_Y = 40, 48
 PANEL_X = 710                 # information and key help on the right
 TICK_MS = 40
-KEY_TIMEOUT = 0.6             # treat a key as released if no repeat arrives
-WALK_DELAY = 0.35             # a press moves one cell; holding longer than this keeps walking
 REPEAT_GAP = 0.3              # longest pause between the remote's repeat messages
 PROGRESS_FILE = "/etc/enigma2/e2games_mine.progress"
 SCORE_FILE = "/etc/enigma2/e2games_mine.score"
@@ -160,7 +159,7 @@ class E2Mine(Drawing, Screen, HelpableScreen):
 		eActionMap.getInstance().bindAction("", -0x7FFFFFFF, self.rawKey)
 		self.keysBound = True
 		self.lastTick = monotonic()
-		self.gameTimer.start(TICK_MS, False)
+		self.runTimer(self.gameTimer, TICK_MS)
 
 	def gameStop(self):
 		self.gameTimer.stop()
@@ -220,7 +219,7 @@ class E2Mine(Drawing, Screen, HelpableScreen):
 						self.draw()
 					return 1
 				# A press moves exactly one cell. Walking on only starts when the
-				# key is still held (the remote keeps repeating) after WALK_DELAY.
+				# key is still held after HELD seconds.
 				if flag == 1:
 					if key in self.dirKeys:
 						self.dirKeys.remove(key)
@@ -261,8 +260,8 @@ class E2Mine(Drawing, Screen, HelpableScreen):
 			now = monotonic()
 			pressed = self.pressTimes.get(key, now)
 			last = self.keyTimes.get(key, pressed)
-			# walk only while the remote keeps sending repeats for a held key
-			if now - pressed >= WALK_DELAY and last > pressed and now - last <= REPEAT_GAP:
+			# the first repeat of the remote comes late, but then they must keep coming
+			if now - pressed >= HELD and (last == pressed or now - last <= REPEAT_GAP):
 				held = KEY_DIRS[key]
 		self.mine.move_dir = held
 
@@ -284,7 +283,7 @@ class E2Mine(Drawing, Screen, HelpableScreen):
 		if not self.execing or self.paused:
 			return
 		for key in list(self.keyTimes):
-			if now - self.keyTimes[key] > KEY_TIMEOUT:
+			if now - self.keyTimes[key] > LOST_KEY:
 				del self.keyTimes[key]
 				if key == "ok":
 					self.mine.snap = False

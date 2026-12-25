@@ -212,7 +212,7 @@ class E2Pinball(Drawing, Screen, HelpableScreen):
 		eActionMap.getInstance().bindAction("", -0x7FFFFFFF, self.rawKey)
 		self.keysBound = True
 		self.lastTick = monotonic()
-		self.gameTimer.start(TICK_MS, False)
+		self.runTimer(self.gameTimer, TICK_MS)
 
 	def gameStop(self):
 		self.gameTimer.stop()

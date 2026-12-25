@@ -8,14 +8,16 @@ BASE = -1                     # a man not on the board yet
 
 
 class Game:
-	def __init__(self, humans=1, computers=3, level=1, rng=None):
+	def __init__(self, humans=1, computers=3, level=1, rng=None, out=1):
+		"""out: men that stand on the start field already; with 0 the first six must be thrown"""
 		self.rng = rng or random.Random()
 		self.players = humans + computers
 		self.humans = humans
 		self.level = level
 		# two players sit opposite each other
 		self.seats = {2: (0, 2), 3: (0, 1, 2), 4: (0, 1, 2, 3)}[self.players]
-		self.men = [[0, BASE, BASE, BASE] for p in range(self.players)]
+		self.out = out
+		self.men = [[0 if out else BASE, BASE, BASE, BASE] for p in range(self.players)]
 		self.turn = 0
 		self.die = None
 		self.tries = 0

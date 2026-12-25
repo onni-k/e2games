@@ -7,10 +7,24 @@
 from enigma import ePoint, eSize
 
 from .imageload import loadImage
+from .pace import Pace
 
 
 class Drawing:
 	ORIGIN = (0, 0)               # place() counts from here
+
+	def runTimer(self, timer, ms):
+		"""Starts the timer that moves and draws the game, every `ms` milliseconds or
+		as fast as the receiver shows the pictures."""
+		if self.paced not in timer.callback:
+			timer.callback.append(self.paced)            # after the game's own step
+		self.pace, self.paceTimer = Pace(ms), timer
+		timer.start(int(self.pace.ms), False)
+
+	def paced(self):
+		pace = self.__dict__.get("pace")                 # nothing is left of a closed screen
+		if pace and self.paceTimer.isActive() and pace.measure():
+			self.paceTimer.start(int(pace.ms), False)
 
 	def pic(self, name):
 		return loadImage(self.imgDir + name + ".png")

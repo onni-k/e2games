@@ -52,6 +52,19 @@ g.hard_drop()
 second = g.piece
 assert g.hold() and g.piece == first and g.held == second
 
+# the wide field: pieces start in the middle and reach both edges, a row needs all its cells
+w = be.Blocks(random.Random(5), cols=be.WIDE)
+w.new_game()
+assert all(len(row) == be.WIDE for row in w.board) and w.col == 6
+w.piece, w.rot, w.row, w.col = "I", 0, 1, 6
+while w.move(1):
+	pass
+assert max(c for r, c in w.piece_cells()) == be.WIDE - 1
+w.board[be.ROWS - 1] = ["J"] * (be.WIDE - 4) + [None] * 4
+assert w.hard_drop() and len(w.clearing) == 1
+w.update(be.CLEAR_TIME + 0.01)
+assert w.lines == 1 and all(len(row) == be.WIDE and not any(row) for row in w.board) and len(w.display()[0]) == be.WIDE
+
 # pause stops everything
 g.toggle_pause()
 row = g.row

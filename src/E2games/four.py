@@ -65,7 +65,7 @@ class E2Four(Drawing, Screen, HelpableScreen):
 
 		label("title", LEFT_X, 30, LEFT_W, 50, 38, "#ffffff")
 		label("game", LEFT_X, 80, LEFT_W, 36, 26, "#96d7ff")
-		label("opponent", LEFT_X, 150, LEFT_W, 60, 22, "#c8cce0", valign="top")
+		label("opponent", LEFT_X, 150, LEFT_W, 86, 20, "#c8cce0", valign="top")
 		label("statsCaption", LEFT_X, 240, LEFT_W, 30, 22, "#8088b0")
 		label("stats", LEFT_X, 272, LEFT_W, 120, 24, "#ffffff", valign="top")
 		label("status", LEFT_X, 430, LEFT_W, 130, 26, "#ffd23c", valign="top")

@@ -7,6 +7,11 @@
 
 import random
 
+try:
+	from .glide import glide
+except ImportError:                    # the tests
+	from glide import glide
+
 FIELD_X, FIELD_Y, FIELD_W, FIELD_H = 40, 40, 740, 650
 COLS, ROWS = 9, 5
 ALIEN_W, ALIEN_H = 40, 30
@@ -22,7 +27,7 @@ STEP_MIN = 0.035
 WAVE_SPEEDUP = 0.08              # each wave marches a little faster
 SHIP_W, SHIP_H = 52, 32
 SHIP_Y = FIELD_Y + FIELD_H - SHIP_H - 14
-SHIP_SPEED = 380.0               # pixels per second
+SHIP_SPEED = 340.0, 800.0        # pixels per second: at first, with the key held (glide.py)
 SHOT_W, SHOT_H = 4, 16
 SHOT_SPEED = 720.0
 BOMB_W, BOMB_H = 8, 18
@@ -69,6 +74,7 @@ class Invaders:
 		self.paused_from = None
 		self.ship_x = FIELD_X + (FIELD_W - SHIP_W) / 2.0
 		self.move = 0                # -1 left, 0 still, 1 right
+		self.held = 0.0              # how long the arrow key is down
 		self.build_bunkers()
 		self.start_wave()
 
@@ -146,7 +152,7 @@ class Invaders:
 			self.state = self.PAUSE
 
 	# ---- running -----------------------------------------------------------
-	def update(self, dt):
+	def update(self, dt, pace=1.0):
 		self.events = []
 		if self.state in (self.PAUSE, self.OVER):
 			return
@@ -156,7 +162,7 @@ class Invaders:
 			x, y, text, t = self.popup
 			self.popup = (x, y, text, t - dt) if t > dt else None
 		if self.state == self.READY:
-			self.move_ship(dt)
+			self.move_ship(dt, pace)
 			return
 		if self.state == self.DEAD:
 			if self.state_time >= RESPAWN_TIME:
@@ -174,7 +180,7 @@ class Invaders:
 				self.start_wave()
 				self.state = self.PLAY
 			return
-		self.move_ship(dt)
+		self.move_ship(dt, pace)
 		self.move_shot(dt)
 		self.march(dt)
 		self.drop_bombs(dt)
@@ -187,8 +193,10 @@ class Invaders:
 			self.ufo = None
 			self.events.append("wave")
 
-	def move_ship(self, dt):
-		x = self.ship_x + self.move * SHIP_SPEED * dt
+	def move_ship(self, dt, pace):
+		# a slow game does not make the player's hand slower: the key counts in real time
+		self.held, way = glide(self.held, self.move, dt / pace, *SHIP_SPEED)
+		x = self.ship_x + way * pace
 		self.ship_x = max(FIELD_X, min(FIELD_X + FIELD_W - SHIP_W, x))
 
 	def move_shot(self, dt):

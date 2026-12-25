@@ -12,6 +12,7 @@ from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
 
 from . import _
+from .aimkeys import AimKeys
 from .drawing import Drawing
 from .registry import groupName
 from .screenscale import screenScale
@@ -33,13 +34,15 @@ POWER_X, POWER_Y, POWER_W, POWER_H = 1010, 260, 30, 300
 RIGHT_X, RIGHT_W = 1052, 216
 TICK_MS = 30
 POWER_PERIOD = 1.7
-AIM_STEP, FINE_STEP = 1.0, 0.2
-PLACE_STEP = 6
+# a short press, then per second with the key held down, at first and at last (aimkeys.py)
+AIM_STEP = 1.0, 12.0, 150.0   # degrees
+FINE_STEP = 0.2, 1.5, 12.0
+PLACE_STEP = 6, 60.0, 500.0   # places on the table
 COMPUTER_DELAY = 0.7
 SAVE_FILE = "/etc/enigma2/e2games_billiards.json"
 
 
-class E2Billiards(Drawing, Screen, HelpableScreen):
+class E2Billiards(AimKeys, Drawing, Screen, HelpableScreen):
 	def __init__(self, session):
 		self.colorKeys = {"red": _("RED: back to aiming"), "green": _("GREEN: spin (none / follow / draw)"),
 			"yellow": _("YELLOW: new game"), "blue": _("BLUE: opponent (computer level / two players)")}
@@ -127,10 +130,10 @@ class E2Billiards(Drawing, Screen, HelpableScreen):
 			"cancel": (self.close, _("Back to menu")),
 		}, -1)
 		self["directionActions"] = HelpableActionMap(self, "DirectionActions", {
-			"left": (lambda: self.keyArrow(-1, 0), _("Aim left / move the ball")),
-			"right": (lambda: self.keyArrow(1, 0), _("Aim right / move the ball")),
-			"up": (lambda: self.keyArrow(0, -1), _("Aim finely / move the ball")),
-			"down": (lambda: self.keyArrow(0, 1), _("Aim finely / move the ball")),
+			"left": (lambda: self.arrow(-1, 0), _("Aim left / move the ball")),
+			"right": (lambda: self.arrow(1, 0), _("Aim right / move the ball")),
+			"up": (lambda: self.arrow(0, -1), _("Aim finely / move the ball")),
+			"down": (lambda: self.arrow(0, 1), _("Aim finely / move the ball")),
 		}, -1)
 		self["colorActions"] = HelpableActionMap(self, "ColorActions", {
 			"red": (self.keyBack, _("Back to aiming")),
@@ -171,12 +174,14 @@ class E2Billiards(Drawing, Screen, HelpableScreen):
 		for name in self.pixNames:
 			self[name].hide()
 		self.place("powerFrame", "power", POWER_X, POWER_Y)
+		self.bindArrows()
 		self.startTurn()
 		self.lastTick = monotonic()
-		self.gameTimer.start(TICK_MS, False)
+		self.runTimer(self.gameTimer, TICK_MS)
 
 	def gameStop(self):
 		self.gameTimer.stop()
+		self.unbindArrows()
 		game = self.game
 		# balls still rolling stop first, and the shot counts
 		for i in range(6000):
@@ -196,6 +201,7 @@ class E2Billiards(Drawing, Screen, HelpableScreen):
 	def startTurn(self):
 		"""A new shot begins: aim at something sensible, reset the meter."""
 		game = self.game
+		self.arrows.clear()
 		self.powerMode = False
 		self.power = 0.0
 		self.computer = None
@@ -226,21 +232,21 @@ class E2Billiards(Drawing, Screen, HelpableScreen):
 		game = self.game
 		return game.state in (game.PLACE, game.AIM) and not game.computer_turn()
 
-	def keyArrow(self, dx, dy):
+	def arrow(self, dx, dy, far=lambda speed: speed[0]):
 		if not self.humanTurn():
 			return
 		game = self.game
 		if game.state == game.PLACE:
-			x = self.handX + dx * PLACE_STEP
-			y = self.handY + dy * PLACE_STEP
+			x = self.handX + dx * far(PLACE_STEP)
+			y = self.handY + dy * far(PLACE_STEP)
 			x = max(be.R, min((be.HEAD_X if game.place_head else be.W - be.R), x))
 			y = max(be.R, min(be.H - be.R, y))
 			self.handX, self.handY = x, y
 		elif not self.powerMode:
 			if dx:
-				self.angle = (self.angle + dx * AIM_STEP) % 360
+				self.angle = (self.angle + dx * far(AIM_STEP)) % 360
 			else:
-				self.angle = (self.angle + dy * FINE_STEP) % 360
+				self.angle = (self.angle + dy * far(FINE_STEP)) % 360
 		self.draw()
 
 	def keyOk(self):
@@ -312,6 +318,7 @@ class E2Billiards(Drawing, Screen, HelpableScreen):
 				self.powerClock += dt
 				self.power = (1 - math.cos(self.powerClock * 2 * math.pi / POWER_PERIOD)) / 2.0
 			else:
+				self.holdArrows(dt)
 				return
 			self.draw()
 		except Exception:

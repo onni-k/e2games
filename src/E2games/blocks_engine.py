@@ -2,12 +2,13 @@
 # E2games - falling blocks rules.
 # Pure Python, no Enigma2 imports, so it can be tested on any machine.
 #
-# The well is COLS x ROWS cells; the top HIDDEN rows are above the visible
+# The well is COLS (or WIDE) x ROWS cells; the top HIDDEN rows are above the visible
 # area.  Rotation follows the common "SRS" system with wall kicks.
 
 import random
 
 COLS, ROWS, HIDDEN = 10, 22, 2
+WIDE = 16                     # columns of the wide field
 VISIBLE = ROWS - HIDDEN
 LOCK_DELAY = 0.5
 LOCK_RESETS = 15
@@ -71,11 +72,12 @@ def gravity_interval(level):
 class Blocks:
 	PLAY, PAUSE, OVER = 0, 1, 2
 
-	def __init__(self, rng=None, highscore=0):
+	def __init__(self, rng=None, highscore=0, cols=COLS):
+		self.cols = cols
 		self.rng = rng or random.Random()
 		self.highscore = highscore
 		self.new_highscore = False
-		self.board = [[None] * COLS for r in range(ROWS)]
+		self.board = [[None] * self.cols for r in range(ROWS)]
 		self.state = self.OVER
 		self.score = 0
 		self.lines = 0
@@ -97,7 +99,7 @@ class Blocks:
 
 	# ---- game control -------------------------------------------------------
 	def new_game(self):
-		self.board = [[None] * COLS for r in range(ROWS)]
+		self.board = [[None] * self.cols for r in range(ROWS)]
 		self.score = 0
 		self.lines = 0
 		self.level = 1
@@ -129,7 +131,7 @@ class Blocks:
 		self.piece = piece
 		self.rot = 0
 		self.row = 1
-		self.col = 3
+		self.col = (self.cols - 4) // 2
 		self.fall_time = 0.0
 		self.lock_time = 0.0
 		self.lock_resets = 0
@@ -148,7 +150,7 @@ class Blocks:
 		for r, c in cells_of(piece or self.piece, rot):
 			r += row
 			c += col
-			if c < 0 or c >= COLS or r >= ROWS or (r >= 0 and self.board[r][c] is not None):
+			if c < 0 or c >= self.cols or r >= ROWS or (r >= 0 and self.board[r][c] is not None):
 				return False
 		return True
 
@@ -275,7 +277,7 @@ class Blocks:
 	def _collapse(self):
 		for r in sorted(self.clearing):
 			del self.board[r]
-			self.board.insert(0, [None] * COLS)
+			self.board.insert(0, [None] * self.cols)
 		self.lines += len(self.clearing)
 		self.level = 1 + self.lines // LINES_PER_LEVEL
 		self.clearing = []
@@ -288,7 +290,7 @@ class Blocks:
 		rows = [list(self.board[r]) for r in range(HIDDEN, ROWS)]
 		for r in self.clearing:
 			if r >= HIDDEN:
-				rows[r - HIDDEN] = ["flash"] * COLS
+				rows[r - HIDDEN] = ["flash"] * self.cols
 		if self.piece is not None and self.state != self.OVER:
 			ghost = self.ghost_row()
 			if ghost != self.row:

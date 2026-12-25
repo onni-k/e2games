@@ -13,31 +13,43 @@ from Screens.Screen import Screen
 from . import _
 from .registry import gameName
 from .drawing import Drawing
+from .glide import HELD, LOST_KEY
 from .registry import groupName
 from .screenscale import screenScale
 from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import blocks_engine as be
-from . import gamesave
-from .storage import readNumber, writeNumber
+from . import gamesave, guard
+from .storage import loadSettings, readNumber, saveSettings, writeNumber
 
 CELL = 32
 BORDER = 8                    # see tools/make_blocks.py
 WELL_X, WELL_Y = 480, 40      # well position on a 1280x720 screen
+WIDE_X = 300                  # the same for the wide field
 HOLD_X, HOLD_Y = 300, 70
+WIDE_HOLD = (70, 520)
 NEXT_X, NEXT_Y = 830, 70
 BOX_W, HOLD_H, NEXT_H = 150, 110, 330
 NEXT_SLOT = 110
 TICK_MS = 30
-KEY_TIMEOUT = 0.6             # treat a key as released if no repeat arrives
-MOVE_DELAY = 0.3              # LEFT / RIGHT: a held key starts repeating after this
-MOVE_REPEAT = 0.1             # and then moves at most one cell per this many seconds
+MOVE_REPEAT = 0.09            # LEFT / RIGHT held down: seconds for each cell
 SCORE_FILE = "/etc/enigma2/e2games_blocks.score"
+WIDE_SCORE_FILE = "/etc/enigma2/e2games_blocks_wide.score"
+SAVE_FILE = "/etc/enigma2/e2games_blocks.json"
 
 # Linux input key codes
 KEY_LEFT, KEY_RIGHT, KEY_DOWN, KEY_UP = 105, 106, 108, 103
 KEYS_DROP = (352, 28)         # OK, ENTER
 KEY_RED, KEY_GREEN = 398, 399
+
+
+def openBlocks(session):
+	"""Open the game; the other field needs a new screen, so the screen closes
+	with a result and is opened again."""
+	def closed(*result):
+		if result and result[0]:
+			guard.startGame(session, openBlocks, "blocks")
+	session.openWithCallback(closed, E2Blocks)
 
 
 def previewCells(piece):
@@ -54,6 +66,12 @@ def previewCells(piece):
 
 class E2Blocks(Drawing, Screen, HelpableScreen):
 	def __init__(self, session):
+		self.wide = wide = bool(loadSettings(SAVE_FILE).get("wide"))
+		self.cols = cols = be.WIDE if wide else be.COLS
+		self.saveName = "blocks_wide" if wide else "blocks"       # each field has its own game and high score
+		self.scoreFile = WIDE_SCORE_FILE if wide else SCORE_FILE
+		wellX = WIDE_X if wide else WELL_X
+		self.holdAt = holdX, holdY = WIDE_HOLD if wide else (HOLD_X, HOLD_Y)
 		self.colorKeys = {"red": _("RED: turn the other way"), "green": _("GREEN: hold the piece for later"), "yellow": _("YELLOW: new game"), "blue": _("BLUE: pause")}
 		scale, res = screenScale()
 		self.wellScale = scale
@@ -61,8 +79,8 @@ class E2Blocks(Drawing, Screen, HelpableScreen):
 		v = self.px
 		img = self.imgDir
 		parts = ['<screen name="E2Blocks" position="center,center" size="%d,%d" title="E2games" flags="wfNoBorder" backgroundColor="#000000">' % (v(1280), v(720))]
-		for png, x, y, w, h in (("well.png", WELL_X, WELL_Y, be.COLS * CELL, be.VISIBLE * CELL),
-				("hold.png", HOLD_X, HOLD_Y, BOX_W, HOLD_H), ("next.png", NEXT_X, NEXT_Y, BOX_W, NEXT_H)):
+		for png, x, y, w, h in (("wide.png" if wide else "well.png", wellX, WELL_Y, cols * CELL, be.VISIBLE * CELL),
+				("hold.png", holdX, holdY, BOX_W, HOLD_H), ("next.png", NEXT_X, NEXT_Y, BOX_W, NEXT_H)):
 			parts.append('<ePixmap pixmap="%s%s" position="%d,%d" size="%d,%d" zPosition="1" />' % (
 				img, png, v(x - BORDER), v(y - BORDER), v(w + 2 * BORDER), v(h + 2 * BORDER)))
 
@@ -76,11 +94,11 @@ class E2Blocks(Drawing, Screen, HelpableScreen):
 
 		self.cellNames = []
 		for r in range(be.VISIBLE):
-			for c in range(be.COLS):
-				cell("w%d_%d" % (r, c), WELL_X + c * CELL, WELL_Y + r * CELL)
+			for c in range(cols):
+				cell("w%d_%d" % (r, c), wellX + c * CELL, WELL_Y + r * CELL)
 				self.cellNames.append("w%d_%d" % (r, c))
 		for i in range(4):
-			cell("h%d" % i, HOLD_X, HOLD_Y)
+			cell("h%d" % i, holdX, holdY)
 			self.cellNames.append("h%d" % i)
 		for j in range(3):
 			for i in range(4):
@@ -97,12 +115,12 @@ class E2Blocks(Drawing, Screen, HelpableScreen):
 		label("level", 40, 400, 120, 44, 34, "#ffffff")
 		label("linesCaption", 160, 370, 130, 30, 22, "#8088b0")
 		label("lines", 160, 400, 130, 44, 34, "#ffffff")
-		label("holdCaption", HOLD_X, HOLD_Y - 40, BOX_W, 28, 21, "#8088b0", "center")
+		label("holdCaption", holdX, holdY - 40, BOX_W, 28, 21, "#8088b0", "center")
 		label("nextCaption", NEXT_X, NEXT_Y - 40, BOX_W, 28, 21, "#8088b0", "center")
 		label("helpCaption", 1010, 30, 250, 36, 26, "#96d7ff")
 		label("help", 1010, 80, 250, 620 - keyHeight(self.colorKeys, 250, 18), 18, "#c8cce0", valign="top")
 		parts.append(keySkin(self.colorKeys, 1010, 700, 250, 18, v))
-		label("message", WELL_X + 10, WELL_Y + 240, be.COLS * CELL - 20, 160, 28, "#ffffff", "center", "center", 'borderWidth="2" borderColor="#000000" ')
+		label("message", wellX + 10, WELL_Y + 240, cols * CELL - 20, 160, 28, "#ffffff", "center", "center", 'borderWidth="2" borderColor="#000000" ')
 		parts.append("</screen>")
 		self.skin = "\n".join(parts)
 
@@ -132,6 +150,7 @@ class E2Blocks(Drawing, Screen, HelpableScreen):
 			_("UP: turn clockwise"),
 			_("DOWN: drop faster (hold)"),
 			_("OK: drop at once"),
+			_("0: wide or normal field"),
 			_("EXIT: back to menu"),
 			_("HELP: remote control help"),
 			"",
@@ -156,11 +175,15 @@ class E2Blocks(Drawing, Screen, HelpableScreen):
 			"blue": (self.keyPause, _("Pause")),
 		}, -1)
 
-		self.game = be.Blocks(highscore=readNumber(SCORE_FILE))
+		self["numberActions"] = HelpableActionMap(self, "NumberActions", {
+			"0": (self.keyField, _("Wide or normal field")),
+		}, -1)
+
+		self.game = be.Blocks(highscore=readNumber(self.scoreFile), cols=cols)
 		self.savedHigh = self.game.highscore
 		self.resumed = False
-		saved, extra = gamesave.restore("blocks", be, be.Blocks)
-		if saved is not None and saved.state == saved.PAUSE:
+		saved, extra = gamesave.restore(self.saveName, be, be.Blocks)
+		if saved is not None and saved.state == saved.PAUSE and saved.cols == cols:
 			saved.highscore = max(saved.highscore, self.savedHigh)
 			self.resumed = True
 			self.game = saved            # the game you left last time
@@ -196,7 +219,7 @@ class E2Blocks(Drawing, Screen, HelpableScreen):
 		eActionMap.getInstance().bindAction("", -0x7FFFFFFF, self.rawKey)
 		self.keysBound = True
 		self.lastTick = monotonic()
-		self.gameTimer.start(TICK_MS, False)
+		self.runTimer(self.gameTimer, TICK_MS)
 
 	def gameStop(self):
 		self.gameTimer.stop()
@@ -208,17 +231,21 @@ class E2Blocks(Drawing, Screen, HelpableScreen):
 		if game.state in (game.PLAY, game.PAUSE):
 			if game.state == game.PLAY:
 				game.toggle_pause()
-			gamesave.store("blocks", game, be)
+			gamesave.store(self.saveName, game, be)
 		else:
-			gamesave.forget("blocks")
+			gamesave.forget(self.saveName)
 
 	def storeHighscore(self):
 		if self.game.highscore > self.savedHigh:
 			self.savedHigh = self.game.highscore
-			writeNumber(SCORE_FILE, self.savedHigh)
+			writeNumber(self.scoreFile, self.savedHigh)
 
 	def keyExit(self):
 		self.close()
+
+	def keyField(self):
+		saveSettings(SAVE_FILE, {"wide": not self.wide})
+		self.close(True)
 
 	def keyNewGame(self):
 		self.storeHighscore()
@@ -236,16 +263,11 @@ class E2Blocks(Drawing, Screen, HelpableScreen):
 			game = self.game
 			now = monotonic()
 			if key in (KEY_LEFT, KEY_RIGHT, KEY_DOWN):
-				# A press moves exactly one cell. Only the remote's own repeat
-				# messages (key held down) move further, one cell at a time.
+				# A press moves exactly one cell; a key held down goes on in runFrame().
 				if flag == 1:
 					self.keysHeld.pop(key, None)
 				elif key in self.keysHeld:
-					held = self.keysHeld[key]
-					held[0] = now
-					if key != KEY_DOWN and now - held[1] >= MOVE_DELAY and now - held[2] >= MOVE_REPEAT:
-						held[2] = now
-						game.move(-1 if key == KEY_LEFT else 1)
+					self.keysHeld[key][0] = now
 				elif flag == 0:
 					self.keysHeld[key] = [now, now, now]
 					if key != KEY_DOWN:
@@ -289,8 +311,12 @@ class E2Blocks(Drawing, Screen, HelpableScreen):
 			return
 		game = self.game
 		for key in list(self.keysHeld):
-			if now - self.keysHeld[key][0] > KEY_TIMEOUT:
+			held = self.keysHeld[key]
+			if now - held[0] > LOST_KEY:
 				del self.keysHeld[key]
+			elif key != KEY_DOWN and now - held[1] >= HELD and now - held[2] >= MOVE_REPEAT:
+				held[2] = now
+				game.move(-1 if key == KEY_LEFT else 1)
 		game.set_soft_drop(KEY_DOWN in self.keysHeld)
 		before = game.state
 		game.update(dt)
@@ -321,12 +347,12 @@ class E2Blocks(Drawing, Screen, HelpableScreen):
 		paused = game.state == game.PAUSE
 		rows = game.display()
 		for r in range(be.VISIBLE):
-			for c in range(be.COLS):
+			for c in range(self.cols):
 				self.showCell("w%d_%d" % (r, c), None if paused else rows[r][c])
 		cells = previewCells(game.held) if game.held and not paused else []
 		for i in range(4):
 			if i < len(cells):
-				self.showCell("h%d" % i, game.held, HOLD_X + cells[i][0], HOLD_Y + cells[i][1])
+				self.showCell("h%d" % i, game.held, self.holdAt[0] + cells[i][0], self.holdAt[1] + cells[i][1])
 			else:
 				self.showCell("h%d" % i, None)
 		for j in range(3):

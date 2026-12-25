@@ -55,7 +55,7 @@ class E2Slide(Drawing, Screen, HelpableScreen):
 			parts.append('<widget name="%s" position="0,0" size="%d,%d" zPosition="3" alphatest="blend" />' % (name, v(TILE[big]), v(TILE[big])))
 		parts.append('<widget name="preview" position="%d,%d" size="%d,%d" zPosition="3" alphatest="blend" />' % (v(SIDE_X + 320), v(80), v(200), v(200)))
 		label("title", SIDE_X, 30, SIDE_W, 46, 34, "#ffffff")
-		label("board", SIDE_X, 80, 300, 32, 22, "#96d7ff")
+		label("board", SIDE_X, 80, 300, 32, 18, "#96d7ff")
 		label("info", SIDE_X, 120, 300, 160, 20, "#e0e4f0", valign="top")
 		label("message", SIDE_X, 290, SIDE_W, 70, 26, "#ffd23c", valign="top")
 		label("helpCaption", SIDE_X, 370, SIDE_W, 30, 22, "#96d7ff")
@@ -82,8 +82,7 @@ class E2Slide(Drawing, Screen, HelpableScreen):
 			_("OK: new game when solved"),
 			_("EXIT: back to menu"),
 			"",
-			_("Put the tiles in order: 1 at the top left,"),
-			_("the empty square at the bottom right."))))
+			_("Put the tiles in order: 1 at the top left, the empty square at the bottom right."))))
 		keyLabels(self, self.colorKeys)
 
 		self["actions"] = HelpableActionMap(self, "OkCancelActions", {

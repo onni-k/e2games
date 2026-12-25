@@ -113,11 +113,7 @@ class E2Mahjong(Drawing, Screen, HelpableScreen):
 			_("OK: pick a tile, then its pair"),
 			_("EXIT: back to menu"),
 			"",
-			_("Take away pairs of free tiles."),
-			_("A tile is free when nothing lies"),
-			_("on it and its left or right side"),
-			_("is open. Any two flowers match,"),
-			_("and any two seasons."))))
+			_("Take away pairs of free tiles. A tile is free when nothing lies on it and its left or right side is open. Any two flowers match, and any two seasons."))))
 		keyLabels(self, self.colorKeys)
 
 		self["actions"] = HelpableActionMap(self, "OkCancelActions", {

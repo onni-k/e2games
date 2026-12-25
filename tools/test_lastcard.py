@@ -70,9 +70,35 @@ assert g2.play(0) and g2.turn == 0
 setup(g, ("r", "5"), hands=[[("r", "1")], [("b", "skip"), ("w", "wild")], [("g", "3")], [("y", "9")]])
 assert g.play(0) and g.state == g.ROUND_OVER and g.winner == 0 and g.round_points == 20 + 50 + 3 + 9
 
+# house rules: a 0 passes all hands on, a 7 swaps two hands
+def four(card, players=4):
+	g = le.Game(players=players, rng=random.Random(3), house=True)
+	setup(g, ("r", "5"), hands=[[card, ("r", "1")], [("b", "1")] * 3, [("g", "1")] * 4, [("y", "1")] * 5][:players])
+	return g
+
+
+g = four(("r", "0"))
+assert g.play(0) and [len(h) for h in g.hands] == [5, 1, 3, 4] and g.turn == 1 and g.note == ("pass",)
+g = four(("r", "0"))
+g.direction = -1
+assert g.play(0) and [len(h) for h in g.hands] == [3, 4, 5, 1] and g.turn == 3
+g = four(("r", "7"))
+assert g.play(0) and g.state == g.SWAP and g.turn == 0 and g.best_swap() == 1
+assert not g.swap(0) and not g.swap(4) and not g.play(0) and not g.draw()
+assert g.swap(3) and [len(h) for h in g.hands] == [5, 3, 4, 1] and g.turn == 1 and g.state == g.PLAY and g.note == ("swap", 0, 3)
+g = four(("r", "7"), 2)
+assert g.play(0) and [len(h) for h in g.hands] == [3, 1] and g.turn == 1
+g = four(("r", "7"))
+g.house = False
+assert g.play(0) and g.state == g.PLAY and [len(h) for h in g.hands] == [1, 3, 4, 5]
+for kind in "07":                                    # the last card wins, whatever it is
+	g = four(("r", kind))
+	g.hands[0] = [("r", kind)]
+	assert g.play(0) and g.state == g.ROUND_OVER and g.winner == 0
+
 # whole matches between computer players never break the rules
-for seed in range(12):
-	g = le.Game(players=2 + seed % 3, level=seed % 2, rng=random.Random(seed))
+for seed in range(24):
+	g = le.Game(players=2 + seed % 3, level=seed % 2, rng=random.Random(seed), house=seed >= 12)
 	rounds = 0
 	for step in range(20000):
 		if g.state == g.MATCH_OVER:

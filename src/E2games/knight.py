@@ -13,6 +13,7 @@ from Screens.Screen import Screen
 from . import _
 from .registry import gameName
 from .drawing import Drawing
+from .glide import LOST_KEY
 from .screenscale import screenScale
 from .imageload import attachSkinImages, imageFolder, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
@@ -24,7 +25,6 @@ PF_X, PF_Y = 30, 40           # the playfield on a 1280x720 screen
 SIDE_X, SIDE_W = 960, 300
 BG = "#0c0a18"
 TICK_MS = 30
-LOST_KEY = 0.7                # no repeat or release for this long: the key is up
 WALK_MEMORY = 0.5             # UP this soon after walking jumps the same way
 SPRITES = 22
 PANEL_W, PANEL_H = 520, 240
@@ -177,7 +177,7 @@ class E2Knight(Drawing, Screen, HelpableScreen):
 		eActionMap.getInstance().bindAction("", -0x7FFFFFFF, self.rawKey)
 		self.keysBound = True
 		self.lastTick = monotonic()
-		self.gameTimer.start(TICK_MS, False)
+		self.runTimer(self.gameTimer, TICK_MS)
 
 	def gameStop(self):
 		self.gameTimer.stop()

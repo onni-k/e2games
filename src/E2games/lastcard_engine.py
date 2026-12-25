@@ -5,6 +5,9 @@
 #
 # A card is a (colour, kind) pair: colour "r", "y", "g", "b" or "w" (wild),
 # kind "0".."9", "skip", "rev", "draw2", "wild" or "wild4".
+#
+# House rules (can be switched on): after a 0 everybody passes the whole hand
+# on to the next player, after a 7 the player swaps hands with somebody.
 
 import random
 
@@ -33,9 +36,10 @@ def value(card):
 
 class Game:
 	"""Player 0 is the person; players 1.. are the computer."""
-	PLAY, COLOUR, ROUND_OVER, MATCH_OVER = "play", "colour", "round", "match"
+	PLAY, COLOUR, SWAP, ROUND_OVER, MATCH_OVER = "play", "colour", "swap", "round", "match"
 
-	def __init__(self, players=4, level=1, rng=None):
+	def __init__(self, players=4, level=1, rng=None, house=False):
+		self.house = house
 		self.players = max(2, min(4, players))
 		self.level = level
 		self.rng = rng or random.Random()
@@ -69,6 +73,7 @@ class Game:
 		self.state = self.PLAY
 		self.winner = None
 		self.round_points = 0
+		self.note = None            # the last change of hands: ("pass",) or ("swap", player, other)
 		self.log = []               # what happened, newest last: (player, what, card)
 		# the first card works as if the dealer had played it
 		kind = first[1]
@@ -132,6 +137,8 @@ class Game:
 		if self.state != self.PLAY or index not in self.options():
 			return False
 		player = self.turn
+		if player == 0:
+			self.note = None
 		card = self.hands[player].pop(index)
 		self.discard.append(card)
 		self.drawn = None
@@ -158,6 +165,19 @@ class Game:
 			self.end_round(player)
 			return
 		kind = card[1]
+		if self.house and kind == "7":
+			if self.players > 2:
+				self.state = self.SWAP         # wait for swap()
+			else:
+				self.swap(1 - player)
+			return
+		if self.house and kind == "0":
+			order = [(player + self.direction * i) % self.players for i in range(self.players)]
+			hands = [self.hands[p] for p in order]
+			for i, p in enumerate(order):
+				self.hands[p] = hands[i - 1]
+			self.note = ("pass",)
+			self.log.append((player, "pass", 0))
 		if kind == "skip":
 			self.advance(2)
 		elif kind == "rev":
@@ -176,10 +196,32 @@ class Game:
 		else:
 			self.advance()
 
+	def swap(self, other):
+		"""After a 7 of the house rules: the player on turn swaps hands with another one."""
+		player = self.turn
+		if other == player or not 0 <= other < self.players:
+			return False
+		self.hands[player], self.hands[other] = self.hands[other], self.hands[player]
+		if 0 in (player, other) or self.note is None:
+			self.note = ("swap", player, other)
+		self.log.append((player, "swap", other))
+		self.state = self.PLAY
+		self.advance()
+		return True
+
+	def best_swap(self):
+		"""The player with the fewest cards."""
+		others = [p for p in range(self.players) if p != self.turn]
+		if self.level == 0:
+			return self.rng.choice(others)
+		return min(others, key=lambda p: (len(self.hands[p]), self.rng.random()))
+
 	def draw(self):
 		"""The player on turn takes a card; returns True if it can be played now."""
 		if self.state != self.PLAY or self.drawn is not None:
 			return False
+		if self.turn == 0:
+			self.note = None
 		card = self.draw_card()
 		if card is None:
 			self.pass_turn()
@@ -234,6 +276,11 @@ class Game:
 				s += 80                          # stop the next player from winning
 			if card[0] == self.colour:
 				s += 5
+			if self.house and len(hand) > 1:
+				if card[1] == "7":               # what the change of hands brings
+					s += 8 * (len(hand) - 1 - min(len(h) for p, h in enumerate(self.hands) if p != self.turn))
+				elif card[1] == "0":
+					s += 8 * (len(hand) - 1 - len(self.hands[(self.turn - self.direction) % self.players]))
 			# keep the colours we have many of
 			s += 2 * sum(1 for c in hand if c[0] == card[0])
 			return s + self.rng.random()
@@ -246,9 +293,10 @@ class Game:
 		if move is None:
 			if self.draw():
 				move = self.computer_move()
-				if move is not None:
-					self.play(*move)
-				else:
+				if move is None:
 					self.pass_turn()
-			return
+			if move is None:
+				return
 		self.play(*move)
+		if self.state == self.SWAP:
+			self.swap(self.best_swap())

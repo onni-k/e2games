@@ -37,7 +37,7 @@ jobs:
           sudo apt-get -q update
           sudo apt-get install -y gettext fonts-dejavu-core
           python3 -m venv /tmp/venv
-          /tmp/venv/bin/pip install -q pillow resvg-py fonttools
+          /tmp/venv/bin/pip install -q pillow resvg-py fonttools setuptools
           for test in tools/test_*.py tools/check_po.py; do
             echo "== $test"
             /tmp/venv/bin/python "$test" > /tmp/out.txt 2>&1 || { cat /tmp/out.txt; exit 1; }
@@ -54,3 +54,12 @@ jobs:
           python3 tools/release_notes.py "$GITHUB_REPOSITORY" "$IPK" > notes.md
           cat notes.md >> "$GITHUB_STEP_SUMMARY"
           gh release create "v$VERSION" "$IPK" dist/SHA256SUMS --title "E2games $VERSION" --notes-file notes.md --target "$GITHUB_SHA"
+      - name: Remove the pre-releases of this version
+        if: steps.version.outputs.new == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          for tag in $(git ls-remote --tags origin "refs/tags/v$VERSION-pre*" | sed 's|.*refs/tags/||'); do
+            gh release delete "$tag" --yes --cleanup-tag || git push origin ":refs/tags/$tag"
+          done

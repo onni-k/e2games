@@ -1,0 +1,118 @@
+# Tietovisakysymykset E2gamesille, GPL-3.0-or-later
+# ryhmä|taso|kysymys|oikea vastaus|väärä|väärä|väärä
+geo|1|Mikä kaupunki on Ranskan pääkaupunki?|Pariisi|Lyon|Marseille|Nizza
+geo|1|Millä mantereella suurin osa Egyptistä sijaitsee?|Afrikka|Aasia|Eurooppa|Etelä-Amerikka
+geo|1|Mikä valtameri sijaitsee Euroopan ja Pohjois-Amerikan välissä?|Atlantti|Tyynimeri|Intian valtameri|Pohjoinen jäämeri
+geo|1|Mikä maa muistuttaa muodoltaan saapasta?|Italia|Kreikka|Portugali|Norja
+geo|1|Mikä on maapallon korkein vuori?|Mount Everest|K2|Mont Blanc|Kilimanjaro
+geo|1|Missä maassa Gizan suuri pyramidi sijaitsee?|Egypti|Meksiko|Sudan|Irak
+geo|1|Mikä joki virtaa Lontoon halki?|Thames|Seine|Rein|Tonava
+geo|2|Mikä kaupunki on Australian pääkaupunki?|Canberra|Sydney|Melbourne|Perth
+geo|2|Mikä kaupunki on Kanadan pääkaupunki?|Ottawa|Toronto|Montreal|Vancouver
+geo|2|Mikä maa on pinta-alaltaan suurin?|Venäjä|Kanada|Kiina|Yhdysvallat
+geo|2|Mihin mereen Tonava laskee?|Mustameri|Välimeri|Adrianmeri|Pohjanmeri
+geo|2|Mikä maa ei ole Saksan rajanaapuri?|Italia|Tanska|Luxemburg|Puola
+geo|2|Mikä on maapallon suurin saari?|Grönlanti|Madagaskar|Borneo|Islanti
+geo|2|Mikä salmi erottaa Espanjan ja Marokon toisistaan?|Gibraltarinsalmi|Bosporinsalmi|Englannin kanaali|Beringinsalmi
+geo|2|Missä maassa Machu Picchu sijaitsee?|Peru|Chile|Bolivia|Meksiko
+geo|3|Mikä kaupunki on Kazakstanin pääkaupunki?|Astana|Almaty|Taškent|Biškek
+geo|3|Mikä on maapallon syvin järvi?|Baikaljärvi|Kaspianmeri|Tanganjikajärvi|Bodenjärvi
+geo|3|Millä maalla on eniten yhteisiä rajoja muiden Etelä-Amerikan maiden kanssa?|Brasilia|Argentiina|Peru|Kolumbia
+geo|3|Mikä kaupunki sijaitsee kahdella mantereella?|Istanbul|Ateena|Kairo|Moskova
+geo|3|Mikä on Uuden-Seelannin pääkaupunki?|Wellington|Auckland|Christchurch|Hamilton
+nat|1|Kuinka monta jalkaa hämähäkillä on?|Kahdeksan|Kuusi|Kymmenen|Neljä
+nat|1|Mikä planeetta on lähimpänä Aurinkoa?|Merkurius|Venus|Mars|Maa
+nat|1|Mikä on maapallon suurin eläin?|Sinivalas|Afrikannorsu|Valashai|Kirahvi
+nat|1|Missä celsiuslämpötilassa vesi jäätyy merenpinnan tasolla?|0|10|-10|100
+nat|1|Mitä kaasua tarvitsemme hengittämiseen?|Happi|Typpi|Helium|Vety
+nat|1|Miksi hevosen poikasta kutsutaan?|Varsa|Vasikka|Karitsa|Pentu
+nat|1|Mikä elin pumppaa verta kehoon?|Sydän|Keuhko|Maksa|Munuainen
+nat|2|Mikä on kullan kemiallinen merkki?|Au|Ag|Go|Fe
+nat|2|Kuinka monta planeettaa aurinkokunnassamme on?|Kahdeksan|Seitsemän|Yhdeksän|Kymmenen
+nat|2|Mikä on nopein maaeläin?|Gepardi|Leijona|Hevonen|Strutsi
+nat|2|Kuinka monta luuta aikuisella ihmisellä on suunnilleen?|206|106|306|406
+nat|2|Mistä alkuaineesta timantti koostuu?|Hiili|Pii|Kvartsi|Rauta
+nat|2|Millä planeetalla on suurin halkaisija?|Jupiter|Saturnus|Neptunus|Uranus
+nat|2|Mikä lintu munii muiden lintujen pesiin?|Käki|Mustarastas|Tikka|Pääsky
+nat|2|Mitä ilmapuntari mittaa?|Ilmanpainetta|Ilmankosteutta|Lämpötilaa|Tuulen nopeutta
+nat|3|Mitä kaasua ilmassa on eniten?|Typpi|Happi|Hiilidioksidi|Argon
+nat|3|Kuinka monta sydäntä mustekalalla on?|Kolme|Yksi|Kaksi|Viisi
+nat|3|Mikä metalli on nestemäistä huoneenlämmössä?|Elohopea|Lyijy|Tina|Sinkki
+nat|3|Mitä vitamiinia iho tuottaa auringonvalossa?|D-vitamiinia|C-vitamiinia|A-vitamiinia|K-vitamiinia
+nat|3|Minkä alkuaineen järjestysluku on 1?|Vety|Helium|Happi|Litium
+his|1|Minä vuonna Berliinin muuri murtui?|1989|1961|1979|1999
+his|1|Kuka oli ensimmäinen Kuussa kävellyt ihminen?|Neil Armstrong|Buzz Aldrin|Juri Gagarin|Michael Collins
+his|1|Mikä laiva upposi vuonna 1912 törmättyään jäävuoreen?|Titanic|Lusitania|Bismarck|Santa Maria
+his|1|Mikä kansa rakensi Colosseumin?|Roomalaiset|Kreikkalaiset|Egyptiläiset|Viikingit
+his|2|Minä vuonna Kolumbus saapui Amerikkaan?|1492|1392|1592|1692
+his|2|Kuka oli Saksan liittotasavallan ensimmäinen liittokansleri?|Konrad Adenauer|Ludwig Erhard|Willy Brandt|Helmut Schmidt
+his|2|Minä vuonna Ranskan vallankumous alkoi?|1789|1689|1815|1848
+his|2|Kuka oli Yhdysvaltain ensimmäinen presidentti?|George Washington|Abraham Lincoln|Thomas Jefferson|John Adams
+his|2|Minä vuonna toinen maailmansota päättyi?|1945|1918|1939|1949
+his|2|Minkä kaupungin Vesuviuksen purkaus hautasi vuonna 79?|Pompeji|Rooma|Karthago|Troija
+his|3|Kenen kerrotaan naulanneen 95 teesiä kirkon oveen vuonna 1517?|Martti Luther|Jean Calvin|Jan Hus|Thomas Müntzer
+his|3|Minä vuonna Kaarle Suuri kruunattiin keisariksi?|800|600|1000|1200
+his|3|Mikä rauhansopimus päätti kolmikymmenvuotisen sodan?|Westfalenin rauha|Versailles'n rauha|Wienin kongressi|Augsburgin uskonrauha
+his|3|Kuka oli ensimmäinen ihminen avaruudessa?|Juri Gagarin|Alan Shepard|John Glenn|Neil Armstrong
+his|3|Kuka kuningatar hallitsi Isoa-Britanniaa vuosina 1837–1901?|Viktoria|Elisabet I|Anna|Maria II
+kul|1|Kuka maalasi Mona Lisan?|Leonardo da Vinci|Vincent van Gogh|Pablo Picasso|Rembrandt
+kul|1|Kuinka monta kieltä tavallisessa kitarassa on?|Kuusi|Neljä|Viisi|Kahdeksan
+kul|1|Ketkä keräsivät satuja, kuten Hannu ja Kerttu?|Grimmin veljekset|Goethe ja Schiller|Wilhelm Busch|Astrid Lindgren
+kul|1|Kuka etsivä asuu osoitteessa Baker Street 221B?|Sherlock Holmes|Hercule Poirot|Neiti Marple|Philip Marlowe
+kul|1|Kuinka monta kosketinta tavallisessa pianossa on?|88|66|100|72
+kul|2|Kuka kirjoitti Faustin?|Johann Wolfgang von Goethe|Friedrich Schiller|Thomas Mann|Heinrich Heine
+kul|2|Kuka sävelsi Taikahuilun?|Wolfgang Amadeus Mozart|Ludwig van Beethoven|Richard Wagner|Johann Sebastian Bach
+kul|2|Kuka kirjoitti Romeon ja Julian?|William Shakespeare|Charles Dickens|Oscar Wilde|Molière
+kul|2|Kuka taidemaalari leikkasi irti osan korvastaan?|Vincent van Gogh|Claude Monet|Paul Gauguin|Salvador Dalí
+kul|2|Missä kaupungissa Louvre sijaitsee?|Pariisi|Madrid|Rooma|Wien
+kul|2|Kuinka monta sinfoniaa Beethoven sai valmiiksi?|Yhdeksän|Viisi|Seitsemän|Kaksitoista
+kul|3|Kuka kirjoitti Muodonmuutoksen?|Franz Kafka|Hermann Hesse|Robert Musil|Stefan Zweig
+kul|3|Kuka maalasi Huudon?|Edvard Munch|Gustav Klimt|Egon Schiele|Paul Klee
+kul|3|Mistä maasta haiku-runous on peräisin?|Japani|Kiina|Intia|Korea
+kul|3|Kuka kirjoitti Sadan vuoden yksinäisyyden?|Gabriel García Márquez|Pablo Neruda|Isabel Allende|Mario Vargas Llosa
+kul|3|Mikä on Beethovenin ainoa ooppera?|Fidelio|Tosca|Carmen|Lohengrin
+spo|1|Kuinka monta pelaajaa jalkapallojoukkueella on kentällä ottelun alkaessa?|11|9|10|12
+spo|1|Kuinka monta rengasta olympiatunnuksessa on?|Viisi|Neljä|Kuusi|Seitsemän
+spo|1|Missä urheilulajissa tehdään donkkeja?|Koripallo|Lentopallo|Tennis|Käsipallo
+spo|1|Minkä värinen on Tour de Francen johtajan paita?|Keltainen|Vihreä|Punainen|Valkoinen
+spo|2|Kuinka pitkä maraton on?|42,195 km|40 km|45,5 km|38,195 km
+spo|2|Mikä maa voitti miesten jalkapallon maailmanmestaruuden vuonna 2014?|Saksa|Argentiina|Brasilia|Espanja
+spo|2|Missä kaupungissa Wimbledonin tennisturnaus järjestetään?|Lontoo|Pariisi|New York|Melbourne
+spo|2|Kuinka monta ruutua shakkilaudassa on?|64|49|81|100
+spo|2|Kuinka monta pelaajaa lentopallojoukkueella on kentällä sisäpelissä?|Kuusi|Viisi|Seitsemän|Kahdeksan
+spo|3|Missä järjestettiin ensimmäiset nykyaikaiset olympialaiset vuonna 1896?|Ateena|Pariisi|Lontoo|Rooma
+spo|3|Kuinka monta lajia kymmenottelussa on ensimmäisenä päivänä?|Viisi|Neljä|Kuusi|Kolme
+spo|3|Kuinka monta pistettä mustasta pallosta saa snookerissa?|Seitsemän|Viisi|Kuusi|Kahdeksan
+spo|3|Missä maassa judo kehitettiin?|Japani|Kiina|Korea|Thaimaa
+spo|3|Kuinka paljon miesten kuulantyönnön kuula painaa?|7,26 kg|5 kg|6 kg|8,5 kg
+tec|1|Mitä lyhenne TV tarkoittaa?|Televisio|Televisiovideo|Televideo|Äänivideo
+tec|1|Kuinka monta bittiä yhdessä tavussa on?|8|4|10|16
+tec|1|Millä yksiköllä mitataan sähköjännitettä?|Voltti|Watti|Ampeeri|Ohmi
+tec|1|Mikä väline osoittaa pohjoisen suunnan?|Kompassi|Nopeusmittari|Lämpömittari|Sekstantti
+tec|2|Kuinka monta kuvapistettä Full HD -kuvassa on leveyssuunnassa?|1920|1280|1080|2560
+tec|2|Ketä pidetään irtokirjakkeisiin perustuvan kirjapainotaidon keksijänä Euroopassa?|Johannes Gutenberg|Galileo Galilei|Isaac Newton|Albrecht Dürer
+tec|2|Mikä on Linuxin maskotin nimi?|Tux|Beastie|Clippy|Duke
+tec|2|Mitä lyhenne USB tarkoittaa?|Universal Serial Bus|United System Board|Universal System Base|Unified Serial Board
+tec|2|Kuka haki patenttia autolle vuonna 1886?|Carl Benz|Henry Ford|Rudolf Diesel|Ferdinand Porsche
+tec|2|Mitä lukujärjestelmää tietokoneet käyttävät?|Binäärijärjestelmää|Kymmenjärjestelmää|Roomalaisia numeroita|Kaksitoistajärjestelmää
+tec|3|Mitä lyhenne DVB tarkoittaa?|Digital Video Broadcasting|Direct Video Band|Digital Visual Base|Dual Video Broadcast
+tec|3|Kuka rakensi Z3-tietokoneen vuonna 1941?|Konrad Zuse|Alan Turing|John von Neumann|Charles Babbage
+tec|3|Millä sijainnilla ovat Saksassa käytettävät Astra-satelliitit?|19,2° itäistä pituutta|13° itäistä pituutta|28,2° itäistä pituutta|5° läntistä pituutta
+tec|3|Mikä ohjelmointikieli on nimetty komediaryhmän mukaan?|Python|Java|Ruby|Perl
+tec|3|Minä vuonna ensimmäinen iPhone esiteltiin?|2007|2001|2004|2010
+all|1|Kuinka monta minuuttia vuorokaudessa on?|1440|1240|1400|2400
+all|1|Mikä väri syntyy, kun sinistä ja keltaista sekoitetaan?|Vihreä|Oranssi|Violetti|Ruskea
+all|1|Kuinka monta päivää karkausvuodessa on?|366|365|364|367
+all|1|Kuinka monta kulmaa kuusikulmiossa on?|Kuusi|Viisi|Seitsemän|Kahdeksan
+all|1|Mistä hedelmästä rusinat valmistetaan?|Viinirypäleestä|Luumusta|Kirsikasta|Viikunasta
+all|2|Mikä roomalainen numero tarkoittaa lukua 50?|L|C|D|X
+all|2|Mikä on hummuksen pääraaka-aine?|Kikherneet|Linssit|Pavut|Herneet
+all|2|Mikä on pienin alkuluku?|2|1|3|0
+all|2|Mikä mauste on kallein?|Sahrami|Vanilja|Kaneli|Pippuri
+all|2|Kuinka monta korttia saksalaisessa Skat-korttipakassa on?|32|36|52|24
+all|2|Millä kielellä on eniten äidinkielisiä puhujia?|Mandariinikiina|Englanti|Espanja|Hindi
+all|3|Miksi kutsutaan ahtaiden tilojen pelkoa?|Klaustrofobia|Akrofobia|Araknofobia|Agorafobia
+all|3|Kuinka monta särmää on 20-tahkoisen nopan jokaisessa tahkossa?|Kolme|Neljä|Viisi|Kuusi
+all|3|Mikä on Sveitsin rahayksikkö?|Frangi|Euro|Kruunu|Guldeni
+all|3|Mikä on luvun 169 neliöjuuri?|13|12|14|17
+all|3|Mikä on kreikkalaisten aakkosten viimeinen kirjain?|Omega|Alfa|Sigma|Zeeta

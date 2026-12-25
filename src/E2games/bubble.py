@@ -12,6 +12,7 @@ from Screens.Screen import Screen
 
 from . import _
 from .drawing import Drawing
+from .glide import LOST_KEY
 from .registry import groupName
 from .screenscale import screenScale
 from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
@@ -28,7 +29,6 @@ ARROW_FRAMES = int(round(2 * be.MAX_ANGLE / ARROW_STEP)) + 1
 DOTS = 10
 DOT_SPACING = 40.0
 TICK_MS = 30
-KEY_TIMEOUT = 0.6             # stop turning if no repeat arrives (lost "break")
 TAP_TURN = 0.025              # a single short press turns this many times the speed
 AIM_SPEEDS = (0.175, 0.325, 0.5, 0.65)   # radians per second, chosen with GREEN
 AIM_DEFAULT = 1
@@ -201,7 +201,7 @@ class E2Bubble(Drawing, Screen, HelpableScreen):
 		eActionMap.getInstance().bindAction("", -0x7FFFFFFF, self.rawKey)
 		self.keysBound = True
 		self.lastTick = monotonic()
-		self.gameTimer.start(TICK_MS, False)
+		self.runTimer(self.gameTimer, TICK_MS)
 
 	def gameStop(self):
 		self.gameTimer.stop()
@@ -295,7 +295,7 @@ class E2Bubble(Drawing, Screen, HelpableScreen):
 		if not self.execing:
 			return
 		for group in list(self.keysHeld):
-			if now - self.keysHeld[group] > KEY_TIMEOUT:
+			if now - self.keysHeld[group] > LOST_KEY:
 				del self.keysHeld[group]
 				self.applyTurn()
 		game = self.game

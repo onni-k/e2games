@@ -39,7 +39,7 @@ SAVE_FILE = "/etc/enigma2/e2games_lastcard.json"
 class E2LastCard(Drawing, Screen, HelpableScreen):
 	def __init__(self, session):
 		self.colorKeys = {"red": _("RED: computer level (new match)"), "green": _("GREEN: number of computer players (new match)"),
-			"yellow": _("YELLOW: new match")}
+			"yellow": _("YELLOW: new match"), "blue": _("BLUE: house rules 0 and 7 (new match)")}
 		scale, res = screenScale()
 		self.cardScale = scale
 		self.imgDir = imageFolder("lastcard")
@@ -68,7 +68,7 @@ class E2LastCard(Drawing, Screen, HelpableScreen):
 		pix("pickframe", 48, 48, 7)
 		label("title", 20, 8, 300, 50, 38, "#ffffff")
 		label("game", 20, 56, 300, 34, 24, "#bfe8c8")
-		label("scores", 960, 8, 300, 140, 17, "#ffffff", valign="top")
+		label("scores", 960, 4, 300, 146, 16, "#ffffff", valign="top")
 		label("direction", 760, 300, 110, 40, 22, "#bfe8c8")
 		label("pileInfo", DECK_X - 170, DECK_Y + CH // 2 - 13, 160, 26, 17, "#bfe8c8", "right")
 		label("status", 240, 440, 800, 60, 24, "#ffe060", "center", "center")
@@ -96,7 +96,7 @@ class E2LastCard(Drawing, Screen, HelpableScreen):
 		self["direction"] = Label("")
 		self["pileInfo"] = Label("")
 		self["status"] = Label("")
-		self["hint"] = Label(_("LEFT / RIGHT: choose a card or the deck, OK: play / draw. Match the colour or the symbol. First to %d points wins.") % le.TARGET)
+		self["hint"] = Label("")
 		keyLabels(self, self.colorKeys)
 		self["message"] = Label("")
 
@@ -112,6 +112,7 @@ class E2LastCard(Drawing, Screen, HelpableScreen):
 			"red": (self.keyLevel, _("Computer level (new match)")),
 			"green": (self.keyPlayers, _("Number of computer players (new match)")),
 			"yellow": (self.keyNewMatch, _("New match")),
+			"blue": (self.keyHouse, _("House rules 0 and 7 (new match)")),
 		}, -1)
 
 		data = loadSettings(SAVE_FILE)
@@ -119,9 +120,10 @@ class E2LastCard(Drawing, Screen, HelpableScreen):
 		if saved is not None and saved.state != saved.MATCH_OVER:
 			self.game = saved            # the match you left last time
 		else:
-			self.game = le.Game(players=int(data.get("players", 4)), level=int(data.get("level", 1)) % len(le.LEVELS))
+			self.game = le.Game(players=int(data.get("players", 4)), level=int(data.get("level", 1)) % len(le.LEVELS), house=bool(data.get("house")))
 		self.cursor = 0
 		self.pickIndex = 0
+		self.other = 1               # the player to swap hands with
 		self.drawn = {}
 		self.timer = eTimer()
 		self.timer.callback.append(self.computerPlays)
@@ -139,7 +141,7 @@ class E2LastCard(Drawing, Screen, HelpableScreen):
 
 	def gameStop(self):
 		self.timer.stop()
-		saveSettings(SAVE_FILE, {"players": self.game.players, "level": self.game.level})
+		saveSettings(SAVE_FILE, {"players": self.game.players, "level": self.game.level, "house": self.game.house})
 		game = self.game
 		if game.state != game.MATCH_OVER:
 			gamesave.store("lastcard", game, le)
@@ -148,7 +150,7 @@ class E2LastCard(Drawing, Screen, HelpableScreen):
 
 	def humanTurn(self):
 		game = self.game
-		return game.turn == 0 and game.state in (game.PLAY, game.COLOUR)
+		return game.turn == 0 and game.state in (game.PLAY, game.COLOUR, game.SWAP)
 
 	def advance(self):
 		"""After every move: let the computer play, or wait for the person."""
@@ -181,6 +183,9 @@ class E2LastCard(Drawing, Screen, HelpableScreen):
 		game = self.game
 		if game.state == game.COLOUR and game.turn == 0:
 			self.pickIndex = (self.pickIndex + step) % 4
+		elif game.state == game.SWAP:
+			if game.turn == 0:
+				self.other = 1 + (self.other - 1 + step) % (game.players - 1)
 		elif self.humanTurn():
 			self.cursor = (self.cursor + step) % (len(game.hands[0]) + 1)
 		self.draw()
@@ -201,6 +206,11 @@ class E2LastCard(Drawing, Screen, HelpableScreen):
 			game.choose_colour(le.COLOURS[self.pickIndex])
 			self.advance()
 			return
+		if game.state == game.SWAP:
+			game.swap(self.other)
+			self.cursor = 0
+			self.advance()
+			return
 		hand = game.hands[0]
 		if self.cursor == len(hand):
 			# the deck: draw a card, or keep the card just drawn
@@ -214,7 +224,9 @@ class E2LastCard(Drawing, Screen, HelpableScreen):
 			game.play(self.cursor)
 			if game.state == game.COLOUR:
 				self.pickIndex = le.COLOURS.index(game.best_colour(hand))
-			self.cursor = min(self.cursor, len(hand))
+			elif game.state == game.SWAP:
+				self.other = game.best_swap()
+			self.cursor = min(self.cursor, len(game.hands[0]))
 			self.advance()
 
 	def keyNewMatch(self):
@@ -227,6 +239,10 @@ class E2LastCard(Drawing, Screen, HelpableScreen):
 		self.game.level = (self.game.level + 1) % len(le.LEVELS)
 		self.keyNewMatch()
 
+	def keyHouse(self):
+		self.game.house = not self.game.house
+		self.keyNewMatch()
+
 	def keyPlayers(self):
 		self.game.players = 2 + (self.game.players - 1) % 3
 		self.keyNewMatch()
@@ -234,6 +250,15 @@ class E2LastCard(Drawing, Screen, HelpableScreen):
 	# ---- drawing --------------------------------------------------------
 	def playerName(self, p):
 		return _("You") if p == 0 else _("Computer %d") % p
+
+	def noteText(self):
+		"""Whose hands have changed places (house rules)."""
+		note = self.game.note
+		if not note:
+			return ""
+		if note[0] == "pass":
+			return _("0: all hands were passed on")
+		return _("7: %s and %s have swapped hands") % (self.playerName(note[1]), self.playerName(note[2]))
 
 	def draw(self):
 		game = self.game
@@ -268,6 +293,7 @@ class E2LastCard(Drawing, Screen, HelpableScreen):
 			self.place("frame", None)
 		# choosing a colour for a wild card
 		choosing = game.state == game.COLOUR and game.turn == 0
+		swapping = game.state == game.SWAP and game.turn == 0
 		for i, c in enumerate(le.COLOURS):
 			self.place("pick%d" % i, "dot_" + c if choosing else None, PICK_X + i * 70, PICK_Y)
 		if choosing:
@@ -284,7 +310,7 @@ class E2LastCard(Drawing, Screen, HelpableScreen):
 				for k in range(SHOWN_BACKS):
 					self.place("o%d_%d" % (p, k), "back_small" if k < shown else None, sx + k * 16, sy)
 				self.moveLabel("oname%d" % p, sx, sy + SH + 4)
-				mark = "▶ " if game.turn == p and game.state == game.PLAY else ""
+				mark = "▶ " if (swapping and p == self.other) or (game.turn == p and game.state == game.PLAY) else ""
 				self.setText("oname%d" % p, "%s%s: %d" % (mark, self.playerName(p), cards))
 			else:
 				for k in range(SHOWN_BACKS):
@@ -295,7 +321,13 @@ class E2LastCard(Drawing, Screen, HelpableScreen):
 		for p in range(game.players):
 			lines.append("%s: %d" % (self.playerName(p), game.scores[p]))
 		lines.append(_("Level: %s") % (_("easy") if game.level == 0 else _("normal")))
+		lines.append(_("House rules: %s") % (_("on") if game.house else _("off")))
 		self.setText("scores", "\n".join(lines))
+		if game.house:
+			hint = _("0: everybody passes the hand on. 7: swap hands with a player of your choice. Match the colour or the symbol. First to %d points wins.")
+		else:
+			hint = _("LEFT / RIGHT: choose a card or the deck, OK: play / draw. Match the colour or the symbol. First to %d points wins.")
+		self.setText("hint", hint % le.TARGET)
 		# messages
 		colourNames = {"r": _("red"), "y": _("yellow"), "g": _("green"), "b": _("blue")}
 		message = ""
@@ -314,6 +346,8 @@ class E2LastCard(Drawing, Screen, HelpableScreen):
 			status = ""
 		elif choosing:
 			status = _("Choose a colour: LEFT / RIGHT, OK")
+		elif swapping:
+			status = _("Swap hands with: %s (LEFT / RIGHT, OK)") % self.playerName(self.other)
 		elif human:
 			if game.drawn is not None:
 				status = _("Play the card you drew, or choose the deck to keep it")
@@ -327,5 +361,7 @@ class E2LastCard(Drawing, Screen, HelpableScreen):
 			status = _("%s is playing...") % self.playerName(game.turn)
 			if len(game.hands[game.turn]) == 1:
 				status += "  " + _("Last card!")
+		if status and self.noteText():
+			status += "\n" + self.noteText()
 		self.setText("status", status)
 		self.setText("message", message)

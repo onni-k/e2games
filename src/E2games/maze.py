@@ -165,7 +165,7 @@ class E2Maze(Drawing, Screen, HelpableScreen):
 			self[name].hide()
 		self.draw()
 		self.lastTick = monotonic()
-		self.gameTimer.start(TICK_MS, False)
+		self.runTimer(self.gameTimer, TICK_MS)
 
 	def gameStop(self):
 		self.gameTimer.stop()

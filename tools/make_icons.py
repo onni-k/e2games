@@ -629,6 +629,21 @@ def scene(top, bottom, *pictures):
 NAVY, DEEP = (44, 66, 124), (18, 28, 60)
 FELT, FELT_DARK = (26, 124, 78), (10, 66, 42)
 SCENES = {
+	"maumau": (FELT, FELT_DARK, ("cards/c07h", 44, 82, 84, 18), ("cards/c08s", 106, 82, 84, -18), ("cards/c11d", 75, 74, 92, 0)),
+	"roulette": (FELT, FELT_DARK, ("roulette/wheel", 75, 75, 118, 0), ("roulette/ball", 75, 37, 12, 0)),
+	"barricade": (NAVY, DEEP, ("barricade/red", 40, 96, 48, 0), ("barricade/wall", 75, 56, 52, 0), ("barricade/blue", 110, 96, 48, 0), ("barricade/yellow", 75, 112, 48, 0)),
+	"reversi": ((30, 140, 84), (12, 74, 46), ("reversi/black", 48, 48, 60, 0), ("reversi/white", 102, 48, 60, 0), ("reversi/white", 48, 102, 60, 0), ("reversi/black", 102, 102, 60, 0)),
+	"bricks": (NAVY, DEEP, ("bricks/brick1", 42, 34, 23, 0), ("bricks/brick3", 97, 34, 23, 0), ("bricks/brick4", 53, 58, 23, 0), ("bricks/brick5", 108, 58, 23, 0), ("bricks/ball", 92, 90, 18, 0), ("bricks/bat1", 75, 120, 14, 0)),
+	"tennis": (NAVY, DEEP, ("tennis/bat0", 34, 92, 68, 0), ("tennis/bat1", 116, 56, 68, 0), ("tennis/ball", 82, 64, 22, 0), ("tennis/ball", 64, 76, 14, 0), ("tennis/ball", 50, 85, 9, 0)),
+	"racing": ((60, 150, 80), (26, 88, 48), ("racing/road1_3", 75, 27, 15, 0), ("racing/road1_3", 75, 42, 15, 0), ("racing/road1_3", 75, 57, 15, 0), ("racing/road1_3", 75, 72, 15, 0), ("racing/road1_3", 75, 87, 15, 0), ("racing/road1_3", 75, 102, 15, 0),
+		("racing/road1_3", 75, 117, 15, 0), ("racing/car1", 100, 50, 56, 0), ("racing/car0", 50, 62, 56, 0), ("racing/me", 76, 98, 64, 0)),
+	"rummy": (FELT, FELT_DARK, ("cards/c05h", 40, 84, 80, 22), ("cards/c06h", 64, 74, 80, 7), ("cards/c07h", 88, 74, 80, -7), ("table/joker", 112, 84, 80, -22)),
+	"spider": (FELT, FELT_DARK, ("cards/c13s", 52, 58, 78, 0), ("cards/c12s", 66, 76, 78, 0), ("cards/c11s", 80, 94, 78, 0), ("cards/c10s", 94, 108, 70, 0)),
+	"nonogram": (NAVY, DEEP) + tuple(("nonogram/%s" % ("picture" if c == "#" else "empty"), 35 + 20 * (i % 5), 35 + 20 * (i // 5), 20, 0) for i, c in enumerate(".#.#." "#####" "#####" ".###." "..#..")),
+	"schafkopf": ((60, 110, 170), (24, 52, 96), ("schafkopf/a4", 44, 82, 88, 16), ("schafkopf/h7", 106, 82, 88, -16), ("schafkopf/l4", 75, 74, 92, 0)),
+	"skat": (FELT, FELT_DARK, ("cards/c11c", 36, 86, 78, 24), ("cards/c11s", 62, 74, 78, 8), ("cards/c11h", 88, 74, 78, -8), ("cards/c11d", 114, 86, 78, -24)),
+	"wordtiles": ((160, 60, 56), (90, 26, 30), ("wordtiles/iconw", 48, 50, 50, 0), ("wordtiles/icono", 102, 50, 50, 0), ("wordtiles/iconr", 48, 104, 50, 0), ("wordtiles/icond", 102, 104, 50, 0)),
+	"wordguess": (NAVY, DEEP, ("wordguess/right", 40, 50, 32, 0), ("wordguess/no", 75, 50, 32, 0), ("wordguess/near", 110, 50, 32, 0), ("wordguess/right", 40, 88, 32, 0), ("wordguess/right", 75, 88, 32, 0), ("wordguess/right", 110, 88, 32, 0)),
 	"memory": (NAVY, DEEP, ("memory/back", 46, 52, 56, 8), ("menu/chess", 104, 52, 56, -8), ("menu/chess", 50, 106, 56, -6), ("memory/back", 106, 106, 56, 6)),
 	"blackjack": (FELT, FELT_DARK, ("cards/c01s", 58, 74, 92, 14), ("cards/c11h", 94, 80, 92, -10)),
 	"jpoker": (FELT, FELT_DARK, ("cards/c13h", 44, 84, 80, 20), ("cards/c13s", 106, 84, 80, -20), ("jpoker/joker", 75, 74, 96, 0)),

@@ -186,7 +186,7 @@ class E2Bowling(Drawing, Screen, HelpableScreen):
 		self.place("powerFrame", "power", POWER_X, POWER_Y)
 		self.draw()
 		self.lastTick = monotonic()
-		self.gameTimer.start(TICK_MS, False)
+		self.runTimer(self.gameTimer, TICK_MS)
 
 	def gameStop(self):
 		self.gameTimer.stop()

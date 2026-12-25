@@ -54,14 +54,14 @@ class E2Ludo(GameScreen):
 
 	def newGame(self):
 		humans, computers = PLAYERS[self.settings.get("players", 0) % len(PLAYERS)]
-		return engine.Game(humans, computers, self.settings.get("level", 1))
+		return engine.Game(humans, computers, self.settings.get("level", 1), out=self.settings.get("out", 1))
 
 	def finished(self):
 		return self.game.winner() is not None
 
 	def helpLines(self):
-		return [_("OK: roll the die / move the man"), _("LEFT / RIGHT: choose a man"), _("EXIT: save and back to menu"), "",
-			_("Bring your four men round the board into your goal. A six brings a man out and rolls again. A man that is hit starts over. The start field must be made free.")]
+		return [_("OK: roll the die / move the man"), _("LEFT / RIGHT: choose a man"), _("0: start with one man out or all at home (new game)"), _("EXIT: save and back to menu"), "",
+			_("Bring your four men round the board into your goal. A six brings a man out and rolls again. A man that is hit starts over. The start field must be made free."), _("With all men at home you have three throws for a six.")]
 
 	def colourKeys(self):
 		return {"red": (_("players (new game)"), self.nextPlayers), "green": (_("computer level (new game)"), self.nextLevel),
@@ -111,6 +111,9 @@ class E2Ludo(GameScreen):
 		self.draw()
 
 	def keyNumber(self, n):
+		if n == 0:
+			self.settings["out"] = 1 - self.settings.get("out", 1)
+			return self.restart()
 		if self.game.die and not self.game.isComputer() and 1 <= n <= len(self.game.options()):
 			self.choice = n - 1
 			self.draw()
@@ -180,6 +183,7 @@ class E2Ludo(GameScreen):
 		info = []
 		for p in range(g.players):
 			info.append("%s: %d / 4" % (self.playerName(p), sum(1 for s in g.men[p] if s >= engine.TRACK)))
+		info.append(_("Start: %s") % (_("one man out") if g.out else _("all at home")))
 		info.append(_("Speed: %s") % (_("fast") if self.settings.get("fast") else _("normal")))
 		status = text = ""
 		win = g.winner()

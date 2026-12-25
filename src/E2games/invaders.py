@@ -13,6 +13,7 @@ from Screens.Screen import Screen
 from . import _
 from .registry import gameName
 from .drawing import Drawing
+from .glide import LOST_KEY
 from .registry import groupName
 from .screenscale import screenScale
 from .imageload import attachSkinImages, imageFolder, prepareSkin
@@ -24,7 +25,6 @@ from .storage import readNumber, writeNumber
 PANEL_X, PANEL_W = 815, 430
 TICK_MS = 30
 BOOMS = 4
-KEY_TIMEOUT = 0.6             # treat a key as released if no repeat arrives
 SPEED_FILE = "/etc/enigma2/e2games_invaders.speed"
 GAME_SPEEDS = (0.4, 0.55, 0.7, 0.85, 1.0)   # share of full speed; 1.0 is the fastest
 SPEED_DEFAULT = 2
@@ -178,7 +178,7 @@ class E2Invaders(Drawing, Screen, HelpableScreen):
 		eActionMap.getInstance().bindAction("", -0x7FFFFFFF, self.rawKey)
 		self.keysBound = True
 		self.lastTick = monotonic()
-		self.gameTimer.start(TICK_MS, False)
+		self.runTimer(self.gameTimer, TICK_MS)
 
 	def gameStop(self):
 		self.gameTimer.stop()
@@ -253,13 +253,14 @@ class E2Invaders(Drawing, Screen, HelpableScreen):
 			if not self.execing:
 				return
 			for key in list(self.keysHeld):
-				if now - self.keysHeld[key] > KEY_TIMEOUT:
+				if now - self.keysHeld[key] > LOST_KEY:
 					del self.keysHeld[key]
 			self.applyKeys()
 			game = self.game
 			if any(k in self.keysHeld for k in KEYS_FIRE) and game.state == game.PLAY:
 				game.fire()                 # holding OK keeps shooting
-			game.update(dt * GAME_SPEEDS[self.speedIndex])
+			pace = GAME_SPEEDS[self.speedIndex]
+			game.update(dt * pace, pace)
 			if game.state == game.OVER:
 				self.storeHighscore()
 			self.draw()

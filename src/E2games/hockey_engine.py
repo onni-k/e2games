@@ -8,6 +8,11 @@
 import math
 import random
 
+try:
+	from .glide import glide
+except ImportError:                    # the tests
+	from glide import glide
+
 W, H = 900, 500
 GOAL = 170                    # goal mouth width
 PUCK_R = 17
@@ -17,8 +22,11 @@ PUCK_FRICTION = 0.12          # part of the speed lost every second
 WALL_BOUNCE = 0.9
 PADDLE_BOUNCE = 0.85
 PADDLE_ACCEL = 4200.0
-PLAYER_SPEED = (480.0, 300.0)   # your paddle: across and up / down (slower, easier to stop)
-PLAYER_ACCEL = 2600.0
+# Your paddle, across and up / down: at first, with the key held (glide.py).  A short
+# press must be worth it, most players tap: it moves about two paddles far.
+PLAYER_SPEED = ((520.0, 900.0), (480.0, 900.0))
+PLAYER_FLAT = 0.3             # seconds until a held key gets faster
+COAST = 0.12                  # seconds the paddle runs out after the key: one key at a time, so this makes slanting ways
 WIN = 7
 SERVE_TIME = 1.0
 GOAL_TIME = 1.6
@@ -44,6 +52,7 @@ class Game:
 		self.level = level
 		self.rng = random.Random(seed)
 		self.wins = [0, 0]
+		self.held = [0.0, 0.0]
 		self.new_game()
 
 	def new_game(self):
@@ -61,7 +70,7 @@ class Game:
 		p.x = W / 2.0 - 140 if side == 0 else W / 2.0 + 140
 		p.y = H / 2.0
 		p.vx = p.vy = 0.0
-		self.player.x, self.player.y = 110.0, H / 2.0
+		self.player.x = min(self.player.x, p.x - 90.0 if side == 0 else W / 2.0 - 60)      # you stay where you are, off the puck
 		self.computer.x, self.computer.y = W - 110.0, H / 2.0
 		self.player.vx = self.player.vy = self.computer.vx = self.computer.vy = 0.0
 		self.state = self.SERVE
@@ -76,6 +85,7 @@ class Game:
 		if self.state == self.OVER:
 			return None
 		if self.state == self.GOAL_PAUSE:
+			self.move_player(dt, keys)           # already get ready for the next one
 			self.timer -= dt
 			if self.timer <= 0:
 				if self.winner is not None:
@@ -117,18 +127,15 @@ class Game:
 
 	def move_player(self, h, keys):
 		p = self.player
-		dx, dy = keys
-		sx, sy = PLAYER_SPEED
-		# each direction on its own: a key held speeds up, no key stops at once
-		for axis, d, top in (("vx", dx, sx), ("vy", dy, sy)):
+		# each direction on its own: a key held speeds up, without a key it runs out
+		for i, axis in enumerate(("vx", "vy")):
+			self.held[i], way = glide(self.held[i], keys[i], h, *PLAYER_SPEED[i], flat=PLAYER_FLAT)
 			v = getattr(p, axis)
-			if d:
-				v += d * PLAYER_ACCEL * h
-				v = max(-top, min(top, v))
-				if v * d < 0:
-					v = 0.0          # turning: stop first
+			if keys[i]:
+				v = way / h
 			else:
-				v = 0.0
+				less = PLAYER_SPEED[i][0] * h / COAST
+				v = max(0.0, abs(v) - less) * (1 if v > 0 else -1)
 			setattr(p, axis, v)
 		self.slide_paddle(p, h, 0)
 

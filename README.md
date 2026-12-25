@@ -10,15 +10,15 @@
 
 ### 📦 Overview
 
-44 games for Enigma2 receivers in one plugin, with one look, played with the remote control.
+58 games for Enigma2 receivers in one plugin, with one look, played with the remote control.
 
 | Group | Games |
 | --- | --- |
-| **Board** | Backgammon, Checkers, Chess, Domino, Four in a Row, Halma, Ludo, Nine Men's Morris, Sea Battle |
-| **Cards & dice** | Black Jack, Five Dice, Joker Poker, Last Card, Solitaire |
-| **Puzzle** | 2048, Arrow Escape, Box Pusher, Code Breaker, Connect Dots, eSame, Hex Stacks, Mahjong, Minefield, Pairs, Quiz, Sliding Puzzle, Sudoku, Turning Rings |
-| **Action** | Balloon Flight, Blocks, Bubble Shooter, Diamond Mine, Graveyard Knight, LCD Runner, Little Wanderers, Mouse Maze, Pinball, Snake, Star Defense, Tank Wars |
-| **Sport** | Air Hockey, Billiards, Bowling, Minigolf |
+| **Board** | Backgammon, Barricade, Checkers, Chess, Domino, Four in a Row, Halma, Ludo, Nine Men's Morris, Reversi, Sea Battle, Word Tiles |
+| **Cards & dice** | Black Jack, Five Dice, Joker Poker, Last Card, Mau-Mau, Roulette, Rummy, Schafkopf, Skat, Solitaire, Spider |
+| **Puzzle** | 2048, Arrow Escape, Box Pusher, Code Breaker, Connect Dots, eSame, Hex Stacks, Mahjong, Minefield, Nonogram, Pairs, Quiz, Sliding Puzzle, Sudoku, Turning Rings, Word Guess |
+| **Action** | Balloon Flight, Blocks, Brick Breaker, Bubble Shooter, Diamond Mine, Graveyard Knight, LCD Runner, Little Wanderers, Mouse Maze, Pinball, Road Race, Snake, Star Defense, Tank Wars |
+| **Sport** | Air Hockey, Billiards, Bowling, Minigolf, Table Tennis |
 
 Some games are like well-known games whose names are registered trademarks; E2games gives them names of its own.
 Those who want the well-known names (Tetris, Pac-Man, UNO, ...) can load them on the page **Settings & info**
@@ -32,7 +32,7 @@ owners; E2games is not connected with them.
 - **HD, FHD and WQHD:** the pictures are SVG drawings, one packed file per game; Enigma2 draws them in the size of the screen
 - **Saved games:** leave with EXIT and go on later (`/etc/enigma2/e2games_<game>.save`)
 - **Help:** the HELP key shows the keys of every game, see also [GAMES.md](GAMES.md)
-- **Languages:** English, Finnish, German, Greek, Italian, Portuguese, Spanish and Swedish (the quiz questions in English and German)
+- **Languages:** English, Finnish, German, Greek, Italian, Portuguese, Spanish and Swedish (the quiz questions in English, German and Greek, the word games in English and German)
 
 Package: `enigma2-plugin-extensions-e2games`
 
@@ -61,6 +61,12 @@ Pillow and fontTools); only the landscapes of Little Wanderers are PNG files. To
 
 A new version in `src/E2games/__init__.py` makes a release when it reaches `main`: tests, tag, `.ipk` and the notes
 with this version's part of `CHANGELOG.md` and the commits since the last release. The recipe for image builders (`bitbake/`) takes the version of the package from that tag.
+
+The OE-Alliance images are built from `main`, so only tested changes go there. A new version is first tested as a
+pre-release: the workflow "Pre-release", run by hand on its branch, makes `v<version>-pre<n>` with the `.ipk`; its tag
+never becomes part of `main`. `tools/test_oe_build.py` (workflow "OE build", for every push and pull request) builds the
+plugin the way the recipe does. The recipe in `bitbake/` is the same as the one in oe-alliance-core: a change of it
+goes there at the same time.
 
 ---
 
@@ -119,6 +125,12 @@ with this version's part of `CHANGELOG.md` and the commits since the last releas
 ### 📜 License Information [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 
 This is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation
+
+Data from other projects:
+
+- `words_en.dat` is made from ENABLE (public domain), `words_de.dat` from igerman98 by Björn Jacke and the
+  Hunspell file de_DE_frami derived from it (GPL-2.0 or GPL-3.0); `tools/make_words.py` makes both files.
+- `nonogram_pictures.txt` has the pictures of [nonogram.koplugin](https://github.com/omer-faruq/nonogram.koplugin) (GPL-3.0-only).
 
 This plugin is released under GPLv3. See [LICENSE](https://www.gnu.org/licenses/gpl-3.0.html#license-text) for full details.
 

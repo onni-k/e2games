@@ -12,6 +12,7 @@ from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
 
 from . import _
+from .aimkeys import AimKeys
 from .drawing import Drawing
 from .screenscale import screenScale
 from .imageload import attachSkinImages, imageFolder, prepareSkin
@@ -29,7 +30,9 @@ DOT_EVERY = 3                 # every third point of the aim line (4 px apart)
 TICK_MS = 30
 POWER_PERIOD = 1.7
 POWER_X, POWER_Y, POWER_W, POWER_H = SIDE_X, 330, 300, 26
-AIM_STEP, FINE_STEP = 2.0, 0.5
+# degrees: a short press, then per second with the key held down, at first and at last (aimkeys.py)
+AIM_STEP = 2.0, 15.0, 150.0
+FINE_STEP = 0.5, 3.0, 20.0
 PANEL_W, PANEL_H = 520, 200
 CARD_X, CARD_Y, CARD_W, CARD_H = 20, 170, 860, 300
 CARD_COLS = len(mg.HOLES) + 2   # name, 18 holes, total
@@ -42,7 +45,7 @@ def millSize(L):
 	return int(2 * L + 16)
 
 
-class E2Minigolf(Drawing, Screen, HelpableScreen):
+class E2Minigolf(AimKeys, Drawing, Screen, HelpableScreen):
 	ORIGIN = (PF_X, PF_Y)         # place() uses places in the playfield
 
 	def __init__(self, session):
@@ -130,8 +133,7 @@ class E2Minigolf(Drawing, Screen, HelpableScreen):
 			_("OK: power meter, OK again: putt"),
 			_("EXIT: back to menu"),
 			"",
-			_("18 holes. Water costs a stroke;"),
-			_("a hole ends at 7 strokes."))))
+			_("18 holes. Water costs a stroke; a hole ends at 7 strokes."))))
 		keyLabels(self, self.colorKeys)
 
 		self["actions"] = HelpableActionMap(self, "OkCancelActions", {
@@ -139,10 +141,10 @@ class E2Minigolf(Drawing, Screen, HelpableScreen):
 			"cancel": (self.close, _("Back to menu")),
 		}, -1)
 		self["directionActions"] = HelpableActionMap(self, "DirectionActions", {
-			"left": (lambda: self.keyAim(-AIM_STEP), _("Aim left")),
-			"right": (lambda: self.keyAim(AIM_STEP), _("Aim right")),
-			"up": (lambda: self.keyAim(-FINE_STEP), _("Aim finely left")),
-			"down": (lambda: self.keyAim(FINE_STEP), _("Aim finely right")),
+			"left": (lambda: self.arrow(-1, 0), _("Aim left")),
+			"right": (lambda: self.arrow(1, 0), _("Aim right")),
+			"up": (lambda: self.arrow(0, -1), _("Aim finely left")),
+			"down": (lambda: self.arrow(0, 1), _("Aim finely right")),
 		}, -1)
 		self["colorActions"] = HelpableActionMap(self, "ColorActions", {
 			"red": (self.keyBack, _("Back to aiming")),
@@ -185,12 +187,14 @@ class E2Minigolf(Drawing, Screen, HelpableScreen):
 		for name in self.cardNames + ["cardTitle", "powerFill"]:
 			self[name].hide()
 		self.place("powerFrame", "power", POWER_X - PF_X, POWER_Y - PF_Y)
+		self.bindArrows()
 		self.startShot()
 		self.lastTick = monotonic()
-		self.gameTimer.start(TICK_MS, False)
+		self.runTimer(self.gameTimer, TICK_MS)
 
 	def gameStop(self):
 		self.gameTimer.stop()
+		self.unbindArrows()
 		self.store()
 
 	def store(self):
@@ -205,6 +209,7 @@ class E2Minigolf(Drawing, Screen, HelpableScreen):
 	def startShot(self):
 		"""Aim at the cup for a new shot."""
 		game = self.game
+		self.arrows.clear()
 		self.powerMode = False
 		self.power = 0.0
 		if game.state == game.AIM:
@@ -213,9 +218,9 @@ class E2Minigolf(Drawing, Screen, HelpableScreen):
 		self.draw()
 
 	# ---- keys -----------------------------------------------------------
-	def keyAim(self, step):
+	def arrow(self, dx, dy, far=lambda speed: speed[0]):
 		if self.game.state == self.game.AIM and not self.powerMode and not self.showCard:
-			self.angle = (self.angle + step) % 360
+			self.angle = (self.angle + (dx * far(AIM_STEP) if dx else dy * far(FINE_STEP))) % 360
 			self.draw()
 
 	def keyOk(self):
@@ -289,6 +294,7 @@ class E2Minigolf(Drawing, Screen, HelpableScreen):
 				if game.state == game.AIM:
 					self.startShot()
 					return
+			self.holdArrows(dt)
 			if self.powerMode:
 				self.powerClock += dt
 				self.power = (1 - math.cos(self.powerClock * 2 * math.pi / POWER_PERIOD)) / 2.0

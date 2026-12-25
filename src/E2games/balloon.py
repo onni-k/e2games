@@ -12,6 +12,7 @@ from Screens.Screen import Screen
 
 from . import _
 from .drawing import Drawing
+from .glide import LOST_KEY
 from .screenscale import screenScale
 from .imageload import attachSkinImages, imageFolder, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
@@ -23,7 +24,6 @@ PF_X, PF_Y = 30, 40           # the playfield on a 1280x720 screen
 SIDE_X, SIDE_W = 960, 300
 BG = "#0e1626"
 TICK_MS = 30
-LOST_KEY = 0.7                # no repeat or release for this long: the key is up
 THINGS, COINS, CLOUDS = 14, 24, 4
 PANEL_W, PANEL_H = 520, 240
 PANEL_LEFT = 320              # right of the balloon, so it can be seen
@@ -131,8 +131,7 @@ class E2Balloon(Drawing, Screen, HelpableScreen):
 			_("LEFT / RIGHT: start level"),
 			_("EXIT: back to menu"),
 			"",
-			_("Collect the coins and keep"),
-			_("clear of everything in the way."),
+			_("Collect the coins and keep clear of everything in the way."),
 			_("100 coins: an extra balloon."))))
 		keyLabels(self, self.colorKeys)
 
@@ -190,7 +189,7 @@ class E2Balloon(Drawing, Screen, HelpableScreen):
 		eActionMap.getInstance().bindAction("", -0x7FFFFFFF, self.rawKey)
 		self.keysBound = True
 		self.lastTick = monotonic()
-		self.gameTimer.start(TICK_MS, False)
+		self.runTimer(self.gameTimer, TICK_MS)
 
 	def gameStop(self):
 		self.gameTimer.stop()

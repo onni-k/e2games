@@ -20,7 +20,7 @@ with open(os.path.join(ROOT, "src", "E2games", "registry.py"), encoding="utf-8")
 	src = f.read()
 GAMES = re.findall(r'^\t"(\w+)": \(', src, re.M)
 OWN = dict(re.findall(r'^\t\t"(\w+)": (?:_\()?"([^"]+)"\)?,', src, re.M))
-assert len(GAMES) == 44 and sorted(OWN) == sorted(GAMES)
+assert len(GAMES) == 58 and sorted(OWN) == sorted(GAMES)
 
 # the plugin's own names are not the registered ones
 with open(os.path.join(ROOT, "names", "registered.json"), encoding="utf-8") as f:

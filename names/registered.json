@@ -2,7 +2,9 @@
  "version": 1,
  "about": "Well-known names for the games of E2games. Load them on the page Settings & info of the start menu; switch them off there to go back to the names of E2games. The names are trademarks of their owners; E2games is not connected with them.",
  "names": {
+  "barricade": {"de": "Malefiz"},
   "blocks": "Tetris",
+  "bricks": "Breakout",
   "codebreak": "Mastermind",
   "dice": {"": "Yahtzee", "de": "Kniffel"},
   "dots": "Flow Free",
@@ -14,9 +16,13 @@
   "maze": "Pac-Man",
   "memory": "Memory",
   "mine": "Boulder Dash",
+  "reversi": "Othello",
   "seabattle": {"": "Battleship", "de": "Schiffe versenken"},
   "sokoban": "Sokoban",
   "sweeper": "Minesweeper",
-  "wanderers": "Lemmings"
+  "tennis": "Pong",
+  "wanderers": "Lemmings",
+  "wordguess": "Wordle",
+  "wordtiles": "Scrabble"
  }
 }

@@ -68,7 +68,7 @@ class E2Domino(Drawing, Screen, HelpableScreen):
 		pix("frame", HW + 8, HH + 8, 10 + HAND_MAX)
 		label("title", 20, 8, 300, 50, 38, "#ffffff")
 		label("game", 20, 56, 300, 34, 24, "#bfe8d8")
-		label("scores", 980, 8, 290, 150, 18, "#ffffff", valign="top")
+		label("scores", 980, 8, 290, 164, 18, "#ffffff", valign="top")
 		label("status", 190, 520, 760, 40, 22, "#ffe060", "center", "center")
 		keysTop = 700 - keyHeight(self.colorKeys, 300, 15)
 		label("hint", 960, keysTop - 120, 300, 110, 15, "#bfe8d8", valign="top")

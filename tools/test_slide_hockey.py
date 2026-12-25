@@ -89,9 +89,16 @@ def hockey_tests():
 	g.state = g.PLAY
 	for i in range(30):
 		g.update(1 / 30.0, (0, 1))
-	assert abs(g.player.vy) <= he.PLAYER_SPEED[1] + 0.01
+	assert abs(g.player.vy) <= he.PLAYER_SPEED[1][1] + 0.01
 	g.update(1 / 30.0, (0, 0))
 	assert g.player.vy == 0
+	# a short press, as remotes report it, moves it a little, a long one right across the table
+	for press, least, most in ((0.23, 100, 160), (0.9, 420, 440)):
+		g = he.Game(1, seed=4)
+		g.player.y = he.PADDLE_R
+		for i in range(int(press * 100)):
+			g.update(0.01, (0, 1))
+		assert least <= g.player.y - he.PADDLE_R <= most, (press, g.player.y)
 	return results
 
 

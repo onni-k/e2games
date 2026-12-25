@@ -15,7 +15,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 PLUGIN = os.path.join(ROOT, "src", "E2games")
 DEST = "usr/lib/enigma2/python/Plugins/Extensions/E2games"
 NAME = "enigma2-plugin-extensions-e2games"
-FILES = ("*.py", "*.png", "*.txt", "images/*.svgz", "images/wqhd/*/*.png")       # as in src/setup.py
+FILES = ("*.py", "*.png", "*.txt", "*.dat", "images/*.svgz", "images/wqhd/*/*.png")       # as in src/setup.py
 
 CONTROL = """Package: %s
 Version: %s

@@ -118,14 +118,12 @@ class E2Dots(Drawing, Screen, HelpableScreen):
 		self["helpCaption"].setText(_("Controls"))
 		self["help"] = Label("\n".join((
 			_("Arrows: move"),
-			_("OK on a dot: start a line,"),
-			_("arrows draw it, OK stops drawing"),
+			_("OK on a dot: start a line, arrows draw it, OK stops drawing"),
 			_("OK on a line: go on from there"),
 			_("EXIT: back to menu"),
 			"",
 			_("Join the two dots of each colour."),
-			_("Lines may not cross, and every"),
-			_("square must be filled."))))
+			_("Lines may not cross, and every square must be filled."))))
 		keyLabels(self, self.colorKeys)
 
 		self["actions"] = HelpableActionMap(self, "OkCancelActions", {

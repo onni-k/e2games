@@ -14,6 +14,7 @@ from Screens.Screen import Screen
 
 from . import _
 from .drawing import Drawing
+from .glide import HELD, LOST_KEY
 from .screenscale import screenScale
 from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
 from . import runner_engine as re_
@@ -30,7 +31,6 @@ PLAYER_W, PLAYER_H = 80, 104
 ENEMY_W, ENEMY_H = 70, 56
 SIDE_X = 960
 TICK_MS = 40
-WALK_DELAY = 0.3              # holding LEFT / RIGHT keeps walking after this
 BUFFER_TIME = 0.25            # a key pressed during a move is done right after it
 SCORE_FILE = "/etc/enigma2/e2games_runner.score"
 SAVE_FILE = "/etc/enigma2/e2games_runner.json"
@@ -187,7 +187,7 @@ class E2Runner(Drawing, Screen, HelpableScreen):
 		eActionMap.getInstance().bindAction("", -0x7FFFFFFF, self.rawKey)
 		self.keysBound = True
 		self.lastTick = monotonic()
-		self.gameTimer.start(TICK_MS, False)
+		self.runTimer(self.gameTimer, TICK_MS)
 
 	def gameStop(self):
 		self.gameTimer.stop()
@@ -271,11 +271,7 @@ class E2Runner(Drawing, Screen, HelpableScreen):
 					self.walkKeys[key] = [now, now]
 					self.request(action)
 				elif key in self.walkKeys:
-					# held down: keep walking while the remote repeats the key
-					pressed = self.walkKeys[key][0]
 					self.walkKeys[key][1] = now
-					if now - pressed >= WALK_DELAY and not game.busy() and not self.paused:
-						self.doAction(action)
 				return 1
 			if key in KEYS_JUMP or key == KEY_UP:
 				if flag == 0:
@@ -311,9 +307,12 @@ class E2Runner(Drawing, Screen, HelpableScreen):
 		if not self.execing or self.paused:
 			return
 		for key in list(self.walkKeys):
-			if now - self.walkKeys[key][1] > 0.6:
+			if now - self.walkKeys[key][1] > LOST_KEY:
 				del self.walkKeys[key]            # lost "break"
 		game = self.game
+		for key, (pressed, _last) in self.walkKeys.items():
+			if now - pressed >= HELD and self.pending is None and not game.busy():
+				self.doAction("left" if key == KEY_LEFT else "right")      # held down: keep walking
 		if self.pending is not None:
 			action, when = self.pending
 			if now - when > BUFFER_TIME or game.state != game.PLAY:

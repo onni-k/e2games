@@ -13,6 +13,7 @@ from Screens.Screen import Screen
 from . import _
 from .registry import gameName
 from .drawing import Drawing
+from .glide import LOST_KEY
 from .screenscale import screenScale
 from .imageload import attachSkinImages, imageFolder, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
@@ -25,7 +26,6 @@ FIELD_W, FIELD_H = we.COLS * we.CELL, we.ROWS * we.CELL
 SIDE_X, SIDE_W = 950, 310
 BG = "#0a0e1c"
 TICK_MS = 40
-LOST_KEY = 0.7
 SPRITES = 40                  # wanderers drawn at once
 BOMBS = 10
 PATCHES = 260                 # holes and bricks drawn over the level picture
@@ -207,7 +207,7 @@ class E2Wanderers(Drawing, Screen, HelpableScreen):
 		eActionMap.getInstance().bindAction("", -0x7FFFFFFF, self.rawKey)
 		self.keysBound = True
 		self.lastTick = monotonic()
-		self.gameTimer.start(TICK_MS, False)
+		self.runTimer(self.gameTimer, TICK_MS)
 
 	def gameStop(self):
 		self.gameTimer.stop()

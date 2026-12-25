@@ -195,11 +195,16 @@ class GameScreen(Drawing, Screen, HelpableScreen):
 	# ---- timer --------------------------------------------------------------
 	def later(self, ms):
 		self.repeating = False
+		self.pace = None
 		self.stepTimer.start(int(ms), True)
 
 	def repeat(self, ms):
 		self.repeating = True
-		self.stepTimer.start(int(ms), False)
+		if ms <= 100:                 # moving pictures
+			self.runTimer(self.stepTimer, ms)
+		else:
+			self.pace = None
+			self.stepTimer.start(int(ms), False)
 
 	def timerStep(self):
 		"""The game stands still while another screen is open over it (the

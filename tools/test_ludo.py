@@ -22,6 +22,10 @@ g.men[0] = [43, B, B, B]
 assert g.ready(0)
 g.men[0] = [42, B, B, B]
 assert not g.ready(0)
+# the start: one man out, or all at home
+assert le.Game(1, 3).men == [[0, B, B, B]] * 4
+g0 = le.Game(1, 3, out=0)
+assert g0.men == [[B] * 4] * 4 and g0.ready(0)
 # three tries when nobody can move
 g.men[0] = [B] * 4
 for k in range(3):
@@ -40,7 +44,7 @@ assert g.move(0) and g.men[1][0] == B and g.turn == 0 and g.die is None
 
 wins = 0
 for seed in range(200):
-	g = le.Game(0, 4, 1, random.Random(seed))
+	g = le.Game(0, 4, 1, random.Random(seed), out=seed % 2)
 	n = 0
 	while g.winner() is None:
 		g.level = 1 if g.turn == seed % 4 else 0

@@ -8,6 +8,11 @@
 import math
 import random
 
+try:
+	from .glide import glide
+except ImportError:                    # the tests
+	from glide import glide
+
 COLS = 8
 R = 22.0                     # bubble radius
 D = 2 * R
@@ -20,7 +25,8 @@ SHOOTER = (W / 2.0, 632.0)
 NEXT_POS = (52.0, 650.0)
 SPEED = 1100.0
 MAX_ANGLE = 1.35             # radians from straight up
-TURN_SPEED = 0.325           # default radians per second while a key is held
+TURN_SPEED = 0.325           # default radians per second when a key is pressed ...
+TURN_FAST = 3.0              # ... and this many times faster when it is held down (glide.py)
 HIT_DIST = D * 0.86
 COLORS = 6
 MAX_EFFECTS = 40
@@ -50,6 +56,7 @@ class BubbleShooter:
 		self.level = 1
 		self.angle = 0.0
 		self.turn = 0
+		self.held = 0.0              # how long the arrow key is down
 		self.turn_speed = TURN_SPEED
 		self.shot = None
 		self.current = 0
@@ -142,8 +149,9 @@ class BubbleShooter:
 			self.note_time -= dt
 			if self.note_time <= 0.0:
 				self.note = ""
-		if self.turn:
-			self.rotate(self.turn * self.turn_speed * dt)
+		self.held, way = glide(self.held, self.turn, dt, self.turn_speed, TURN_FAST * self.turn_speed)
+		if way:
+			self.rotate(way)
 		self._update_effects(dt)
 		if self.state == self.CLEARED:
 			self.wait -= dt
