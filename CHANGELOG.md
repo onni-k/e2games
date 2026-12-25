@@ -40,6 +40,7 @@ Translations:
 
 For developers:
 
+- `tools/test_screens.py` checks the files it leaves in a folder of its own, so the screens drawn at the same time do not disturb it
 - `tools/check_all.py` draws every screen in every language, measured with Open Sans (the font of OpenViX), and the release workflows run it
 - `tools/test_oe_build.py` builds the plugin the way the OE-Alliance recipe does and compares it with the `.ipk`;
   the workflow "OE build" runs it for every push and pull request, because the images are built from `main`

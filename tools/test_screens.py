@@ -77,6 +77,8 @@ def testNotKept(imageload):
 def testDrawings(imageload):
 	"""Every picture in the SVG files can be drawn in every size, and nothing in
 	them is there for nothing."""
+	shared = tempfile.tempdir
+	tempfile.tempdir = tempfile.mkdtemp()          # a folder of its own: check_all draws screens at the same time
 	before = set(glob.glob(os.path.join(tempfile.gettempdir(), "*.svg")))
 	for path in glob.glob(os.path.join(imageload.PLUGIN_DIR, "images", "*.svgz")):
 		game = os.path.basename(path)[:-5]
@@ -98,6 +100,8 @@ def testDrawings(imageload):
 	imageload.release()
 	left = set(glob.glob(os.path.join(tempfile.gettempdir(), "*.svg"))) - before
 	assert not left, left
+	os.rmdir(tempfile.gettempdir())
+	tempfile.tempdir = shared
 
 
 def testLimit(imageload):
