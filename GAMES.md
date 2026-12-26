@@ -255,9 +255,20 @@ Reversi: arrows move the cursor, OK puts a disc on a marked square. RED = take b
 Brick Breaker: hold LEFT / RIGHT to move the bat, OK starts the ball. RED = pause, GREEN = game speed, YELLOW = new
 game. Ten levels; E, S, 3 and + are a wider bat, a slower ball, more balls and a life.
 
+Darts: on the cottage board of ten rings (10 in the middle) or on the darts board with doubles and trebles. Hold the
+arrows to aim, OK throws; the hand is never quite still, so wait a moment after aiming. Three darts a turn. Games:
+cottage board (the most points after 5, 10 or 3 rounds), 501 and 301 (down to exactly 0, the last dart a double when
+double out is on; a finish is shown) and around the clock (1 to 20, then the bull). RED = game, GREEN = against the
+computer or 2 to 4 players at one remote, YELLOW = computer level, BLUE = rounds or double out.
+
 Table Tennis: hold UP / DOWN to move the blue bat on the left, OK starts. The ball flies off the edge of the bat at an
 angle and gets faster with every hit. RED = pause, GREEN = computer level, YELLOW = new game, BLUE = 11, 21 or 5 points
 to win.
+
+Last Card with phones: key 0 shows a QR code, the address and a code of four digits. Players open the address in
+the browser of their phone (in the same home network), type the code and a name and take the seat of a computer
+player; their own cards and moves are on the phone. The cards of the TV player are face down while it is not
+their turn. A phone that leaves, or stops for a minute and a half, gives its seat back to the computer.
 
 Mau-Mau: LEFT / RIGHT choose a card or the deck, OK plays or draws. 7: the next player draws two, sevens add up; 8:
 the next player is passed over; a jack goes on everything but a jack and chooses the suit. Points: ace 11, jack

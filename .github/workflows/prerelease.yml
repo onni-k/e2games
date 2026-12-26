@@ -37,7 +37,7 @@ jobs:
           sudo apt-get -q update
           sudo apt-get install -y gettext fonts-dejavu-core fonts-open-sans
           python3 -m venv /tmp/venv
-          /tmp/venv/bin/pip install -q pillow resvg-py fonttools setuptools
+          /tmp/venv/bin/pip install -q pillow resvg-py fonttools setuptools twisted qrcode
           /tmp/venv/bin/python tools/check_all.py /tmp/screens
           python3 tools/build_ipk.py
       - name: Publish pre-release

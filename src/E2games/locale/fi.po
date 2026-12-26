@@ -91,6 +91,18 @@ msgid "%d x %d, puzzle %d"
 msgstr "%d x %d, tehtävä %d"
 
 #, python-format
+msgid "%d, any finish"
+msgstr "%d, vapaa lopetus"
+
+#, python-format
+msgid "%d, double out"
+msgstr "%d, tuplalla loppuun"
+
+#, python-format
+msgid "%d: %s"
+msgstr "%d: %s"
+
+#, python-format
 msgid "%s bids %d - do you hold it?"
 msgstr "%s tarjoaa %d - hyväksytkö?"
 
@@ -105,6 +117,10 @@ msgstr "%s nosti kortin"
 #, python-format
 msgid "%s drew a tile"
 msgstr "%s nosti laatan"
+
+#, python-format
+msgid "%s finishes!"
+msgstr "%s lopetti!"
 
 #, python-format
 msgid "%s is not in the word list"
@@ -129,6 +145,10 @@ msgstr "%s passasi"
 #, python-format
 msgid "%s plays"
 msgstr "%s pelaa"
+
+#, python-format
+msgid "%s scores nothing this turn"
+msgstr "%s ei saa tällä vuorolla mitään"
 
 #, python-format
 msgid "%s to move"
@@ -239,6 +259,9 @@ msgstr "0: kaikki kädet kiersivät eteenpäin"
 msgid "0: clear the cell"
 msgstr "0: tyhjennä ruutu"
 
+msgid "0: close"
+msgstr "0: sulje"
+
 msgid "0: deal new cards"
 msgstr "0: jaa uudet kortit"
 
@@ -251,6 +274,13 @@ msgstr "0: ruudut / niiden väliset viivat"
 
 msgid "0: kings fly or go one step (new game)"
 msgstr "0: kuninkaat liikkuvat pitkälle tai yhden askeleen (uusi peli)"
+
+#, python-format
+msgid "0: phones (%d playing)"
+msgstr "0: puhelimet (%d pelaa)"
+
+msgid "0: play with phones"
+msgstr "0: pelaa puhelimilla"
 
 msgid "0: sort by suit or rank"
 msgstr "0: järjestä maan tai arvon mukaan"
@@ -442,6 +472,9 @@ msgstr "Kaikki yhdistetty - täytä vielä kaikki ruudut"
 msgid "All mines found in %s!"
 msgstr "Kaikki miinat löydetty ajassa %s!"
 
+msgid "All seats are taken."
+msgstr "Kaikki paikat ovat varattuja."
+
 msgid "All subjects"
 msgstr "Kaikki aiheet"
 
@@ -476,8 +509,14 @@ msgstr "Mikä tahansa suora"
 msgid "Armour"
 msgstr "Haarniska"
 
+msgid "Around the clock"
+msgstr "Kellon ympäri"
+
 msgid "Arrow Escape"
 msgstr "Nuolipako"
+
+msgid "Arrows (hold down): aim"
+msgstr "Nuolet (pidä pohjassa): tähtää"
 
 msgid "Arrows (hold down): move your red paddle, also on a slant"
 msgstr "Nuolet (pidä pohjassa): liikuta punaista mailaa, myös vinottain"
@@ -817,6 +856,9 @@ msgstr "Poltin (pidä pohjassa)"
 msgid "Burner (hold down) / start"
 msgstr "Poltin (pidä pohjassa) / aloita"
 
+msgid "Bust!"
+msgstr "Yli!"
+
 #, python-format
 msgid "Call: %s"
 msgstr "Kutsu: %s"
@@ -879,6 +921,9 @@ msgstr "Pelimerkit: %d"
 
 msgid "Choose a cave / new game"
 msgstr "Valitse luola / uusi peli"
+
+msgid "Choose a colour"
+msgstr "Valitse väri"
 
 msgid "Choose a colour: LEFT / RIGHT, OK"
 msgstr "Valitse väri: VASEN / OIKEA, OK"
@@ -946,6 +991,13 @@ msgstr "Ristit"
 
 msgid "Code Breaker"
 msgstr "Koodinmurtaja"
+
+msgid "Code on the TV"
+msgstr "Koodi televisiossa"
+
+#, python-format
+msgid "Code: %s"
+msgstr "Koodi: %s"
 
 #, python-format
 msgid "Coins: %d / %d"
@@ -1024,6 +1076,13 @@ msgstr "Ohjaus"
 msgid "Corner"
 msgstr "Kulma"
 
+#, python-format
+msgid "Cottage board, %d rounds"
+msgstr "Mökkitikka, %d kierrosta"
+
+msgid "Cottage board: most points wins. 501 and 301: down to exactly 0, the last dart a double when double out is on. Around the clock: 1 to 20, then the bull."
+msgstr "Mökkitikka: eniten pisteitä voittaa. 501 ja 301: tasan nollaan, viimeinen tikka tuplaan, kun tuplalla loppuun on päällä. Kellon ympäri: 1–20, sitten napakymppi."
+
 msgid "Countryside"
 msgstr "Maaseutu"
 
@@ -1062,6 +1121,9 @@ msgstr "ALAS: laskeudu nopeammin"
 
 msgid "DOWN: swap with the next bubble"
 msgstr "ALAS: vaihda seuraavaan kuplaan"
+
+msgid "Darts"
+msgstr "Tikanheitto"
 
 #, python-format
 msgid "Deal %d"
@@ -1129,6 +1191,9 @@ msgstr "Tasapeli"
 #, python-format
 msgid "Draw %d cards: OK"
 msgstr "Nosta %d korttia: OK"
+
+msgid "Draw a card"
+msgstr "Nosta kortti"
 
 msgid "Draw a card: LEFT / RIGHT, OK"
 msgstr "Nosta kortti: VASEN / OIKEA, OK"
@@ -1232,6 +1297,10 @@ msgstr "Etsi kaksi korttia, joissa on sama kuva. Parin löytäjä saa jatkaa."
 msgid "Find the word in six tries. Green: right. Yellow: in the word, but at another place. Grey: not in the word. The word can have a letter twice."
 msgstr "Löydä sana kuudella yrityksellä. Vihreä: oikein. Keltainen: sanassa, mutta eri paikassa. Harmaa: ei sanassa. Kirjain voi esiintyä kahdesti."
 
+#, python-format
+msgid "Finish: %s"
+msgstr "Lopetus: %s"
+
 msgid "Finishing..."
 msgstr "Viimeistellään..."
 
@@ -1297,6 +1366,10 @@ msgstr "Neloset"
 #, python-format
 msgid "Frame %d, ball %d"
 msgstr "Ruutu %d, heitto %d"
+
+#, python-format
+msgid "Free seats: %d (GREEN: more players)"
+msgstr "Vapaita paikkoja: %d (VIHREÄ: lisää pelaajia)"
 
 msgid "Full house"
 msgstr "Täyskäsi"
@@ -1553,6 +1626,12 @@ msgstr "Laiva ei mahdu tähän"
 msgid "Jacks are the highest trumps: clubs, spades, hearts, diamonds. In a suit game that suit is trump too, in grand only the jacks. The suit that is led must be followed. The single player needs 61 points, in null not one trick. A lost game counts double."
 msgstr "Jätkät ovat korkeimmat valtit: risti, pata, hertta, ruutu. Maapelissä myös se maa on valttia, Grandissa vain jätkät. Maata on tunnustettava. Yksinpelaaja tarvitsee 61 pistettä, Nullissa ei yhtään tikkiä. Tappio lasketaan kaksinkertaisena."
 
+msgid "Join"
+msgstr "Liity"
+
+msgid "Join the game"
+msgstr "Liity peliin"
+
 msgid "Join the two dots of each colour."
 msgstr "Yhdistä saman väriset pisteet."
 
@@ -1570,6 +1649,9 @@ msgstr "Hyppää eteenpäin / aloita"
 
 msgid "Jump up and hit the block above"
 msgstr "Hyppää ylös ja lyö yllä olevaa lohkoa"
+
+msgid "Keep the card"
+msgstr "Pidä kortti"
 
 msgid "Kings: any distance"
 msgstr "Kuninkaat: mikä tahansa matka"
@@ -1696,6 +1778,9 @@ msgstr "Laukaise pallo (pidä pohjassa ja vapauta)"
 
 msgid "Lay tiles with 1-7"
 msgstr "Aseta laattoja 1-7"
+
+msgid "Leave the game"
+msgstr "Poistu pelistä"
 
 msgid "Leaves"
 msgstr "Lehdet"
@@ -1969,6 +2054,9 @@ msgstr "Ei pussitusta - vuoro vaihtuu"
 msgid "No card fits - choose the deck to draw"
 msgstr "Mikään kortti ei sovi - nosta pakasta"
 
+msgid "No card fits - draw a card"
+msgstr "Mikään kortti ei sovi - nosta kortti"
+
 msgid "No card fits - draw one: OK"
 msgstr "Mikään kortti ei käy - nosta: OK"
 
@@ -1978,8 +2066,14 @@ msgstr "Jaettavia kortteja ei ole"
 msgid "No chips left - OK brings you new ones"
 msgstr "Pelimerkit loppuivat - OK tuo uusia"
 
+msgid "No connection to the receiver - trying again..."
+msgstr "Ei yhteyttä vastaanottimeen - yritetään uudelleen..."
+
 msgid "No favourites yet - YELLOW adds the selected game."
 msgstr "Ei vielä suosikkeja - KELTAINEN lisää valitun pelin."
+
+msgid "No game is open for phones."
+msgstr "Mikään peli ei ole auki puhelimille."
 
 msgid "No games played yet."
 msgstr "Pelejä ei ole vielä pelattu."
@@ -1998,6 +2092,9 @@ msgstr "Siirtoja ei ole enää"
 
 msgid "No pairs left to take."
 msgstr "Poistettavia pareja ei ole enää."
+
+msgid "No phone has joined yet."
+msgstr "Yksikään puhelin ei ole vielä liittynyt."
 
 msgid "No tile fits - OK: draw from the boneyard"
 msgstr "Mikään laatta ei sovi - OK: nosta pakasta"
@@ -2231,6 +2328,9 @@ msgstr "OK: poista ryhmä"
 msgid "OK: then the power meter, OK again to shoot"
 msgstr "OK: voimamittari, uusi OK lyö"
 
+msgid "OK: throw"
+msgstr "OK: heitä"
+
 msgid "OK: throw (hold down to keep throwing)"
 msgstr "OK: heitä (pohjassa: heittää jatkuvasti)"
 
@@ -2266,6 +2366,9 @@ msgstr "Ykköset"
 
 msgid "Only the first three go on - OK: try again"
 msgstr "Vain kolme parasta jatkaa - OK: uudelleen"
+
+msgid "Open on the phone:"
+msgstr "Avaa puhelimella:"
 
 msgid "Open table"
 msgstr "Avoin pöytä"
@@ -2368,11 +2471,17 @@ msgstr "Pelaa kortti / nosta / seuraava kierros"
 msgid "Play the card you drew, or choose the deck to keep it"
 msgstr "Pelaa nostamasi kortti tai valitse pakka pitääksesi sen"
 
+msgid "Play the card you drew, or keep it"
+msgstr "Pelaa nostamasi kortti tai pidä se"
+
 msgid "Play the selected game"
 msgstr "Pelaa valittua peliä"
 
 msgid "Play the tile / draw / next round"
 msgstr "Pelaa laatta / nosta / seuraava kierros"
+
+msgid "Play with phones"
+msgstr "Pelaa puhelimilla"
 
 msgid "Play with white / black (new game)"
 msgstr "Pelaa valkeilla / mustilla (uusi peli)"
@@ -2393,6 +2502,9 @@ msgstr "Pelaaja 2"
 
 msgid "Players"
 msgstr "Pelaajat"
+
+msgid "Playing with phones does not work here."
+msgstr "Puhelimilla pelaaminen ei toimi tässä."
 
 msgid "Pocket"
 msgstr "Tasku"
@@ -2712,6 +2824,14 @@ msgid "Round"
 msgstr "Kierros"
 
 #, python-format
+msgid "Round %d"
+msgstr "Kierros %d"
+
+#, python-format
+msgid "Round %d of %d"
+msgstr "Kierros %d / %d"
+
+#, python-format
 msgid "Rounds: %d"
 msgstr "Kierrokset: %d"
 
@@ -2991,6 +3111,9 @@ msgstr "Raidalliset 9-15"
 msgid "Sudoku"
 msgstr "Sudoku"
 
+msgid "Swap hands with:"
+msgstr "Vaihda kädet pelaajan kanssa:"
+
 #, python-format
 msgid "Swap hands with: %s (LEFT / RIGHT, OK)"
 msgstr "Vaihda kättä: %s (VASEN / OIKEA, OK)"
@@ -3049,6 +3172,9 @@ msgstr "Auto ajaa itsestään. Ohita muut: kolme parasta pääsee seuraavaan kis
 msgid "The castle"
 msgstr "Linna"
 
+msgid "The code is not right."
+msgstr "Koodi ei ole oikein."
+
 msgid "The computer is aiming..."
 msgstr "Tietokone tähtää..."
 
@@ -3092,11 +3218,17 @@ msgstr "Peli on jumissa"
 msgid "The game is saved when you leave and continues next time."
 msgstr "Peli tallentuu, kun poistut, ja jatkuu seuraavalla kerralla."
 
+msgid "The game on the TV was closed."
+msgstr "Televisiossa ollut peli suljettiin."
+
 msgid "The graveyard"
 msgstr "Hautausmaa"
 
 msgid "The group that is open when the start menu appears."
 msgstr "Ryhmä, joka on auki alkuvalikon avautuessa."
+
+msgid "The hand is never still: wait a moment after aiming. Three darts a turn."
+msgstr "Käsi ei ole koskaan aivan vakaa: odota hetki tähtäämisen jälkeen. Kolme tikkaa vuorossa."
 
 msgid "The haunted forest"
 msgstr "Kummitusmetsä"
@@ -3172,6 +3304,9 @@ msgstr "Tätä ei voi perua."
 msgid "This does not fit on the table"
 msgstr "Tämä ei sovi pöydälle"
 
+msgid "This seat is not in the game now."
+msgstr "Tämä paikka ei ole nyt pelissä."
+
 msgid "Three of a kind"
 msgstr "Kolmoset"
 
@@ -3244,6 +3379,9 @@ msgstr "Tulossa: %d"
 
 msgid "Too few tiles to change - OK: pass"
 msgstr "Liian vähän laattoja vaihtoon - OK: passi"
+
+msgid "Too many tries - wait a minute."
+msgstr "Liian monta yritystä - odota minuutti."
 
 msgid "Total"
 msgstr "Yht."
@@ -3322,6 +3460,9 @@ msgstr "Kaksi maata"
 
 msgid "Twos"
 msgstr "Kakkoset"
+
+msgid "Type a name."
+msgstr "Kirjoita nimi."
 
 msgid "UP / DOWN (hold down): move the bat"
 msgstr "YLÖS / ALAS (pidä pohjassa): liikuta mailaa"
@@ -3600,6 +3741,10 @@ msgid "You: %s - %s"
 msgstr "Sinä: %s - %s"
 
 #, python-format
+msgid "Your best: %d"
+msgstr "Oma ennätys: %d"
+
+#, python-format
 msgid "Your best: %s"
 msgstr "Oma ennätys: %s"
 
@@ -3609,6 +3754,9 @@ msgstr "Pelisi (tarjous: %d)?"
 
 msgid "Your move"
 msgstr "Sinun siirtosi"
+
+msgid "Your name"
+msgstr "Nimesi"
 
 msgid "Your point!"
 msgstr "Piste sinulle!"
@@ -3660,6 +3808,9 @@ msgstr "sininen"
 msgid "board size (new game)"
 msgstr "laudan koko (uusi peli)"
 
+msgid "bull"
+msgstr "napakymppi"
+
 msgid "change tiles / pass"
 msgstr "vaihda laattoja / passi"
 
@@ -3681,6 +3832,9 @@ msgstr "poista kirjain"
 msgid "discard"
 msgstr "hylkää"
 
+msgid "done"
+msgstr "valmis"
+
 msgid "double the bet"
 msgstr "tuplaa panos"
 
@@ -3701,6 +3855,9 @@ msgstr "nopea"
 
 msgid "follow"
 msgstr "seuraava"
+
+msgid "game (new game)"
+msgstr "peli (uusi peli)"
 
 msgid "game speed"
 msgstr "pelin nopeus"
@@ -3764,6 +3921,10 @@ msgstr "uusi pulma"
 
 msgid "new word"
 msgstr "uusi sana"
+
+#, python-format
+msgid "next %d"
+msgstr "seuraava %d"
 
 msgid "next level"
 msgstr "seuraava taso"
@@ -3846,6 +4007,9 @@ msgstr "oikea"
 
 msgid "roll the dice"
 msgstr "heitä noppia"
+
+msgid "rounds / double out"
+msgstr "kierrokset / tuplalla loppuun"
 
 msgid "say Mau"
 msgstr "sano Mau"

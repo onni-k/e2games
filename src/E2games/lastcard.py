@@ -18,6 +18,9 @@ from .imageload import attachSkinImages, imageFolder, prepareSkin
 from .keyhelp import keyLabels, keySkin
 from . import lastcard_engine as le
 from . import gamesave
+from . import qr
+from . import remote
+from .imageload import svgPixmap
 from .storage import loadSettings, saveSettings
 
 CW, CH = 90, 135
@@ -32,6 +35,7 @@ SEATS = {2: ("top",), 3: ("left", "right"), 4: ("left", "top", "right")}
 SEAT_POS = {"left": (40, 250), "top": (500, 70), "right": (990, 250)}
 PICK_X, PICK_Y = 505, 395      # colour choice for a wild card
 COMPUTER_MS = 900
+QR_SIZE = 380
 BG = "#0b5a2a"
 SAVE_FILE = "/etc/enigma2/e2games_lastcard.json"
 
@@ -68,6 +72,7 @@ class E2LastCard(Drawing, Screen, HelpableScreen):
 		pix("pickframe", 48, 48, 7)
 		label("title", 20, 8, 300, 50, 38, "#ffffff")
 		label("game", 20, 56, 300, 34, 24, "#bfe8c8")
+		label("phoneKey", 20, 94, 300, 26, 18, "#ffe060")
 		label("scores", 960, 4, 300, 146, 16, "#ffffff", valign="top")
 		label("direction", 760, 300, 110, 40, 22, "#bfe8c8")
 		label("pileInfo", DECK_X - 170, DECK_Y + CH // 2 - 13, 160, 26, 17, "#bfe8c8", "right")
@@ -75,6 +80,10 @@ class E2LastCard(Drawing, Screen, HelpableScreen):
 		label("hint", 960, 150, 300, 90, 15, "#bfe8c8", valign="top")
 		parts.append(keySkin(self.colorKeys, 960, 535, 300, 15, v, BG))
 		label("message", 340, 230, 600, 200, 28, "#ffffff", "center", "center", 'borderWidth="2" borderColor="#000000" ', z=60)
+		# playing with phones: the panel of key 0
+		parts.append('<widget name="phoneBack" position="%d,%d" size="%d,%d" backgroundColor="#0c1830" zPosition="70" />' % (v(170), v(110), v(940), v(440)))
+		parts.append('<widget name="qr" position="%d,%d" size="%d,%d" zPosition="71" alphatest="blend" />' % (v(200), v(140), v(QR_SIZE), v(QR_SIZE)))
+		label("phoneText", 600, 140, 480, 380, 22, "#ffffff", "left", "top", z=71)
 		parts.append("</screen>")
 		self.skin = "\n".join(parts)
 
@@ -92,6 +101,7 @@ class E2LastCard(Drawing, Screen, HelpableScreen):
 			self["oname%d" % p] = Label("")
 		self["title"] = Label(gameName("lastcard"))
 		self["game"] = Label(groupName("lastcard"))
+		self["phoneKey"] = Label("")
 		self["scores"] = Label("")
 		self["direction"] = Label("")
 		self["pileInfo"] = Label("")
@@ -99,6 +109,9 @@ class E2LastCard(Drawing, Screen, HelpableScreen):
 		self["hint"] = Label("")
 		keyLabels(self, self.colorKeys)
 		self["message"] = Label("")
+		self["phoneBack"] = Label("")
+		self["qr"] = Pixmap()
+		self["phoneText"] = Label("")
 
 		self["actions"] = HelpableActionMap(self, "OkCancelActions", {
 			"ok": (self.keyOk, _("Play the card / draw / next round")),
@@ -114,6 +127,9 @@ class E2LastCard(Drawing, Screen, HelpableScreen):
 			"yellow": (self.keyNewMatch, _("New match")),
 			"blue": (self.keyHouse, _("House rules 0 and 7 (new match)")),
 		}, -1)
+		self["numberActions"] = HelpableActionMap(self, "NumberActions", {
+			"0": (self.keyPhones, _("Play with phones")),
+		}, -1)
 
 		data = loadSettings(SAVE_FILE)
 		saved, extra = gamesave.restore("lastcard", le, le.Game)
@@ -125,6 +141,8 @@ class E2LastCard(Drawing, Screen, HelpableScreen):
 		self.pickIndex = 0
 		self.other = 1               # the player to swap hands with
 		self.drawn = {}
+		self.table = None
+		self.phonesShown = False
 		self.timer = eTimer()
 		self.timer.callback.append(self.computerPlays)
 		self.onLayoutFinish.append(self.gameStart)
@@ -135,12 +153,17 @@ class E2LastCard(Drawing, Screen, HelpableScreen):
 
 	# ---- start / stop -------------------------------------------------
 	def gameStart(self):
-		for name in self.pixNames:
+		for name in self.pixNames + ["qr"]:
 			self[name].hide()
+		self["phoneBack"].hide()
+		self.table = remote.start("lastcard", self.phoneSeats(), self.remoteView, self.remoteAct, self.phoneJoined)
 		self.advance()
 
 	def gameStop(self):
 		self.timer.stop()
+		if self.table:
+			remote.stop(self.table)
+			self.table = None
 		saveSettings(SAVE_FILE, {"players": self.game.players, "level": self.game.level, "house": self.game.house})
 		game = self.game
 		if game.state != game.MATCH_OVER:
@@ -152,10 +175,105 @@ class E2LastCard(Drawing, Screen, HelpableScreen):
 		game = self.game
 		return game.turn == 0 and game.state in (game.PLAY, game.COLOUR, game.SWAP)
 
-	def advance(self):
-		"""After every move: let the computer play, or wait for the person."""
+	# ---- playing with phones -------------------------------------------------
+	def phoneSeats(self):
+		return list(range(1, self.game.players))
+
+	def phone(self, p):
+		"""A phone plays on seat p (instead of the computer)."""
+		return bool(self.table) and p != 0 and self.table.seated(p)
+
+	def phonesPlaying(self):
+		return any(self.phone(p) for p in range(1, self.game.players))
+
+	def phoneJoined(self, seat, name):
+		self.advance()
+
+	def keyPhones(self):
+		self.phonesShown = not self.phonesShown
+		if self.phonesShown and self.table:
+			try:
+				self["qr"].instance.setPixmap(svgPixmap(qr.svg(remote.url(self.table)), self.px(QR_SIZE), self.px(QR_SIZE)))
+			except Exception as err:  # pylint: disable=broad-exception-caught  # the panel shows the address anyway
+				print("[E2games] no QR code: %s" % err)
+		self.draw()
+
+	def phoneText(self):
+		table = self.table
+		if not table:
+			return _("Playing with phones does not work here.")
+		lines = [_("Play with phones"), "", _("Open on the phone:"), remote.shortUrl(), _("Code: %s") % table.code, ""]
+		names = [_("%d: %s") % (p, table.names[p]) for p in sorted(table.names) if p < self.game.players]
+		lines += names or [_("No phone has joined yet.")]
+		free = len([p for p in self.phoneSeats() if not table.seated(p)])
+		lines += ["", _("Free seats: %d (GREEN: more players)") % free, _("0: close")]
+		return "\n".join(lines)
+
+	def remoteView(self, seat):
 		game = self.game
-		if game.state == game.PLAY and game.turn != 0:
+		names = ["%s: %d" % (self.playerName(p), len(game.hands[p])) for p in range(game.players)]
+		if seat >= game.players:
+			return {"title": gameName("lastcard"), "text": _("This seat is not in the game now."), "status": ""}
+		turn = game.turn == seat and game.state in (game.PLAY, game.COLOUR, game.SWAP)
+		hand = game.hands[seat]
+		opts = game.options(seat) if turn and game.state == game.PLAY else []
+		cards = [{"pic": "lastcard/%s_%s" % c, "on": i in opts, "action": {"do": "play", "card": i}} for i, c in enumerate(hand)]
+		buttons = []
+		colourNames = {"r": _("red"), "y": _("yellow"), "g": _("green"), "b": _("blue")}
+		css = {"r": "#d33c3c", "y": "#d6a516", "g": "#2f9a49", "b": "#2f6fd6"}
+		if turn and game.state == game.PLAY:
+			if game.drawn is not None:
+				status = _("Play the card you drew, or keep it")
+				buttons.append({"label": _("Keep the card"), "action": {"do": "keep"}})
+			else:
+				status = _("Your turn - colour: %s") % colourNames[game.colour] if opts else _("No card fits - draw a card")
+				buttons.append({"label": _("Draw a card"), "action": {"do": "draw"}})
+		elif turn and game.state == game.COLOUR:
+			status = _("Choose a colour")
+			buttons += [{"label": colourNames[c], "colour": css[c], "action": {"do": "colour", "colour": c}} for c in le.COLOURS]
+		elif turn and game.state == game.SWAP:
+			status = _("Swap hands with:")
+			buttons += [{"label": self.playerName(p), "action": {"do": "swap", "other": p}} for p in range(game.players) if p != seat]
+		elif game.state in (game.ROUND_OVER, game.MATCH_OVER):
+			status = self["message"].getText()
+		else:
+			status = _("%s is playing...") % self.playerName(game.turn)
+		if len(hand) == 1 and game.state == game.PLAY:
+			status += "\n" + _("Last card!")
+		score = "  ".join("%s %d" % (self.playerName(p), game.scores[p]) for p in range(game.players))
+		return {"title": gameName("lastcard"), "text": "\n".join(names) + "\n" + _("Points (to %d)") % le.TARGET + ": " + score,
+			"table": ["lastcard/%s_%s" % game.top()], "status": status, "turn": turn, "cards": cards, "buttons": buttons}
+
+	def remoteAct(self, seat, action):
+		game = self.game
+		if game.turn != seat or not self.phone(seat):
+			return False
+		do = action.get("do")
+		done = False
+		try:
+			if game.state == game.PLAY and do == "play":
+				done = game.play(int(action.get("card", -1)))
+			elif game.state == game.PLAY and do == "draw" and game.drawn is None:
+				game.draw()
+				done = True
+			elif game.state == game.PLAY and do == "keep" and game.drawn is not None:
+				game.pass_turn()
+				done = True
+			elif game.state == game.COLOUR and do == "colour" and action.get("colour") in le.COLOURS:
+				game.choose_colour(action["colour"])
+				done = True
+			elif game.state == game.SWAP and do == "swap":
+				done = game.swap(int(action.get("other", -1)))
+		except (TypeError, ValueError):
+			return False
+		if done:
+			self.advance()
+		return done
+
+	def advance(self):
+		"""After every move: let the computer play, or wait for the person or a phone."""
+		game = self.game
+		if game.state == game.PLAY and game.turn != 0 and not self.phone(game.turn):
 			self.timer.start(COMPUTER_MS, True)
 		if self.humanTurn() and game.state == game.PLAY:
 			opts = game.options()
@@ -168,7 +286,7 @@ class E2LastCard(Drawing, Screen, HelpableScreen):
 	def computerPlays(self):
 		try:
 			game = self.game
-			if game.state != game.PLAY or game.turn == 0:
+			if game.state != game.PLAY or game.turn == 0 or self.phone(game.turn):
 				return
 			game.computer_turn()
 			if game.state == game.COLOUR:
@@ -233,6 +351,8 @@ class E2LastCard(Drawing, Screen, HelpableScreen):
 		self.timer.stop()
 		self.game.new_match()
 		self.cursor = 0
+		if self.table:
+			self.table.free = self.phoneSeats()
 		self.advance()
 
 	def keyLevel(self):
@@ -249,6 +369,8 @@ class E2LastCard(Drawing, Screen, HelpableScreen):
 
 	# ---- drawing --------------------------------------------------------
 	def playerName(self, p):
+		if self.phone(p):
+			return self.table.names[p]
 		return _("You") if p == 0 else _("Computer %d") % p
 
 	def noteText(self):
@@ -270,17 +392,18 @@ class E2LastCard(Drawing, Screen, HelpableScreen):
 		step = min(CW + 6, (HAND_X1 - HAND_X0 - CW) / float(max(1, n - 1))) if n > 1 else 0
 		width = CW + step * (n - 1)
 		x0 = HAND_X0 + ((HAND_X1 - HAND_X0) - width) / 2.0
+		hidden = self.phonesPlaying() and not self.humanTurn() and game.state not in (game.ROUND_OVER, game.MATCH_OVER)
 		for i in range(HAND_MAX):
 			if i < n:
 				y = HAND_Y - (LIFT if i in opts else 0)
-				self.place("h%d" % i, "%s_%s" % hand[i], int(x0 + i * step), y)
+				self.place("h%d" % i, "back" if hidden else "%s_%s" % hand[i], int(x0 + i * step), y)
 			else:
 				self.place("h%d" % i, None)
 		# the deck and the discard pile
 		self.place("deck", "back", DECK_X, DECK_Y)
 		self.place("pile", "%s_%s" % game.top(), PILE_X, DECK_Y)
 		self.place("colour", "dot_" + game.colour, PILE_X + CW + 14, DECK_Y + 10)
-		self.setText("direction", "↻" if game.direction > 0 else "↺")
+		self.setText("direction", "\u00bb\u00bb" if game.direction > 0 else "\u00ab\u00ab")
 		self.setText("pileInfo", _("Deck: %d cards") % len(game.pile))
 		# selection frame
 		if human:
@@ -310,7 +433,7 @@ class E2LastCard(Drawing, Screen, HelpableScreen):
 				for k in range(SHOWN_BACKS):
 					self.place("o%d_%d" % (p, k), "back_small" if k < shown else None, sx + k * 16, sy)
 				self.moveLabel("oname%d" % p, sx, sy + SH + 4)
-				mark = "▶ " if (swapping and p == self.other) or (game.turn == p and game.state == game.PLAY) else ""
+				mark = "\u00bb " if (swapping and p == self.other) or (game.turn == p and game.state == game.PLAY) else ""
 				self.setText("oname%d" % p, "%s%s: %d" % (mark, self.playerName(p), cards))
 			else:
 				for k in range(SHOWN_BACKS):
@@ -365,3 +488,10 @@ class E2LastCard(Drawing, Screen, HelpableScreen):
 			status += "\n" + self.noteText()
 		self.setText("status", status)
 		self.setText("message", message)
+		phones = len([p for p in range(1, game.players) if self.phone(p)])
+		self.setText("phoneKey", (_("0: phones (%d playing)") % phones) if phones else _("0: play with phones"))
+		self.setShown("phoneBack", self.phonesShown)
+		self.setShown("qr", self.phonesShown and bool(self.table))
+		self.setText("phoneText", self.phoneText() if self.phonesShown else "")
+		if self.table:
+			self.table.changed()

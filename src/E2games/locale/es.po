@@ -91,6 +91,18 @@ msgid "%d x %d, puzzle %d"
 msgstr "%d x %d, puzzle %d"
 
 #, python-format
+msgid "%d, any finish"
+msgstr "%d, cierre libre"
+
+#, python-format
+msgid "%d, double out"
+msgstr "%d, cierre con doble"
+
+#, python-format
+msgid "%d: %s"
+msgstr "%d: %s"
+
+#, python-format
 msgid "%s bids %d - do you hold it?"
 msgstr "%s ofrece %d - ¿lo mantienes?"
 
@@ -105,6 +117,10 @@ msgstr "%s robó una carta"
 #, python-format
 msgid "%s drew a tile"
 msgstr "%s roba una ficha"
+
+#, python-format
+msgid "%s finishes!"
+msgstr "¡%s cierra!"
 
 #, python-format
 msgid "%s is not in the word list"
@@ -129,6 +145,10 @@ msgstr "%s pasa"
 #, python-format
 msgid "%s plays"
 msgstr "%s juega"
+
+#, python-format
+msgid "%s scores nothing this turn"
+msgstr "%s no suma nada en este turno"
 
 #, python-format
 msgid "%s to move"
@@ -239,6 +259,9 @@ msgstr "0: todas las manos han pasado al siguiente"
 msgid "0: clear the cell"
 msgstr "0: vaciar la casilla"
 
+msgid "0: close"
+msgstr "0: cerrar"
+
 msgid "0: deal new cards"
 msgstr "0: repartir cartas nuevas"
 
@@ -251,6 +274,13 @@ msgstr "0: casillas / líneas entre ellas"
 
 msgid "0: kings fly or go one step (new game)"
 msgstr "0: las damas vuelan o avanzan un paso (nuevo juego)"
+
+#, python-format
+msgid "0: phones (%d playing)"
+msgstr "0: móviles (%d juegan)"
+
+msgid "0: play with phones"
+msgstr "0: jugar con móviles"
 
 msgid "0: sort by suit or rank"
 msgstr "0: ordenar por palo o valor"
@@ -442,6 +472,9 @@ msgstr "Todo unido - ahora llena cada casilla"
 msgid "All mines found in %s!"
 msgstr "¡Todas las minas encontradas en %s!"
 
+msgid "All seats are taken."
+msgstr "Todos los puestos están ocupados."
+
 msgid "All subjects"
 msgstr "Todos los temas"
 
@@ -476,8 +509,14 @@ msgstr "Cualquier escalera"
 msgid "Armour"
 msgstr "Armadura"
 
+msgid "Around the clock"
+msgstr "Alrededor del reloj"
+
 msgid "Arrow Escape"
 msgstr "Escape de flechas"
+
+msgid "Arrows (hold down): aim"
+msgstr "Flechas (mantener): apuntar"
 
 msgid "Arrows (hold down): move your red paddle, also on a slant"
 msgstr "Flechas (mantén pulsadas): mueve tu mazo rojo, también en diagonal"
@@ -817,6 +856,9 @@ msgstr "Quemador (mantén pulsado)"
 msgid "Burner (hold down) / start"
 msgstr "Quemador (mantén pulsado) / empezar"
 
+msgid "Bust!"
+msgstr "¡Te pasaste!"
+
 #, python-format
 msgid "Call: %s"
 msgstr "Llamada: %s"
@@ -879,6 +921,9 @@ msgstr "Fichas: %d"
 
 msgid "Choose a cave / new game"
 msgstr "Elegir una cueva / partida nueva"
+
+msgid "Choose a colour"
+msgstr "Elige un color"
 
 msgid "Choose a colour: LEFT / RIGHT, OK"
 msgstr "Elige un color: IZQUIERDA / DERECHA, OK"
@@ -946,6 +991,13 @@ msgstr "Tréboles"
 
 msgid "Code Breaker"
 msgstr "Descifra el código"
+
+msgid "Code on the TV"
+msgstr "Código en la tele"
+
+#, python-format
+msgid "Code: %s"
+msgstr "Código: %s"
 
 #, python-format
 msgid "Coins: %d / %d"
@@ -1024,6 +1076,13 @@ msgstr "Controles"
 msgid "Corner"
 msgstr "Esquina"
 
+#, python-format
+msgid "Cottage board, %d rounds"
+msgstr "Diana de anillos, %d rondas"
+
+msgid "Cottage board: most points wins. 501 and 301: down to exactly 0, the last dart a double when double out is on. Around the clock: 1 to 20, then the bull."
+msgstr "Diana de anillos: gana quien más puntos tiene. 501 y 301: hasta 0 justo, el último dardo un doble con cierre con doble. Reloj: del 1 al 20 y luego el centro."
+
 msgid "Countryside"
 msgstr "Campo"
 
@@ -1062,6 +1121,9 @@ msgstr "ABAJO: bajar más rápido"
 
 msgid "DOWN: swap with the next bubble"
 msgstr "ABAJO: cambiar por la siguiente burbuja"
+
+msgid "Darts"
+msgstr "Dardos"
 
 #, python-format
 msgid "Deal %d"
@@ -1129,6 +1191,9 @@ msgstr "Tablas"
 #, python-format
 msgid "Draw %d cards: OK"
 msgstr "Robar %d cartas: OK"
+
+msgid "Draw a card"
+msgstr "Robar una carta"
 
 msgid "Draw a card: LEFT / RIGHT, OK"
 msgstr "Roba una carta: IZQUIERDA / DERECHA, OK"
@@ -1232,6 +1297,10 @@ msgstr "Encuentra las dos cartas con el mismo dibujo. Quien encuentra una pareja
 msgid "Find the word in six tries. Green: right. Yellow: in the word, but at another place. Grey: not in the word. The word can have a letter twice."
 msgstr "Encuentra la palabra en seis intentos. Verde: correcta. Amarillo: está, pero en otro lugar. Gris: no está. Una letra puede aparecer dos veces."
 
+#, python-format
+msgid "Finish: %s"
+msgstr "Cierre: %s"
+
 msgid "Finishing..."
 msgstr "Terminando..."
 
@@ -1297,6 +1366,10 @@ msgstr "Cuatros"
 #, python-format
 msgid "Frame %d, ball %d"
 msgstr "Entrada %d, bola %d"
+
+#, python-format
+msgid "Free seats: %d (GREEN: more players)"
+msgstr "Puestos libres: %d (VERDE: más jugadores)"
 
 msgid "Full house"
 msgstr "Full"
@@ -1553,6 +1626,12 @@ msgstr "No cabe aquí"
 msgid "Jacks are the highest trumps: clubs, spades, hearts, diamonds. In a suit game that suit is trump too, in grand only the jacks. The suit that is led must be followed. The single player needs 61 points, in null not one trick. A lost game counts double."
 msgstr "Las jotas son los triunfos más altos: tréboles, picas, corazones, diamantes. Con palo, ese palo también es triunfo; en Grand solo las jotas. Hay que seguir el palo. El solista necesita 61 puntos, en Null ninguna baza. Perder cuenta doble."
 
+msgid "Join"
+msgstr "Unirse"
+
+msgid "Join the game"
+msgstr "Unirse a la partida"
+
 msgid "Join the two dots of each colour."
 msgstr "Une los dos puntos de cada color."
 
@@ -1570,6 +1649,9 @@ msgstr "Saltar hacia delante / empezar"
 
 msgid "Jump up and hit the block above"
 msgstr "Saltar y golpear el bloque de arriba"
+
+msgid "Keep the card"
+msgstr "Quedarse la carta"
 
 msgid "Kings: any distance"
 msgstr "Damas: cualquier distancia"
@@ -1696,6 +1778,9 @@ msgstr "Lanzar la bola (mantén y suelta)"
 
 msgid "Lay tiles with 1-7"
 msgstr "Pon fichas con 1-7"
+
+msgid "Leave the game"
+msgstr "Salir de la partida"
 
 msgid "Leaves"
 msgstr "Hojas"
@@ -1969,6 +2054,9 @@ msgstr "Ninguna bola metida - cambia el turno"
 msgid "No card fits - choose the deck to draw"
 msgstr "Ninguna carta sirve - elige el mazo para robar"
 
+msgid "No card fits - draw a card"
+msgstr "Ninguna carta sirve: roba una"
+
 msgid "No card fits - draw one: OK"
 msgstr "Ninguna carta sirve - robar: OK"
 
@@ -1978,8 +2066,14 @@ msgstr "No quedan cartas por repartir"
 msgid "No chips left - OK brings you new ones"
 msgstr "Sin fichas - OK te da nuevas"
 
+msgid "No connection to the receiver - trying again..."
+msgstr "Sin conexión con el receptor: reintentando..."
+
 msgid "No favourites yet - YELLOW adds the selected game."
 msgstr "Aún no hay favoritos: AMARILLO añade el juego elegido."
+
+msgid "No game is open for phones."
+msgstr "No hay ninguna partida abierta para móviles."
 
 msgid "No games played yet."
 msgstr "Aún no se ha jugado a ningún juego."
@@ -1998,6 +2092,9 @@ msgstr "No hay más movimientos"
 
 msgid "No pairs left to take."
 msgstr "No quedan parejas que quitar."
+
+msgid "No phone has joined yet."
+msgstr "Aún no se ha unido ningún móvil."
 
 msgid "No tile fits - OK: draw from the boneyard"
 msgstr "No encaja ninguna ficha - OK: roba del pozo"
@@ -2231,6 +2328,9 @@ msgstr "OK: quitar el grupo"
 msgid "OK: then the power meter, OK again to shoot"
 msgstr "OK: luego el medidor de fuerza, OK otra vez para tirar"
 
+msgid "OK: throw"
+msgstr "OK: lanzar"
+
 msgid "OK: throw (hold down to keep throwing)"
 msgstr "OK: lanzar (mantén pulsado para seguir)"
 
@@ -2266,6 +2366,9 @@ msgstr "Unos"
 
 msgid "Only the first three go on - OK: try again"
 msgstr "Solo pasan los tres primeros - OK: otra vez"
+
+msgid "Open on the phone:"
+msgstr "Abre en el móvil:"
 
 msgid "Open table"
 msgstr "Mesa abierta"
@@ -2368,11 +2471,17 @@ msgstr "Jugar la carta / robar / siguiente ronda"
 msgid "Play the card you drew, or choose the deck to keep it"
 msgstr "Juega la carta que robaste o elige el mazo para quedártela"
 
+msgid "Play the card you drew, or keep it"
+msgstr "Juega la carta robada o quédatela"
+
 msgid "Play the selected game"
 msgstr "Jugar al juego elegido"
 
 msgid "Play the tile / draw / next round"
 msgstr "Jugar ficha / robar / siguiente ronda"
+
+msgid "Play with phones"
+msgstr "Jugar con móviles"
 
 msgid "Play with white / black (new game)"
 msgstr "Jugar con blancas / negras (partida nueva)"
@@ -2393,6 +2502,9 @@ msgstr "Jugador 2"
 
 msgid "Players"
 msgstr "Jugadores"
+
+msgid "Playing with phones does not work here."
+msgstr "Aquí no se puede jugar con móviles."
 
 msgid "Pocket"
 msgstr "Bolsillo"
@@ -2712,6 +2824,14 @@ msgid "Round"
 msgstr "Ronda"
 
 #, python-format
+msgid "Round %d"
+msgstr "Ronda %d"
+
+#, python-format
+msgid "Round %d of %d"
+msgstr "Ronda %d de %d"
+
+#, python-format
 msgid "Rounds: %d"
 msgstr "Rondas: %d"
 
@@ -2991,6 +3111,9 @@ msgstr "Rayadas 9-15"
 msgid "Sudoku"
 msgstr "Sudoku"
 
+msgid "Swap hands with:"
+msgstr "Cambiar la mano con:"
+
 #, python-format
 msgid "Swap hands with: %s (LEFT / RIGHT, OK)"
 msgstr "Cambiar cartas con: %s (IZQUIERDA / DERECHA, OK)"
@@ -3049,6 +3172,9 @@ msgstr "El coche avanza solo. Adelanta a los demás: los tres primeros pasan a l
 msgid "The castle"
 msgstr "El castillo"
 
+msgid "The code is not right."
+msgstr "El código no es correcto."
+
 msgid "The computer is aiming..."
 msgstr "El ordenador apunta..."
 
@@ -3092,11 +3218,17 @@ msgstr "El juego está cerrado"
 msgid "The game is saved when you leave and continues next time."
 msgstr "La partida se guarda al salir y continúa la próxima vez."
 
+msgid "The game on the TV was closed."
+msgstr "La partida de la tele se cerró."
+
 msgid "The graveyard"
 msgstr "El cementerio"
 
 msgid "The group that is open when the start menu appears."
 msgstr "El grupo abierto cuando aparece el menú de inicio."
+
+msgid "The hand is never still: wait a moment after aiming. Three darts a turn."
+msgstr "La mano nunca está quieta: espera un poco tras apuntar. Tres dardos por turno."
 
 msgid "The haunted forest"
 msgstr "El bosque encantado"
@@ -3172,6 +3304,9 @@ msgstr "No se puede deshacer."
 msgid "This does not fit on the table"
 msgstr "Eso no encaja en la mesa"
 
+msgid "This seat is not in the game now."
+msgstr "Este puesto no está ahora en la partida."
+
 msgid "Three of a kind"
 msgstr "Trío"
 
@@ -3244,6 +3379,9 @@ msgstr "Por salir: %d"
 
 msgid "Too few tiles to change - OK: pass"
 msgstr "Quedan pocas fichas para cambiar - OK: pasar"
+
+msgid "Too many tries - wait a minute."
+msgstr "Demasiados intentos: espera un minuto."
 
 msgid "Total"
 msgstr "Total"
@@ -3322,6 +3460,9 @@ msgstr "Dos palos"
 
 msgid "Twos"
 msgstr "Doses"
+
+msgid "Type a name."
+msgstr "Escribe un nombre."
 
 msgid "UP / DOWN (hold down): move the bat"
 msgstr "ARRIBA / ABAJO (mantener): mover la pala"
@@ -3600,6 +3741,10 @@ msgid "You: %s - %s"
 msgstr "Tú: %s - %s"
 
 #, python-format
+msgid "Your best: %d"
+msgstr "Tu mejor: %d"
+
+#, python-format
 msgid "Your best: %s"
 msgstr "Tu mejor: %s"
 
@@ -3609,6 +3754,9 @@ msgstr "¿Tu juego (subasta: %d)?"
 
 msgid "Your move"
 msgstr "Tu turno"
+
+msgid "Your name"
+msgstr "Tu nombre"
 
 msgid "Your point!"
 msgstr "¡Punto para ti!"
@@ -3660,6 +3808,9 @@ msgstr "azul"
 msgid "board size (new game)"
 msgstr "tamaño del tablero (nuevo juego)"
 
+msgid "bull"
+msgstr "centro"
+
 msgid "change tiles / pass"
 msgstr "cambiar fichas / pasar"
 
@@ -3681,6 +3832,9 @@ msgstr "borrar una letra"
 msgid "discard"
 msgstr "descartar"
 
+msgid "done"
+msgstr "terminado"
+
 msgid "double the bet"
 msgstr "doblar la apuesta"
 
@@ -3701,6 +3855,9 @@ msgstr "rápido"
 
 msgid "follow"
 msgstr "seguimiento"
+
+msgid "game (new game)"
+msgstr "juego (nuevo juego)"
 
 msgid "game speed"
 msgstr "velocidad del juego"
@@ -3764,6 +3921,10 @@ msgstr "puzle nuevo"
 
 msgid "new word"
 msgstr "palabra nueva"
+
+#, python-format
+msgid "next %d"
+msgstr "siguiente %d"
 
 msgid "next level"
 msgstr "nivel siguiente"
@@ -3846,6 +4007,9 @@ msgstr "derecha"
 
 msgid "roll the dice"
 msgstr "tirar los dados"
+
+msgid "rounds / double out"
+msgstr "rondas / cierre con doble"
 
 msgid "say Mau"
 msgstr "decir Mau"

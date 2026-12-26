@@ -1,5 +1,35 @@
 # Changelog
 
+## 1.0.000
+
+Changes since 0.9.001.
+
+Playing with phones:
+
+- **Last Card with phones:** key 0 shows a QR code, the address (`http://<receiver>/e2games`) and a code of four
+  digits. Players open the page in the browser of their phone, type the code and a name and take the seats of the
+  computer players: their own cards, the colour and the swap of hands are on the phone, the table is on the TV
+- The page is added to OpenWebif; without OpenWebif, or when it asks for a login, E2games serves it on port 8088
+- The phone asks again and again and gets an answer when something changes, so moves show at once; a phone that
+  leaves, or stops for a minute and a half, gives its seat back to the computer
+- The cards of the TV player are face down while it is not their turn
+
+New game (59 now):
+
+- **Darts** on two boards: the cottage board of ten rings and the darts board. Games: cottage board (5, 10 or 3
+  rounds), 501 and 301 (double out or not, with a finish shown) and around the clock; against the computer (three
+  levels) or 2 to 4 players at one remote. The hand is never quite still: wait a moment after aiming
+
+Other changes:
+
+- Last Card: the marks of the player on turn and of the direction show with every skin font
+
+For developers:
+
+- `remote.py`: tables, seats, codes and the web page for phones (docs/MULTIPLAYER.md); `qr.py`: a small QR code maker
+  (tested against the qrcode package); `tools/test_remote.py`, `tools/test_phones.py`, `tools/test_qr.py`,
+  `tools/test_darts.py`
+
 ## 0.9.001
 
 Changes since 0.9.000, again mostly by Masta2002: thank you!

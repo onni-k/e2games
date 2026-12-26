@@ -94,18 +94,40 @@ def drawn(path, width=0, height=0):
 	game = game or "pinball"
 	if name not in drawings(game):
 		return None
-	w, h, shapes = drawings(game)[name]
-	while "<use " in shapes:
-		shapes = _use.sub(lambda u: "<g%s>%s</g>" % (u.group(2), drawings(game)[u.group(1)][2]), shapes)
+	w, h, _shapes = drawings(game)[name]
 	if not width:
 		width, height = [int(round(float(side) * SIZES[m.group(1)])) for side in (w, h)]
 	handle, path = tempfile.mkstemp(".svg")
 	try:
 		with os.fdopen(handle, "w") as f:
-			f.write('<svg width="%s" height="%s">%s</svg>' % (w, h, shapes))
+			f.write(svgText(game, name))
 		return LoadPixmap(path, cached=False, width=width, height=height)
 	finally:
 		os.remove(path)
+
+
+def svgPixmap(text, width, height):
+	"""A picture from an SVG document (the QR code of remote.py), drawn in this size."""
+	handle, path = tempfile.mkstemp(".svg")
+	try:
+		with os.fdopen(handle, "w") as f:
+			f.write(text)
+		return LoadPixmap(path, cached=False, width=width, height=height)
+	finally:
+		os.remove(path)
+
+
+def svgText(game, name, browser=False):
+	"""One picture of the SVG file of a game as an SVG document of its own, or None;
+	browser: with what a web browser needs (the phones, remote.py)."""
+	if name not in drawings(game):
+		return None
+	w, h, shapes = drawings(game)[name]
+	while "<use " in shapes:
+		shapes = _use.sub(lambda u: "<g%s>%s</g>" % (u.group(2), drawings(game)[u.group(1)][2]), shapes)
+	if browser:
+		return '<svg xmlns="http://www.w3.org/2000/svg" width="%s" height="%s" viewBox="0 0 %s %s">%s</svg>' % (w, h, w, h, shapes)
+	return '<svg width="%s" height="%s">%s</svg>' % (w, h, shapes)
 
 
 def memory(pixmap):
