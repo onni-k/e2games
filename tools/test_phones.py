@@ -102,6 +102,35 @@ def main():
 	e2sim.advance(2.0)
 	assert len(game.log) > moves, "the computer takes the seat back"
 
+	# the seat of the remote control for a phone too: nobody plays with the remote control
+	e2sim.press(session, "1")
+	assert table.free == [1, 2, 3], "1 works only in the panel of key 0"
+	e2sim.press(session, "0")
+	e2sim.press(session, "1")
+	assert table.free == [0, 1, 2, 3] and "yes" in screen["phoneText"].getText()
+	e2sim.press(session, "0")
+	tv, seat = table.join(table.code, "Tom")
+	assert seat == 0 and screen.phone(0) and not screen.humanTurn() and screen.playerName(0) == "Tom"
+	for _i in range(60):
+		if game.turn == 0 and game.state == game.PLAY:
+			break
+		if game.state in (game.ROUND_OVER, game.MATCH_OVER):
+			assert any(b["action"]["do"] == "next" for b in table.state(tv)["buttons"])
+			assert table.move(tv, {"do": "next"})
+		e2sim.advance(1.0)
+	assert game.turn == 0 and game.state == game.PLAY
+	hand = list(game.hands[0])
+	e2sim.press(session, "ok")
+	e2sim.advance(2.0)
+	assert game.hands[0] == hand and game.turn == 0, "the remote control does not play the seat of a phone"
+	assert all(screen.drawn.get("h%d" % i, ("back",))[0] == "back" for i in range(len(hand)) if "h%d" % i in screen.drawn), "no cards on the TV"
+	opts = game.options()
+	assert table.move(tv, {"do": "play", "card": opts[0]} if opts else {"do": "draw"})
+	e2sim.press(session, "0")
+	e2sim.press(session, "1")                                       # off again: the phone leaves seat 0
+	e2sim.press(session, "0")
+	assert not screen.phone(0) and table.free == [1, 2, 3] and table.state(tv)["seat"] is None
+
 	# fewer players: the free seats follow; the game closes the table
 	e2sim.press(session, "green")
 	assert table.free == list(range(1, game.players))

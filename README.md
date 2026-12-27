@@ -10,7 +10,7 @@
 
 ### 📦 Overview
 
-59 games for Enigma2 receivers in one plugin, with one look, played with the remote control - and Last Card also with phones.
+60 games for Enigma2 receivers in one plugin, with one look, played with the remote control - and Last Card also with phones. The INFO key shows the rules of every game.
 
 | Group | Games |
 | --- | --- |
@@ -18,7 +18,7 @@
 | **Cards & dice** | Black Jack, Five Dice, Joker Poker, Last Card, Mau-Mau, Roulette, Rummy, Schafkopf, Skat, Solitaire, Spider |
 | **Puzzle** | 2048, Arrow Escape, Box Pusher, Code Breaker, Connect Dots, eSame, Hex Stacks, Mahjong, Minefield, Nonogram, Pairs, Quiz, Sliding Puzzle, Sudoku, Turning Rings, Word Guess |
 | **Action** | Balloon Flight, Blocks, Brick Breaker, Bubble Shooter, Diamond Mine, Graveyard Knight, LCD Runner, Little Wanderers, Mouse Maze, Pinball, Road Race, Snake, Star Defense, Tank Wars |
-| **Sport** | Air Hockey, Billiards, Bowling, Darts, Minigolf, Table Tennis |
+| **Sport** | Air Hockey, Billiards, Bowling, Darts, Minigolf, Rope Swing, Table Tennis |
 
 Some games are like well-known games whose names are registered trademarks; E2games gives them names of its own.
 Those who want the well-known names (Tetris, Pac-Man, UNO, ...) can load them on the page **Settings & info**

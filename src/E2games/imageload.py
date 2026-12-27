@@ -328,7 +328,9 @@ class _SkinImages:
 def attachSkinImages(screen, late):
 	"""Call after Screen.__init__: makes the widgets and sets their pictures when shown."""
 	from Components.Pixmap import Pixmap
+	from . import rules
 	guard.protect(screen)
+	rules.attach(screen)                # the INFO key: the rules of the game
 	_releaseTimer.stop()               # the game was opened again: it still needs its pictures
 	for item in late:
 		if item[0] != "fit" and item[0] not in screen:

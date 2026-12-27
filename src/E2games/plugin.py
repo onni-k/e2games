@@ -123,6 +123,9 @@ class E2gamesMenu(Screen, HelpableScreen):
 		self["menuActions"] = HelpableActionMap(self, "MenuActions", {
 			"menu": (self.keySettings, _("Settings & info")),
 		}, -1)
+		self["infoActions"] = HelpableActionMap(self, "InfoActions", {
+			"info": (self.keyRules, _("Rules of the selected game")),
+		}, -1)
 		start = setting(self.data, "start")
 		self.category = self.data.get("category", registry.ALL) if start == LAST else start
 		if self.category not in registry.CATEGORIES:
@@ -219,7 +222,7 @@ class E2gamesMenu(Screen, HelpableScreen):
 			self["empty"].setText(_("No favourites yet - YELLOW adds the selected game."))
 		else:
 			self["empty"].setText(_("No games played yet."))
-		self["hint"].setText(_("OK: play    EXIT: close    CH- / CH+: group"))
+		self["hint"].setText(_("OK: play    INFO: rules    EXIT: close    CH- / CH+: group"))
 		self["key0"].setText(_("Previous group"))
 		self["key1"].setText(_("Next group"))
 		self["key3"].setText(_("Settings & info"))
@@ -324,6 +327,12 @@ class E2gamesMenu(Screen, HelpableScreen):
 		elif key == "names":
 			self.names = {g: registry.gameName(g) for g in registry.GAMES}
 			self.fill(self.current())
+
+	def keyRules(self):
+		game = self.current()
+		if game is not None:
+			from .rules import E2gamesRules
+			self.session.open(E2gamesRules, game)
 
 	def keyOk(self):
 		game = self.current()

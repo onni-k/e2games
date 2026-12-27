@@ -1,0 +1,185 @@
+# Pelien säännöt suomeksi (INFO-näppäin, rules.py), GPL-3.0-or-later
+
+[2048]
+Nuolet liu'uttavat laattoja, PUNAINEN = peru viimeinen siirto, KELTAINEN = uusi peli, OK = jatka pelaamista 2048:n jälkeen / uusi peli, kun siirtoja ei ole jäljellä, EXIT = tallenna ja takaisin valikkoon.
+
+[arrows]
+Nuolet liikuttavat kohdistinta, OK lähettää valitun nuolen pois laudalta. Nuoli pääsee lähtemään, kun sen kärjen edessä ei ole mitään reunaan asti; tukitun nuolen valinta maksaa yhden kolmesta sydämestä. Tyhjennä lauta päästäksesi seuraavalle tasolle (laudat kasvavat 5 x 5:stä 12 x 12:een). VIHREÄ = vihje, KELTAINEN = aloita taso alusta, SININEN = valitse taso (mikä tahansa taso parhaan läpäistyn seuraavaan asti), EXIT = takaisin valikkoon. Paras tasosi säilyy.
+
+[backgammon]
+OK heittää nopat; VASEN / OIKEA (tai YLÖS / ALAS) valitsevat nappulan, OK nostaa sen, VASEN / OIKEA valitsevat paikan, OK siirtää. PUNAINEN = peru siirto (tai laske nappula), VIHREÄ = vastustaja (tietokone helppo / normaali tai kaksi pelaajaa; aloittaa uuden pelin), KELTAINEN = uusi peli, EXIT = tallenna ja takaisin valikkoon. Pelaat valkoisilla. Täydet säännöt: lyöminen, palkki, ulos pelaaminen, tuplat ja niin monen nopan käyttäminen kuin voi (isompi, jos vain toinen sopii). Gammon on 2 pistettä ja backgammon 3.
+
+[balloon]
+Pidä OK (tai YLÖS) pohjassa, niin poltin syttyy ja pallo nousee; päästä irti, niin pallo laskeutuu hitaasti, ja ALAS päästää kuumaa ilmaa ulos nopeampaan laskuun. Maisema liukuu ohi itsestään: kerää kolikot ja väistä puita, rakennuksia, lintuja, kiviä, lepakoita, laatikoita, nostureita ja drooneja. Yhdeksän tasoa maaseudulla, luolissa ja tehdashalleissa; kolme palloa, ja jokainen 100 kolikkoa tuo yhden lisää. VASEN / OIKEA valitsevat aloitustason saavutetuista. PUNAINEN = tauko, VIHREÄ = nopeus, KELTAINEN = uusi peli, EXIT = takaisin valikkoon.
+
+[barricade]
+OK heittää noppaa, nuolet valitsevat siirron, OK siirtää. Millä tahansa heitolla pääsee ulos, koko heitto on käytettävä, ja yhden nappulan on päästävä huipulle tarkalla heitolla. Esteiden yli ei hypätä; esteeseen osunut siirtää sen muualle (ei alimmalle riville). KELTAINEN = uusi peli asetuksineen (pelaajat, tietokonepelaajat, taso, nopeus).
+
+[billiards]
+VASEN / OIKEA tähtäävät, YLÖS / ALAS tähtäävät tarkasti, OK käynnistää voimamittarin ja uusi OK lyö; pisteviiva näyttää, mihin valkoinen pallo osuu ensin ja minne se pallo menee. PUNAINEN = takaisin tähtäykseen, VIHREÄ = kierre (ei / eteen / taakse), KELTAINEN = uusi peli, SININEN = vastustaja (tietokone helppo / normaali tai kaksi pelaajaa), EXIT = takaisin valikkoon. Kasipallon säännöt: täysvärit tai raidalliset ratkeavat aloituksen jälkeen ensimmäisestä pussitetusta pallosta; virhe (valkoinen pussiin, ei osumaa, väärä pallo ensin) antaa toiselle vapaan pallon (nuolet siirtävät valkoista, OK laskee sen). Pussita musta omien pallojesi jälkeen voittaaksesi; liian aikaisin tai virheellä pussitettu musta häviää. Aloitus vuorottelee.
+
+[blackjack]
+VASEN / OIKEA asettavat panoksen, OK jakaa ja ottaa kortin, PUNAINEN = jää, VIHREÄ = ota kortti, KELTAINEN = tuplaa panos, SININEN = jaa pari, YLÖS = vinkki, EXIT = tallenna ja takaisin valikkoon. Black Jack maksaa 3:2, ja jakaja jää 17:ään. Pelimerkit ovat leikkirahaa, eikä niitä voi ostaa.
+
+[blocks]
+VASEN / OIKEA = siirrä yksi ruutu (pidä pohjassa toistoon), YLÖS = käännä myötäpäivään, PUNAINEN = käännä toiseen suuntaan, ALAS = pudota nopeammin (pidä), OK = pudota heti, VIHREÄ = säästä palikka myöhemmäksi, SININEN = tauko, KELTAINEN = uusi peli, EXIT = takaisin valikkoon. 0 vaihtaa tavallisen kentän ja 16 sarakkeen levyisen kentän välillä; kummallakin on oma tallennettu pelinsä ja ennätyksensä.
+
+[bowling]
+Heitossa on neljä vaihetta, ja jokainen päätetään OK:lla: lähtöpaikka (VASEN / OIKEA), suunta (VASEN / OIKEA), kierre (VASEN / OIKEA; pallo kaartaa radan öljytyn osan jälkeen) ja voima (OK, kun heiluva mittari on haluamassasi kohdassa). PUNAINEN = vaihe taaksepäin, KELTAINEN = uusi peli, EXIT = takaisin valikkoon. Kymmenen ruutua tavallisella pistelaskulla (kaadot, paikot, kolme palloa kymmenennessä ruudussa); näkymä seuraa palloa, vasemman reunan kaistale näyttää koko radan, ja paras peli säilyy.
+
+[bricks]
+Pidä VASEN / OIKEA pohjassa liikuttaaksesi mailaa, OK lähettää pallon. PUNAINEN = tauko, VIHREÄ = pelin nopeus, KELTAINEN = uusi peli. Kymmenen tasoa; E, S, 3 ja + ovat leveämpi maila, hitaampi pallo, lisää palloja ja elämä.
+
+[bubble]
+VASEN / OIKEA = tähtää (pidä kääntääksesi), OK / YLÖS = ammu, ALAS / SININEN = vaihda seuraavaan kuplaan, VIHREÄ = tähtäysnopeus (hidas / normaali / nopea / hyvin nopea, säilyy), KELTAINEN = uusi peli, EXIT = takaisin valikkoon.
+
+[checkers]
+Nuolet liikuttavat kohdistinta, OK valitsee nappulan ja sitten ruudun, johon se menee. Nappulat liikkuvat askeleen eteenpäin tummilla ruuduilla ja lyövät hyppäämällä vastustajan nappulan yli; lyöminen on pakollista, ja sama nappula voi lyödä monta kertaa peräkkäin. Viimeiselle riville päässyt nappula kruunataan. 0 = kuninkaat liikkuvat pitkälle tai yhden askeleen (uusi peli). Se, jolla ei ole siirtoja jäljellä, häviää. EXIT = tallenna ja takaisin valikkoon.
+
+[chess]
+Nuolet liikuttavat kohdistinta, OK nostaa nappulan ja OK merkityllä ruudulla siirtää sen (viimeiselle riville päässyt sotilas: VASEN / OIKEA valitsee uuden nappulan, OK), PUNAINEN = peru siirto, VIHREÄ = vastustaja (tietokone helppo / normaali / vaikea tai kaksi pelaajaa), KELTAINEN = uusi peli, SININEN = pelaa valkeilla / mustilla (uusi peli), EXIT = tallenna ja takaisin valikkoon. Täydet säännöt: linnoitus, ohestalyönti, korotus, shakki, matti, patti sekä tasapelit toistosta, 50 siirron säännöstä ja liian vähistä nappuloista. Peli jatkuu seuraavalla kerralla.
+
+[codebreak]
+VASEN / OIKEA valitsevat paikan rivillä, YLÖS / ALAS tai numeronäppäimet valitsevat sen värin (numero siirtää myös seuraavaan paikkaan), OK kokeilee riviä. Musta tappi on oikea väri oikeassa paikassa, valkoinen tappi oikea väri väärässä paikassa. Helppo: 4 paikkaa, 6 väriä, ei samaa väriä kahdesti, 10 yritystä; normaali: värit voivat toistua; vaikea: 5 paikkaa, 8 väriä, 12 yritystä. PUNAINEN = taso, VIHREÄ = vihje (näyttää yhden koodin paikan), KELTAINEN = uusi peli, EXIT = takaisin valikkoon.
+
+[darts]
+Mökkitikkataululla, jossa on kymmenen rengasta (10 keskellä), tai darts-taululla tuplineen ja triploineen. Pidä nuolia pohjassa tähdätäksesi, OK heittää; käsi ei ole koskaan aivan vakaa, joten odota hetki tähtäämisen jälkeen. Kolme tikkaa vuorossa. Pelit: mökkitikka (eniten pisteitä 5, 10 tai 3 kierroksen jälkeen), 501 ja 301 (tasan nollaan, viimeinen tikka tuplaan, kun tuplalla loppuun on päällä; lopetusehdotus näkyy) ja kellon ympäri (1–20, sitten napakymppi). PUNAINEN = peli, VIHREÄ = tietokonetta vastaan tai 2–4 pelaajaa samalla kaukosäätimellä, KELTAINEN = tietokoneen taso, SININEN = kierrokset tai tuplalla loppuun.
+
+[dice]
+Kolme heittoa vuorossa, sitten tulos kirjataan vapaalle riville. OK heittää, pitää nopan tai kirjaa, 1–5 pitävät nopan, VASEN / OIKEA vaihtavat noppien ja taulukon välillä, YLÖS / ALAS valitsevat. 63 pistettä yläosassa tuo 35 lisää. PUNAINEN = pelaajat, VIHREÄ = heitä, KELTAINEN = uusi peli, SININEN = tietokoneen taso.
+
+[domino]
+Kuutosdominot; sinä ja yhdestä kolmeen tietokonepelaajaa saatte 7 laattaa (kolmella tai neljällä pelaajalla 5 kukin). VASEN / OIKEA valitsevat laatan (sopivat ovat korkeammalla, ja pöydässä näkyy, mihin se menisi), YLÖS / ALAS valitsevat rivin toisen pään, kun laatta sopii kumpaankin, OK pelaa sen. Kun mikään ei sovi, OK nostaa varastosta, ja kun varasto on tyhjä, OK passaa. Ensimmäisenä kaikki laattansa pelannut voittaa muiden käsiin jääneet silmäluvut; tukkeutunut kierros menee kevyimmälle kädelle. Ensimmäinen 100 pisteeseen voittaa ottelun. PUNAINEN = tietokoneen taso (helppo / normaali, uusi ottelu), VIHREÄ = tietokonepelaajien määrä (uusi ottelu), KELTAINEN = uusi ottelu, EXIT = takaisin valikkoon.
+
+[dots]
+Nuolet liikuttavat; OK pisteellä aloittaa viivan, nuolet piirtävät sitä, ja se päättyy saman värin toiseen pisteeseen (OK lopettaa piirtämisen ennen sitä). OK viivalla jatkaa siitä ruudusta; toisen viivan yli piirtäminen katkaisee sen. Tehtävä on ratkaistu, kun jokainen pari on yhdistetty ja jokainen ruutu täytetty. PUNAINEN = poista viiva, VIHREÄ = ruudukon koko (5 x 5 – 10 x 10), KELTAINEN = seuraava tehtävä, SININEN = vihje (piirtää yhden viivan), EXIT = takaisin valikkoon. Tehtävät tehdään yhdestä koko ruudukon kulkevasta polusta, joten ne voi aina ratkaista; kohtasi joka koossa säilyy.
+
+[four]
+VASEN / OIKEA = valitse sarake, OK = pudota kiekko, PUNAINEN = tietokoneen taso (helppo / normaali / vaikea), VIHREÄ = tietokonetta vastaan / kaksi pelaajaa, KELTAINEN = uusi peli, EXIT = takaisin valikkoon. Pelaajat aloittavat vuorotellen; voitot, tappiot ja tasapelit säilyvät jokaiselle tietokoneen tasolle.
+
+[halma]
+Nuolet liikuttavat kohdistinta, OK valitsee nappulan ja sitten paikan, johon se menee. Vie kaikki kymmenen nappulaa tähden vastakkaiseen kärkeen: nappula siirtyy askeleen tai hyppää muiden nappuloiden yli (omien tai toisten) niin monta kertaa kuin voi samalla vuorolla. SININEN = pelaa punaisilla tai sinisillä (uusi peli). EXIT = tallenna ja takaisin valikkoon.
+
+[hexsort]
+Alhaalla odottaa kolme kuusikulmiolaattojen pinoa; 1 / 2 / 3 (tai VIHREÄ) valitsevat yhden, nuolet liikkuvat laudalla ja OK laskee pinon tyhjään paikkaan. Vierekkäiset pinot, joiden päällä on sama väri, liukuvat yhteen, ja kymmenen tai useampi samanvärinen laatta päällimmäisenä poistuu. Poista tarpeeksi laattoja läpäistäksesi tason ennen kuin lauta täyttyy; myöhemmillä tasoilla on enemmän värejä ja isommat laudat. Jokaisella värillä on oma merkkinsä. KELTAINEN = aloita taso alusta, MENU = valitse taso, EXIT = takaisin valikkoon. Peli alkaa tason valinnalla.
+
+[hockey]
+Pidä nuolia pohjassa liikuttaaksesi punaista mailaasi (myös vinoon kahdella nuolella); lyö kiekko tietokoneen maaliin oikealla. Ensimmäinen seitsemään maaliin voittaa. OK aloittaa ja jatkaa, PUNAINEN = tauko, VIHREÄ = tietokoneen taso (helppo / normaali / vaikea, uusi peli), KELTAINEN = uusi peli, EXIT = takaisin valikkoon.
+
+[invaders]
+VASEN / OIKEA = liiku (pidä), OK / YLÖS = ammu (pidä jatkaaksesi), VIHREÄ = pelin nopeus (40–100 %, säilyy), KELTAINEN = uusi peli, SININEN = tauko, EXIT = takaisin valikkoon. Ilmassa voi olla yksi laukaus kerrallaan. Muodostelma marssii nopeammin pienentyessään; suojat kuluvat molemmilta puolilta; lentävä lautanen on 50–300 pisteen arvoinen. Lisäelämä joka 1500 pisteellä.
+
+[jpoker]
+VASEN / OIKEA valitsevat panoksen tai kortin, OK jakaa, vaihtaa ja ottaa voiton, 1–5 tai YLÖS / ALAS pitävät kortin. Voiton jälkeen: PUNAINEN = pieni (ässä–6), VIHREÄ = suuri (8–kuningas), seitsemän häviää; KELTAINEN = ota puolet voitosta. Vain enintään 20000:n voiton voi tuplata. SININEN = pidä hyvät kortit automaattisesti, EXIT = tallenna ja takaisin valikkoon. Vain leikkirahaa.
+
+[knight]
+VASEN / OIKEA kävelevät (pidä pohjassa), YLÖS hyppää kulkusuuntaan (suoraan ylös paikallaan seistessä) tai kiipeää tikkaita, 1 / 2 / 3 hyppäävät vasemmalle / suoraan ylös / oikealle, ALAS kyykistää tai kiipeää alas, OK heittää (pidä pohjassa jatkaaksesi). Osuma vie ritarin haarniskan ja toinen osuma elämän; kuoppa vie elämän heti. Joka 1000 pisteellä vihollinen jättää uuden haarniskan, zombit tekevät niin usein silloin, kun sinulla ei ole haarniskaa, ja joka 5000 pistettä tuo lisäelämän. Kukistetut viholliset jättävät joskus tikarin, kirveen, peitsen tai kultapussin. Tason lopun demonilla on avain seuraavaan; tason neljännestä huoneesta alkaen aloitat uudelleen sieltä. Alkuruudussa VASEN / OIKEA valitsevat aloitustason saavutetuista. PUNAINEN = tauko, KELTAINEN = uusi peli, EXIT = takaisin valikkoon (peli odottaa tauolla seuraavaa kertaa).
+
+[lastcard]
+VASEN / OIKEA valitsevat kortin kädestäsi tai pakan, OK pelaa kortin tai nostaa. Pelaa samanvärinen tai samamerkkinen kortti; ohitus-, suunnanvaihto- ja +2-kortit vaikuttavat seuraavaan pelaajaan, villi kortti antaa valita värin (VASEN / OIKEA, OK), ja villin +4:n saa pelata vain, kun sinulla ei ole nykyisen värin korttia. Nostetun sopivan kortin voi pelata heti. Ensimmäisenä kätensä tyhjentänyt voittaa kierroksen ja saa pisteet muiden käsiin jääneistä korteista; ensimmäinen 500 pisteeseen voittaa ottelun. PUNAINEN = tietokoneen taso, VIHREÄ = tietokonepelaajien määrä (1–3), KELTAINEN = uusi ottelu, EXIT = valikko. SININEN = säännöt 0 ja 7: nollan jälkeen kaikki antavat koko kätensä seuraavalle pelaajalle, seitsemän jälkeen pelaaja vaihtaa kädet jonkun kanssa (VASEN / OIKEA, OK).
+
+Viimeinen kortti puhelimilla: näppäin 0 näyttää QR-koodin, osoitteen ja nelinumeroisen koodin. Pelaajat avaavat osoitteen puhelimensa selaimessa (samassa kotiverkossa), kirjoittavat koodin ja nimen ja ottavat tietokonepelaajan paikan; omat kortit ja siirrot ovat puhelimessa. Paneelissa 1 antaa myös kaukosäätimen paikan puhelimelle, jolloin kenenkään kortit eivät näy televisiossa. TV-pelaajan kortit ovat kuvapuoli alaspäin, kun ei ole hänen vuoronsa. Puhelin, joka poistuu tai on puolitoista minuuttia kyselemättä, antaa paikkansa takaisin tietokoneelle.
+
+[ludo]
+OK heittää noppaa ja siirtää nappulaa, VASEN / OIKEA valitsevat nappulan. PUNAINEN = pelaajat, VIHREÄ = tietokoneen taso, KELTAINEN = uusi peli, SININEN = nopeus, 0 = aloita yksi nappula ulkona tai kaikki kotona, EXIT = tallenna ja takaisin valikkoon. Kun kaikki nappulat ovat kotona, kuutosta saa yrittää kolmella heitolla.
+
+[mahjong]
+Nuolet liikkuvat vapaiden laattojen välillä (laatat, joita ei vielä voi ottaa, ovat vähän tummempia), OK valitsee laatan ja OK sopivalla vapaalla laatalla poistaa parin. Laatta on vapaa, kun sen päällä ei ole mitään ja sen vasen tai oikea puoli on avoin; mitkä tahansa kaksi kukkaa sopivat yhteen, samoin mitkä tahansa kaksi vuodenaikaa. PUNAINEN = peru, VIHREÄ = vihje, KELTAINEN = uusi peli, SININEN = seuraava asettelu (kilpikonna, pyramidi, muuri, linnoitus), EXIT = takaisin valikkoon. Kun yhtään paria ei voi ottaa, OK sekoittaa jäljellä olevat laatat (niin, että ne voi yhä tyhjentää). Paras aika säilyy jokaiselle asettelulle.
+
+[maumau]
+VASEN / OIKEA valitsevat kortin tai pakan, OK pelaa tai nostaa. 7: seuraava nostaa kaksi, seiskat lasketaan yhteen; 8: seuraava ohitetaan; jätkän voi laittaa kaiken päälle paitsi jätkän, ja se valitsee maan. Pisteet: ässä 11, jätkä 20, kuningas, rouva ja kymppi 10. PUNAINEN = sano "Mau" ennen toiseksi viimeistä korttia tai heti sen jälkeen, muuten nostat kaksi korttia. KELTAINEN = uusi peli asetuksineen; siellä sanomisen voi kytkeä pois.
+
+[maze]
+Nuolet juoksuttavat (hiiri kääntyy seuraavassa kulmassa), VIHREÄ = pelin nopeus (40–100 %, säilyy), PUNAINEN = vaikeus (helppo / normaali / vaikea, uusi peli; kullakin oma ennätyksensä), KELTAINEN = uusi peli, SININEN = tauko, OK = uusi peli pelin loputtua, EXIT = takaisin valikkoon. Syö jokainen juustonmuru; ison juustopalan jälkeen kissat pelästyvät ja ne voi napata (200, 400, 800, 1600 pistettä). Kakkupala ilmestyy kahdesti tasolla. Kaksi sokkeloa vuorottelee; kissat nopeutuvat. Lisäelämä joka 10000 pisteellä.
+
+[memory]
+Nuolet liikkuvat, OK kääntää kortin; kaksi samakuvaista korttia jäävät auki, ja parin löytänyt jatkaa. PUNAINEN = laudan koko, VIHREÄ = pelaajat, KELTAINEN = uusi peli, SININEN = tietokoneen taso, EXIT = tallenna ja takaisin valikkoon.
+
+[mill]
+Nuolet liikuttavat kohdistinta, OK asettaa, valitsee tai poistaa nappulan. Ensin kumpikin asettaa yhdeksän nappulaa, sitten niitä siirretään viivoja pitkin viereiseen vapaaseen pisteeseen. Kolme rivissä on mylly, ja silloin poistetaan yksi vastustajan nappula. Kun nappuloita on kolme jäljellä, pelaaja saa hypätä mihin tahansa vapaaseen pisteeseen. Se, jolla on kaksi nappulaa tai ei siirtoja, häviää. EXIT = tallenna ja takaisin valikkoon.
+
+[mine]
+Nuolet liikuttavat (pidä kävelläksesi), OK + nuoli = kaiva tai kerää liikkumatta, PUNAINEN = luovuta luola (maksaa elämän), KELTAINEN = valitse luola, SININEN = tauko, EXIT = takaisin valikkoon. Kerää tarpeeksi timantteja avataksesi uloskäynnin. Putoavat kivet ja timantit ovat vaarallisia; tulikärpäset ja perhoset räjähtävät koskettaessaan sinua, ja perhosista tulee timantteja. Kymmenen luolaa; jokainen läpäisty luola avaa seuraavan. Näkymä on neliö ja pitää pelaajan aina keskellä.
+
+[minigolf]
+VASEN / OIKEA tähtäävät, YLÖS / ALAS tähtäävät tarkasti; pisteviiva näyttää reitin (ensimmäisen kimmokkeen kanssa). OK käynnistää voimamittarin ja uusi OK lyö; PUNAINEN = takaisin tähtäykseen. Jokainen pelaaja pelaa reiän loppuun vuorollaan; vesi maksaa rangaistuslyönnin ja pallo palaa, ja reikä päättyy seitsemään lyöntiin. VIHREÄ = pelaajien määrä (1–4, uusi peli), KELTAINEN = uusi peli, SININEN = tuloskortti, EXIT = takaisin valikkoon. Paras yhden pelaajan tulos säilyy.
+
+[nonogram]
+OK täyttää ruudun, PUNAINEN merkitsee tyhjäksi jäävän, 1 / 3 = edellinen / seuraava kuva, 0 = peru. VIHREÄ = vinkki, KELTAINEN = uusi tehtävä, SININEN = kuvat tai 5, 10 tai 15 ruudun satunnaistehtävät.
+
+[pinball]
+VASEN / PUNAINEN = vasen läppä, OIKEA / SININEN = oikea läppä, YLÖS = molemmat läpät, OK / ALAS = pidä ja päästä irti laukaistaksesi, KELTAINEN = vaihda pöytää (pelien välissä), EXIT = takaisin valikkoon.
+
+Flipperipöydät: Klassinen (pystymaalit), Maalipankki (pudotusmaalit ja kuppi), Tähtikaistat (rullakaistat, tolpat ja kuppi). Jokaisella pöydällä on oma ennätyksensä.
+
+[quiz]
+Kaksitoista kysymystä, jotka vaikeutuvat; YLÖS / ALAS tai 1–4 valitsevat, OK vastaa. Nopeat vastaukset tuovat enemmän pisteitä. PUNAINEN = poista kaksi väärää vastausta, VIHREÄ = toinen kysymys (kumpikin kerran), KELTAINEN = uusi peli, SININEN = aihe. Kysymykset ovat tiedostoissa quiz_fi.txt, quiz_en.txt, quiz_de.txt ja quiz_el.txt.
+
+[racing]
+Kahdeksan kisaa seitsemää autoa vastaan ylhäältä nähtynä. Auto ajaa itsestään: pidä VASEN / OIKEA pohjassa ohjataksesi, pidä ALAS jarruttaaksesi, OK käyttää turbon. Kolme ensimmäistä pääsee seuraavaan kisaan. Tiellä olevat kanisterit tuovat uuden turbon; öljy, nurmi ja muut autot hidastavat. PUNAINEN = tauko, VIHREÄ = tietokoneen taso, KELTAINEN = uusi peli, SININEN = valitse jokin tähän mennessä saavutetuista kisoista.
+
+[reversi]
+Nuolet liikuttavat kohdistinta, OK laittaa kiekon merkittyyn ruutuun. PUNAINEN = peru siirto, VIHREÄ = vastustaja, KELTAINEN = uusi peli, SININEN = valitse värisi.
+
+[rings]
+YLÖS / ALAS valitsevat renkaan (sen helmiin tulee kultainen reuna), VASEN / OIKEA kääntävät sitä yhden helmen verran. Käännä renkaita, kunnes jokainen keskeltä ulospäin kulkeva säde on yhtä väriä (jokaisella värillä on myös oma merkkinsä). Kahden renkaan välinen merkki yhdistää ne: renkaan, josta nuoli lähtee, kääntäminen kääntää myös toista, vihreä samaan suuntaan, oranssi vastakkaiseen. Tasot kasvavat kolmesta kuuden helmen renkaasta viiteen kahdentoista helmen renkaaseen. PUNAINEN = peru, KELTAINEN = aloita tehtävä alusta, SININEN = uusi saman tason tehtävä, OK = seuraava taso ratkaistuna, MENU = valitse taso, EXIT = takaisin valikkoon. Peli alkaa tason valinnalla (mikä tahansa taso parhaan ratkaistun seuraavaan asti), jossa keskeneräistä tehtävää voi myös jatkaa.
+
+[roulette]
+Nuolet valitsevat paikan pöydältä, OK laittaa pelimerkin, 1–5 tai SININEN muuttavat sen arvoa, 0 vaihtaa ruutujen ja niiden välisten viivojen välillä. PUNAINEN = ota takaisin, VIHREÄ = pyöritä, KELTAINEN = samat panokset uudelleen. Vain leikkirahaa.
+
+[rope]
+Köysi roikkuu järven rannalla olevan puun oksasta. OK ponnistaa rannalta; pidä VASEN / OIKEA pohjassa ja kallistu köyden heilunnan suuntaan (järvelle päin, kun köysi heilahtaa ulos, ja rantaan päin, kun se heilahtaa takaisin), niin heilunta kasvaa; vastaan kallistuminen pienentää sitä. OK päästää irti: päästä irti ulospäin heilahtaessa lentääksesi pitkälle järveen, takaisin heilahtaessa putoat rannalle eikä hyppy lasketa. Kädet lipsuvat 20 sekunnin kuluttua. Tuuli puhaltaa vähän suuntaan tai toiseen. Kolme hyppyä kullekin (SININEN: 3, 5 tai 1), paras lasketaan; VIHREÄ = 1–4 pelaajaa samalla kaukosäätimellä, KELTAINEN = uusi peli. Ennätys säilyy.
+
+[rummy]
+OK nostaa kortin tai valitsee kortteja kädestäsi. Laske pöytään kolmen tai useamman kortin sarjoja: samaa arvoa tai saman maan peräkkäisiä kortteja; ensimmäisellä kerralla niiden on oltava vähintään 40 pisteen arvoisia. VIHREÄ = laske valitut kortit tai lisää ne pöydän sarjaan, PUNAINEN = pudota kortti (vuoron loppu), SININEN = ota takaisin, 0 = lajittele maan tai arvon mukaan. Otettu avoin kortti on käytettävä heti; viimeinen kortti pudotetaan. Käsiin jääneet kortit lasketaan omistajaansa vastaan.
+
+[runner]
+VASEN / OIKEA = kävele (pidä jatkaaksesi), OK = hyppää eteen, YLÖS = hyppää ylös ja lyö yläpuolista palikkaa, KELTAINEN = uusi peli, SININEN = tauko, EXIT = takaisin valikkoon. Pääse jokaisen kahdeksan maailman lopussa olevalle lipulle; ruutu rullaa itsestään (tai kello käy ajastetuissa maailmoissa). Hyppää kuoppien ja lentävien kuorien yli, odota liekkien sammumista, aja hisseillä ja lyö palikoita alhaalta saadaksesi tähden (10 s haavoittumattomuutta) tai lisäelämän. Maailman 8 jälkeen alkaa seuraava kierros, vaikeampana, kuorineen kierroksesta 2 ja vasaraa heittelevine pilvineen kierroksesta 3. Paikallaan seistessä ruudun vasen reuna kuljettaa sinua, ja putoat vain, missä alla ei ole mitään. Lisäelämä tulee joka neljännestä läpäistystä maailmasta. Peli tallentuu EXIT:llä ja jatkuu seuraavalla kerralla.
+
+[same]
+Nuolet liikkuvat, OK poistaa samanlaisten kivien ryhmän; mitä isompi ryhmä, sitä enemmän pisteitä, ja tyhjä lauta tuo 1000 lisää. PUNAINEN = peru, VIHREÄ = värien määrä, KELTAINEN = uusi peli.
+
+[schafkopf]
+VASEN / OIKEA valitsevat, OK sanoo tai pelaa sen. Kutsupeli, Wenz ja maasoolo hinnoilla 20 / 50 / 50 sekä 10 schneiderista, schwarzista ja jokaisesta juoksijasta (kolmesta alkaen, Wenzissä kahdesta); yksi tarjouskierros. Ei mukana: Farbwenz, Tout, Sie ja tuplaus. VIHREÄ = lajittele, SININEN = viimeinen tikki, KELTAINEN = uusi peli asetuksineen.
+
+[seabattle]
+Sijoita ensin laivastosi (5, 4, 3, 3 ja 2 ruutua): nuolet siirtävät laivaa, PUNAINEN kääntää sen, OK laskee sen, VIHREÄ sijoittaa koko laivaston satunnaisesti. Laivat eivät saa koskea toisiinsa, eivät edes kulmista. Tähtää sitten tietokoneen merelle nuolilla ja ammu OK:lla; osuma antaa uuden laukauksen, ja upotetun laivan ympärillä oleva vesi merkitään. KELTAINEN = uusi peli, SININEN = tietokoneen taso (helppo / normaali), EXIT = takaisin valikkoon.
+
+[skat]
+Kansainvälisen Skat-säännöstön säännöt ja pisteet, hävitty peli lasketaan kaksinkertaisena; schneideria ja schwarzia ei ilmoiteta etukäteen. VASEN / OIKEA valitsevat, OK sanoo tai pelaa sen, PUNAINEN = passaa, tai valmis, kun skattiin menevät kaksi korttia on valittu. VIHREÄ = lajittele, SININEN = viimeinen tikki, KELTAINEN = uusi peli asetuksineen.
+
+[slide]
+Nuolet liu'uttavat laatan tyhjään ruutuun (laatta liikkuu nuolen suuntaan). Järjestä laatat niin, että tyhjä ruutu on oikeassa alakulmassa. PUNAINEN = numerot tai kuva, VIHREÄ = laudan koko (3 x 3, 4 x 4, 5 x 5), KELTAINEN = uusi peli, OK = uusi peli ratkaistuna, EXIT = takaisin valikkoon. Vähiten siirtoja säilyy jokaiselle koolle.
+
+[snake]
+Nuolet kääntävät, OK = aloita / uusi peli, PUNAINEN = nopeus (hidas / normaali / nopea), VIHREÄ = seinät päällä / seinät pois (mato menee reunan läpi) / seinät ja esteet (kiviä nurmella), KELTAINEN = uusi peli, SININEN = tauko, EXIT = takaisin valikkoon. Jokainen omena pidentää matoa ja nopeuttaa sitä vähän; joka viidennen omenan jälkeen tähti antaa lisäpisteitä, jos sen saa nopeasti kiinni. Ennätykset säilyvät jokaiselle nopeus- ja seinäasetukselle.
+
+[sokoban]
+Nuolet kävelevät ja työntävät laatikot merkeille; laatikoita ei voi vetää. Neljäkymmentä tasoa, ja ruutu näyttää työntöjen määrän, joka riittää. PUNAINEN = peru askel, VIHREÄ / SININEN = seuraava / edellinen taso, KELTAINEN = aloita taso alusta, OK = seuraava taso ratkaistuna.
+
+[solitaire]
+Nuolet liikuttavat kohdistinta (YLÖS sarakkeen sisällä valitsee useampia kortteja), OK nostaa ja laskee kortteja, OK kahdesti kortilla lähettää sen perustaan, OK pakalla kääntää kortin. PUNAINEN = peru, VIHREÄ = kortti perustaan, KELTAINEN = uusi peli, SININEN = käännä kortti pakasta, EXIT = peru valinta / takaisin valikkoon.
+
+[spider]
+Nuolet liikkuvat, OK nostaa ja laskee kortteja, OK kahdesti siirtää ne parhaaseen paikkaan, 0 jakaa uudet kortit. PUNAINEN = ota takaisin, VIHREÄ = vinkki, KELTAINEN = uusi peli, SININEN = yksi, kaksi tai neljä maata.
+
+[sudoku]
+Nuolet liikkuvat, 1–9 kirjoittavat numeron, 0 tyhjentää, OK vaihtaa ruudun numeroa, PUNAINEN = peru, VIHREÄ = vihje, KELTAINEN = uusi peli, SININEN = seuraavan pelin vaikeus (helppo / keskitaso / vaikea), EXIT = tallenna ja takaisin valikkoon. Keskeneräinen peli jatkuu seuraavalla kerralla; parhaat ajat säilyvät vaikeustasoittain (ilman vihjeitä ratkaistut pelit).
+
+[sweeper]
+Nuolet liikkuvat, OK avaa ruudun, PUNAINEN merkitsee miinan (tai poistaa merkin). Numero kertoo, montako miinaa ruudun ympärillä on; OK numerolla, jonka kaikki miinat on merkitty, avaa ympäröivät ruudut. Ensimmäinen avaamasi ruutu ei ole koskaan miina. VIHREÄ = taso (helppo 9 x 9 ja 10 miinaa, normaali 16 x 16 ja 40, vaikea 24 x 14 ja 66), KELTAINEN = uusi peli, EXIT = takaisin valikkoon. Jokainen taso säilyttää keskeneräisen pelinsä ja parhaan aikansa.
+
+[tanks]
+VASEN / OIKEA kääntävät tykkiä, YLÖS / ALAS muuttavat voimaa (1 / 3 ja 2 / 8 isoin askelin), OK ampuu. Huomioi tuuli; kolme erää voittaa ottelun. PUNAINEN = tavallinen tai iso ammus, VIHREÄ = vastustaja, KELTAINEN = uusi peli.
+
+[tennis]
+Pidä YLÖS / ALAS pohjassa liikuttaaksesi sinistä mailaa vasemmalla, OK aloittaa. Pallo lähtee mailan reunasta vinoon ja nopeutuu jokaisesta lyönnistä. PUNAINEN = tauko, VIHREÄ = tietokoneen taso, KELTAINEN = uusi peli, SININEN = 11, 21 tai 5 pistettä voittoon.
+
+[wanderers]
+Vaeltajat kävelevät ja kävelevät; vie tarpeeksi monta ovelle. Nuolet liikuttavat osoitinta (pidä pohjassa, hetken päästä nopeammin), 1–8 tai CH+ / CH- valitsevat työn, OK antaa sen osoittimen alla olevalle vaeltajalle (osoitin muuttuu vihreäksi sellaisen kohdalla, joka voi ottaa sen). Kiipeilijät kiipeävät seiniä, liitäjät avaavat sateenvarjon, pommittaja räjähtää viiden sekunnin päästä, pysäyttäjä kääntää muut takaisin, rakentaja tekee kahdentoista tiilen portaat, puskija kaivaa suoraan eteenpäin, kaivosmies kaivaa vinosti alas ja kaivaja suoraan alas; terästä ei voi kaivaa. Pitkä pudotus, vesi ja kentän pohja ovat kohtalokkaita. PUNAINEN = tauko, VIHREÄ = pikakelaus, KELTAINEN = aloita taso alusta, SININEN kahdesti = räjäytä kaikki, MENU = valitse taso, EXIT = takaisin valikkoon. Kaksitoista tasoa; peli alkaa tason valinnalla (VASEN / OIKEA saavutettujen tasojen välillä, OK pelaa), jossa keskeneräistä tasoa voi myös jatkaa.
+
+[wordguess]
+Nuolet valitsevat kirjaimen näppäimistöltä, OK kirjoittaa sen, ja viidellä kirjaimella OK kokeilee sanaa. PUNAINEN = poista, VIHREÄ = kokeile, KELTAINEN = uusi sana, SININEN = kieli, 0 = vinkki (kerran).
+
+[wordtiles]
+1–7 laskevat laatan kohdistimen kohdalle, 8 = vaakaan / pystyyn, 9 = sekoita, 0 = ota viimeinen laatta takaisin, OK pelaa sanan; sen pisteet näkyvät ennen. PUNAINEN = ota laatat takaisin, VIHREÄ = vaihda laattoja tai passaa, SININEN = vinkki, KELTAINEN = uusi peli asetuksineen (kieli, tietokonepelaajat, taso).

@@ -12,13 +12,23 @@ Playing with phones:
 - The page is added to OpenWebif; without OpenWebif, or when it asks for a login, E2games serves it on port 8088
 - The phone asks again and again and gets an answer when something changes, so moves show at once; a phone that
   leaves, or stops for a minute and a half, gives its seat back to the computer
-- The cards of the TV player are face down while it is not their turn
+- The cards of the TV player are face down while it is not their turn; in the panel, 1 gives the seat of the
+  remote control to a phone too, so that nobody plays with the remote control and no cards show on the TV
+- When a round is over, the phones can start the next one
 
-New game (59 now):
+The rules of every game:
+
+- The INFO key shows the rules of the game on a page of their own (UP / DOWN scroll), in every game and in the
+  start menu for the chosen game; in English and Finnish (`rules_en.txt` is made from GAMES.md, `rules_fi.txt`), the
+  other languages show the help of the game or the English rules until `rules_<language>.txt` is translated
+
+New games (60 now):
 
 - **Darts** on two boards: the cottage board of ten rings and the darts board. Games: cottage board (5, 10 or 3
   rounds), 501 and 301 (double out or not, with a finish shown) and around the clock; against the computer (three
   levels) or 2 to 4 players at one remote. The hand is never quite still: wait a moment after aiming
+- **Rope Swing**: swing on a rope over the lake, lean with the swing (LEFT / RIGHT) to swing higher and let go with
+  OK to fly as far as you can; the wind, three jumps each (or 5, or 1) for 1 to 4 players, and the record
 
 Other changes:
 
@@ -28,7 +38,8 @@ For developers:
 
 - `remote.py`: tables, seats, codes and the web page for phones (docs/MULTIPLAYER.md); `qr.py`: a small QR code maker
   (tested against the qrcode package); `tools/test_remote.py`, `tools/test_phones.py`, `tools/test_qr.py`,
-  `tools/test_darts.py`
+  `tools/test_darts.py`, `tools/test_rope.py`, `tools/test_rules.py`
+- `rules.py`: the page of the rules, added to every game by `imageload.attachSkinImages()`; `tools/make_rules.py`
 
 ## 0.9.001
 

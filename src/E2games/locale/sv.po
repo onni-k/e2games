@@ -11,6 +11,10 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #, python-format
+msgid "%.2f m"
+msgstr "%.2f m"
+
+#, python-format
 msgid "%d - no move"
 msgstr "%d - inget drag"
 
@@ -187,6 +191,10 @@ msgid "%s: Mau not said - %d cards drawn"
 msgstr "%s: glömde Mau - %d kort dragna"
 
 #, python-format
+msgid "%s: OK pushes off"
+msgstr "%s: OK skjuter ifrån"
+
+#, python-format
 msgid "%s: OK to roll"
 msgstr "%s: OK för att slå"
 
@@ -335,6 +343,10 @@ msgstr "100 mynt: en extra ballong."
 
 msgid "18 holes. Water costs a stroke; a hole ends at 7 strokes."
 msgstr "18 hål. Vatten kostar ett slag; ett hål slutar efter 7 slag."
+
+#, python-format
+msgid "1: the remote control seat for a phone too: %s"
+msgstr "1: även fjärrkontrollens plats till en telefon: %s"
 
 msgid "2/4 Direction: LEFT / RIGHT, then OK"
 msgstr "2/4 Riktning: VÄNSTER / HÖGER, sedan OK"
@@ -633,6 +645,9 @@ msgstr "Tillbaka till siktet"
 msgid "Back to menu"
 msgstr "Tillbaka till menyn"
 
+msgid "Back to the game"
+msgstr "Tillbaka till spelet"
+
 msgid "Back to the previous step"
 msgstr "Tillbaka till föregående steg"
 
@@ -674,6 +689,10 @@ msgstr "Bjällror"
 
 msgid "Best"
 msgstr "Bäst"
+
+#, python-format
+msgid "Best jump: %s"
+msgstr "Bästa hopp: %s"
 
 #, python-format
 msgid "Best level: %d"
@@ -1641,6 +1660,10 @@ msgstr "Sätt ihop tre eller fler bubblor av samma färg för att spräcka dem. 
 msgid "Joker Poker"
 msgstr "Jokerpoker"
 
+#, python-format
+msgid "Jump %d of %d"
+msgstr "Hopp %d av %d"
+
 msgid "Jump / climb up"
 msgstr "Hoppa / klättra upp"
 
@@ -1667,6 +1690,9 @@ msgstr "Fäll alla fyra orange mål eller tänd båda gröna målen för bonus o
 
 msgid "LCD Runner"
 msgstr "LCD-löparen"
+
+msgid "LEFT / RIGHT (hold down): lean"
+msgstr "VÄNSTER / HÖGER (håll nere): luta"
 
 msgid "LEFT / RIGHT (hold down): move the bat"
 msgstr "VÄNSTER / HÖGER (håll nere): flytta racketen"
@@ -1754,6 +1780,9 @@ msgstr "VÄNSTER: vänster flipper"
 msgid "Laid down: %d points"
 msgstr "Utlagt: %d poäng"
 
+msgid "Lake jump"
+msgstr "Hopp i sjön"
+
 msgid "Language"
 msgstr "Språk"
 
@@ -1779,6 +1808,9 @@ msgstr "Skjut iväg bollen (håll och släpp)"
 msgid "Lay tiles with 1-7"
 msgstr "Lägg brickor med 1-7"
 
+msgid "Lean the way the rope swings to swing higher: towards the lake when it swings out, towards the shore when it swings back. Let go on the way out to fly far; the hands slip after 20 seconds."
+msgstr "Luta dig med svängen för att svinga högre: mot sjön när repet svänger ut, mot stranden när det svänger tillbaka. Släpp på väg ut för att flyga långt; händerna glider efter 20 sekunder."
+
 msgid "Leave the game"
 msgstr "Lämna spelet"
 
@@ -1790,6 +1822,10 @@ msgstr "Vänster"
 
 msgid "Left flipper"
 msgstr "Vänster flipper"
+
+#, python-format
+msgid "Let go in %d s"
+msgstr "Släpp inom %d s"
 
 msgid "Let hot air out (hold down)"
 msgstr "Släpp ut varmluft (håll nere)"
@@ -2033,6 +2069,9 @@ msgstr "Nästa ring inåt"
 msgid "Next ring outwards"
 msgstr "Nästa ring utåt"
 
+msgid "Next round"
+msgstr "Nästa omgång"
+
 msgid "Next setting"
 msgstr "Nästa inställning"
 
@@ -2262,8 +2301,8 @@ msgstr "OK: ta upp kort / lägg dem"
 msgid "OK: place, choose or take a man"
 msgstr "OK: placera, välj eller ta en pjäs"
 
-msgid "OK: play    EXIT: close    CH- / CH+: group"
-msgstr "OK: spela    EXIT: stäng    CH- / CH+: grupp"
+msgid "OK: play    INFO: rules    EXIT: close    CH- / CH+: group"
+msgstr "OK: spela    INFO: regler    EXIT: stäng    CH- / CH+: grupp"
 
 msgid "OK: play / draw"
 msgstr "OK: spela / dra"
@@ -2276,6 +2315,9 @@ msgstr "OK: spela ordet"
 
 msgid "OK: power meter, OK again: putt"
 msgstr "OK: kraftmätare, OK igen: putta"
+
+msgid "OK: push off the bank / let go"
+msgstr "OK: skjut ifrån stranden / släpp"
 
 msgid "OK: put a chip down"
 msgstr "OK: lägg en mark"
@@ -2366,6 +2408,9 @@ msgstr "Ettor"
 
 msgid "Only the first three go on - OK: try again"
 msgstr "Bara de tre första går vidare - OK: försök igen"
+
+msgid "Onto the shore - no jump!"
+msgstr "På stranden - inget hopp!"
 
 msgid "Open on the phone:"
 msgstr "Öppna på telefonen:"
@@ -2776,6 +2821,10 @@ msgstr "Redo!"
 msgid "Recent"
 msgstr "Senaste"
 
+#, python-format
+msgid "Record: %s"
+msgstr "Rekord: %s"
+
 msgid "Red"
 msgstr "Röd"
 
@@ -2817,6 +2866,9 @@ msgstr "Rulla genom alla tre övre banorna för bonus och högre multiplikator. 
 msgid "Rook"
 msgstr "Torn"
 
+msgid "Rope Swing"
+msgstr "Linhopp"
+
 msgid "Roulette"
 msgstr "Roulett"
 
@@ -2840,6 +2892,13 @@ msgstr "Royal flush med joker"
 
 msgid "Royal flush without joker"
 msgstr "Royal flush utan joker"
+
+msgid "Rules of the selected game"
+msgstr "Regler för det valda spelet"
+
+#, python-format
+msgid "Rules: %s"
+msgstr "Regler: %s"
 
 msgid "Rummy"
 msgstr "Rummy"
@@ -2892,6 +2951,12 @@ msgstr "Poäng: %d"
 
 msgid "Scorecard"
 msgstr "Scorekort"
+
+msgid "Scroll down"
+msgstr "Rulla ned"
+
+msgid "Scroll up"
+msgstr "Rulla upp"
 
 msgid "Sea Battle"
 msgstr "Sänka skepp"
@@ -3261,6 +3326,9 @@ msgstr "Det öppna kortet måste läggas ut - BLÅ: ta tillbaka"
 msgid "The other end of the line"
 msgstr "Radens andra ände"
 
+msgid "The remote control seat for a phone too"
+msgstr "Även fjärrkontrollens plats till en telefon"
+
 msgid "The tiles must lie in one line"
 msgstr "Brickorna måste ligga i en linje"
 
@@ -3485,6 +3553,9 @@ msgstr "UPP / NER: välj en ring"
 msgid "UP / DOWN: power"
 msgstr "UPP / NER: kraft"
 
+msgid "UP / DOWN: scroll    OK / EXIT / INFO: back"
+msgstr "UPP / NER: rulla    OK / EXIT / INFO: tillbaka"
+
 msgid "UP: a tip"
 msgstr "UPP: ett tips"
 
@@ -3592,6 +3663,10 @@ msgstr "Vinst: %d - ta den eller dubbla?"
 #, python-format
 msgid "Wind %d >>"
 msgstr "Vind %d >>"
+
+#, python-format
+msgid "Wind: %s"
+msgstr "Vind: %s"
 
 msgid "Windmill"
 msgstr "Väderkvarn"
@@ -3888,6 +3963,9 @@ msgstr "träff!"
 
 msgid "hold automatically on / off"
 msgstr "behåll automatiskt på / av"
+
+msgid "jumps each (new game)"
+msgstr "hopp var (nytt spel)"
 
 msgid "lake picture"
 msgstr "sjöbild"

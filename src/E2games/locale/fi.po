@@ -11,6 +11,10 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #, python-format
+msgid "%.2f m"
+msgstr "%.2f m"
+
+#, python-format
 msgid "%d - no move"
 msgstr "%d - ei siirtoa"
 
@@ -187,6 +191,10 @@ msgid "%s: Mau not said - %d cards drawn"
 msgstr "%s: Mau unohtui - %d korttia nostettu"
 
 #, python-format
+msgid "%s: OK pushes off"
+msgstr "%s: OK ponnistaa"
+
+#, python-format
 msgid "%s: OK to roll"
 msgstr "%s: heitä OK:lla"
 
@@ -335,6 +343,10 @@ msgstr "100 kolikkoa: lisäpallo."
 
 msgid "18 holes. Water costs a stroke; a hole ends at 7 strokes."
 msgstr "18 väylää. Vesi: +1 lyönti; väylä päättyy 7 lyöntiin."
+
+#, python-format
+msgid "1: the remote control seat for a phone too: %s"
+msgstr "1: myös kaukosäätimen paikka puhelimelle: %s"
 
 msgid "2/4 Direction: LEFT / RIGHT, then OK"
 msgstr "2/4 Suunta: VASEN / OIKEA, sitten OK"
@@ -633,6 +645,9 @@ msgstr "Takaisin tähtäämään"
 msgid "Back to menu"
 msgstr "Takaisin valikkoon"
 
+msgid "Back to the game"
+msgstr "Takaisin peliin"
+
 msgid "Back to the previous step"
 msgstr "Takaisin edelliseen vaiheeseen"
 
@@ -674,6 +689,10 @@ msgstr "Tiu'ut"
 
 msgid "Best"
 msgstr "Paras"
+
+#, python-format
+msgid "Best jump: %s"
+msgstr "Paras hyppy: %s"
 
 #, python-format
 msgid "Best level: %d"
@@ -1641,6 +1660,10 @@ msgstr "Yhdistä kolme tai useampi samanvärinen kupla, niin ne puhkeavat. Irti 
 msgid "Joker Poker"
 msgstr "Jokeripokeri"
 
+#, python-format
+msgid "Jump %d of %d"
+msgstr "Hyppy %d / %d"
+
 msgid "Jump / climb up"
 msgstr "Hyppää / kiipeä ylös"
 
@@ -1667,6 +1690,9 @@ msgstr "Kaada kaikki neljä oranssia maalia tai sytytä molemmat vihreät maalit
 
 msgid "LCD Runner"
 msgstr "LCD-juoksija"
+
+msgid "LEFT / RIGHT (hold down): lean"
+msgstr "VASEN / OIKEA (pidä pohjassa): kallistu"
 
 msgid "LEFT / RIGHT (hold down): move the bat"
 msgstr "VASEN / OIKEA (pidä pohjassa): liikuta mailaa"
@@ -1754,6 +1780,9 @@ msgstr "VASEN: vasen maila"
 msgid "Laid down: %d points"
 msgstr "Laskettu: %d pistettä"
 
+msgid "Lake jump"
+msgstr "Järvihyppy"
+
 msgid "Language"
 msgstr "Kieli"
 
@@ -1779,6 +1808,9 @@ msgstr "Laukaise pallo (pidä pohjassa ja vapauta)"
 msgid "Lay tiles with 1-7"
 msgstr "Aseta laattoja 1-7"
 
+msgid "Lean the way the rope swings to swing higher: towards the lake when it swings out, towards the shore when it swings back. Let go on the way out to fly far; the hands slip after 20 seconds."
+msgstr "Kallistu köyden heilunnan suuntaan, niin heilut korkeammalle: järvelle päin, kun köysi heilahtaa ulos, rantaan päin, kun se heilahtaa takaisin. Päästä irti ulospäin heilahtaessa lentääksesi pitkälle; kädet lipsuvat 20 sekunnin kuluttua."
+
 msgid "Leave the game"
 msgstr "Poistu pelistä"
 
@@ -1790,6 +1822,10 @@ msgstr "Vasemmalle"
 
 msgid "Left flipper"
 msgstr "Vasen maila"
+
+#, python-format
+msgid "Let go in %d s"
+msgstr "Irti %d s kuluessa"
 
 msgid "Let hot air out (hold down)"
 msgstr "Päästä kuumaa ilmaa ulos (pidä pohjassa)"
@@ -2033,6 +2069,9 @@ msgstr "Seuraava rengas sisäänpäin"
 msgid "Next ring outwards"
 msgstr "Seuraava rengas ulospäin"
 
+msgid "Next round"
+msgstr "Seuraava kierros"
+
 msgid "Next setting"
 msgstr "Seuraava asetus"
 
@@ -2262,8 +2301,8 @@ msgstr "OK: poimi kortit / aseta ne"
 msgid "OK: place, choose or take a man"
 msgstr "OK: aseta, valitse tai poista nappula"
 
-msgid "OK: play    EXIT: close    CH- / CH+: group"
-msgstr "OK: pelaa    EXIT: sulje    CH- / CH+: ryhmä"
+msgid "OK: play    INFO: rules    EXIT: close    CH- / CH+: group"
+msgstr "OK: pelaa    INFO: säännöt    EXIT: sulje    CH- / CH+: ryhmä"
 
 msgid "OK: play / draw"
 msgstr "OK: pelaa / nosta"
@@ -2276,6 +2315,9 @@ msgstr "OK: pelaa sana"
 
 msgid "OK: power meter, OK again: putt"
 msgstr "OK: voimamittari, OK uudelleen: lyö"
+
+msgid "OK: push off the bank / let go"
+msgstr "OK: ponnista rannalta / päästä irti"
 
 msgid "OK: put a chip down"
 msgstr "OK: aseta pelimerkki"
@@ -2366,6 +2408,9 @@ msgstr "Ykköset"
 
 msgid "Only the first three go on - OK: try again"
 msgstr "Vain kolme parasta jatkaa - OK: uudelleen"
+
+msgid "Onto the shore - no jump!"
+msgstr "Rannalle - hyppy ei kelpaa!"
 
 msgid "Open on the phone:"
 msgstr "Avaa puhelimella:"
@@ -2776,6 +2821,10 @@ msgstr "Valmiina!"
 msgid "Recent"
 msgstr "Viimeiset"
 
+#, python-format
+msgid "Record: %s"
+msgstr "Ennätys: %s"
+
 msgid "Red"
 msgstr "Punainen"
 
@@ -2817,6 +2866,9 @@ msgstr "Vieritä pallo kaikkien kolmen yläkaistan läpi, niin saat bonuksen ja 
 msgid "Rook"
 msgstr "Torni"
 
+msgid "Rope Swing"
+msgstr "Köysihyppy"
+
 msgid "Roulette"
 msgstr "Ruletti"
 
@@ -2840,6 +2892,13 @@ msgstr "Kuningasvärisuora jokerilla"
 
 msgid "Royal flush without joker"
 msgstr "Kuningasvärisuora ilman jokeria"
+
+msgid "Rules of the selected game"
+msgstr "Valitun pelin säännöt"
+
+#, python-format
+msgid "Rules: %s"
+msgstr "Säännöt: %s"
 
 msgid "Rummy"
 msgstr "Rommi"
@@ -2892,6 +2951,12 @@ msgstr "Pisteet: %d"
 
 msgid "Scorecard"
 msgstr "Tuloskortti"
+
+msgid "Scroll down"
+msgstr "Vieritä alas"
+
+msgid "Scroll up"
+msgstr "Vieritä ylös"
 
 msgid "Sea Battle"
 msgstr "Laivanupotus"
@@ -3261,6 +3326,9 @@ msgstr "Avokortti on laskettava - SININEN: peru"
 msgid "The other end of the line"
 msgstr "Rivin toinen pää"
 
+msgid "The remote control seat for a phone too"
+msgstr "Myös kaukosäätimen paikka puhelimelle"
+
 msgid "The tiles must lie in one line"
 msgstr "Laattojen on oltava yhdessä rivissä"
 
@@ -3485,6 +3553,9 @@ msgstr "YLÖS / ALAS: valitse rengas"
 msgid "UP / DOWN: power"
 msgstr "YLÖS / ALAS: voima"
 
+msgid "UP / DOWN: scroll    OK / EXIT / INFO: back"
+msgstr "YLÖS / ALAS: vieritä    OK / EXIT / INFO: takaisin"
+
 msgid "UP: a tip"
 msgstr "YLÖS: vinkki"
 
@@ -3592,6 +3663,10 @@ msgstr "Voitto: %d - otatko vai tuplaatko?"
 #, python-format
 msgid "Wind %d >>"
 msgstr "Tuuli %d >>"
+
+#, python-format
+msgid "Wind: %s"
+msgstr "Tuuli: %s"
 
 msgid "Windmill"
 msgstr "Tuulimylly"
@@ -3888,6 +3963,9 @@ msgstr "osui!"
 
 msgid "hold automatically on / off"
 msgstr "automaattinen pito päälle / pois"
+
+msgid "jumps each (new game)"
+msgstr "hyppyjä kullekin (uusi peli)"
 
 msgid "lake picture"
 msgstr "järvikuva"

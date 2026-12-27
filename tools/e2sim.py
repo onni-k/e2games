@@ -244,6 +244,18 @@ class Pixmap(Widget):
 	pass
 
 
+class ScrollLabel(Widget):
+	"""A text that scrolls (Components.ScrollLabel): longer than its place is fine."""
+	scrolls = True
+	pages = 0
+
+	def pageUp(self):
+		self.pages = max(0, self.pages - 1)
+
+	def pageDown(self):
+		self.pages += 1
+
+
 class HelpableActionMap:
 	def __init__(self, parent, context, actions=None, prio=0, description=None):
 		self.context = context
@@ -471,7 +483,7 @@ def paint(screen):
 		lines = wrap(i.widget.text, f, i.w)
 		step = int(round(i.fontSize * 1.3))
 		total = step * len(lines)
-		if total > i.h + step * 0.4 or max(f.getlength(t) for t in lines) > i.w + 2:
+		if not getattr(i.widget, "scrolls", False) and (total > i.h + step * 0.4 or max(f.getlength(t) for t in lines) > i.w + 2):
 			problem("%s: text does not fit in %s (%dx%d, needs %dx%d): %r" % (type(screen).__name__, i.name, i.w, i.h,
 				max(f.getlength(t) for t in lines), total, i.widget.text[:50]))
 		ty = y if i.valign == "top" else y + i.h - total if i.valign == "bottom" else y + (i.h - total) // 2
@@ -499,6 +511,7 @@ def install(size="hd", savedir=None, lang=None):
 		module(name).__path__ = []
 	module("Components.Label", Label=Label)
 	module("Components.Pixmap", Pixmap=Pixmap)
+	module("Components.ScrollLabel", ScrollLabel=ScrollLabel)
 	module("Components.ActionMap", HelpableActionMap=HelpableActionMap, ActionMap=lambda c, a, p=0: HelpableActionMap(None, c, a, p))
 	module("Components.Language", language=types.SimpleNamespace(addCallback=lambda f: None, getLanguage=lambda: lang or "en"))
 	module("Components.PluginComponent", plugins=types.SimpleNamespace(getPlugins=lambda where: []))

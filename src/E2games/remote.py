@@ -52,16 +52,16 @@ class Table:
 		self.closed = False
 
 	# ---- seats -------------------------------------------------------------------------
-	def join(self, code, name, address="", now=None):
+	def join(self, code, name, where="", now=None):
 		"""(token, seat) for a phone, or (None, reason): "code", "full", "wait", "name"."""
 		now = time.time() if now is None else now
-		count, since = self.wrong.get(address, (0, now))
+		count, since = self.wrong.get(where, (0, now))
 		if count >= TRIES and now - since < TRY_WAIT:
 			return None, "wait"
 		if str(code).strip() != self.code:
-			self.wrong[address] = (count + 1 if now - since < TRY_WAIT else 1, since if now - since < TRY_WAIT else now)
+			self.wrong[where] = (count + 1 if now - since < TRY_WAIT else 1, since if now - since < TRY_WAIT else now)
 			return None, "code"
-		self.wrong.pop(address, None)
+		self.wrong.pop(where, None)
 		name = " ".join(str(name).split())[:NAME_MAX]
 		if not name:
 			return None, "name"

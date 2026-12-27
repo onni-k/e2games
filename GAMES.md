@@ -1,6 +1,7 @@
 # How to play
 
-In every game the HELP key opens the receiver's own remote control help for that screen.
+In every game the INFO key shows the rules of the game (also in the start menu, for the chosen game), and the HELP key
+opens the receiver's own remote control help for that screen.
 
 Pinball: LEFT / RED = left flipper, RIGHT / BLUE = right flipper, UP = both flippers,
 OK / DOWN = hold and release to launch, YELLOW = change table (between games), EXIT = back to the menu.
@@ -104,7 +105,8 @@ the same colour on top slide together, and ten or more tiles of one colour on to
 Clear enough tiles to finish the level before the board is full; later levels have more colours
 and bigger boards. Every colour has a mark of its own. YELLOW = start the level again, MENU =
 choose the level, EXIT = back to the menu. The game starts with the level choice.
-Tables: Classic (stand-up targets), Target Bank (drop targets and a saucer), Star Lanes (rollover lanes,
+
+Pinball tables: Classic (stand-up targets), Target Bank (drop targets and a saucer), Star Lanes (rollover lanes,
 posts and a saucer). Each table keeps its own high score.
 
 Solitaire: arrows move the cursor (UP inside a column selects more cards), OK picks up
@@ -243,7 +245,7 @@ Mind the wind; three rounds win the match. RED = normal or big shell, GREEN = op
 
 Quiz: twelve questions that get harder; UP / DOWN or 1-4 choose, OK answers. Quick answers give more points.
 RED = take two wrong answers away, GREEN = another question (once each), YELLOW = new game, BLUE = subject.
-The questions are in `src/E2games/quiz_en.txt`, `quiz_de.txt` and `quiz_el.txt`.
+The questions are in `src/E2games/quiz_en.txt`, `quiz_de.txt`, `quiz_el.txt` and `quiz_fi.txt`.
 
 Barricade: OK rolls the die, the arrows choose the move, OK moves. Any throw brings a man out, all of it has to be
 used, and one man has to reach the top exactly. Barricades cannot be jumped; who lands on one puts it somewhere
@@ -255,11 +257,37 @@ Reversi: arrows move the cursor, OK puts a disc on a marked square. RED = take b
 Brick Breaker: hold LEFT / RIGHT to move the bat, OK starts the ball. RED = pause, GREEN = game speed, YELLOW = new
 game. Ten levels; E, S, 3 and + are a wider bat, a slower ball, more balls and a life.
 
+Checkers: the arrows move the cursor, OK chooses a man and then the field it goes to. Men move one step forwards on
+the dark fields and capture by jumping over a man of the other side; capturing is a must, and one man may capture
+several times in a row. A man that reaches the last row becomes a king. 0 = kings fly over any distance or go one
+step (new game). Who has no move left loses. EXIT = save and back to the menu.
+
+Halma: the arrows move the cursor, OK chooses a peg and then where it goes. Bring all ten pegs into the opposite
+point of the star: a peg goes one step, or jumps over other pegs (yours or the others') as often as it can in one
+turn. BLUE = play red or blue (new game). EXIT = save and back to the menu.
+
+Nine Men's Morris: the arrows move the cursor, OK places, chooses or takes a man. First both players place nine men,
+then they move them along the lines to a free point next to them. Three in a row are a mill and take a man of the
+other player away. With three men left a player may jump to any free point. Who has two men or no move left loses.
+EXIT = save and back to the menu.
+
+Rummy: OK draws a card or chooses cards of your hand. Lay down sets of three or more: the same rank, or a row in one
+suit; the first time they must bring at least 40 points. GREEN = lay down the chosen cards or add them to a set on
+the table, RED = discard a card (the end of the turn), BLUE = take back, 0 = sort by suit or rank. The open card
+that is taken must be used at once; the last card is discarded. The cards left in the hands count against them.
+
 Darts: on the cottage board of ten rings (10 in the middle) or on the darts board with doubles and trebles. Hold the
 arrows to aim, OK throws; the hand is never quite still, so wait a moment after aiming. Three darts a turn. Games:
 cottage board (the most points after 5, 10 or 3 rounds), 501 and 301 (down to exactly 0, the last dart a double when
 double out is on; a finish is shown) and around the clock (1 to 20, then the bull). RED = game, GREEN = against the
 computer or 2 to 4 players at one remote, YELLOW = computer level, BLUE = rounds or double out.
+
+Rope Swing: a rope hangs from a branch at the shore of a lake. OK pushes off the bank; hold LEFT / RIGHT to lean
+the way the rope swings (towards the lake when it swings out, towards the shore when it swings back) and the swing
+grows; leaning against it makes it smaller. OK lets go: let go on the way out to fly far into the lake, on the way
+back you land on the shore and the jump counts nothing. The hands slip after 20 seconds. The wind blows a little,
+one way or the other. Three jumps each (BLUE: 3, 5 or 1), the best one counts; GREEN = 1 to 4 players at one
+remote, YELLOW = new game. The record is kept.
 
 Table Tennis: hold UP / DOWN to move the blue bat on the left, OK starts. The ball flies off the edge of the bat at an
 angle and gets faster with every hit. RED = pause, GREEN = computer level, YELLOW = new game, BLUE = 11, 21 or 5 points
@@ -267,8 +295,9 @@ to win.
 
 Last Card with phones: key 0 shows a QR code, the address and a code of four digits. Players open the address in
 the browser of their phone (in the same home network), type the code and a name and take the seat of a computer
-player; their own cards and moves are on the phone. The cards of the TV player are face down while it is not
-their turn. A phone that leaves, or stops for a minute and a half, gives its seat back to the computer.
+player; their own cards and moves are on the phone. In the panel, 1 gives the seat of the remote control to a phone too:
+then nobody plays with the remote control and no cards show on the TV. The cards of the TV player are face down
+while it is not their turn. A phone that leaves, or stops for a minute and a half, gives its seat back to the computer.
 
 Mau-Mau: LEFT / RIGHT choose a card or the deck, OK plays or draws. 7: the next player draws two, sevens add up; 8:
 the next player is passed over; a jack goes on everything but a jack and chooses the suit. Points: ace 11, jack

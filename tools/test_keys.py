@@ -81,7 +81,7 @@ def main():
 	# games that move smoothly: a held key is never lost before it is released, and then at once
 	looks = {
 		"invaders": (LEFT, lambda s: s.game.move), "bubble": (LEFT, lambda s: s.game.turn), "pinball": (LEFT, lambda s: s.keysHeld),
-		"hockey": (UP, lambda s: s.held), "bricks": (LEFT, lambda s: s.held), "tennis": (UP, lambda s: s.held), "darts": (LEFT, lambda s: s.held),
+		"hockey": (UP, lambda s: s.held), "bricks": (LEFT, lambda s: s.held), "tennis": (UP, lambda s: s.held), "darts": (LEFT, lambda s: s.held), "rope": (LEFT, lambda s: s.held),
 		"racing": (LEFT, lambda s: s.held), "knight": (LEFT, lambda s: s.held), "balloon": (UP, lambda s: s.held),
 		"wanderers": (LEFT, lambda s: s.held)}
 	for game, (key, look) in looks.items():

@@ -18,6 +18,10 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #, python-format
+msgid "%.2f m"
+msgstr ""
+
+#, python-format
 msgid "%d - no move"
 msgstr ""
 
@@ -194,6 +198,10 @@ msgid "%s: Mau not said - %d cards drawn"
 msgstr ""
 
 #, python-format
+msgid "%s: OK pushes off"
+msgstr ""
+
+#, python-format
 msgid "%s: OK to roll"
 msgstr ""
 
@@ -341,6 +349,10 @@ msgid "100 coins: an extra balloon."
 msgstr ""
 
 msgid "18 holes. Water costs a stroke; a hole ends at 7 strokes."
+msgstr ""
+
+#, python-format
+msgid "1: the remote control seat for a phone too: %s"
 msgstr ""
 
 msgid "2/4 Direction: LEFT / RIGHT, then OK"
@@ -640,6 +652,9 @@ msgstr ""
 msgid "Back to menu"
 msgstr ""
 
+msgid "Back to the game"
+msgstr ""
+
 msgid "Back to the previous step"
 msgstr ""
 
@@ -680,6 +695,10 @@ msgid "Bells"
 msgstr ""
 
 msgid "Best"
+msgstr ""
+
+#, python-format
+msgid "Best jump: %s"
 msgstr ""
 
 #, python-format
@@ -1648,6 +1667,10 @@ msgstr ""
 msgid "Joker Poker"
 msgstr ""
 
+#, python-format
+msgid "Jump %d of %d"
+msgstr ""
+
 msgid "Jump / climb up"
 msgstr ""
 
@@ -1673,6 +1696,9 @@ msgid "Knock down all four orange targets or light both green targets for a bonu
 msgstr ""
 
 msgid "LCD Runner"
+msgstr ""
+
+msgid "LEFT / RIGHT (hold down): lean"
 msgstr ""
 
 msgid "LEFT / RIGHT (hold down): move the bat"
@@ -1761,6 +1787,9 @@ msgstr ""
 msgid "Laid down: %d points"
 msgstr ""
 
+msgid "Lake jump"
+msgstr ""
+
 msgid "Language"
 msgstr ""
 
@@ -1786,6 +1815,9 @@ msgstr ""
 msgid "Lay tiles with 1-7"
 msgstr ""
 
+msgid "Lean the way the rope swings to swing higher: towards the lake when it swings out, towards the shore when it swings back. Let go on the way out to fly far; the hands slip after 20 seconds."
+msgstr ""
+
 msgid "Leave the game"
 msgstr ""
 
@@ -1796,6 +1828,10 @@ msgid "Left"
 msgstr ""
 
 msgid "Left flipper"
+msgstr ""
+
+#, python-format
+msgid "Let go in %d s"
 msgstr ""
 
 msgid "Let hot air out (hold down)"
@@ -2040,6 +2076,9 @@ msgstr ""
 msgid "Next ring outwards"
 msgstr ""
 
+msgid "Next round"
+msgstr ""
+
 msgid "Next setting"
 msgstr ""
 
@@ -2269,7 +2308,7 @@ msgstr ""
 msgid "OK: place, choose or take a man"
 msgstr ""
 
-msgid "OK: play    EXIT: close    CH- / CH+: group"
+msgid "OK: play    INFO: rules    EXIT: close    CH- / CH+: group"
 msgstr ""
 
 msgid "OK: play / draw"
@@ -2282,6 +2321,9 @@ msgid "OK: play the word"
 msgstr ""
 
 msgid "OK: power meter, OK again: putt"
+msgstr ""
+
+msgid "OK: push off the bank / let go"
 msgstr ""
 
 msgid "OK: put a chip down"
@@ -2372,6 +2414,9 @@ msgid "Ones"
 msgstr ""
 
 msgid "Only the first three go on - OK: try again"
+msgstr ""
+
+msgid "Onto the shore - no jump!"
 msgstr ""
 
 msgid "Open on the phone:"
@@ -2783,6 +2828,10 @@ msgstr ""
 msgid "Recent"
 msgstr ""
 
+#, python-format
+msgid "Record: %s"
+msgstr ""
+
 msgid "Red"
 msgstr ""
 
@@ -2824,6 +2873,9 @@ msgstr ""
 msgid "Rook"
 msgstr ""
 
+msgid "Rope Swing"
+msgstr ""
+
 msgid "Roulette"
 msgstr ""
 
@@ -2846,6 +2898,13 @@ msgid "Royal flush with joker"
 msgstr ""
 
 msgid "Royal flush without joker"
+msgstr ""
+
+msgid "Rules of the selected game"
+msgstr ""
+
+#, python-format
+msgid "Rules: %s"
 msgstr ""
 
 msgid "Rummy"
@@ -2898,6 +2957,12 @@ msgid "Score: %d"
 msgstr ""
 
 msgid "Scorecard"
+msgstr ""
+
+msgid "Scroll down"
+msgstr ""
+
+msgid "Scroll up"
 msgstr ""
 
 msgid "Sea Battle"
@@ -3268,6 +3333,9 @@ msgstr ""
 msgid "The other end of the line"
 msgstr ""
 
+msgid "The remote control seat for a phone too"
+msgstr ""
+
 msgid "The tiles must lie in one line"
 msgstr ""
 
@@ -3492,6 +3560,9 @@ msgstr ""
 msgid "UP / DOWN: power"
 msgstr ""
 
+msgid "UP / DOWN: scroll    OK / EXIT / INFO: back"
+msgstr ""
+
 msgid "UP: a tip"
 msgstr ""
 
@@ -3598,6 +3669,10 @@ msgstr ""
 
 #, python-format
 msgid "Wind %d >>"
+msgstr ""
+
+#, python-format
+msgid "Wind: %s"
 msgstr ""
 
 msgid "Windmill"
@@ -3894,6 +3969,9 @@ msgid "hit!"
 msgstr ""
 
 msgid "hold automatically on / off"
+msgstr ""
+
+msgid "jumps each (new game)"
 msgstr ""
 
 msgid "lake picture"

@@ -129,6 +129,7 @@ class E2LastCard(Drawing, Screen, HelpableScreen):
 		}, -1)
 		self["numberActions"] = HelpableActionMap(self, "NumberActions", {
 			"0": (self.keyPhones, _("Play with phones")),
+			"1": (self.keyTvSeat, _("The remote control seat for a phone too")),
 		}, -1)
 
 		data = loadSettings(SAVE_FILE)
@@ -143,6 +144,7 @@ class E2LastCard(Drawing, Screen, HelpableScreen):
 		self.drawn = {}
 		self.table = None
 		self.phonesShown = False
+		self.tvSeat = False                     # the seat of the remote control may go to a phone
 		self.timer = eTimer()
 		self.timer.callback.append(self.computerPlays)
 		self.onLayoutFinish.append(self.gameStart)
@@ -173,18 +175,31 @@ class E2LastCard(Drawing, Screen, HelpableScreen):
 
 	def humanTurn(self):
 		game = self.game
-		return game.turn == 0 and game.state in (game.PLAY, game.COLOUR, game.SWAP)
+		return game.turn == 0 and game.state in (game.PLAY, game.COLOUR, game.SWAP) and not self.phone(0)
 
 	# ---- playing with phones -------------------------------------------------
 	def phoneSeats(self):
-		return list(range(1, self.game.players))
+		"""Seats a phone may take: those of the computer, and first the TV seat when it is free for phones."""
+		return ([0] if self.tvSeat else []) + list(range(1, self.game.players))
 
 	def phone(self, p):
 		"""A phone plays on seat p (instead of the computer)."""
-		return bool(self.table) and p != 0 and self.table.seated(p)
+		return bool(self.table) and self.table.seated(p)
 
 	def phonesPlaying(self):
-		return any(self.phone(p) for p in range(1, self.game.players))
+		return any(self.phone(p) for p in range(self.game.players))
+
+	def keyTvSeat(self):
+		"""In the panel of key 0: the seat of the remote control for a phone too."""
+		if not self.phonesShown or not self.table:
+			return
+		self.tvSeat = not self.tvSeat
+		if not self.tvSeat:
+			for token, seat in list(self.table.players.items()):
+				if seat == 0:
+					self.table.leave(token)
+		self.table.free = self.phoneSeats()
+		self.draw()
 
 	def phoneJoined(self, seat, name):
 		self.advance()
@@ -206,7 +221,8 @@ class E2LastCard(Drawing, Screen, HelpableScreen):
 		names = [_("%d: %s") % (p, table.names[p]) for p in sorted(table.names) if p < self.game.players]
 		lines += names or [_("No phone has joined yet.")]
 		free = len([p for p in self.phoneSeats() if not table.seated(p)])
-		lines += ["", _("Free seats: %d (GREEN: more players)") % free, _("0: close")]
+		lines += ["", _("Free seats: %d (GREEN: more players)") % free,
+			_("1: the remote control seat for a phone too: %s") % (_("yes") if self.tvSeat else _("no")), _("0: close")]
 		return "\n".join(lines)
 
 	def remoteView(self, seat):
@@ -236,6 +252,7 @@ class E2LastCard(Drawing, Screen, HelpableScreen):
 			buttons += [{"label": self.playerName(p), "action": {"do": "swap", "other": p}} for p in range(game.players) if p != seat]
 		elif game.state in (game.ROUND_OVER, game.MATCH_OVER):
 			status = self["message"].getText()
+			buttons.append({"label": _("New match") if game.state == game.MATCH_OVER else _("Next round"), "action": {"do": "next"}})
 		else:
 			status = _("%s is playing...") % self.playerName(game.turn)
 		if len(hand) == 1 and game.state == game.PLAY:
@@ -246,6 +263,9 @@ class E2LastCard(Drawing, Screen, HelpableScreen):
 
 	def remoteAct(self, seat, action):
 		game = self.game
+		if action.get("do") == "next" and self.phone(seat) and game.state in (game.ROUND_OVER, game.MATCH_OVER):
+			self.keyOk()                        # the next round, as OK on the remote control
+			return True
 		if game.turn != seat or not self.phone(seat):
 			return False
 		do = action.get("do")
@@ -299,10 +319,10 @@ class E2LastCard(Drawing, Screen, HelpableScreen):
 	# ---- keys -----------------------------------------------------------
 	def keyMove(self, step):
 		game = self.game
-		if game.state == game.COLOUR and game.turn == 0:
+		if game.state == game.COLOUR and self.humanTurn():
 			self.pickIndex = (self.pickIndex + step) % 4
 		elif game.state == game.SWAP:
-			if game.turn == 0:
+			if self.humanTurn():
 				self.other = 1 + (self.other - 1 + step) % (game.players - 1)
 		elif self.humanTurn():
 			self.cursor = (self.cursor + step) % (len(game.hands[0]) + 1)
@@ -392,7 +412,7 @@ class E2LastCard(Drawing, Screen, HelpableScreen):
 		step = min(CW + 6, (HAND_X1 - HAND_X0 - CW) / float(max(1, n - 1))) if n > 1 else 0
 		width = CW + step * (n - 1)
 		x0 = HAND_X0 + ((HAND_X1 - HAND_X0) - width) / 2.0
-		hidden = self.phonesPlaying() and not self.humanTurn() and game.state not in (game.ROUND_OVER, game.MATCH_OVER)
+		hidden = (self.phone(0) or (self.phonesPlaying() and not self.humanTurn())) and game.state not in (game.ROUND_OVER, game.MATCH_OVER)
 		for i in range(HAND_MAX):
 			if i < n:
 				y = HAND_Y - (LIFT if i in opts else 0)
@@ -415,8 +435,8 @@ class E2LastCard(Drawing, Screen, HelpableScreen):
 		else:
 			self.place("frame", None)
 		# choosing a colour for a wild card
-		choosing = game.state == game.COLOUR and game.turn == 0
-		swapping = game.state == game.SWAP and game.turn == 0
+		choosing = game.state == game.COLOUR and self.humanTurn()
+		swapping = game.state == game.SWAP and self.humanTurn()
 		for i, c in enumerate(le.COLOURS):
 			self.place("pick%d" % i, "dot_" + c if choosing else None, PICK_X + i * 70, PICK_Y)
 		if choosing:
@@ -456,13 +476,13 @@ class E2LastCard(Drawing, Screen, HelpableScreen):
 		message = ""
 		if game.state in (game.ROUND_OVER, game.MATCH_OVER):
 			who = self.playerName(game.winner)
-			if game.winner == 0:
+			if game.winner == 0 and not self.phone(0):
 				message = _("You won the round!")
 			else:
 				message = _("%s won the round") % who
 			message += "\n" + _("+%d points") % game.round_points
 			if game.state == game.MATCH_OVER:
-				message += "\n" + (_("You win the match!") if game.winner == 0 else _("%s wins the match") % who)
+				message += "\n" + (_("You win the match!") if game.winner == 0 and not self.phone(0) else _("%s wins the match") % who)
 				message += "\n" + _("Press OK for a new match")
 			else:
 				message += "\n" + _("Press OK for the next round")
@@ -488,7 +508,7 @@ class E2LastCard(Drawing, Screen, HelpableScreen):
 			status += "\n" + self.noteText()
 		self.setText("status", status)
 		self.setText("message", message)
-		phones = len([p for p in range(1, game.players) if self.phone(p)])
+		phones = len([p for p in range(game.players) if self.phone(p)])
 		self.setText("phoneKey", (_("0: phones (%d playing)") % phones) if phones else _("0: play with phones"))
 		self.setShown("phoneBack", self.phonesShown)
 		self.setShown("qr", self.phonesShown and bool(self.table))

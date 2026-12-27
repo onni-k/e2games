@@ -635,6 +635,7 @@ SCENES = {
 	"reversi": ((30, 140, 84), (12, 74, 46), ("reversi/black", 48, 48, 60, 0), ("reversi/white", 102, 48, 60, 0), ("reversi/white", 48, 102, 60, 0), ("reversi/black", 102, 102, 60, 0)),
 	"bricks": (NAVY, DEEP, ("bricks/brick1", 42, 34, 23, 0), ("bricks/brick3", 97, 34, 23, 0), ("bricks/brick4", 53, 58, 23, 0), ("bricks/brick5", 108, 58, 23, 0), ("bricks/ball", 92, 90, 18, 0), ("bricks/bat1", 75, 120, 14, 0)),
 	"darts": ((40, 60, 104), (16, 24, 52), ("darts/board_darts", 75, 75, 124, 0), ("darts/dart0", 86, 64, 40, 0), ("darts/dart1", 66, 84, 40, 0), ("darts/dart0", 92, 92, 40, 0)),
+	"rope": ((120, 180, 228), (44, 104, 170), ("rope/scene", 75, 75, 150, 0), ("rope/hang+30", 88, 70, 70, 0)),
 	"tennis": (NAVY, DEEP, ("tennis/bat0", 34, 92, 68, 0), ("tennis/bat1", 116, 56, 68, 0), ("tennis/ball", 82, 64, 22, 0), ("tennis/ball", 64, 76, 14, 0), ("tennis/ball", 50, 85, 9, 0)),
 	"racing": ((60, 150, 80), (26, 88, 48), ("racing/road1_3", 75, 27, 15, 0), ("racing/road1_3", 75, 42, 15, 0), ("racing/road1_3", 75, 57, 15, 0), ("racing/road1_3", 75, 72, 15, 0), ("racing/road1_3", 75, 87, 15, 0), ("racing/road1_3", 75, 102, 15, 0),
 		("racing/road1_3", 75, 117, 15, 0), ("racing/car1", 100, 50, 56, 0), ("racing/car0", 50, 62, 56, 0), ("racing/me", 76, 98, 64, 0)),

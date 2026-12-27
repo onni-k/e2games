@@ -11,6 +11,10 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #, python-format
+msgid "%.2f m"
+msgstr "%.2f m"
+
+#, python-format
 msgid "%d - no move"
 msgstr "%d - sin movimiento"
 
@@ -187,6 +191,10 @@ msgid "%s: Mau not said - %d cards drawn"
 msgstr "%s: Mau olvidado - %d cartas robadas"
 
 #, python-format
+msgid "%s: OK pushes off"
+msgstr "%s: OK para saltar"
+
+#, python-format
 msgid "%s: OK to roll"
 msgstr "%s: OK para tirar"
 
@@ -335,6 +343,10 @@ msgstr "100 monedas: un globo extra."
 
 msgid "18 holes. Water costs a stroke; a hole ends at 7 strokes."
 msgstr "18 hoyos. El agua cuesta un golpe; un hoyo termina a los 7 golpes."
+
+#, python-format
+msgid "1: the remote control seat for a phone too: %s"
+msgstr "1: también el puesto del mando para un móvil: %s"
 
 msgid "2/4 Direction: LEFT / RIGHT, then OK"
 msgstr "2/4 Dirección: IZQUIERDA / DERECHA, luego OK"
@@ -633,6 +645,9 @@ msgstr "Volver a apuntar"
 msgid "Back to menu"
 msgstr "Volver al menú"
 
+msgid "Back to the game"
+msgstr "Volver al juego"
+
 msgid "Back to the previous step"
 msgstr "Volver al paso anterior"
 
@@ -674,6 +689,10 @@ msgstr "Cascabeles"
 
 msgid "Best"
 msgstr "Mejor"
+
+#, python-format
+msgid "Best jump: %s"
+msgstr "Mejor salto: %s"
 
 #, python-format
 msgid "Best level: %d"
@@ -1641,6 +1660,10 @@ msgstr "Junta tres o más burbujas del mismo color para reventarlas. Las burbuja
 msgid "Joker Poker"
 msgstr "Póquer con comodín"
 
+#, python-format
+msgid "Jump %d of %d"
+msgstr "Salto %d de %d"
+
 msgid "Jump / climb up"
 msgstr "Saltar / subir"
 
@@ -1667,6 +1690,9 @@ msgstr "Derriba los cuatro objetivos naranjas o enciende los dos verdes para gan
 
 msgid "LCD Runner"
 msgstr "Corredor LCD"
+
+msgid "LEFT / RIGHT (hold down): lean"
+msgstr "IZQUIERDA / DERECHA (mantener): inclinarse"
 
 msgid "LEFT / RIGHT (hold down): move the bat"
 msgstr "IZQUIERDA / DERECHA (mantener): mover la pala"
@@ -1754,6 +1780,9 @@ msgstr "IZQUIERDA: flipper izquierdo"
 msgid "Laid down: %d points"
 msgstr "Bajados: %d puntos"
 
+msgid "Lake jump"
+msgstr "Salto al lago"
+
 msgid "Language"
 msgstr "Idioma"
 
@@ -1779,6 +1808,9 @@ msgstr "Lanzar la bola (mantén y suelta)"
 msgid "Lay tiles with 1-7"
 msgstr "Pon fichas con 1-7"
 
+msgid "Lean the way the rope swings to swing higher: towards the lake when it swings out, towards the shore when it swings back. Let go on the way out to fly far; the hands slip after 20 seconds."
+msgstr "Inclínate con el balanceo para subir más: hacia el lago cuando la cuerda va hacia fuera, hacia la orilla cuando vuelve. Suelta al ir hacia fuera para volar lejos; las manos resbalan a los 20 segundos."
+
 msgid "Leave the game"
 msgstr "Salir de la partida"
 
@@ -1790,6 +1822,10 @@ msgstr "Izquierda"
 
 msgid "Left flipper"
 msgstr "Flipper izquierdo"
+
+#, python-format
+msgid "Let go in %d s"
+msgstr "Suelta en %d s"
 
 msgid "Let hot air out (hold down)"
 msgstr "Soltar aire caliente (mantén pulsado)"
@@ -2033,6 +2069,9 @@ msgstr "Siguiente anillo hacia dentro"
 msgid "Next ring outwards"
 msgstr "Siguiente anillo hacia fuera"
 
+msgid "Next round"
+msgstr "Siguiente ronda"
+
 msgid "Next setting"
 msgstr "Ajuste siguiente"
 
@@ -2262,8 +2301,8 @@ msgstr "OK: coger cartas / dejarlas"
 msgid "OK: place, choose or take a man"
 msgstr "OK: colocar, elegir o quitar una ficha"
 
-msgid "OK: play    EXIT: close    CH- / CH+: group"
-msgstr "OK: jugar    EXIT: cerrar    CH- / CH+: grupo"
+msgid "OK: play    INFO: rules    EXIT: close    CH- / CH+: group"
+msgstr "OK: jugar    INFO: reglas    EXIT: cerrar    CH- / CH+: grupo"
 
 msgid "OK: play / draw"
 msgstr "OK: jugar / robar"
@@ -2276,6 +2315,9 @@ msgstr "OK: jugar la palabra"
 
 msgid "OK: power meter, OK again: putt"
 msgstr "OK: medidor de fuerza, OK otra vez: golpear"
+
+msgid "OK: push off the bank / let go"
+msgstr "OK: saltar de la orilla / soltar"
 
 msgid "OK: put a chip down"
 msgstr "OK: poner una ficha"
@@ -2366,6 +2408,9 @@ msgstr "Unos"
 
 msgid "Only the first three go on - OK: try again"
 msgstr "Solo pasan los tres primeros - OK: otra vez"
+
+msgid "Onto the shore - no jump!"
+msgstr "A la orilla: ¡salto nulo!"
 
 msgid "Open on the phone:"
 msgstr "Abre en el móvil:"
@@ -2776,6 +2821,10 @@ msgstr "¡Preparado!"
 msgid "Recent"
 msgstr "Recientes"
 
+#, python-format
+msgid "Record: %s"
+msgstr "Récord: %s"
+
 msgid "Red"
 msgstr "Rojo"
 
@@ -2817,6 +2866,9 @@ msgstr "Pasa por los tres carriles de arriba para ganar un bono y un multiplicad
 msgid "Rook"
 msgstr "Torre"
 
+msgid "Rope Swing"
+msgstr "Salto con cuerda"
+
 msgid "Roulette"
 msgstr "Ruleta"
 
@@ -2840,6 +2892,13 @@ msgstr "Escalera real con comodín"
 
 msgid "Royal flush without joker"
 msgstr "Escalera real sin comodín"
+
+msgid "Rules of the selected game"
+msgstr "Reglas del juego elegido"
+
+#, python-format
+msgid "Rules: %s"
+msgstr "Reglas: %s"
 
 msgid "Rummy"
 msgstr "Rummy"
@@ -2892,6 +2951,12 @@ msgstr "Puntos: %d"
 
 msgid "Scorecard"
 msgstr "Tarjeta de puntos"
+
+msgid "Scroll down"
+msgstr "Bajar"
+
+msgid "Scroll up"
+msgstr "Subir"
 
 msgid "Sea Battle"
 msgstr "Hundir la flota"
@@ -3261,6 +3326,9 @@ msgstr "La carta abierta debe bajarse - AZUL: deshacer"
 msgid "The other end of the line"
 msgstr "El otro extremo de la fila"
 
+msgid "The remote control seat for a phone too"
+msgstr "También el puesto del mando para un móvil"
+
 msgid "The tiles must lie in one line"
 msgstr "Las fichas deben ir en una línea"
 
@@ -3485,6 +3553,9 @@ msgstr "ARRIBA / ABAJO: elegir anillo"
 msgid "UP / DOWN: power"
 msgstr "ARRIBA / ABAJO: fuerza"
 
+msgid "UP / DOWN: scroll    OK / EXIT / INFO: back"
+msgstr "ARRIBA / ABAJO: desplazar    OK / EXIT / INFO: volver"
+
 msgid "UP: a tip"
 msgstr "ARRIBA: un consejo"
 
@@ -3592,6 +3663,10 @@ msgstr "Premio: %d - ¿cobrar o doblar?"
 #, python-format
 msgid "Wind %d >>"
 msgstr "Viento %d >>"
+
+#, python-format
+msgid "Wind: %s"
+msgstr "Viento: %s"
 
 msgid "Windmill"
 msgstr "Molino de viento"
@@ -3888,6 +3963,9 @@ msgstr "¡tocado!"
 
 msgid "hold automatically on / off"
 msgstr "guardar automáticamente sí / no"
+
+msgid "jumps each (new game)"
+msgstr "saltos por jugador (nuevo juego)"
 
 msgid "lake picture"
 msgstr "imagen del lago"
