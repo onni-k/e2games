@@ -36,6 +36,8 @@ def main():
 			if session.top is screen:
 				e2sim.press(session, key)
 				e2sim.advance(1.5)
+		while session.top is not screen and type(session.top).__name__ == "SeatsScreen":
+			session.top.close(None)                   # YELLOW: the seats of a new game
 		if session.top is screen:
 			screen.close()
 		assert screen not in session.stack, game

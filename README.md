@@ -10,13 +10,13 @@
 
 ### 📦 Overview
 
-60 games for Enigma2 receivers in one plugin, with one look, played with the remote control - and Last Card also with phones. The INFO key shows the rules of every game.
+64 games for Enigma2 receivers in one plugin, with one look, played with the remote control - and with phones: a new game asks who plays on each seat, and a phone can take any seat. The INFO key shows the rules of every game.
 
 | Group | Games |
 | --- | --- |
 | **Board** | Backgammon, Barricade, Checkers, Chess, Domino, Four in a Row, Halma, Ludo, Nine Men's Morris, Reversi, Sea Battle, Word Tiles |
-| **Cards & dice** | Black Jack, Five Dice, Joker Poker, Last Card, Mau-Mau, Roulette, Rummy, Schafkopf, Skat, Solitaire, Spider |
-| **Puzzle** | 2048, Arrow Escape, Box Pusher, Code Breaker, Connect Dots, eSame, Hex Stacks, Mahjong, Minefield, Nonogram, Pairs, Quiz, Sliding Puzzle, Sudoku, Turning Rings, Word Guess |
+| **Cards & dice** | Black Jack, Black Maria, Five Dice, Joker Poker, Last Card, Mau-Mau, Roulette, Rummy, Schafkopf, Seven of Clubs, Skat, Solitaire, Spider |
+| **Puzzle** | 2048, Arrow Escape, Box Pusher, Code Breaker, Connect Dots, Crocodile Camp, Cross Out, eSame, Hex Stacks, Mahjong, Minefield, Nonogram, Pairs, Quiz, Sliding Puzzle, Sudoku, Turning Rings, Word Guess |
 | **Action** | Balloon Flight, Blocks, Brick Breaker, Bubble Shooter, Diamond Mine, Graveyard Knight, LCD Runner, Little Wanderers, Mouse Maze, Pinball, Road Race, Snake, Star Defense, Tank Wars |
 | **Sport** | Air Hockey, Billiards, Bowling, Darts, Minigolf, Rope Swing, Table Tennis |
 

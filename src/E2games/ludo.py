@@ -3,10 +3,11 @@
 from . import _
 from . import ludo_engine as engine
 from .gamescreen import GameScreen
+from .seats import COMPUTER, REMOTE, Plan, Seats
 
 CELL, X, Y = 62, 119, 19
 MAN = 54
-# human and computer players: chosen with the red key
+# human and computer players of older versions
 PLAYERS = ((1, 3), (1, 2), (1, 1), (2, 0), (3, 0), (4, 0), (2, 2))
 COLOURS = ("red", "blue", "green", "yellow")
 
@@ -32,7 +33,7 @@ GOAL = [turned([(1, 5), (2, 5), (3, 5), (4, 5)], q) for q in range(4)]
 BASE = [turned([(0, 0), (1, 0), (0, 1), (1, 1)], q) for q in range(4)]
 
 
-class E2Ludo(GameScreen):
+class E2Ludo(Seats, GameScreen):
 	NAME = "ludo"
 	ENGINE = engine
 	GAME_CLASS = engine.Game
@@ -53,8 +54,31 @@ class E2Ludo(GameScreen):
 		self.messageArea = (190, 250, 540, 190)
 
 	def newGame(self):
-		humans, computers = PLAYERS[self.settings.get("players", 0) % len(PLAYERS)]
-		return engine.Game(humans, computers, self.settings.get("level", 1), out=self.settings.get("out", 1))
+		kinds = self.seats()
+		humans = len([k for k in kinds if k != COMPUTER])
+		g = engine.Game(humans, len(kinds) - humans, self.settings.get("level", 1), out=self.settings.get("out", 1))
+		g.robots = [k == COMPUTER for k in kinds]
+		return g
+
+	# ---- the players ----------------------------------------------------------
+	def seatPlan(self):
+		return Plan(2, 4, [REMOTE, COMPUTER, COMPUTER, COMPUTER])
+
+	def seats(self):
+		s = self.settings
+		if "seats" not in s:                          # the settings of older versions
+			humans, computers = PLAYERS[s.get("players", 0) % len(PLAYERS)]
+			s["seats"] = [REMOTE] * humans + [COMPUTER] * computers
+		return Seats.seats(self)
+
+	def useSeats(self, kinds):
+		self.restart()
+
+	def turnSeat(self):
+		g = self.game
+		if g.winner() is not None or g.isComputer() or self.stepTimer.isActive():
+			return None
+		return g.turn
 
 	def finished(self):
 		return self.game.winner() is not None
@@ -64,14 +88,10 @@ class E2Ludo(GameScreen):
 			_("Bring your four men round the board into your goal. A six brings a man out and rolls again. A man that is hit starts over. The start field must be made free."), _("With all men at home you have three throws for a six.")]
 
 	def colourKeys(self):
-		return {"red": (_("players (new game)"), self.nextPlayers), "green": (_("computer level (new game)"), self.nextLevel),
-			"yellow": (_("new game"), self.restart), "blue": (_("speed"), self.nextSpeed)}
+		return {"red": (_("players (new game)"), self.openSeats), "green": (_("computer level (new game)"), self.nextLevel),
+			"yellow": (_("new game"), self.openSeats), "blue": (_("speed"), self.nextSpeed)}
 
 	# ---- keys ----------------------------------------------------------------
-	def nextPlayers(self):
-		self.settings["players"] = (self.settings.get("players", 0) + 1) % len(PLAYERS)
-		self.restart()
-
 	def nextLevel(self):
 		self.settings["level"] = 1 - self.settings.get("level", 1)
 		self.restart()
@@ -87,6 +107,7 @@ class E2Ludo(GameScreen):
 		self.draw()
 
 	def started(self):
+		self.startSeats()
 		self.goOn()
 
 	def goOn(self):
@@ -151,7 +172,9 @@ class E2Ludo(GameScreen):
 	def playerName(self, p):
 		g = self.game
 		colour = (_("Red"), _("Blue"), _("Green"), _("Yellow"))[g.seats[p]]
-		return colour + (" (%s)" % (_("You") if g.humans == 1 else _("Player %d") % (p + 1)) if p < g.humans else "")
+		if g.isComputer(p):
+			return colour
+		return colour + " (%s)" % (self.phoneName(p) or (_("You") if g.humans == 1 else _("Player %d") % (p + 1)))
 
 	def draw(self):
 		g = self.game
@@ -197,5 +220,5 @@ class E2Ludo(GameScreen):
 				status += _("Choose a man, then OK")
 			elif g.die:
 				status += _("%d - no move") % g.die if not g.options() else "%d" % g.die
-		self.side(_("Level: %s") % (_("easy"), _("normal"))[g.level] if g.players > g.humans else "", info, status)
+		self.side(_("Level: %s") % (_("easy"), _("normal"))[g.level] if g.humans < g.players else "", info, status)
 		self.message(text)

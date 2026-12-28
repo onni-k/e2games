@@ -21,6 +21,7 @@ from . import gamesave
 from . import qr
 from . import remote
 from .imageload import svgPixmap
+from .seats import COMPUTER, PHONE, REMOTE, Plan, Seats
 from .storage import loadSettings, saveSettings
 
 CW, CH = 90, 135
@@ -40,9 +41,11 @@ BG = "#0b5a2a"
 SAVE_FILE = "/etc/enigma2/e2games_lastcard.json"
 
 
-class E2LastCard(Drawing, Screen, HelpableScreen):
+class E2LastCard(Seats, Drawing, Screen, HelpableScreen):
+	NAME = "lastcard"
+
 	def __init__(self, session):
-		self.colorKeys = {"red": _("RED: computer level (new match)"), "green": _("GREEN: number of computer players (new match)"),
+		self.colorKeys = {"red": _("RED: computer level (new match)"), "green": _("GREEN: players (new match)"),
 			"yellow": _("YELLOW: new match"), "blue": _("BLUE: house rules 0 and 7 (new match)")}
 		scale, res = screenScale()
 		self.cardScale = scale
@@ -123,8 +126,8 @@ class E2LastCard(Drawing, Screen, HelpableScreen):
 		}, -1)
 		self["colorActions"] = HelpableActionMap(self, "ColorActions", {
 			"red": (self.keyLevel, _("Computer level (new match)")),
-			"green": (self.keyPlayers, _("Number of computer players (new match)")),
-			"yellow": (self.keyNewMatch, _("New match")),
+			"green": (self.openSeats, _("Players (new match)")),
+			"yellow": (self.openSeats, _("New match")),
 			"blue": (self.keyHouse, _("House rules 0 and 7 (new match)")),
 		}, -1)
 		self["numberActions"] = HelpableActionMap(self, "NumberActions", {
@@ -133,6 +136,10 @@ class E2LastCard(Drawing, Screen, HelpableScreen):
 		}, -1)
 
 		data = loadSettings(SAVE_FILE)
+		self.settings = data
+		if "seats" not in data:                       # the settings of older versions
+			data["seats"] = [REMOTE] + [COMPUTER] * (max(2, min(4, int(data.get("players", 4)))) - 1)
+		self.seenView = {}
 		saved, extra = gamesave.restore("lastcard", le, le.Game)
 		if saved is not None and saved.state != saved.MATCH_OVER:
 			self.game = saved            # the match you left last time
@@ -166,7 +173,7 @@ class E2LastCard(Drawing, Screen, HelpableScreen):
 		if self.table:
 			remote.stop(self.table)
 			self.table = None
-		saveSettings(SAVE_FILE, {"players": self.game.players, "level": self.game.level, "house": self.game.house})
+		saveSettings(SAVE_FILE, {"players": self.game.players, "level": self.game.level, "house": self.game.house, "seats": self.settings.get("seats")})
 		game = self.game
 		if game.state != game.MATCH_OVER:
 			gamesave.store("lastcard", game, le)
@@ -386,6 +393,24 @@ class E2LastCard(Drawing, Screen, HelpableScreen):
 	def keyPlayers(self):
 		self.game.players = 2 + (self.game.players - 1) % 3
 		self.keyNewMatch()
+
+	# ---- the seats of a new match ---------------------------------------
+	def seatPlan(self):
+		return Plan(2, 4, [REMOTE, COMPUTER, COMPUTER, COMPUTER], kinds=(COMPUTER,), first=(REMOTE,))
+
+	def gameTitle(self):
+		return gameName("lastcard")
+
+	def useSeats(self, kinds):
+		self.tvSeat = kinds[0] == PHONE
+		self.game.players = len(kinds)
+		self.keyNewMatch()
+
+	def phoneView(self, seat):
+		return self.remoteView(seat)
+
+	def phoneAct(self, seat, action):
+		return self.remoteAct(seat, action)
 
 	# ---- drawing --------------------------------------------------------
 	def playerName(self, p):

@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Generates the pictures of Rope Swing: the lake with the shore, the tree and the
-# distance marks, a piece of rope, the jumper on the rope at every angle, in the
-# air and the splash (see vector.py).  Original artwork.
+# Generates the pictures of Rope Swing: the sky, the far shore and the lake as
+# pieces that the screen moves with the jumper, the frame with the beam, clouds,
+# the distance buoys, a piece of rope, the jumper on the rope at every angle, in
+# the air and the splash (see vector.py).  Original artwork.
 # Usage: python3 tools/make_rope.py
 import math
 import os
@@ -15,67 +16,96 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 import rope_engine as re  # noqa: E402
 
 W, H = 900, 720               # the scene, left of the side panel
-SCALE = 44.0                  # pixels for a metre
-X0, Y0 = 230, 560             # the edge of the shore at the water
+SCALE = 40.0                  # pixels for a metre, as in rope.py
+WATER_H = 420
+FAR_H = 70
+FRAME_W, FRAME_H = 720, 372   # the frame; the middle of the beam at FRAME_X, FRAME_Y
+FRAME_X, FRAME_Y = 360, 20
+POST = 8.0                    # the posts, metres left and right of the middle
 SKIN, TRUNKS, HAIR = (238, 196, 158), (214, 52, 48), (96, 62, 34)
 HANG_STEP = 10                # degrees between the pictures on the rope
-HANG = list(range(-80, 81, HANG_STEP))
+HANG = list(range(-170, 181, HANG_STEP))
+HANG_SIZE = 240               # the hands in the middle
 FLY = 8                       # pictures of a jumper turning in the air
-SIZE = 120                    # the pictures of the jumper; the hands in the middle
-
-
-def sx(x):
-	return X0 + x * SCALE
-
-
-def sy(y):
-	return Y0 - y * SCALE
+SIZE = 120
+MARKS = range(-80, 81, 5)     # buoys every 5 m
+WOOD = (130, 92, 56)
 
 
 def box(p, x, y, w, h, colour):
 	p.poly([(x, y), (x + w, y), (x + w, y + h), (x, y + h)], colour)
 
 
-def scene():
+def sky():
 	p = Pic(W, H, 4)
-	for i in range(15):                                              # the sky, lighter towards the lake
-		c = (110 + i * 8, 170 + i * 5, 228 + i * 2)
+	for i in range(18):
+		c = (70 + i * 7, 130 + i * 6, 214 + i * 2)
 		box(p, 0, i * 40, W, 41, c)
-	p.disc(760, 110, 46, (255, 236, 150))
-	for k in range(14):                                              # the forest on the other side
-		x = 260 + k * 52
-		h = 70 + (k * 37) % 50
-		p.poly([(x - 34, 512), (x, 512 - h), (x + 34, 512)], (40 + k % 3 * 8, 96 + k % 2 * 10, 60))
-	box(p, 230, 505, W - 230, 12, (64, 112, 70))                     # the shore on the other side
-	box(p, 230, 516, W - 230, Y0 - 516, (92, 150, 204))              # the lake far away
-	for k in range(3):
-		box(p, 230, 520 + k * 14, W - 230, 2, (128, 180, 226))
-	box(p, 0, Y0, W, H - Y0, (44, 104, 170))                          # the lake
-	for k in range(9):
-		y = Y0 + 12 + k * 18
-		p.line([(240 + (k * 53) % 90, y), (300 + (k * 71) % 120, y)], (90, 150, 210), 2)
-		p.line([(520 + (k * 37) % 110, y + 6), (600 + (k * 29) % 90, y + 6)], (90, 150, 210), 2)
-	p.poly([(0, sy(re.BANK) - 6), (X0 - 20, sy(re.BANK) - 4), (X0 + 4, sy(re.BANK) + 4), (X0 + 10, Y0 + 18), (0, Y0 + 18)], (114, 84, 52))
-	p.poly([(0, sy(re.BANK) - 10), (X0 - 10, sy(re.BANK) - 8), (X0 + 2, sy(re.BANK) + 2), (0, sy(re.BANK) + 2)], (76, 150, 64))
-	for k in range(5):
-		p.disc(20 + k * 44, sy(re.BANK) + 22, 8, (140, 140, 138))   # stones of the bank
-	trunk = (112, 78, 46)
-	p.poly([(70, sy(re.BANK)), (98, 150), (128, 150), (150, sy(re.BANK))], trunk)
-	px, py = sx(re.PIVOT[0]), sy(re.PIVOT[1])
-	p.poly([(110, 250), (px + 30, py - 10), (px + 34, py + 4), (118, 276)], trunk)    # the branch over the shore
-	p.disc(px, py, 7, light(trunk, -25))
-	for cx, cy, r in ((70, 120, 70), (150, 90, 80), (230, 150, 60), (40, 200, 55), (180, 200, 50)):
-		p.disc(cx, cy, r, (52, 120, 58))
-	for cx, cy, r in ((110, 70, 40), (200, 120, 34)):
-		p.disc(cx, cy, r, (70, 142, 70))
-	for metre in range(1, 15):                                       # the distance marks
-		x = sx(metre)
-		big = metre % 2 == 0
-		p.line([(x, Y0 + 2), (x, Y0 + (24 if big else 12))], (240, 240, 240), 2)
-		if big:
-			p.disc(x, Y0 - 2, 6, (250, 120, 40), (40, 40, 40), 1)
-			p.text(x, Y0 + 40, "%d m" % metre, 18, (250, 250, 250))
-	p.save("rope", "scene")
+	p.save("rope", "sky")
+
+
+def far():
+	"""The forest on the other side of the lake; the piece repeats to the left and right."""
+	p = Pic(W, FAR_H, 4)
+	for k in range(18):
+		x = k * 50 + 25
+		h = 30 + (k * 37) % 34
+		p.poly([(x - 30, FAR_H - 8), (x, FAR_H - 8 - h), (x + 30, FAR_H - 8)], (40 + k % 3 * 8, 96 + k % 2 * 10, 60))
+	box(p, 0, FAR_H - 10, W, 10, (64, 112, 70))
+	p.save("rope", "far")
+
+
+def water():
+	p = Pic(W, WATER_H, 4)
+	for i in range(14):
+		c = (92 - i * 3, 150 - i * 3, 204 - i * 2)
+		box(p, 0, i * 30, W, 31, c)
+	for k in range(26):
+		y = 10 + k * 16
+		for j in range(3):
+			x = (k * 137 + j * 300) % W
+			n = 50 + (k * 31 + j * 17) % 60
+			p.line([(x, y), (min(W, x + n), y)], (128, 182, 228), 2)
+	p.save("rope", "water")
+
+
+def frame():
+	"""The posts on their rocks and the beam the rope hangs from."""
+	p = Pic(FRAME_W, FRAME_H)
+	water = FRAME_Y + re.PIVOT[1] * SCALE
+	for side in (-1, 1):
+		x = FRAME_X + side * POST * SCALE
+		p.poly([(x - 46, water + 20), (x - 30, water - 10), (x + 30, water - 12), (x + 48, water + 20)], (120, 120, 116))
+		p.disc(x - 12, water - 8, 14, (150, 150, 146))
+		p.poly([(x - 9, water - 6), (x - 7, FRAME_Y - 4), (x + 7, FRAME_Y - 4), (x + 9, water - 6)], WOOD)
+		p.line([(x - 3, water - 20), (x - 3, FRAME_Y + 10)], light(WOOD, 25), 2)
+		p.line([(x, FRAME_Y + 60), (x - side * 60, FRAME_Y + 8)], light(WOOD, -20), 6)
+	box(p, FRAME_X - POST * SCALE - 14, FRAME_Y - 10, 2 * POST * SCALE + 28, 16, light(WOOD, -10))
+	box(p, FRAME_X - POST * SCALE - 14, FRAME_Y - 10, 2 * POST * SCALE + 28, 4, light(WOOD, 30))
+	p.disc(FRAME_X, FRAME_Y + 4, 7, (70, 70, 70))
+	p.save("rope", "frame")
+
+
+def clouds():
+	shapes = (((0, 0, 46), (52, -14, 54), (108, 4, 42), (60, 20, 40)),
+		((0, 0, 36), (40, -10, 44), (84, 0, 36)),
+		((0, 6, 40), (44, -16, 50), (98, -6, 52), (146, 8, 38), (72, 18, 44)))
+	for i, parts in enumerate(shapes):
+		p = Pic(260, 130)
+		for alpha, grow in ((150, 1.0), (230, 0.78)):
+			for x, y, r in parts:
+				p.disc(50 + x, 68 + y, r * grow, (255, 255, 255, alpha))
+		p.save("rope", "cloud%d" % i)
+
+
+def buoys():
+	for metre in MARKS:
+		p = Pic(70, 60)
+		colour = (250, 120, 40) if metre > 0 else (250, 220, 60) if metre < 0 else (240, 240, 240)
+		p.poly([(23, 36), (47, 36), (42, 46), (28, 46)], light(colour, -60))
+		p.disc(35, 30, 10, colour, (40, 40, 40), 1)
+		p.text(35, 12, "%d" % metre, 16, (255, 255, 255))
+		p.save("rope", "m%d" % metre)
 
 
 def rope():
@@ -105,9 +135,9 @@ def person(p, at, d, spread=0.0):
 
 def hanging():
 	for a in HANG:
-		p = Pic(SIZE, SIZE)
+		p = Pic(HANG_SIZE, HANG_SIZE)
 		r = math.radians(a)
-		person(p, (SIZE / 2, SIZE / 2 - 50), (math.sin(r), math.cos(r)))
+		person(p, (HANG_SIZE / 2, HANG_SIZE / 2), (math.sin(r), math.cos(r)))
 		p.save("rope", "hang%+d" % a)
 
 
@@ -133,12 +163,31 @@ def splash():
 		p.save("rope", "splash%d" % i)
 
 
+def icon():
+	"""A small scene for the menu icon."""
+	p = Pic(300, 300)
+	box(p, 0, 0, 300, 200, (120, 180, 228))
+	box(p, 0, 200, 300, 100, (44, 104, 170))
+	box(p, 30, 40, 240, 12, light(WOOD, -10))
+	for x in (40, 260):
+		box(p, x - 6, 40, 12, 170, WOOD)
+	p.line([(150, 46), (205, 150)], (196, 160, 100), 4)
+	person(p, (205, 150), (0.45, 0.89))
+	p.save("rope", "icon")
+
+
 def main():
-	scene()
+	sky()
+	far()
+	water()
+	frame()
+	clouds()
+	buoys()
 	rope()
 	hanging()
 	flying()
 	splash()
+	icon()
 	vector.write()
 
 

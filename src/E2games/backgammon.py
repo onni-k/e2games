@@ -11,11 +11,12 @@ from Screens.Screen import Screen
 
 from . import _
 from .drawing import Drawing
-from .registry import groupName
+from .registry import gameName, groupName
 from .screenscale import screenScale
 from .imageload import attachSkinImages, imageFolder, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import backgammon_engine as be
+from .seats import COMPUTER, REMOTE, Plan, Seats
 from .storage import loadSettings, saveSettings
 
 # layout on a 1280x720 screen; the board numbers match tools/make_backgammon.py
@@ -46,9 +47,11 @@ def pointPlace(p):
 	return (12 - p, False) if p <= 12 else (p - 13, True)
 
 
-class E2Backgammon(Drawing, Screen, HelpableScreen):
+class E2Backgammon(Seats, Drawing, Screen, HelpableScreen):
+	NAME = "backgammon"
+
 	def __init__(self, session):
-		self.colorKeys = {"red": _("RED: take back a move"), "green": _("GREEN: opponent (computer level / two players), new game"),
+		self.colorKeys = {"red": _("RED: take back a move"), "green": _("GREEN: computer level (new game)"),
 			"yellow": _("YELLOW: new game")}
 		scale, res = screenScale()
 		self.boardScale = scale
@@ -144,12 +147,15 @@ class E2Backgammon(Drawing, Screen, HelpableScreen):
 		}, -1)
 		self["colorActions"] = HelpableActionMap(self, "ColorActions", {
 			"red": (self.keyUndo, _("Take back a move")),
-			"green": (self.keyOpponent, _("Opponent (computer level / two players), new game")),
-			"yellow": (self.keyNewGame, _("New game")),
+			"green": (self.keyOpponent, _("Computer level (new game)")),
+			"yellow": (self.openSeats, _("New game")),
 		}, -1)
 
 		data = loadSettings(SAVE_FILE)
-		self.game = be.Game(level=int(data.get("level", 1)) % len(be.LEVELS), two_players=bool(data.get("two", False)))
+		self.settings = data
+		if "seats" not in data:                       # the settings of older versions
+			data["seats"] = [REMOTE, REMOTE if data.get("two") else COMPUTER]
+		self.game = be.Game(level=int(data.get("level", 1)) % len(be.LEVELS), two_players=self.seats()[1] != COMPUTER)
 		score = data.get("score", {})
 		self.game.score = {be.WHITE: int(score.get("w", 0)), be.BLACK: int(score.get("b", 0))}
 		self.restore(data.get("game"))
@@ -187,7 +193,7 @@ class E2Backgammon(Drawing, Screen, HelpableScreen):
 
 	def store(self):
 		game = self.game
-		data = {"level": game.level, "two": game.two_players, "score": {"w": game.score[be.WHITE], "b": game.score[be.BLACK]}}
+		data = {"level": game.level, "two": game.two_players, "score": {"w": game.score[be.WHITE], "b": game.score[be.BLACK]}, "seats": self.settings.get("seats")}
 		if game.state in (game.ROLL, game.MOVE):
 			pos = game.start_pos if game.state == game.MOVE else game.pos
 			data["game"] = {"points": pos.points, "bar": [pos.bar[be.WHITE], pos.bar[be.BLACK]],
@@ -198,6 +204,7 @@ class E2Backgammon(Drawing, Screen, HelpableScreen):
 	def gameStart(self):
 		for name in self.pixNames:
 			self[name].hide()
+		self.startSeats()
 		self.advance()
 
 	def gameStop(self):
@@ -311,15 +318,36 @@ class E2Backgammon(Drawing, Screen, HelpableScreen):
 
 	def keyOpponent(self):
 		game = self.game
-		if game.two_players:
-			game.two_players = False
-			game.level = 0
-		elif game.level == len(be.LEVELS) - 1:
-			game.two_players = True
-		else:
-			game.level += 1
+		game.level = (game.level + 1) % len(be.LEVELS)
 		game.score = {be.WHITE: 0, be.BLACK: 0}
 		self.keyNewGame()
+
+	# ---- the players: seat 1 white, seat 2 black --------------------------
+	def seatPlan(self):
+		return Plan(2, 2, [REMOTE, COMPUTER], first=(REMOTE,))
+
+	def gameTitle(self):
+		return gameName("backgammon")
+
+	def useSeats(self, kinds):
+		game = self.game
+		if game.two_players != (kinds[1] != COMPUTER):
+			game.score = {be.WHITE: 0, be.BLACK: 0}
+		game.two_players = kinds[1] != COMPUTER
+		self.keyNewGame()
+
+	def turnSeat(self):
+		game = self.game
+		if game.state == game.OPENING:
+			return 0
+		if game.state not in (game.ROLL, game.MOVE) or game.computer_turn():
+			return None
+		return 0 if game.turn == be.WHITE else 1
+
+	def sideName(self, side):
+		name = self.phoneName(0 if side == be.WHITE else 1)
+		colour = _("White") if side == be.WHITE else _("Black")
+		return "%s (%s)" % (colour, name) if name else colour
 
 	# ---- drawing --------------------------------------------------------
 	def columnSpot(self, rel, side, dest):
@@ -426,7 +454,7 @@ class E2Backgammon(Drawing, Screen, HelpableScreen):
 			self.setText("score", _("Points: you %d, computer %d") % (game.score[be.WHITE], game.score[be.BLACK]))
 		self.setText("pips", _("Pips: white %d, black %d") % (pos.pips(be.WHITE), pos.pips(be.BLACK)))
 		if game.two_players:
-			who = _("White") if game.turn == be.WHITE else _("Black")
+			who = self.sideName(game.turn)
 		else:
 			who = _("You") if game.turn == be.WHITE else _("Computer")
 		message = ""
@@ -448,7 +476,7 @@ class E2Backgammon(Drawing, Screen, HelpableScreen):
 			status = ""
 			kinds = {1: "", 2: " " + _("(gammon, 2 points)"), 3: " " + _("(backgammon, 3 points)")}
 			if game.two_players:
-				won = _("White wins!") if game.winner == be.WHITE else _("Black wins!")
+				won = _("%s wins!") % self.sideName(game.winner)
 			else:
 				won = _("You win!") if game.winner == be.WHITE else _("The computer wins")
 			message = won + kinds[game.points_won] + "\n" + _("Press OK for a new game")

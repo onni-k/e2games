@@ -47,7 +47,9 @@ class Game:
 		self.rolls = 0                               # rolls used in this turn
 
 	def isComputer(self, player=None):
-		return (self.turn if player is None else player) >= self.humans
+		player = self.turn if player is None else player
+		robots = getattr(self, "robots", None)        # the seats of the computers, when they are not the last ones
+		return robots[player] if robots else player >= self.humans
 
 	def roll(self):
 		if self.rolls >= 3 or self.over() or (self.rolls and all(self.held)):

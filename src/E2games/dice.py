@@ -4,14 +4,15 @@ from . import _
 from . import dice_engine as engine
 from . import theme
 from .gamescreen import GameScreen
+from .seats import COMPUTER, REMOTE, Plan, Seats
 
 TABLE_X, TABLE_Y, ROW_H, NAME_W, COL_W = 30, 66, 38, 240, 105
 DICE_X, DICE_Y, DICE_STEP = 740, 66, 112
-# human and computer players: chosen with the red key
+# human and computer players of older versions
 PLAYERS = ((1, 0), (1, 1), (1, 2), (1, 3), (2, 0), (3, 0), (4, 0))
 
 
-class E2Dice(GameScreen):
+class E2Dice(Seats, GameScreen):
 	NAME = "dice"
 	ENGINE = engine
 	GAME_CLASS = engine.Game
@@ -42,8 +43,29 @@ class E2Dice(GameScreen):
 		self.messageArea = (150, 250, 540, 190)
 
 	def newGame(self):
-		humans, computers = PLAYERS[self.settings.get("players", 1) % len(PLAYERS)]
-		return engine.Game(humans, computers, self.settings.get("level", 1))
+		kinds = self.seats()
+		humans = len([k for k in kinds if k != COMPUTER])
+		g = engine.Game(humans, len(kinds) - humans, self.settings.get("level", 1))
+		g.robots = [k == COMPUTER for k in kinds]
+		return g
+
+	# ---- the players ----------------------------------------------------------
+	def seatPlan(self):
+		return Plan(1, 4, [REMOTE, COMPUTER], extra=[("green", _("Roll the dice"))])
+
+	def seats(self):
+		s = self.settings
+		if "seats" not in s:                          # the settings of older versions
+			humans, computers = PLAYERS[s.get("players", 1) % len(PLAYERS)]
+			s["seats"] = [REMOTE] * humans + [COMPUTER] * computers
+		return Seats.seats(self)
+
+	def useSeats(self, kinds):
+		self.restart()
+
+	def turnSeat(self):
+		g = self.game
+		return g.turn if not g.over() and not g.isComputer() else None
 
 	def finished(self):
 		return self.game.over()
@@ -54,18 +76,14 @@ class E2Dice(GameScreen):
 			_("Three rolls in each turn, then write the dice into a free field. 63 points in the upper part bring 35 more.")]
 
 	def colourKeys(self):
-		return {"red": (_("players (new game)"), self.nextPlayers), "green": (_("roll the dice"), self.keyRoll),
-			"yellow": (_("new game"), self.restart), "blue": (_("computer level (new game)"), self.nextLevel)}
+		return {"red": (_("players (new game)"), self.openSeats), "green": (_("roll the dice"), self.keyRoll),
+			"yellow": (_("new game"), self.openSeats), "blue": (_("computer level (new game)"), self.nextLevel)}
 
 	def fieldName(self, field):
 		return (_("Ones"), _("Twos"), _("Threes"), _("Fours"), _("Fives"), _("Sixes"), _("Three of a kind"), _("Four of a kind"),
 			_("Full house"), _("Small straight (4)"), _("Large straight (5)"), _("Five of a kind"), _("Chance"))[field]
 
 	# ---- keys --------------------------------------------------------------------
-	def nextPlayers(self):
-		self.settings["players"] = (self.settings.get("players", 1) + 1) % len(PLAYERS)
-		self.restart()
-
 	def nextLevel(self):
 		self.settings["level"] = 1 - self.settings.get("level", 1)
 		self.restart()
@@ -77,6 +95,7 @@ class E2Dice(GameScreen):
 		self.draw()
 
 	def started(self):
+		self.startSeats()
 		self.field = self.freeField(0, 1)
 		if self.game.isComputer() and not self.game.over():
 			self.later(800)
@@ -127,7 +146,7 @@ class E2Dice(GameScreen):
 
 	def remember(self):
 		g = self.game
-		best = max(g.total(p) for p in range(g.humans))
+		best = max([g.total(p) for p in range(g.players) if not g.isComputer(p)] or [0])
 		if best > self.settings.get("best", 0):
 			self.settings["best"] = best
 			self.keep()
@@ -182,9 +201,10 @@ class E2Dice(GameScreen):
 	# ---- drawing --------------------------------------------------------------------
 	def playerName(self, p):
 		g = self.game
-		if p >= g.humans:
-			return _("Computer") if g.computers == 1 else _("Comp. %d") % (p - g.humans + 1)
-		return _("You") if g.humans == 1 else _("Player %d") % (p + 1)
+		if g.isComputer(p):
+			number = len([q for q in range(p) if g.isComputer(q)]) + 1
+			return _("Computer") if g.computers == 1 else _("Comp. %d") % number
+		return self.phoneName(p) or (_("You") if g.humans == 1 else _("Player %d") % (p + 1))
 
 	def draw(self):
 		g = self.game

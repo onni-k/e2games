@@ -90,7 +90,7 @@ class Player:
 
 
 class Game:
-	def __init__(self, mode=0, rounds=0, players=1, level=1, doubleOut=True, names=None, rng=None):
+	def __init__(self, mode=0, rounds=0, players=1, level=1, doubleOut=True, names=None, rng=None, computers=None):
 		"""mode: index of MODES; players: 1 = against the computer, 2-4 people at
 		one remote; level of the computer; doubleOut for 501 / 301."""
 		self.rng = rng or random.Random()
@@ -100,7 +100,9 @@ class Game:
 		self.level = level % len(LEVELS)
 		self.doubleOut = doubleOut
 		names = list(names or [])
-		if players <= 1:
+		if computers is not None:                   # who plays on each seat: True for the computer
+			self.players = [Player(names[i] if i < len(names) else "", bool(c)) for i, c in enumerate(computers[:4])]
+		elif players <= 1:
 			self.players = [Player(names[0] if names else "", False), Player("", True)]
 		else:
 			self.players = [Player(names[i] if i < len(names) else "", False) for i in range(min(4, players))]

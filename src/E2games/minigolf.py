@@ -19,6 +19,8 @@ from .imageload import attachSkinImages, imageFolder, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import minigolf_engine as mg
 from . import gamesave
+from .registry import gameName
+from .seats import REMOTE, Plan, Seats
 from .storage import loadSettings, saveSettings
 
 PF_X, PF_Y = 30, 40           # the course picture on a 1280x720 screen
@@ -45,8 +47,9 @@ def millSize(L):
 	return int(2 * L + 16)
 
 
-class E2Minigolf(AimKeys, Drawing, Screen, HelpableScreen):
+class E2Minigolf(Seats, AimKeys, Drawing, Screen, HelpableScreen):
 	ORIGIN = (PF_X, PF_Y)         # place() uses places in the playfield
+	NAME = "minigolf"
 
 	def __init__(self, session):
 		self.colorKeys = {"red": _("RED: back to aiming"), "green": _("GREEN: number of players (new game)"),
@@ -148,12 +151,15 @@ class E2Minigolf(AimKeys, Drawing, Screen, HelpableScreen):
 		}, -1)
 		self["colorActions"] = HelpableActionMap(self, "ColorActions", {
 			"red": (self.keyBack, _("Back to aiming")),
-			"green": (self.keyPlayers, _("Number of players (new game)")),
-			"yellow": (self.keyNewGame, _("New game")),
+			"green": (self.openSeats, _("Number of players (new game)")),
+			"yellow": (self.openSeats, _("New game")),
 			"blue": (self.keyCard, _("Scorecard")),
 		}, -1)
 
 		data = loadSettings(SAVE_FILE)
+		self.settings = data
+		if "seats" not in data:                       # the settings of older versions
+			data["seats"] = [REMOTE] * max(1, min(mg.PLAYERS, int(data.get("players", 1))))
 		self.best = int(data.get("best", 0))
 		saved, extra = gamesave.restore("minigolf", mg, mg.Game)
 		if saved is not None and saved.state != saved.OVER:
@@ -163,7 +169,7 @@ class E2Minigolf(AimKeys, Drawing, Screen, HelpableScreen):
 				saved.ball.vx = saved.ball.vy = 0.0
 				saved.state = saved.AIM
 		else:
-			self.game = mg.Game(int(data.get("players", 1)))
+			self.game = mg.Game(len(self.seats()))
 		self.newBest = False
 		self.angle = 0.0
 		self.powerMode = False
@@ -187,6 +193,7 @@ class E2Minigolf(AimKeys, Drawing, Screen, HelpableScreen):
 		for name in self.cardNames + ["cardTitle", "powerFill"]:
 			self[name].hide()
 		self.place("powerFrame", "power", POWER_X - PF_X, POWER_Y - PF_Y)
+		self.startSeats()
 		self.bindArrows()
 		self.startShot()
 		self.lastTick = monotonic()
@@ -198,7 +205,7 @@ class E2Minigolf(AimKeys, Drawing, Screen, HelpableScreen):
 		self.store()
 
 	def store(self):
-		saveSettings(SAVE_FILE, {"players": self.game.players, "best": self.best})
+		saveSettings(SAVE_FILE, {"players": self.game.players, "best": self.best, "seats": self.settings.get("seats")})
 		game = self.game
 		started = game.hole > 0 or game.turn > 0 or game.strokes > 0
 		if game.state != game.OVER and started:
@@ -256,9 +263,20 @@ class E2Minigolf(AimKeys, Drawing, Screen, HelpableScreen):
 			self.power = 0.0
 			self.draw()
 
-	def keyPlayers(self):
-		self.game.players = self.game.players % mg.PLAYERS + 1
+	# ---- the players ----------------------------------------------------
+	def seatPlan(self):
+		return Plan(1, mg.PLAYERS, [REMOTE], kinds=(REMOTE,), extra=[("red", _("Back to aiming"))])
+
+	def gameTitle(self):
+		return gameName("minigolf")
+
+	def useSeats(self, kinds):
+		self.game.players = len(kinds)
 		self.keyNewGame()
+
+	def turnSeat(self):
+		game = self.game
+		return game.turn if game.state == game.AIM else None
 
 	def keyNewGame(self):
 		self.game.new_game()
@@ -319,7 +337,7 @@ class E2Minigolf(AimKeys, Drawing, Screen, HelpableScreen):
 				self[name].hide()
 
 	def playerName(self, p):
-		return _("Player %d") % (p + 1)
+		return self.phoneName(p) or _("Player %d") % (p + 1)
 
 	def holeName(self, n):
 		names = (_("Straight"), _("Corner"), _("Bumpers"), _("Sand trap"), _("Pond"), _("Uphill"), _("Windmill"),

@@ -2,7 +2,7 @@
 # E2games - Reversi screen.
 from . import _
 from . import reversi_engine as engine
-from .boardscreen import TWO_PLAYERS, BoardScreen
+from .boardscreen import BoardScreen
 
 CELL, X, Y = 82, 132, 32
 
@@ -45,7 +45,7 @@ class E2Reversi(BoardScreen):
 		info = ["%s: %d" % (self.sideName(side), g.count(side)) for side in (engine.BLACK, engine.WHITE)]
 		if g.passed and self.over is None:
 			info.append(_("%s cannot move") % self.sideName(g.passed))
-		if self.level() != TWO_PLAYERS:
+		if self.againstComputer():
 			info.insert(0, _("You: %s") % self.sideName(self.mySide()))
 		return info
 

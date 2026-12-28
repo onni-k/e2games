@@ -5,6 +5,7 @@ from . import theme
 from . import wordtiles_engine as engine
 from .imageload import PLUGIN_DIR
 from .panelscreen import PanelScreen
+from .seats import ComputerSeats
 from .registry import language
 from .wordlist import LANGUAGES, Words
 
@@ -13,7 +14,7 @@ RACK_X, RACK_Y, TILE, RACK_STEP = 206, 640, 60, 74
 SIZE = engine.SIZE
 
 
-class E2WordTiles(PanelScreen):
+class E2WordTiles(ComputerSeats, PanelScreen):
 	NAME = "wordtiles"
 	ENGINE = engine
 	GAME_CLASS = engine.Game

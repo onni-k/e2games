@@ -3,13 +3,14 @@
 from . import _
 from . import memory_engine
 from .gamescreen import GameScreen
+from .seats import COMPUTER, REMOTE, Plan, Seats
 from .registry import GAMES
 
 AREA_X, AREA_Y, AREA_W, AREA_H = 30, 24, 860, 672
 GAP = 10
 
 
-class E2Memory(GameScreen):
+class E2Memory(Seats, GameScreen):
 	NAME = "memory"
 	ENGINE = memory_engine
 	GAME_CLASS = memory_engine.Game
@@ -25,8 +26,34 @@ class E2Memory(GameScreen):
 
 	def newGame(self):
 		s = self.settings
-		mode = s.get("mode", 0)
+		kinds = self.seats()
+		mode = 0 if len(kinds) == 1 else 2 if kinds[1] == COMPUTER else 1
 		return memory_engine.Game(s.get("size", 1), 2 if mode == 1 else 1, mode == 2, s.get("level", 1), len(self.pictures))
+
+	# ---- the players ----------------------------------------------------------
+	def seatPlan(self):
+		return Plan(1, 2, [REMOTE, COMPUTER], first=(REMOTE,))
+
+	def seats(self):
+		s = self.settings
+		if "seats" not in s:                          # the settings of older versions
+			s["seats"] = [[REMOTE], [REMOTE, REMOTE], [REMOTE, COMPUTER]][s.get("mode", 0) % 3]
+		return Seats.seats(self)
+
+	def useSeats(self, kinds):
+		self.restart()
+
+	def turnSeat(self):
+		g = self.game
+		if g.over() or self.computersTurn() or len(g.open) == 2:
+			return None
+		return g.turn
+
+	def playerNames(self):
+		g = self.game
+		if g.computer:
+			return [_("You"), _("Computer")]
+		return [self.phoneName(p) or _("Player %d") % (p + 1) for p in range(2)]
 
 	def finished(self):
 		return self.game.over()
@@ -36,21 +63,17 @@ class E2Memory(GameScreen):
 			_("Find the two cards with the same picture. Whoever finds a pair plays again.")]
 
 	def colourKeys(self):
-		return {"red": (_("board size (new game)"), self.nextSize), "green": (_("players (new game)"), self.nextMode),
-			"yellow": (_("new game"), self.restart), "blue": (_("computer level (new game)"), self.nextLevel)}
+		return {"red": (_("board size (new game)"), self.nextSize), "green": (_("players (new game)"), self.openSeats),
+			"yellow": (_("new game"), self.openSeats), "blue": (_("computer level (new game)"), self.nextLevel)}
 
 	# ---- keys ------------------------------------------------------------
 	def nextSize(self):
 		self.settings["size"] = (self.settings.get("size", 1) + 1) % len(memory_engine.SIZES)
 		self.restart()
 
-	def nextMode(self):
-		self.settings["mode"] = (self.settings.get("mode", 0) + 1) % 3
-		self.restart()
-
 	def nextLevel(self):
 		self.settings["level"] = (self.settings.get("level", 1) + 1) % 3
-		self.settings["mode"] = 2
+		self.settings["seats"] = [REMOTE, COMPUTER]
 		self.restart()
 
 	def restart(self):
@@ -60,6 +83,7 @@ class E2Memory(GameScreen):
 		self.draw()
 
 	def started(self):
+		self.startSeats()
 		if len(self.game.open) == 2 or self.computersTurn():
 			self.later(900)
 
@@ -128,7 +152,7 @@ class E2Memory(GameScreen):
 			info += [_("Pairs: %d of %d") % (g.score[0], len(g.cards) // 2), _("Best: %s") % (best or "-")]
 			status = ""
 		else:
-			names = [_("You"), _("Computer")] if g.computer else [_("Player 1"), _("Player 2")]
+			names = self.playerNames()
 			sub = "%d x %d" % (g.cols, g.rows) + (", " + _("Level: %s") % level if g.computer else "")
 			info += ["%s: %d" % (names[p], g.score[p]) for p in range(2)]
 			status = _("Turn: %s") % names[g.turn]

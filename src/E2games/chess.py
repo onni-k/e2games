@@ -11,11 +11,12 @@ from Screens.Screen import Screen
 
 from . import _
 from .drawing import Drawing
-from .registry import groupName
+from .registry import gameName, groupName
 from .screenscale import screenScale
 from .imageload import attachSkinImages, imageFolder, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import chess_engine as ce
+from .seats import COMPUTER, REMOTE, Plan, Seats
 from .storage import loadSettings, saveSettings
 
 SQ = 76
@@ -28,9 +29,11 @@ SAVE_FILE = "/etc/enigma2/e2games_chess.json"
 PROMOTIONS = "QRBN"
 
 
-class E2Chess(Drawing, Screen, HelpableScreen):
+class E2Chess(Seats, Drawing, Screen, HelpableScreen):
+	NAME = "chess"
+
 	def __init__(self, session):
-		self.colorKeys = {"red": _("RED: take back a move"), "green": _("GREEN: opponent (computer level / two players)"),
+		self.colorKeys = {"red": _("RED: take back a move"), "green": _("GREEN: computer level"),
 			"yellow": _("YELLOW: new game"), "blue": _("BLUE: play with white / black (new game)")}
 		scale, res = screenScale()
 		self.boardScale = scale
@@ -116,15 +119,16 @@ class E2Chess(Drawing, Screen, HelpableScreen):
 		}, -1)
 		self["colorActions"] = HelpableActionMap(self, "ColorActions", {
 			"red": (self.keyUndo, _("Take back a move")),
-			"green": (self.keyOpponent, _("Opponent (computer level / two players)")),
-			"yellow": (self.keyNewGame, _("New game")),
+			"green": (self.keyOpponent, _("Computer level")),
+			"yellow": (self.openSeats, _("New game")),
 			"blue": (self.keySide, _("Play with white / black (new game)")),
 		}, -1)
 
 		data = loadSettings(SAVE_FILE)
 		self.level = int(data.get("level", 1)) % len(ce.LEVELS)
-		self.twoPlayers = bool(data.get("two", False))
-		self.playBlack = bool(data.get("black", False))
+		self.settings = data
+		if "seats" not in data:                       # the settings of older versions
+			data["seats"] = [REMOTE, REMOTE] if data.get("two") else [COMPUTER, REMOTE] if data.get("black") else [REMOTE, COMPUTER]
 		self.chess = ce.Position()
 		self.sans = []
 		for u in data.get("moves", []):
@@ -151,6 +155,34 @@ class E2Chess(Drawing, Screen, HelpableScreen):
 	def px(self, x):
 		return int(round(x * self.boardScale))
 
+	# ---- the players: seat 1 white, seat 2 black ---------------------------
+	def seatPlan(self):
+		return Plan(2, 2, [REMOTE, COMPUTER])
+
+	def gameTitle(self):
+		return gameName("chess")
+
+	@property
+	def twoPlayers(self):
+		return COMPUTER not in (self.seatKind(0), self.seatKind(1))
+
+	@property
+	def playBlack(self):
+		return self.seatKind(0) == COMPUTER and self.seatKind(1) != COMPUTER
+
+	def turnSeat(self):
+		if self.over or self.computerTurn():
+			return None
+		return 0 if self.chess.white else 1
+
+	def useSeats(self, kinds):
+		self.keyNewGame()
+
+	def sideName(self, white):
+		name = self.phoneName(0 if white else 1)
+		colour = _("White") if white else _("Black")
+		return "%s (%s)" % (colour, name) if name else colour
+
 	# ---- board orientation ---------------------------------------------
 	def flipped(self):
 		return self.playBlack and not self.twoPlayers
@@ -161,14 +193,8 @@ class E2Chess(Drawing, Screen, HelpableScreen):
 			col, row = 7 - col, 7 - row
 		return BOARD_X + col * SQ, BOARD_Y + (7 - row) * SQ
 
-	def computerColour(self):
-		"""True for white, False for black, None in a two player game."""
-		if self.twoPlayers:
-			return None
-		return self.playBlack             # the computer has white when the player has black
-
 	def computerTurn(self):
-		return not self.over and self.computerColour() is not None and self.chess.white == self.computerColour()
+		return not self.over and self.seatKind(0 if self.chess.white else 1) == COMPUTER
 
 	# ---- start / stop -------------------------------------------------
 	def gameStart(self):
@@ -184,6 +210,7 @@ class E2Chess(Drawing, Screen, HelpableScreen):
 		self["check"].instance.setPixmap(self.pic("check"))
 		self["last0"].instance.setPixmap(self.pic("last"))
 		self["last1"].instance.setPixmap(self.pic("last"))
+		self.startSeats()
 		self.draw()
 		self.nextTurn()
 
@@ -193,7 +220,7 @@ class E2Chess(Drawing, Screen, HelpableScreen):
 
 	def store(self):
 		moves = [self.chess.uci(u[0]) for u in self.chess.history]
-		saveSettings(SAVE_FILE, {"moves": moves if not self.over else [], "level": self.level, "two": self.twoPlayers, "black": self.playBlack})
+		saveSettings(SAVE_FILE, {"moves": moves if not self.over else [], "level": self.level, "seats": self.settings.get("seats")})
 
 	def keyExit(self):
 		self.close()
@@ -295,13 +322,7 @@ class E2Chess(Drawing, Screen, HelpableScreen):
 
 	def keyOpponent(self):
 		self.thinkTimer.stop()
-		if self.twoPlayers:
-			self.twoPlayers = False
-			self.level = 0
-		elif self.level == len(ce.LEVELS) - 1:
-			self.twoPlayers = True
-		else:
-			self.level += 1
+		self.level = (self.level + 1) % len(ce.LEVELS)
 		self.store()
 		self.nextTurn()
 
@@ -314,9 +335,9 @@ class E2Chess(Drawing, Screen, HelpableScreen):
 		self.nextTurn()
 
 	def keySide(self):
-		self.playBlack = not self.playBlack
-		if self.twoPlayers:
-			self.twoPlayers = False
+		self.settings["seats"] = list(reversed(self.seats()))
+		if self.table:
+			self.table.offer(self.phoneSeats())
 		self.keyNewGame()
 
 	# ---- drawing --------------------------------------------------------
@@ -371,7 +392,6 @@ class E2Chess(Drawing, Screen, HelpableScreen):
 			self.setText("opponent", _("Two players"))
 		else:
 			self.setText("opponent", _("Against the computer") + "\n" + _("Level: %s") % levels[self.level])
-		colour = _("White") if pos.white else _("Black")
 		if self.over:
 			winner, reason = self.over
 			reasons = {"mate": _("Checkmate"), "stalemate": _("Stalemate"), "material": _("Not enough pieces to mate"),
@@ -379,7 +399,7 @@ class E2Chess(Drawing, Screen, HelpableScreen):
 			if winner == "draw":
 				result = _("Draw")
 			elif self.twoPlayers:
-				result = _("White wins") if winner == "w" else _("Black wins")
+				result = _("%s wins!") % self.sideName(winner == "w")
 			else:
 				result = _("You win!") if (winner == "b") == self.playBlack else _("The computer wins")
 			self.setText("status", reasons[reason])
@@ -392,7 +412,7 @@ class E2Chess(Drawing, Screen, HelpableScreen):
 			if self.computerTurn():
 				status = _("The computer is thinking...")
 			elif self.twoPlayers:
-				status = _("%s to move") % colour
+				status = _("%s to move") % self.sideName(pos.white)
 			else:
 				status = _("Your move")
 			if pos.in_check():

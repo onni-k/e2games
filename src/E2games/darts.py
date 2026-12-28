@@ -7,6 +7,7 @@ from enigma import eActionMap
 from . import _
 from . import darts_engine as engine
 from .gamescreen import GameScreen
+from .seats import COMPUTER, REMOTE, Plan, Seats
 from .glide import LOST_KEY
 
 BOARD = 660                   # the board picture, on a 1280x720 screen
@@ -28,7 +29,7 @@ def modeName(game):
 	return (_("%d, double out") if game.doubleOut else _("%d, any finish")) % game.start
 
 
-class E2Darts(GameScreen):
+class E2Darts(Seats, GameScreen):
 	NAME = "darts"
 	ENGINE = engine
 	GAME_CLASS = engine.Game
@@ -38,6 +39,7 @@ class E2Darts(GameScreen):
 		self.game = self.savedGame() or self.newGame()
 		self.held = {}
 		self.pressed = {}
+		self.phoneDown = set()
 		self.keysBound = False
 		self.lastTick = 0.0
 		self.wait = 0.0                     # time since the turn was over
@@ -50,14 +52,56 @@ class E2Darts(GameScreen):
 
 	def newGame(self):
 		s = self.settings
-		return engine.Game(s.get("mode", 0), s.get("rounds", 0), s.get("players", 1), s.get("level", 1), s.get("double", True),
-			[self.playerName(i, s.get("players", 1)) for i in range(4)])
+		kinds = self.seats()
+		return engine.Game(s.get("mode", 0), s.get("rounds", 0), len(kinds), s.get("level", 1), s.get("double", True),
+			[self.playerName(i, kinds) for i in range(len(kinds))], computers=[k == COMPUTER for k in kinds])
 
-	@staticmethod
-	def playerName(i, players):
-		if players <= 1:
+	def playerName(self, i, kinds):
+		if self.phoneName(i):
+			return self.phoneName(i)
+		if kinds[i] == COMPUTER:
+			return ""
+		if len([k for k in kinds if k != COMPUTER]) <= 1:
 			return _("You")
 		return _("Player %d") % (i + 1)
+
+	# ---- the players --------------------------------------------------------------------------
+	def seatPlan(self):
+		return Plan(1, 4, [REMOTE, COMPUTER], hold=True)
+
+	def seats(self):
+		s = self.settings
+		if "seats" not in s:                          # the settings of older versions
+			n = s.get("players", 1)
+			s["seats"] = [REMOTE, COMPUTER] if n <= 1 else [REMOTE] * min(4, n)
+		return Seats.seats(self)
+
+	def useSeats(self, kinds):
+		self.restart()
+
+	def turnSeat(self):
+		g = self.game
+		if g.state == engine.OVER or g.player().computer:
+			return None
+		return g.turn
+
+	def phoneAct(self, seat, action):
+		"""The phone holds the arrows down like the remote control."""
+		if action.get("do") != "key" or self.turnSeat() != seat or not self.execing:
+			return False
+		key, down = action.get("key"), action.get("down", True)
+		code = {"left": 105, "right": 106, "up": 103, "down": 108}.get(key)
+		if code is not None:
+			self.rawKey(code, 0 if down else 1)
+			if down:
+				self.phoneDown.add(code)
+			else:
+				self.phoneDown.discard(code)
+			return True
+		if key == "ok" and down:
+			self.keyOk()
+			return True
+		return False
 
 	def finished(self):
 		return self.game.state == engine.OVER
@@ -68,11 +112,12 @@ class E2Darts(GameScreen):
 			_("Cottage board: most points wins. 501 and 301: down to exactly 0, the last dart a double when double out is on. Around the clock: 1 to 20, then the bull.")]
 
 	def colourKeys(self):
-		return {"red": (_("game (new game)"), self.nextMode), "green": (_("players (new game)"), self.nextPlayers),
+		return {"red": (_("game (new game)"), self.nextMode), "green": (_("players (new game)"), self.openSeats),
 			"yellow": (_("computer level (new game)"), self.nextLevel), "blue": (_("rounds / double out"), self.nextOption)}
 
 	# ---- start and end ------------------------------------------------------------------------
 	def started(self):
+		self.startSeats()
 		eActionMap.getInstance().bindAction("", -0x7FFFFFFF, self.rawKey)
 		self.keysBound = True
 		self.lastTick = monotonic()
@@ -123,9 +168,6 @@ class E2Darts(GameScreen):
 	def nextMode(self):
 		self.change("mode", list(range(len(engine.MODES))))
 
-	def nextPlayers(self):
-		self.change("players", [1, 2, 3, 4])
-
 	def nextLevel(self):
 		self.change("level", [0, 1, 2])
 
@@ -165,6 +207,9 @@ class E2Darts(GameScreen):
 	def step(self):
 		now = monotonic()
 		dt, self.lastTick = max(0.0, min(now - self.lastTick, 0.1)), now
+		for code in self.phoneDown:                   # a phone does not repeat a key that is held
+			if code in self.held:
+				self.held[code] = now
 		for key in list(self.held):
 			if now - self.held[key] > LOST_KEY:
 				del self.held[key]
@@ -237,7 +282,7 @@ class E2Darts(GameScreen):
 
 	def name(self, i):
 		p = self.game.players[i]
-		return _("Computer") if p.computer else p.name or self.playerName(i, len(self.game.players))
+		return _("Computer") if p.computer else p.name or _("Player %d") % (i + 1)
 
 	def scoreText(self, p):
 		g = self.game

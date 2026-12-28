@@ -1,0 +1,136 @@
+# Pelien säännöt sellaisina kuin niitä pelataan pöydän ääressä (rules.py näyttää ne E2gamesin sääntöjen alla), GPL-3.0-or-later.
+# Kirjoitettu E2gamesia varten; linkeistä lisää.
+
+[backgammon]
+Kaksi pelaajaa, kummallakin 15 nappulaa, kulkee vastakkaisiin suuntiin 24 kärjen ympäri kahden nopan mukaan; tuplat pelataan neljästi. Yksinäinen nappula, johon lyödään, joutuu palkille, ja sen on palattava peliin ennen muita siirtoja. Kun kaikki omat nappulat ovat kotialueella, ne pelataan ulos; ensimmäisenä kaikki ulos pelannut voittaa, kaksinkertaisesti (gammon) tai kolminkertaisesti (backgammon), jos toinen ei ole saanut yhtään ulos. Monet pelaavat myös tuplauskuution kanssa.
+Wikipedia: https://fi.wikipedia.org/wiki/Backgammon
+
+[billiards]
+Kasipalloa pelataan lyöntipallolla ja viidellätoista pallolla: seitsemän täysväristä, seitsemän raidallista ja musta kasi. Aloituksen jälkeen pelaaja saa ryhmänsä pussittamalla sääntöjen mukaisesti sen pallon, ja hän jatkaa niin kauan kuin oman ryhmän pallo menee pussiin. Virheet (lyöntipallo pussiin, väärä pallo ensin, mikään pallo ei koske vallia) antavat vastustajalle vapaan pallon. Musta pussitetaan viimeisenä ilmoitettuun pussiin; liian aikaisin pussitettu musta häviää pelin.
+Wikipedia: https://en.wikipedia.org/wiki/Eight-ball
+
+[blackjack]
+Pelaajat pelaavat jakajaa vastaan, eivät toisiaan. Kortit ovat numeronsa arvoisia, kuvakortit 10 ja ässä 1 tai 11. Pelaaja ottaa kortin tai jää ja yrittää päästä jakajaa lähemmäksi 21:tä menemättä yli. Jakajan on otettava 16:een asti ja jäätävä 17:ään. Kahden ensimmäisen kortin ässä ja kymppikortti on blackjack, josta maksetaan yleensä 3:2. Tuplaus, parin jakaminen ja vakuutus ovat tavallisia lisäsääntöjä.
+Wikipedia: https://fi.wikipedia.org/wiki/Blackjack
+
+[bowling]
+Keilailussa kymmenen keilaa seisoo kolmiossa radan päässä, ja pelissä on kymmenen ruutua, kussakin kaksi heittoa. Kaikki keilat ensimmäisellä heitolla on kaato (10 ja kahden seuraavan heiton pisteet), kahdella heitolla paikko (10 ja seuraavan heiton pisteet). Kymmenes ruutu antaa kaadon tai paikon jälkeen yhden tai kaksi lisäheittoa. Täydellinen peli, kaksitoista kaatoa, on 300 pistettä.
+Wikipedia: https://en.wikipedia.org/wiki/Ten-pin_bowling
+
+[checkers]
+Tammea pelataan 8 x 8 -laudan tummilla ruuduilla, ja kummallakin on 12 nappulaa. Nappulat liikkuvat vinottain eteenpäin yhden ruudun ja lyövät hyppäämällä vastustajan nappulan yli sen takana olevaan tyhjään ruutuun; lyöminen on pakollista, ja samalla siirrolla voi hypätä monta kertaa. Vastakkaiselle riville päässyt nappula kruunataan kuninkaaksi, joka saa liikkua ja lyödä myös taaksepäin. Se, joka ei voi siirtää, häviää. Monissa maissa kuningas liikkuu pitkiä matkoja.
+Wikipedia: https://en.wikipedia.org/wiki/Draughts
+
+[chess]
+Kahdella pelaajalla on kummallakin kuusitoista nappulaa – kuningas, kuningatar, kaksi tornia, lähettiä ja ratsua sekä kahdeksan sotilasta – ja he siirtävät vuorotellen, valkea ensin. Jokainen nappulatyyppi liikkuu omalla tavallaan, ja nappula lyö siirtymällä vastustajan nappulan ruutuun. Tavoite on matti: kuningas on uhattuna eikä pääse pakoon. Erikoissiirtoja ovat linnoitus, ohestalyönti ja sotilaan korotus viimeisellä rivillä. Peli päättyy tasan patissa, sopimuksella, kolminkertaisessa toistossa tai 50 siirron säännöllä.
+Wikipedia: https://fi.wikipedia.org/wiki/Shakki
+
+[codebreak]
+Härät ja lehmät on vanha kynä ja paperi -peli kahdelle: toinen keksii salaisen nelinumeroisen luvun, jossa on eri numerot, ja toinen arvaa. Jokaiseen arvaukseen vastataan härkien (oikea numero oikealla paikalla) ja lehmien (oikea numero väärällä paikalla) määrällä. Mitä vähemmän arvauksia, sen parempi. Värillisillä nastoilla pelattavat lautapelit noudattavat samaa ajatusta.
+Wikipedia: https://en.wikipedia.org/wiki/Bulls_and_cows
+
+[darts]
+Tikkoja heitetään kolme kerrallaan pyöreään tauluun, joka on jaettu kahteenkymmeneen numeroituun sektoriin; siinä on tuplarengas, triplarengas ja keskellä napakymppi (25 ja 50). Tavallisin peli on 501: jokainen aloittaa 501:stä ja vähentää heittämänsä pisteet; viimeisen tikan on osuttava tuplaan, jotta päästään tasan nollaan, ja liian suuri heitto päättää vuoron ilman pisteitä. Kellon ympäri ja cricket ovat muita tunnettuja pelejä.
+Wikipedia: https://en.wikipedia.org/wiki/Darts
+
+[dice]
+Yacht-perheen noppapelejä pelataan viidellä nopalla ja pistelomakkeella. Vuorollaan pelaaja saa heittää kolme kertaa ja pitää noppia heittojen välillä, ja sitten tulos on kirjattava yhteen vapaaseen kohtaan: ykköset–kuutoset, kolme ja neljä samaa, täyskäsi, pieni ja suuri suora, viisi samaa ja sattuma. Yläosan hyvästä tuloksesta saa bonuksen. Kun kaikki kohdat on täytetty, suurin summa voittaa.
+Wikipedia: https://en.wikipedia.org/wiki/Yacht_(dice_game)
+
+[domino]
+Kuutosdominossa on 28 laattaa, joiden kummassakin päässä on 0–6 silmää. Estopelissä pelaajat ottavat seitsemän laattaa (useammalla pelaajalla vähemmän) ja lisäävät vuorotellen laatan rivin päähän niin, että koskettavat päät sopivat; joka ei voi pelata, passaa. Ensimmäisenä laattansa pelannut voittaa jaon ja saa muiden käsiin jääneet silmät. Nostopelissä pelaaja, joka ei voi pelata, nostaa varastosta.
+Wikipedia: https://en.wikipedia.org/wiki/Dominoes
+
+[four]
+Kaksi pelaajaa pudottaa vuorotellen värinsä kiekkoja pystyssä olevan ruudukon seitsemään sarakkeeseen, jossa on kuusi riviä; kiekko putoaa alimpaan vapaaseen kohtaan. Ensimmäisenä neljä kiekkoa riviin – vaakaan, pystyyn tai vinottain – saanut voittaa; täysi ruudukko ilman sellaista riviä on tasapeli. Täydellisesti pelaten aloittaja voittaa aina.
+
+[halma]
+Halma keksittiin noin vuonna 1883, ja sitä pelataan 16 x 16 ruudun laudalla; kiinanshakki on sen tähden muotoinen sukulainen. Jokainen aloittaa nappuloilla nurkasta ja yrittää siirtää ne kaikki vastakkaiseen nurkkaan. Nappula siirtyy askeleen viereiseen vapaaseen ruutuun tai hyppää viereisen nappulan (minkä värisen tahansa) yli sen takana olevaan vapaaseen ruutuun; hyppyjä voi ketjuttaa samalla vuorolla. Mitään ei lyödä.
+Wikipedia: https://en.wikipedia.org/wiki/Halma
+
+[hockey]
+Ilmakiekkoa pelataan pöydällä, jonka pienistä rei'istä puhalletaan ilmaa. Kaksi pelaajaa lyö kevyttä kiekkoa pyöreillä mailoilla ja yrittää saada sen vastustajan maalirakoon; kiekkoa saa lyödä vain omalla puolellaan. Yleensä seitsemään maaliin ensin päässyt voittaa.
+Wikipedia: https://en.wikipedia.org/wiki/Air_hockey
+
+[jpoker]
+Videopokeria pelataan peliautomaatin kaltaisella laitteella: jaetaan viisi korttia, pelaaja pitää haluamansa ja muut vaihdetaan kerran. Lopullisesta kädestä maksetaan taulukon mukaan: jätkäpari tai parempi, kaksi paria, kolmoset ja niin edelleen kuningasvärisuoraan asti. Jokeripokerissa pakassa on jokeri, joka käy minä korttina tahansa, ja pienin voitto tulee yleensä kuningasparista.
+Wikipedia: https://en.wikipedia.org/wiki/Video_poker
+
+[ludo]
+Kahdella–neljällä pelaajalla on kullakin neljä nappulaa kotipesässä. Kuutonen tuo nappulan lähtöruutuun ja antaa uuden heiton; nappulat kiertävät lautaa heitetyn silmäluvun verran ja menevät lopuksi oman värinsä maalisuoralle. Vastustajan nappulan päälle osunut nappula lähettää sen takaisin kotiin. Ensimmäisenä kaikki neljä maaliin saanut voittaa. Monissa perheissä on omia sääntöjä, esimerkiksi kolme heittoa kuutosen saamiseksi.
+Wikipedia: https://en.wikipedia.org/wiki/Ludo
+
+[mahjong]
+Mahjong-pasianssissa käytetään kiinalaisen mahjongin 144 laattaa, jotka on kasattu kuvioksi, esimerkiksi kilpikonnaksi. Laatta on vapaa, kun sen päällä ei ole laattaa ja sen vasen tai oikea sivu on vapaa. Kaksi samanlaista vapaata laattaa poistetaan (myös mitkä tahansa kaksi kukkaa ja mitkä tahansa kaksi vuodenaikaa sopivat yhteen). Peli on voitettu, kun kaikki laatat ovat poissa, ja hävitty, kun vapaita pareja ei enää ole.
+Wikipedia: https://en.wikipedia.org/wiki/Mahjong_solitaire
+
+[maumau]
+Mau-Mauta pelataan Saksassa 32 kortin pakalla, viisi korttia kullekin. Kortin saa laittaa poistopakkaan, kun se on samaa maata tai samaa arvoa kuin päällimmäinen; joka ei voi pelata, nostaa kortin. Seiska saa seuraavan nostamaan kaksi, kasi ohittaa seuraavan, ja jätkän saa pelata minkä tahansa päälle ja se valitsee maan. Kun yksi kortti on jäljellä, sanotaan "Mau", ja viimeisen kanssa "Mau-Mau"; unohtaminen maksaa sakkokortteja.
+Wikipedia: https://en.wikipedia.org/wiki/Mau-Mau_(card_game)
+
+[memory]
+Muistipeliä pelataan korttipareilla, jotka ovat kuvapuoli alaspäin. Pelaaja kääntää kaksi korttia; jos ne ovat samat, hän saa ne ja jatkaa, muuten ne käännetään takaisin ja seuraava yrittää. Koko taito on muistaa, missä kortit ovat. Eniten pareja kerännyt voittaa.
+Wikipedia: https://en.wikipedia.org/wiki/Concentration_(card_game)
+
+[mill]
+Myllyä pelataan laudalla, jossa on kolme sivujensa keskeltä yhdistettyä neliötä ja 24 pistettä. Ensin kumpikin asettaa vuorotellen yhdeksän nappulaa, sitten niitä siirretään viivoja pitkin viereiseen vapaaseen pisteeseen. Kolme nappulaa samalla viivalla on mylly, ja pelaaja poistaa yhden vastustajan nappulan (ei myllystä, jos muita on). Kolmeen nappulaan jäänyt pelaaja saa hypätä mihin tahansa vapaaseen pisteeseen; kahdella nappulalla tai ilman siirtoja hän häviää.
+Wikipedia: https://en.wikipedia.org/wiki/Nine_men%27s_morris
+
+[minigolf]
+Minigolfia pelataan lyhyillä radoilla, joilla on esteitä kuten mutkia, mäkiä, siltoja ja vettä. Jokainen lyö pallon lähtöpaikalta reikään mahdollisimman vähillä lyönneillä; radalta pois tai veteen mennyt pallo maksaa yleensä rangaistuslyönnin. Monilla kentillä radalla on enimmäislyöntimäärä. Kaikkien ratojen jälkeen pienin yhteistulos voittaa.
+Wikipedia: https://en.wikipedia.org/wiki/Miniature_golf
+
+[mustamaija]
+Musta Maija on suomalainen korttipeli kolmelle–viidelle pelaajalle 52 kortin pakalla; ässä on suurin. Jokaisella on viisi korttia, loput ovat pakkana, ja sen alin kortti näyttää valtin (pata ei ole koskaan valtti). Hyökkääjä pelaa seuraavalle yhden tai useamman saman maan kortin, ja tämä kaataa ne saman maan isommilla korteilla tai valteilla ja ottaa loput käteensä. Niin kauan kuin pakkaa riittää, kaikki täydentävät kätensä viiteen. Patarouvaa ei voi kaataa eikä se kaada mitään; viimeinen, jolle jää kortteja – ja rouva – häviää.
+Wikipedia: https://fi.wikipedia.org/wiki/Musta_Maija
+
+[nonogram]
+Nonogrammi on kuvallinen logiikkapulma: kunkin rivin vieressä ja sarakkeen yläpuolella olevat numerot kertovat järjestyksessä, kuinka pitkiä täytettyjen ruutujen jonoja siinä on, ja jonojen välissä on ainakin yksi tyhjä ruutu. Rivien ja sarakkeiden vihjeitä yhdistelemällä koko kuva löytyy arvaamatta.
+Wikipedia: https://en.wikipedia.org/wiki/Nonogram
+
+[reversi]
+Reversiä pelataan 8 x 8 -laudalla kiekoilla, jotka ovat toiselta puolelta mustia ja toiselta valkoisia; aluksi keskellä on neljä kiekkoa. Pelaaja laittaa kiekon niin, että yksi tai useampi rivi vastustajan kiekkoja jää uuden kiekon ja hänen toisen kiekkonsa väliin; kaikki väliin jääneet käännetään. Joka ei voi tehdä sellaista siirtoa, passaa. Kun kumpikaan ei voi siirtää, se, jolla on enemmän kiekkoja, voittaa.
+Wikipedia: https://en.wikipedia.org/wiki/Reversi
+
+[ristiseiska]
+Ristiseiska on suosittu suomalainen korttipeli kolmelle–viidelle pelaajalle, ja kaikki 52 korttia jaetaan. Ristiseiskan saanut aloittaa. Seiskat aloittavat maiden rivit; rivissä kutonen tulee ennen kasia ja kasi ennen vitosta, ja sitten kortteja lisätään yksi kerrallaan ylös kuninkaaseen ja alas ässään. Joka ei voi pelata, ottaa kortin edelliseltä pelaajalta. Kuninkaan tai ässän pelaaminen antaa luvan yhteen korttiin lisää. Ensimmäisenä korteistaan päässyt voittaa, ja muut saavat pisteitä käteen jääneistä korteista.
+Wikipedia: https://fi.wikipedia.org/wiki/Ristiseiska
+
+[roulette]
+Kuula pyörii pyörässä, jossa on numeroidut lokerot, eurooppalaisessa pyörässä 0–36. Pelaajat lyövät vetoa yksittäisistä numeroista tai niiden ryhmistä (punainen tai musta, pariton tai parillinen, pienet tai suuret, tusinat, sarakkeet, rivit), ja yhden numeron veto maksaa 35:1. Nolla ei kuulu mihinkään tasarahaa maksavaan ryhmään, mikä antaa kasinolle sen edun.
+Wikipedia: https://en.wikipedia.org/wiki/Roulette
+
+[rummy]
+Rommissa pelaaja nostaa vuorollaan kortin pakasta tai poistopinosta ja pudottaa yhden, ja yrittää muodostaa yhdistelmiä: kolme tai neljä samanarvoista korttia ja kolmen tai useamman saman maan kortin suoria. Yhdistelmät lasketaan pöytään, ja niihin voi lisätä kortteja. Korteistaan päässyt lopettaa jaon, ja muut laskevat käteen jääneet kortit. Saksalaisessa rommissa (Rommé) käytetään kahta pakkaa jokereineen, ja ensimmäisen laskun on oltava vähintään 40 pistettä.
+Wikipedia: https://en.wikipedia.org/wiki/Rummy
+
+[same]
+SameGamessa suorakulmio on täynnä muutaman värin kiviä. Kahden tai useamman samanvärisen kiven ryhmä poistetaan; yläpuolella olevat kivet putoavat alas, ja tyhjät sarakkeet painuvat yhteen. Isot ryhmät tuovat paljon enemmän pisteitä kuin pienet, ja tyhjä lauta antaa lisäpisteitä.
+Wikipedia: https://en.wikipedia.org/wiki/SameGame
+
+[schafkopf]
+Schafkopf on Baijerin klassinen korttipeli neljälle pelaajalle saksalaisen pakan 32 kortilla. Ylimmät ja alimmat (ober ja unter) ovat aina korkeimmat valtit, sitten hertat. Tavallisessa pelissä pelaaja kutsuu ässän, jota hänellä ei ole, ja sen haltijasta tulee hänen salainen parinsa; yhdessä he tarvitsevat 61 korttipistettä 120:stä. Soolo ja Wenz ovat yhden pelaajan pelejä kolmea vastaan.
+Wikipedia: https://en.wikipedia.org/wiki/Schafkopf
+
+[seabattle]
+Laivanupotus on vanha kynä ja paperi -peli kahdelle: kumpikin piirtää laivastonsa piiloon 10 x 10 ruudun ruudukkoon, ja pelaajat ampuvat vuorotellen koordinaatteja huutamalla. Toinen vastaa "ohi", "osui" tai "upposi". Ensimmäisenä koko vastustajan laivaston upottanut voittaa.
+
+[skat]
+Skat on Saksan kansallinen korttipeli kolmelle pelaajalle 32 kortilla. Huutokaupan voittaja pelaa yksin kahta muuta vastaan ja saa ottaa skatin kaksi korttia. Maapelissä neljä jätkää ja valittu maa ovat valtteja, grandissa vain jätkät, ja nollapelissä valtteja ei ole ja pelinviejä ei saa ottaa yhtään tikkiä. Pelinviejä tarvitsee 61 korttipistettä 120:stä.
+Wikipedia: https://en.wikipedia.org/wiki/Skat_(card_game)
+
+[slide]
+15-pelissä on viisitoista numeroitua laattaa 4 x 4 -kehyksessä, ja yksi paikka on tyhjä. Tyhjän paikan vieressä oleva laatta liukuu siihen, ja tavoite on saada laatat järjestykseen. Vain puolet kaikista sekoitetuista asennoista voidaan ratkaista, mikä teki pulmasta kuuluisan 1880-luvulla.
+Wikipedia: https://en.wikipedia.org/wiki/15_puzzle
+
+[solitaire]
+Klondike on tunnetuin pasianssi: 28 korttia jaetaan seitsemään sarakkeeseen päällimmäiset kuvapuoli ylöspäin, ja loput ovat pakkana. Sarakkeisiin kortteja rakennetaan alaspäin vuorovärein, ja kuninkaan tai kuninkaasta alkavan sarjan saa siirtää tyhjään sarakkeeseen. Ässät aloittavat neljä peruspinoa, joihin rakennetaan maittain kuninkaaseen asti. Pakasta käännetään yksi tai kolme korttia kerrallaan. Peli on voitettu, kun kaikki kortit ovat peruspinoissa.
+Wikipedia: https://en.wikipedia.org/wiki/Klondike_(solitaire)
+
+[spider]
+Hämähäkki on kahden pakan pasianssi: 54 korttia jaetaan kymmeneen sarakkeeseen, ja loput ovat pakkana. Kortteja rakennetaan alaspäin maasta riippumatta, mutta vain saman maan sarjoja voi siirtää kokonaisina. Täysi saman maan sarja kuninkaasta ässään poistetaan. Kun mikään siirto ei auta, jaetaan kymmenen korttia lisää, yksi kuhunkin sarakkeeseen. Hämähäkkiä voi pelata yhdellä, kahdella tai neljällä maalla.
+Wikipedia: https://en.wikipedia.org/wiki/Spider_(solitaire)
+
+[sudoku]
+Sudokussa 9 x 9 ruudun ruudukko, joka on jaettu yhdeksään 3 x 3 -laatikkoon, on osittain täytetty numeroilla. Tyhjät ruudut on täytettävä niin, että jokaisella rivillä, sarakkeella ja laatikolla on jokainen numero 1–9 tasan kerran. Hyvällä pulmalla on vain yksi ratkaisu, jonka löytää pelkällä päättelyllä.
+Wikipedia: https://fi.wikipedia.org/wiki/Sudoku

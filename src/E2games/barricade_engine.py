@@ -49,8 +49,10 @@ class Game:
 		self.state = ROLL
 		self.last = None              # (from, to)
 
-	def isComputer(self):
-		return self.turn >= self.humans
+	def isComputer(self, player=None):
+		player = self.turn if player is None else player
+		robots = getattr(self, "robots", None)        # the seats of the computers, when they are not the last ones
+		return robots[player] if robots else player >= self.humans
 
 	def winner(self):
 		return next((p for p in range(self.players) if GOAL in self.men[p]), None)

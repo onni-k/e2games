@@ -1,59 +1,69 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# E2games - Rope Swing: a rope hangs from a branch at the shore of a lake.  The
-# jumper pushes off the bank, swings higher by leaning with the swing (LEFT /
-# RIGHT), lets go with OK and flies into the lake: the further, the better.
-# Pure Python, no Enigma2 imports.  Metres and seconds; x from the edge of the
-# shore towards the lake, y upwards from the water.
+# E2games - Rope Swing: a rope hangs from the beam of a high frame in the middle
+# of a lake.  The jumper gets going with a kick, swings higher by leaning with
+# the swing (LEFT / RIGHT) - with enough speed all the way round - lets go with
+# OK and flies: forwards (to the right) the metres count up, backwards they
+# count down.  The players take turns; the most metres in all win.
+# Pure Python, no Enigma2 imports.  Metres and seconds; x from the point under
+# the beam (to the right), y upwards from the water.
 import math
 import random
 
 G = 9.81
-PIVOT = (0.0, 7.0)            # the branch, above the edge of the shore
-LENGTH = 5.0                  # the rope
-BANK = 1.0                    # the shore is 1 m above the water
-START = -0.75                 # the angle of the rope when the jumper stands on the bank (radians, minus = towards the shore)
-PUMP = 1.15                   # rad/s2 the jumper adds when leaning with the swing (or takes when against it)
-DAMPING = 0.07
-TOP = math.radians(78)        # the rope can not swing higher than this
-GRIP = 20.0                   # seconds until the hands slip
+PIVOT = (0.0, 8.0)            # the beam
+LENGTH = 5.0                  # the rope; it is taut enough to go round and round
+KICK = 1.2                    # rad/s of the first push, forwards
+PUMP = 1.5                    # rad/s2 the jumper adds when leaning with the swing (or takes when against it)
+DAMPING = 0.36
+GRIP = 25.0                   # seconds until the hands slip
 WIND = 0.7                    # m/s2 of wind, at most, one way or the other
 JUMPS = (3, 5, 1)             # jumps for each player
+PLAYERS = 3                   # the usual number of players
+MOST = 4
 STEP = 0.01                   # seconds of one step of the swing and the flight
+LEVELS = (0.16, 0.08, 0.03)   # how far (radians) a computer jumper may miss its moment
 
 READY, SWING, FLY, LANDED, OVER = "ready", "swing", "fly", "landed", "over"
-WATER, SHORE = "water", "shore"
 
 
 class Player:
-	def __init__(self, name):
+	def __init__(self, name, computer=False):
 		self.name = name
-		self.jumps = []           # metres (0 for a jump that ended on the shore)
+		self.computer = computer
+		self.jumps = []           # metres, minus for a jump backwards
 
 	def best(self):
 		return max(self.jumps) if self.jumps else 0.0
 
+	def total(self):
+		return round(sum(self.jumps), 2)
+
 
 class Game:
-	def __init__(self, players=1, jumps=0, names=None, rng=None):
+	def __init__(self, players=PLAYERS, jumps=0, names=None, computers=(), level=1, rng=None):
 		self.rng = rng or random.Random()
 		names = list(names or [])
-		self.players = [Player(names[i] if i < len(names) else "") for i in range(max(1, min(4, players)))]
+		n = max(1, min(MOST, players))
+		self.players = [Player(names[i] if i < len(names) else "", i in computers) for i in range(n)]
 		self.jumpsEach = JUMPS[jumps % len(JUMPS)]
+		self.level = level % len(LEVELS)
 		self.turn = 0
 		self.state = READY
 		self.newJump()
 
 	def newJump(self):
-		self.angle, self.speed = START, 0.0
+		self.angle, self.speed = 0.0, 0.0
 		self.x, self.y = self.hands()
 		self.vx = self.vy = 0.0
 		self.time = 0.0
 		self.flight = 0.0
+		self.top = self.y                 # the highest point of the flight
 		self.wind = round(self.rng.uniform(-WIND, WIND), 1)
-		self.landing = None           # WATER or SHORE
 		self.distance = 0.0
-		self.highest = abs(START)
+		self.highest = 0.0                # the biggest swing, radians from straight down (pi = over the beam)
+		self.rounds = 0                   # times the jumper went over the beam
 		self.leaning = 0
+		self.plan = None                  # a computer jumper: (time to wait, the angle to let go)
 
 	def player(self):
 		return self.players[self.turn]
@@ -63,14 +73,18 @@ class Game:
 		"""Where the jumper holds the rope."""
 		return PIVOT[0] + LENGTH * math.sin(self.angle), PIVOT[1] - LENGTH * math.cos(self.angle)
 
+	def swingAngle(self):
+		"""The angle of the rope, -pi..pi, 0 = straight down, plus = forwards."""
+		return math.atan2(math.sin(self.angle), math.cos(self.angle))
+
 	def push(self):
-		"""Push off the bank."""
+		"""The kick that starts the swing."""
 		if self.state == READY:
 			self.state = SWING
-			self.speed = 0.25
+			self.speed = KICK
 
 	def lean(self, direction):
-		"""-1 = lean towards the shore, 1 = towards the lake, 0 = not."""
+		"""-1 = lean backwards, 1 = forwards, 0 = not."""
 		self.leaning = direction
 
 	def update(self, dt):
@@ -80,7 +94,10 @@ class Game:
 			h = min(STEP, left)
 			left -= h
 			if self.state == SWING:
-				self.swingStep(h)
+				if self.player().computer:
+					self.autopilot()
+				if self.state == SWING:
+					self.swingStep(h)
 			elif self.state == FLY:
 				self.flyStep(h)
 			else:
@@ -88,17 +105,13 @@ class Game:
 
 	def swingStep(self, h):
 		self.time += h
-		push = PUMP * self.leaning if self.leaning else 0.0
-		acc = -(G / LENGTH) * math.sin(self.angle) + push - DAMPING * self.speed
+		before = math.floor((self.angle + math.pi) / (2 * math.pi))
+		acc = -(G / LENGTH) * math.sin(self.angle) + PUMP * self.leaning - DAMPING * self.speed
 		self.speed += acc * h
 		self.angle += self.speed * h
-		if abs(self.angle) > TOP:                       # as high as a rope swings
-			self.angle = math.copysign(TOP, self.angle)
-			self.speed = 0.0
-		if self.angle < START - 0.05 and self.speed < 0:  # back at the bank: the feet touch it
-			self.angle = START - 0.05
-			self.speed = abs(self.speed) * 0.3
-		self.highest = max(self.highest, abs(self.angle))
+		if math.floor((self.angle + math.pi) / (2 * math.pi)) != before:
+			self.rounds += 1
+		self.highest = max(self.highest, abs(self.swingAngle()))
 		self.x, self.y = self.hands()
 		if self.time >= GRIP:
 			self.letGo()
@@ -110,25 +123,34 @@ class Game:
 		self.x, self.y = self.hands()
 		self.vx = LENGTH * self.speed * math.cos(self.angle)
 		self.vy = LENGTH * self.speed * math.sin(self.angle)
+		self.top = self.y
 		self.state = FLY
+
+	# ---- a computer jumper ------------------------------------------------------------------------------
+	def autopilot(self):
+		if self.plan is None:
+			miss = LEVELS[self.level]
+			self.plan = (self.rng.uniform(9.0, 16.0), 0.78 + self.rng.uniform(-miss, miss))
+		wait, aim = self.plan
+		self.lean(1 if self.speed >= 0 else -1)
+		a = self.swingAngle()
+		if self.time >= wait and self.speed > 0 and aim - 0.05 <= a <= aim + 0.05:
+			self.letGo()
 
 	# ---- the flight -----------------------------------------------------------------------------------
 	def flyStep(self, h):
 		self.flight += h
 		self.vx += self.wind * h
 		self.vy -= G * h
-		x0 = self.x
 		self.x += self.vx * h
 		self.y += self.vy * h
-		if self.x < 0 and (self.y <= BANK or x0 >= 0 > self.x and self.y < BANK):
-			self.land(SHORE)
-		elif self.y <= 0:
-			self.land(WATER if self.x >= 0 else SHORE)
+		self.top = max(self.top, self.y)
+		if self.y <= 0:
+			self.land()
 
-	def land(self, where):
-		self.landing = where
-		self.y = max(self.y, BANK if where == SHORE else 0.0)
-		self.distance = round(self.x, 2) if where == WATER else 0.0
+	def land(self):
+		self.y = 0.0
+		self.distance = round(self.x, 2)
 		self.player().jumps.append(self.distance)
 		self.state = LANDED
 
@@ -151,20 +173,20 @@ class Game:
 		return max(0.0, GRIP - self.time)
 
 	def standings(self):
-		return sorted(range(len(self.players)), key=lambda i: (-self.players[i].best(), i))
+		return sorted(range(len(self.players)), key=lambda i: (-self.players[i].total(), i))
 
 	def winners(self):
-		best = max(p.best() for p in self.players)
-		return [i for i, p in enumerate(self.players) if p.best() == best]
+		best = max(p.total() for p in self.players)
+		return [i for i, p in enumerate(self.players) if p.total() == best]
 
 
 def flightOf(angle, speed, wind=0.0):
-	"""Where a jumper lands who lets go at this angle and speed (for the tests and the tips): (metres, where)."""
+	"""Where a jumper lands who lets go at this angle and speed: (metres, the highest point)."""
 	g = Game(rng=random.Random(0))
 	g.state, g.angle, g.speed, g.wind = SWING, angle, speed, wind
 	g.letGo()
-	for _i in range(2000):
+	for _i in range(20000):
 		if g.state != FLY:
 			break
 		g.flyStep(STEP)
-	return g.distance, g.landing
+	return g.distance, g.top

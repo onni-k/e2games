@@ -1,0 +1,136 @@
+# The rules of the games as they are played at a table (rules.py shows them under the rules of E2games), GPL-3.0-or-later.
+# Written for E2games; the links lead to more.
+
+[backgammon]
+Two players, 15 checkers each, move in opposite directions round 24 points according to two dice; doubles are played four times. A lone checker (a blot) that is hit goes to the bar and must enter again before anything else moves. When all your checkers are in your home board you bear them off; the first to bear off all wins, double (gammon) or triple (backgammon) when the other has borne off none. Many play with a doubling cube as well.
+Wikipedia: https://en.wikipedia.org/wiki/Backgammon
+
+[billiards]
+Eight-ball is played with a cue ball and fifteen balls: seven solids, seven stripes and the black 8. After the break a player takes a group by legally potting one of its balls, and keeps shooting as long as a ball of the group goes down. Fouls (the cue ball in a pocket, hitting the wrong ball first, no ball touching a cushion) give the opponent ball in hand. The black is potted last into a called pocket; potting it early loses.
+Wikipedia: https://en.wikipedia.org/wiki/Eight-ball
+
+[blackjack]
+Players play against the dealer, not against each other. Cards count their number, picture cards 10 and the ace 1 or 11. Each player draws (hits) or stops (stands), trying to come closer to 21 than the dealer without going over. The dealer must draw to 16 and stand on 17. An ace with a ten-card as the first two cards is a blackjack, usually paid 3 to 2. Doubling down, splitting pairs and insurance are common options.
+Wikipedia: https://en.wikipedia.org/wiki/Blackjack
+
+[bowling]
+Ten-pin bowling: ten pins stand in a triangle at the end of a lane, and a game has ten frames of two balls. Knocking all pins down with the first ball is a strike (10 plus the next two balls), with both balls a spare (10 plus the next ball). The tenth frame gives one or two extra balls after a strike or a spare. A perfect game of twelve strikes scores 300.
+Wikipedia: https://en.wikipedia.org/wiki/Ten-pin_bowling
+
+[checkers]
+English draughts is played on the dark squares of an 8 x 8 board with 12 men each; black moves first. Men move diagonally forwards one square and capture by jumping over an enemy piece to the empty square behind; capturing is compulsory and a man may jump several times in one move. A man reaching the far row is crowned king and may move and capture backwards too. Who can not move loses. In many countries kings fly over any distance.
+Wikipedia: https://en.wikipedia.org/wiki/Draughts
+
+[chess]
+Two players with sixteen pieces each - king, queen, two rooks, bishops and knights and eight pawns - move in turn, white first. Each kind of piece has its own way of moving; a piece captures by moving onto an enemy piece. The aim is checkmate: the king is attacked and can not escape. Special moves are castling, en passant and promotion of a pawn on the last row. A game is drawn by stalemate, agreement, threefold repetition or the fifty-move rule.
+Wikipedia: https://en.wikipedia.org/wiki/Chess
+
+[codebreak]
+Bulls and cows is an old game for two players with paper and pencil: one thinks of a secret number of four different digits, the other guesses. Each guess is answered with the number of bulls (a right digit in the right place) and cows (a right digit in the wrong place). The fewer guesses needed, the better. Board games with coloured pegs follow the same idea.
+Wikipedia: https://en.wikipedia.org/wiki/Bulls_and_cows
+
+[darts]
+Darts are thrown three at a time at a round board divided into twenty numbered sectors with a double ring, a treble ring and the bull in the middle (25 and 50). The most common game is 501: each player starts at 501 and subtracts what he scores; the last dart must hit a double to reach exactly zero, and scoring too much (a bust) ends the turn without counting. Around the clock and cricket are other well-known games.
+Wikipedia: https://en.wikipedia.org/wiki/Darts
+
+[dice]
+Dice games of the Yacht family are played with five dice and a score sheet. In each turn a player may roll three times, keeping any dice between the rolls, and then must write the result into one free box: ones to sixes, three and four of a kind, full house, small and large straight, five of a kind and chance. A bonus is given for a high upper section. After all boxes are filled the highest total wins.
+Wikipedia: https://en.wikipedia.org/wiki/Yacht_(dice_game)
+
+[domino]
+A double-six set has 28 tiles, each with two ends of 0 to 6 pips. In the block game the players draw seven tiles each (fewer with more players) and take turns to add a tile to an end of the line so that the touching ends match; who can not play passes. The first to play all tiles wins the hand and scores the pips left in the other hands. In the draw game a player who can not play draws from the boneyard.
+Wikipedia: https://en.wikipedia.org/wiki/Dominoes
+
+[four]
+Two players drop discs of their colour in turn into the columns of an upright grid of seven columns and six rows; a disc falls to the lowest free place. The first to get four discs in a row - across, up and down or diagonally - wins; a full grid without such a row is a draw. With perfect play the player who starts can always win.
+
+[halma]
+Halma was invented around 1883 and is played on a board of 16 x 16 squares; Chinese checkers is its star-shaped relative. Each player starts with pegs in a corner and tries to move them all into the opposite corner. A peg moves one step to a free neighbouring square, or jumps over a neighbouring peg (of any colour) to the free square behind; jumps may be chained in one turn. Nothing is captured.
+Wikipedia: https://en.wikipedia.org/wiki/Halma
+
+[hockey]
+Air hockey is played on a low-friction table with air blown through small holes. Two players hit a light puck with round mallets and try to send it into the opponent's goal slot; a player may only hit the puck on his own half. The first to seven goals usually wins.
+Wikipedia: https://en.wikipedia.org/wiki/Air_hockey
+
+[jpoker]
+Video poker is played on a machine like a slot machine: five cards are dealt, the player keeps any of them and the others are replaced once. The final hand is paid by a table: a pair of jacks or better, two pairs, three of a kind and so on up to a royal flush. In joker poker a joker is added to the pack and stands for any card, and the lowest paying hand is usually a pair of kings.
+Wikipedia: https://en.wikipedia.org/wiki/Video_poker
+
+[ludo]
+Two to four players each have four tokens in their yard. A six brings a token out to the start square and gives another roll; tokens go round the board by the number thrown and then up the home column of their colour. A token that lands on an enemy token sends it back to its yard. The first to bring all four tokens home wins. Many families have house rules, for example three throws for a six.
+Wikipedia: https://en.wikipedia.org/wiki/Ludo
+
+[mahjong]
+Mahjong solitaire uses the 144 tiles of the Chinese game mahjong, piled up in a pattern such as the turtle. A tile is free when no tile lies on it and its left or right side is open. Two free tiles that match are taken away (any two flowers and any two seasons also match). The game is won when all tiles are gone, and lost when no free pair is left.
+Wikipedia: https://en.wikipedia.org/wiki/Mahjong_solitaire
+
+[maumau]
+Mau-Mau is played in Germany with a pack of 32 cards and five cards each. A card is laid on the discard pile when it matches its suit or rank; who can not play draws one card. Sevens make the next player draw two, eights skip the next player and jacks may be played on anything and choose the suit. Who has one card left says "Mau", and with the last card "Mau-Mau"; forgetting it costs penalty cards.
+Wikipedia: https://en.wikipedia.org/wiki/Mau-Mau_(card_game)
+
+[memory]
+Concentration (also called pairs or memory) is played with pairs of cards laid face down. A player turns two cards up; when they match he keeps them and goes again, otherwise they are turned back and the next player tries. Remembering where cards lie is the whole skill. The player with the most pairs at the end wins.
+Wikipedia: https://en.wikipedia.org/wiki/Concentration_(card_game)
+
+[mill]
+Nine men's morris is played on a board of three squares joined in the middle of their sides, with 24 points. Each player first places nine men in turn, then moves them along the lines to a neighbouring free point. Three men in a row along a line make a mill, and the player removes an enemy man (not one in a mill, if there is another). A player reduced to three men may fly to any free point; with two men, or without a move, he loses.
+Wikipedia: https://en.wikipedia.org/wiki/Nine_men%27s_morris
+
+[minigolf]
+Miniature golf is played on short holes with obstacles such as bends, slopes, bridges and water. Each player putts the ball from the tee into the hole with as few strokes as possible; a ball out of bounds or in the water usually costs a penalty stroke. Many courses set a maximum of strokes for a hole. After all holes the lowest total wins.
+Wikipedia: https://en.wikipedia.org/wiki/Miniature_golf
+
+[mustamaija]
+Musta Maija is a Finnish card game for three to five players with 52 cards; aces are high. Each player has five cards, the rest is the stock, and its bottom card shows the trump (spades are never trumps). The attacker leads one or more cards of one suit to the next player, who beats them with higher cards of the same suit or with trumps and picks up the rest. As long as there is stock everybody fills up to five. The queen of spades can not be beaten and beats nothing; the last player left with cards - with the queen - loses.
+Wikipedia: https://en.wikipedia.org/wiki/Musta_Maija
+
+[nonogram]
+A nonogram is a picture logic puzzle: the numbers beside each row and above each column tell the lengths of the runs of filled squares in that line, in their order, with at least one empty square between runs. By combining the clues of rows and columns the whole picture can be found without guessing.
+Wikipedia: https://en.wikipedia.org/wiki/Nonogram
+
+[reversi]
+Reversi is played on an 8 x 8 board with discs that are black on one side and white on the other; four discs stand in the middle at the start. A player lays a disc so that one or more lines of the opponent's discs are enclosed between the new disc and another of his own; all enclosed discs are turned over. Who can not make such a move passes. When neither can move, the one with more discs wins.
+Wikipedia: https://en.wikipedia.org/wiki/Reversi
+
+[ristiseiska]
+Ristiseiska ("seven of clubs") is a popular Finnish game for three to five players with all 52 cards dealt. The player with the seven of clubs starts. Sevens start the rows of the suits; in a row the six comes before the eight and the eight before the five, and then the cards are added one by one up to the king and down to the ace. A player who can not play takes a card from the player before. Playing a king or an ace allows one more card. The first player out of cards wins, and the others score the cards they still hold.
+Wikipedia: https://en.wikipedia.org/wiki/Ristiseiska
+
+[roulette]
+A ball is spun round a wheel of numbered pockets, 0 to 36 on the European wheel. Players bet on single numbers or groups of them (red or black, odd or even, low or high, dozens, columns, rows), and a bet on a single number pays 35 to 1. The zero belongs to none of the even-money groups, which gives the casino its edge.
+Wikipedia: https://en.wikipedia.org/wiki/Roulette
+
+[rummy]
+In rummy the players draw a card from the stock or the discard pile each turn and discard one, trying to form melds: sets of three or four cards of the same rank and runs of three or more cards of one suit. Melds are laid on the table, and cards may be added to them. Who gets rid of all cards ends the hand, and the others count the cards left. German rummy (Rommé) uses two packs with jokers and demands 40 points for the first meld.
+Wikipedia: https://en.wikipedia.org/wiki/Rummy
+
+[same]
+SameGame is played on a rectangle filled with stones of a few colours. Clicking a group of two or more stones of one colour removes it; the stones above fall down, and empty columns close up. Big groups score much more than small ones, and an empty board gives a bonus.
+Wikipedia: https://en.wikipedia.org/wiki/SameGame
+
+[schafkopf]
+Schafkopf is the classic card game of Bavaria for four players with 32 cards of the German suits. The obers and unters are always the highest trumps, then the hearts. In the usual game the player calls an ace he does not have, and its holder becomes his secret partner; together they need 61 of the 120 card points. Solo and Wenz are games of one player against the three others.
+Wikipedia: https://en.wikipedia.org/wiki/Schafkopf
+
+[seabattle]
+The sea battle is an old game for two players with paper and pencil: each draws his fleet of ships on a hidden grid of 10 x 10 squares, and the players call shots by coordinates in turn. The other answers "miss", "hit" or "sunk". The first to sink the whole enemy fleet wins.
+
+[skat]
+Skat is the national card game of Germany for three players with 32 cards. After bidding, the highest bidder becomes the declarer and plays alone against the two others; he may take the two cards of the skat. In a suit game the four jacks and the chosen suit are trumps, in a grand only the jacks, and in null there are no trumps and the declarer must take no trick. The declarer needs 61 of the 120 card points.
+Wikipedia: https://en.wikipedia.org/wiki/Skat_(card_game)
+
+[slide]
+The 15 puzzle has fifteen numbered tiles in a frame of 4 x 4 with one empty place. A tile next to the empty place slides into it, and the aim is to put the tiles in order. Only half of all mixed positions can be solved, which made the puzzle famous in the 1880s.
+Wikipedia: https://en.wikipedia.org/wiki/15_puzzle
+
+[solitaire]
+Klondike is the best-known patience: 28 cards are dealt in seven columns with the top cards face up, the rest is the stock. In the columns cards are built down in alternating colours, and a king or a sequence starting with a king may go to an empty column. Aces start four foundations, built up by suit to the king. Cards are turned from the stock one or three at a time. The game is won when all cards are on the foundations.
+Wikipedia: https://en.wikipedia.org/wiki/Klondike_(solitaire)
+
+[spider]
+Spider is a patience with two packs: 54 cards are dealt into ten columns, the rest is the stock. Cards are built down in any suit, but only sequences in one suit can be moved as a whole. A full sequence from king to ace in one suit is taken away. When no move helps, ten more cards are dealt, one onto each column. Spider can be played with one, two or four suits.
+Wikipedia: https://en.wikipedia.org/wiki/Spider_(solitaire)
+
+[sudoku]
+In sudoku a grid of 9 x 9 squares, divided into nine boxes of 3 x 3, is partly filled with digits. The empty squares must be filled so that every row, every column and every box holds each digit from 1 to 9 exactly once. A good puzzle has only one solution, which can be found by logic alone.
+Wikipedia: https://en.wikipedia.org/wiki/Sudoku

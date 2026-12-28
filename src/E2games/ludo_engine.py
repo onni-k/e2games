@@ -23,8 +23,10 @@ class Game:
 		self.tries = 0
 		self.last = None                             # (player, man, from, to, who was sent home)
 
-	def isComputer(self):
-		return self.turn >= self.humans
+	def isComputer(self, player=None):
+		player = self.turn if player is None else player
+		robots = getattr(self, "robots", None)        # the seats of the computers, when they are not the last ones
+		return robots[player] if robots else player >= self.humans
 
 	def field(self, player, step):
 		"""The field of the track for a step of a player, None at home and in the goal."""

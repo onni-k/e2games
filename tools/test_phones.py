@@ -131,9 +131,27 @@ def main():
 	e2sim.press(session, "0")
 	assert not screen.phone(0) and table.free == [1, 2, 3] and table.state(tv)["seat"] is None
 
-	# fewer players: the free seats follow; the game closes the table
+	# GREEN: the seats of a new match - fewer players, a phone takes the seat of the remote control
 	e2sim.press(session, "green")
-	assert table.free == list(range(1, game.players))
+	seats = session.top
+	assert type(seats).__name__ == "SeatsScreen" and table.free == [0, 1, 2, 3]
+	e2sim.press(session, "left")
+	assert seats.kinds == ["remote", "computer", "computer"] and table.free == [0, 1, 2]
+	ann, seat = table.join(table.code, "Ann")
+	assert seat == 0, "a phone takes seat 1 first"
+	view = table.state(ann)
+	assert [b["action"]["seat"] for b in view["buttons"]] == [0, 1, 2] and "Ann" in view["buttons"][0]["label"]
+	bob, seat = table.join(table.code, "Bob")
+	assert seat == 1, "then the next seat without a phone"
+	assert table.move(bob, {"do": "seat", "seat": 2}) and table.seat(bob) == 2
+	assert not table.move(bob, {"do": "seat", "seat": 0}), "the seat of another phone"
+	assert "Ann" in seats["row1"].getText() and "Bob" in seats["row3"].getText()
+	e2sim.press(session, "ok")
+	game = screen.game
+	assert session.top is screen and game.players == 3 and screen.tvSeat and screen.phone(0) and screen.phone(2)
+	assert table.free == [0, 1, 2] and screen.playerName(0) == "Ann"
+	assert "cards" in table.state(ann)
+	# the game closes the table
 	e2sim.press(session, "exit")
 	assert table.closed and remote.current() is None
 	print("phones ok")

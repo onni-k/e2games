@@ -19,6 +19,7 @@ from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import four_engine as fe
 from . import gamesave
+from .seats import COMPUTER, REMOTE, Plan, Seats
 from .storage import loadSettings, saveSettings
 
 CELL = 80
@@ -39,9 +40,11 @@ def cellPos(c, r):
 	return BOARD_X + PAD + c * CELL, BOARD_Y + PAD + (fe.ROWS - 1 - r) * CELL
 
 
-class E2Four(Drawing, Screen, HelpableScreen):
+class E2Four(Seats, Drawing, Screen, HelpableScreen):
+	NAME = "four"
+
 	def __init__(self, session):
-		self.colorKeys = {"red": _("RED: computer level (starts a new game)"), "green": _("GREEN: against the computer / two players (starts a new game)"), "yellow": _("YELLOW: new game")}
+		self.colorKeys = {"red": _("RED: computer level (starts a new game)"), "green": _("GREEN: players (new game)"), "yellow": _("YELLOW: new game")}
 		scale, res = screenScale()
 		self.boardScale = scale
 		self.imgDir = imageFolder("four")
@@ -116,18 +119,21 @@ class E2Four(Drawing, Screen, HelpableScreen):
 		}, -1)
 		self["colorActions"] = HelpableActionMap(self, "ColorActions", {
 			"red": (self.keyLevel, _("Computer level (starts a new game)")),
-			"green": (self.keyOpponent, _("Against the computer / two players (starts a new game)")),
-			"yellow": (self.keyNewGame, _("New game")),
+			"green": (self.openSeats, _("Players (new game)")),
+			"yellow": (self.openSeats, _("New game")),
 		}, -1)
 
 		data = loadSettings(SAVE_FILE)
+		self.settings = data
+		if "seats" not in data:                       # the settings of older versions
+			data["seats"] = [REMOTE, REMOTE if data.get("two") else COMPUTER]
 		level = int(data.get("level", 1)) % len(fe.LEVELS)
 		self.allStats = data.get("stats", {})
 		saved, extra = gamesave.restore("four", fe, fe.Game)
 		if saved is not None and saved.state == saved.PLAY:
 			self.game = saved            # the game you left last time
 		else:
-			self.game = fe.Game(level=level, two_players=bool(data.get("two", False)))
+			self.game = fe.Game(level=level, two_players=self.seats()[1] != COMPUTER)
 		self.useStats()
 		self.saved = None
 		self.pixmaps = {}
@@ -164,6 +170,7 @@ class E2Four(Drawing, Screen, HelpableScreen):
 			self["ring%d" % i].instance.setPixmap(self.pixmaps["ring"])
 			self["ring%d" % i].hide()
 		self["falling"].hide()
+		self.startSeats()
 		self.store()
 		self.draw()
 		self.nextTurn()
@@ -181,7 +188,7 @@ class E2Four(Drawing, Screen, HelpableScreen):
 
 	def store(self):
 		game = self.game
-		data = {"level": game.level, "two": game.two_players, "stats": self.allStats}
+		data = {"level": game.level, "two": game.two_players, "stats": self.allStats, "seats": self.settings.get("seats")}
 		if data != self.saved:
 			self.saved = json.loads(json.dumps(data))
 			saveSettings(SAVE_FILE, data)
@@ -219,16 +226,33 @@ class E2Four(Drawing, Screen, HelpableScreen):
 	def keyLevel(self):
 		game = self.game
 		game.level = (game.level + 1) % len(fe.LEVELS)
-		game.two_players = False
 		self.useStats()
 		game.new_game(first=fe.RED)
 		self.restart()
 
-	def keyOpponent(self):
+	# ---- the players: seat 1 red, seat 2 yellow --------------------------
+	def seatPlan(self):
+		return Plan(2, 2, [REMOTE, COMPUTER], first=(REMOTE,))
+
+	def gameTitle(self):
+		return gameName("four")
+
+	def useSeats(self, kinds):
 		game = self.game
-		game.two_players = not game.two_players
+		game.two_players = kinds[1] != COMPUTER
 		game.new_game(first=fe.RED)
 		self.restart()
+
+	def turnSeat(self):
+		game = self.game
+		if game.state != game.PLAY or self.busy():
+			return None
+		return 0 if game.turn == fe.RED else 1
+
+	def colourName(self, disc):
+		name = self.phoneName(0 if disc == fe.RED else 1)
+		colour = _("Red") if disc == fe.RED else _("Yellow")
+		return "%s (%s)" % (colour, name) if name else colour
 
 	# ---- turns ----------------------------------------------------------
 	def nextTurn(self):
@@ -334,13 +358,13 @@ class E2Four(Drawing, Screen, HelpableScreen):
 			self.setText("statsCaption", _("Results on this level"))
 			s = game.stats
 			self.setText("stats", "%s %d\n%s %d\n%s %d" % (_("Won:"), s["win"], _("Lost:"), s["loss"], _("Draw:"), s["draw"]))
-		red, yellow = (_("Red"), _("Yellow")) if game.two_players else (_("You (red)"), _("Computer (yellow)"))
+		red, yellow = (self.colourName(fe.RED), self.colourName(fe.YELLOW)) if game.two_players else (_("You (red)"), _("Computer (yellow)"))
 		if game.state == game.OVER:
 			self.setText("status", "")
 			if game.winner == fe.EMPTY:
 				msg = _("Draw!")
 			elif game.two_players:
-				msg = (_("Red wins!") if game.winner == fe.RED else _("Yellow wins!"))
+				msg = _("%s wins!") % self.colourName(game.winner)
 			else:
 				msg = _("You win!") if game.winner == fe.RED else _("The computer wins")
 			self.setText("message", msg + "\n" + _("Press OK for a new game"))

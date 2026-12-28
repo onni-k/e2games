@@ -4,13 +4,14 @@ from . import _
 from . import tanks_engine as engine
 from . import theme
 from .gamescreen import GameScreen
+from .seats import COMPUTER, REMOTE, Plan, Seats
 
 X0 = 30                       # the field is 860 wide and as high as the screen
 TRAIL = 14
 FRAME_MS = 40
 
 
-class E2Tanks(GameScreen):
+class E2Tanks(Seats, GameScreen):
 	NAME = "tanks"
 	ENGINE = engine
 	GAME_CLASS = engine.Game
@@ -36,7 +37,23 @@ class E2Tanks(GameScreen):
 		self.messageArea = (190, 270, 540, 150)
 
 	def newGame(self):
-		return engine.Game(not self.settings.get("two", False), self.settings.get("level", 1))
+		return engine.Game(self.seats()[1] == COMPUTER, self.settings.get("level", 1))
+
+	# ---- the players ----------------------------------------------------------------
+	def seatPlan(self):
+		return Plan(2, 2, [REMOTE, COMPUTER], first=(REMOTE,), extra=[("red", _("Normal or big shell"))])
+
+	def seats(self):
+		s = self.settings
+		if "seats" not in s:                          # the settings of older versions
+			s["seats"] = [REMOTE, REMOTE if s.get("two") else COMPUTER]
+		return Seats.seats(self)
+
+	def useSeats(self, kinds):
+		self.restart()
+
+	def turnSeat(self):
+		return self.game.turn if self.myTurn() else None
 
 	def finished(self):
 		return self.game.winner() is not None
@@ -46,17 +63,12 @@ class E2Tanks(GameScreen):
 			_("EXIT: save and back to menu"), "", _("Hit the other tank. Mind the wind! Three rounds won make the match.")]
 
 	def colourKeys(self):
-		return {"red": (_("normal or big shell"), self.keyShell), "green": (_("opponent (new game)"), self.nextLevel),
-			"yellow": (_("new game"), self.restart)}
+		return {"red": (_("normal or big shell"), self.keyShell), "green": (_("computer level (new game)"), self.nextLevel),
+			"yellow": (_("new game"), self.openSeats)}
 
 	# ---- keys ---------------------------------------------------------------------
 	def nextLevel(self):
-		if self.settings.get("two"):
-			self.settings["two"], self.settings["level"] = False, 0
-		elif self.settings.get("level", 1) == 2:
-			self.settings["two"] = True
-		else:
-			self.settings["level"] = self.settings.get("level", 1) + 1
+		self.settings["level"] = (self.settings.get("level", 1) + 1) % 3
 		self.restart()
 
 	def restart(self):
@@ -67,6 +79,7 @@ class E2Tanks(GameScreen):
 		self.draw()
 
 	def started(self):
+		self.startSeats()
 		g = self.game
 		if g.state == engine.FLY:
 			self.repeat(FRAME_MS)
@@ -128,7 +141,7 @@ class E2Tanks(GameScreen):
 	def playerName(self, i):
 		if self.game.computer:
 			return _("Computer") if i else _("You")
-		return _("Player %d") % (i + 1)
+		return self.phoneName(i) or _("Player %d") % (i + 1)
 
 	def draw(self):
 		g = self.game

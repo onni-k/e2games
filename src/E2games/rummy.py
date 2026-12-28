@@ -5,6 +5,7 @@ from . import rummy_engine as engine
 from . import theme
 from .cardtools import SUITS, cardName
 from .panelscreen import PanelScreen
+from .seats import ComputerSeats
 
 ROOM = 24
 CW, CH = 78, 109
@@ -20,7 +21,7 @@ def big(card):
 	return ("table/joker" if card == engine.JOKER else "cards/" + cardName(card)) + ":%dx%d" % (CW, CH)
 
 
-class E2Rummy(PanelScreen):
+class E2Rummy(ComputerSeats, PanelScreen):
 	NAME = "rummy"
 	ENGINE = engine
 	GAME_CLASS = engine.Game

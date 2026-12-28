@@ -107,6 +107,32 @@ class Table:
 		"""A phone plays on this seat."""
 		return seat in self.names
 
+	def moveSeat(self, seat, to):
+		"""The phone on `seat` moves to the free seat `to`."""
+		if seat not in self.names or to == seat or to not in self.free or to in self.names:
+			return False
+		for token, s in self.players.items():
+			if s == seat:
+				self.players[token] = to
+		self.names[to] = self.names.pop(seat)
+		self.seen[to] = self.seen.pop(seat, time.time())
+		if self.joined:
+			self.joined(seat, None)
+			self.joined(to, self.names[to])
+		self.changed()
+		return True
+
+	def offer(self, seats):
+		"""The seats phones may take now; a phone on another seat moves to a free one, or has to go."""
+		self.free = list(seats)
+		for token, seat in list(self.players.items()):
+			if seat not in self.free:
+				room = [s for s in self.free if s not in self.names]
+				if room:
+					self.moveSeat(seat, room[0])
+				else:
+					self.leave(token)
+
 	# ---- the state ----------------------------------------------------------------------------
 	def changed(self):
 		self.version += 1
@@ -347,6 +373,10 @@ button.small{font-size:14px;padding:6px 10px;background:#33476e}
 #cards img.off{opacity:.55}
 #table img{height:110px;margin-right:8px;vertical-align:middle}
 .err{color:#ff8080;min-height:24px}
+#buttons button{display:block;width:100%;text-align:left}
+#pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:420px;margin:16px auto;touch-action:none}
+#pad button{font-size:30px;padding:22px 0;margin:0;width:100%}
+#pad.off button{opacity:.35}
 </style></head><body>
 <header><span id="title">E2games</span><button class="small" id="leave" style="display:none"></button></header>
 <main>
@@ -357,7 +387,7 @@ button.small{font-size:14px;padding:6px 10px;background:#33476e}
 <button id="go"></button><p class="err" id="err"></p>
 </div>
 <div id="gameBox" style="display:none">
-<div id="me"></div><div id="text"></div><div id="table"></div><div id="status"></div><div id="cards"></div><div id="buttons"></div>
+<div id="me"></div><div id="text"></div><div id="table"></div><div id="status"></div><div id="cards"></div><div id="buttons"></div><div id="pad" style="display:none"></div>
 <p class="err" id="err2"></p>
 </div>
 </main>
@@ -393,8 +423,21 @@ function render(s){
   var c=$("cards");c.textContent="";
   (s.cards||[]).forEach(function(card){var i=pic(card.pic);i.className=card.on?"on":(s.turn?"off":"");if(card.on)i.onclick=function(){move(card.action)};c.appendChild(i)});
   var b=$("buttons");b.textContent="";
-  (s.buttons||[]).forEach(function(x){var e=document.createElement("button");e.textContent=x.label;if(x.colour)e.style.background=x.colour;e.onclick=function(){move(x.action)};b.appendChild(e)});
+  (s.buttons||[]).forEach(function(x){var e=document.createElement("button");e.textContent=x.label;if(x.colour)e.style.background=x.colour;if(x.off)e.disabled=true;e.onclick=function(){move(x.action)};b.appendChild(e)});
+  var p=$("pad");
+  if(s.pad){p.style.display="";p.className=s.pad.on?"":"off";var sig=String(!!s.pad.hold)+JSON.stringify(s.pad.extra||[]);if(p.dataset.sig!==sig||!p.firstChild){makePad(!!s.pad.hold,s.pad.extra||[]);p.dataset.sig=sig}}else{p.style.display="none"}
   return true;
+}
+var PADKEYS=[["",""],["up","\u25b2"],["",""],["left","\u25c0"],["ok","OK"],["right","\u25b6"],["",""],["down","\u25bc"],["",""]];
+function key(k,down){post("move",{token:token,action:{"do":"key",key:k,down:down}}).catch(function(){})}
+function makePad(hold,extra){
+  var p=$("pad");p.textContent="";
+  PADKEYS.forEach(function(x){var e=document.createElement(x[0]?"button":"div");if(x[0]){e.textContent=x[1];
+    if(hold){e.onpointerdown=function(ev){ev.preventDefault();key(x[0],true)};e.onpointerup=e.onpointercancel=e.onpointerleave=function(){key(x[0],false)}}
+    else e.onclick=function(){key(x[0],true)}}
+    p.appendChild(e)});
+  extra.forEach(function(x){var e=document.createElement("button");e.textContent=x.label;e.style.gridColumn="span 3";
+    e.style.background={red:"#c8323c",green:"#2f9e57",yellow:"#c8a000",blue:"#2a62c8"}[x.key]||"";e.onclick=function(){key(x.key,true)};p.appendChild(e)});
 }
 function poll(){
   if(!token)return;

@@ -12,6 +12,10 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #, python-format
+msgid "%.1f m, height %.1f m"
+msgstr "%.1f m, altezza %.1f m"
+
+#, python-format
 msgid "%.2f m"
 msgstr "%.2f m"
 
@@ -68,6 +72,10 @@ msgid "%d points"
 msgstr "%d punti"
 
 #, python-format
+msgid "%d points for the others"
+msgstr "%d punti per gli altri"
+
+#, python-format
 msgid "%d rings, %d beads, %d colours"
 msgstr "%d anelli, %d palline, %d colori"
 
@@ -108,6 +116,10 @@ msgid "%d: %s"
 msgstr "%d: %s"
 
 #, python-format
+msgid "%s beat everything"
+msgstr "%s ha battuto tutto"
+
+#, python-format
 msgid "%s bids %d - do you hold it?"
 msgstr "%s dichiara %d - tieni?"
 
@@ -126,6 +138,14 @@ msgstr "%s ha pescato una tessera"
 #, python-format
 msgid "%s finishes!"
 msgstr "%s chiude!"
+
+#, python-format
+msgid "%s gives %s a card..."
+msgstr "%s dà una carta a %s..."
+
+#, python-format
+msgid "%s is Musta Maija!"
+msgstr "%s è la Maija Nera!"
 
 #, python-format
 msgid "%s is not in the word list"
@@ -152,6 +172,10 @@ msgid "%s plays"
 msgstr "%s gioca"
 
 #, python-format
+msgid "%s plays no more card"
+msgstr "%s non gioca altre carte"
+
+#, python-format
 msgid "%s scores nothing this turn"
 msgstr "%s non segna nulla in questo turno"
 
@@ -160,12 +184,28 @@ msgid "%s to move"
 msgstr "Mossa: %s"
 
 #, python-format
+msgid "%s took %d cards"
+msgstr "%s ha preso %d carte"
+
+#, python-format
+msgid "%s took a card"
+msgstr "%s ha preso una carta"
+
+#, python-format
 msgid "%s took the open card"
 msgstr "%s ha preso la carta scoperta"
 
 #, python-format
 msgid "%s wins the match"
 msgstr "%s vince la partita"
+
+#, python-format
+msgid "%s wins the match!"
+msgstr "%s vince la partita!"
+
+#, python-format
+msgid "%s wins the round!"
+msgstr "%s vince il turno!"
 
 #, python-format
 msgid "%s wins!"
@@ -192,8 +232,8 @@ msgid "%s: Mau not said - %d cards drawn"
 msgstr "%s: Mau dimenticato - %d carte pescate"
 
 #, python-format
-msgid "%s: OK pushes off"
-msgstr "%s: OK per partire"
+msgid "%s: OK starts"
+msgstr "%s: OK inizia"
 
 #, python-format
 msgid "%s: OK to roll"
@@ -280,6 +320,9 @@ msgstr "0: tutti passano le carte al prossimo. 7: scambia le carte con chi vuoi.
 
 msgid "0: fields / the lines between them"
 msgstr "0: caselle / linee tra loro"
+
+msgid "0: hint"
+msgstr "0: suggerimento"
 
 msgid "0: kings fly or go one step (new game)"
 msgstr "0: dame volanti o di un solo passo (nuova partita)"
@@ -375,6 +418,9 @@ msgstr "<< Vento %d"
 msgid "A box is stuck in a corner"
 msgstr "Una cassa è bloccata in un angolo"
 
+msgid "A crocodile got to the tent!"
+msgstr "Un coccodrillo è arrivato alla tenda!"
+
 msgid "A draw!"
 msgstr "Pareggio!"
 
@@ -425,9 +471,6 @@ msgstr "Dopo una vincita puoi raddoppiare: la prossima carta è bassa (dall'asso
 
 msgid "Against the computer"
 msgstr "Contro il computer"
-
-msgid "Against the computer / two players (starts a new game)"
-msgstr "Contro il computer / due giocatori (inizia una nuova partita)"
 
 msgid "Aim finely / move the ball"
 msgstr "Mira fine / sposta la palla"
@@ -589,6 +632,25 @@ msgstr "Frecce: cammina e spingi"
 msgid "Art and books"
 msgstr "Arte e libri"
 
+#, python-format
+msgid "At most %d cards"
+msgstr "Al massimo %d carte"
+
+#, python-format
+msgid "Attack %s: OK chooses cards of one suit, GREEN attacks"
+msgstr "Attacca %s: OK sceglie carte di un seme, VERDE attacca"
+
+#, python-format
+msgid "Attack %s: choose the cards"
+msgstr "Attacca %s: scegli le carte"
+
+msgid "Attack the next player with one or more cards of one suit. Beat with a higher card of the suit or with a trump; take what you can not beat. Fill up to five cards from the stock. The queen of spades - Musta Maija - beats nothing and can not be beaten: the last one with cards loses."
+msgstr "Attacca il giocatore seguente con una o più carte di un seme. Batti con una carta più alta del seme o con una briscola; prendi ciò che non puoi battere. Riempi fino a cinque carte dal mazzo. La regina di picche - la Maija Nera - non batte niente e non può essere battuta: l'ultimo con carte perde."
+
+#, python-format
+msgid "Attack with %d"
+msgstr "Attacca con %d"
+
 msgid "BLUE"
 msgstr "BLU"
 
@@ -615,9 +677,6 @@ msgstr "BLU: regole 0 e 7 (nuovo incontro)"
 
 msgid "BLUE: next layout (new game)"
 msgstr "BLU: disposizione successiva (nuova partita)"
-
-msgid "BLUE: opponent (computer level / two players)"
-msgstr "BLU: avversario (livello del computer / due giocatori)"
 
 msgid "BLUE: pause"
 msgstr "BLU: pausa"
@@ -661,6 +720,10 @@ msgstr "Torna al menu iniziale"
 msgid "Backgammon"
 msgstr "Backgammon"
 
+#, python-format
+msgid "Backwards: %s"
+msgstr "All'indietro: %s"
+
 msgid "Ball in hand: arrows move the white ball, OK puts it down"
 msgstr "Palla in mano: le frecce muovono la bianca, OK la posa"
 
@@ -682,8 +745,14 @@ msgstr "Barricata"
 msgid "Basher"
 msgstr "Sfondatore"
 
+msgid "Beat the cards - or take them"
+msgstr "Batti le carte - o prendile"
+
 msgid "Beat the clock!"
 msgstr "Batti il tempo!"
+
+msgid "Beat with OK - GREEN: take the rest"
+msgstr "Batti con OK - VERDE: prendi il resto"
 
 msgid "Bells"
 msgstr "Campanelli"
@@ -692,12 +761,12 @@ msgid "Best"
 msgstr "Migliore"
 
 #, python-format
-msgid "Best jump: %s"
-msgstr "Salto migliore: %s"
-
-#, python-format
 msgid "Best level: %d"
 msgstr "Livello migliore: %d"
+
+#, python-format
+msgid "Best of all: %d"
+msgstr "Migliore di sempre: %d"
 
 msgid "Best score"
 msgstr "Punteggio migliore"
@@ -708,6 +777,10 @@ msgstr "Tempo migliore"
 #, python-format
 msgid "Best time: %s"
 msgstr "Tempo migliore: %s"
+
+#, python-format
+msgid "Best today: %s"
+msgstr "Migliore di oggi: %s"
 
 #, python-format
 msgid "Best total: %d"
@@ -762,11 +835,8 @@ msgstr "Il Black Jack paga 3 a 2 - il banco sta a 17"
 msgid "Black Jack!"
 msgstr "Black Jack!"
 
-msgid "Black wins"
-msgstr "Il nero vince"
-
-msgid "Black wins!"
-msgstr "Il nero vince!"
+msgid "Black Maria"
+msgstr "Maija Nera"
 
 msgid "Blank: choose a letter with the arrows, then OK"
 msgstr "Jolly: scegli una lettera con le frecce, poi OK"
@@ -910,6 +980,9 @@ msgstr "Caverna completata!"
 msgid "Chance"
 msgstr "Chance"
 
+msgid "Change"
+msgstr "Cambia"
+
 msgid "Change aim speed"
 msgstr "Cambia la velocità di mira"
 
@@ -989,6 +1062,10 @@ msgstr "Scegli dove vanno le carte, poi OK"
 
 msgid "Choose your bet, then press OK"
 msgstr "Scegli la puntata, poi premi OK"
+
+#, python-format
+msgid "Chosen: %d"
+msgstr "Scelte: %d"
 
 msgid "Classic"
 msgstr "Classico"
@@ -1108,6 +1185,19 @@ msgstr "Campagna"
 
 msgid "Crash!"
 msgstr "Scontro!"
+
+msgid "Crocodile Camp"
+msgstr "Campo dei coccodrilli"
+
+#, python-format
+msgid "Crocodiles: %d"
+msgstr "Coccodrilli: %d"
+
+msgid "Cross Out"
+msgstr "Cancella"
+
+msgid "Cross numbers out until the numbers left in each row and column add up to the sum at its end. A circle marks a number you keep. A row or column that is right lights up."
+msgstr "Cancella numeri finché quelli rimasti in ogni riga e colonna danno la somma alla sua fine. Un cerchio segna un numero che tieni. Una riga o colonna giusta si illumina."
 
 msgid "Crouch / climb down"
 msgstr "Abbassati / scendi"
@@ -1403,8 +1493,8 @@ msgstr "GAME OVER"
 msgid "GREEN"
 msgstr "VERDE"
 
-msgid "GREEN: against the computer / two players (starts a new game)"
-msgstr "VERDE: contro il computer / due giocatori (inizia una nuova partita)"
+msgid "GREEN: attack / take the rest"
+msgstr "VERDE: attacca / prendi il resto"
 
 msgid "GREEN: board size"
 msgstr "VERDE: dimensione del tabellone"
@@ -1414,6 +1504,9 @@ msgstr "VERDE: carta sulla base"
 
 msgid "GREEN: change aim speed"
 msgstr "VERDE: cambia la velocità di mira"
+
+msgid "GREEN: computer level"
+msgstr "VERDE: livello del computer"
 
 msgid "GREEN: computer level (new game)"
 msgstr "VERDE: livello del computer (nuova partita)"
@@ -1439,20 +1532,23 @@ msgstr "VERDE: cala o attacca le carte scelte"
 msgid "GREEN: level (new game)"
 msgstr "VERDE: livello (nuova partita)"
 
+msgid "GREEN: no more card (after a king or an ace)"
+msgstr "VERDE: niente altre carte (dopo re o asso)"
+
 msgid "GREEN: number of computer players (new match)"
 msgstr "VERDE: numero di giocatori del computer (nuovo incontro)"
 
 msgid "GREEN: number of players (new game)"
 msgstr "VERDE: numero di giocatori (nuova partita)"
 
-msgid "GREEN: opponent (computer level / two players)"
-msgstr "VERDE: avversario (livello del computer / due giocatori)"
-
-msgid "GREEN: opponent (computer level / two players), new game"
-msgstr "VERDE: avversario (livello del computer / due giocatori), nuova partita"
-
 msgid "GREEN: place the whole fleet at random"
 msgstr "VERDE: disponi tutta la flotta a caso"
+
+msgid "GREEN: players (new game)"
+msgstr "VERDE: giocatori (nuova partita)"
+
+msgid "GREEN: players (new match)"
+msgstr "VERDE: giocatori (nuova partita)"
 
 msgid "GREEN: speed"
 msgstr "VERDE: velocità"
@@ -1505,6 +1601,14 @@ msgstr "Avvicinati a 21 più del banco, ma senza superarlo. Le figure valgono 10
 
 msgid "Get four of your discs in a row - across, up and down or diagonally - before your opponent does. The players take turns to start."
 msgstr "Metti quattro dei tuoi dischi in fila - in orizzontale, verticale o diagonale - prima dell'avversario. I giocatori iniziano a turno."
+
+#, python-format
+msgid "Give %s a card"
+msgstr "Dai una carta a %s"
+
+#, python-format
+msgid "Give %s a card: OK"
+msgstr "Dai una carta a %s: OK"
 
 msgid "Give the job to the wanderer under the pointer / start"
 msgstr "Assegna il compito al vagabondo sotto il puntatore / inizia"
@@ -1572,6 +1676,10 @@ msgstr "Suggerimenti"
 msgid "Hints used: %d"
 msgstr "Suggerimenti usati: %d"
 
+#, python-format
+msgid "Hints: %d"
+msgstr "Suggerimenti: %d"
+
 msgid "History"
 msgstr "Storia"
 
@@ -1625,6 +1733,10 @@ msgstr "Regole 0 e 7: %s"
 #, python-format
 msgid "In a row: %d (best %d)"
 msgstr "Di fila: %d (record %d)"
+
+#, python-format
+msgid "In all: %s"
+msgstr "In tutto: %s"
 
 #, python-format
 msgid "In with %d strokes"
@@ -1712,6 +1824,9 @@ msgstr "SINISTRA / DESTRA: mira (tieni premuto per ruotare)"
 
 msgid "LEFT / RIGHT: bet"
 msgstr "SINISTRA / DESTRA: puntata"
+
+msgid "LEFT / RIGHT: choose a card"
+msgstr "SINISTRA / DESTRA: scegli una carta"
 
 msgid "LEFT / RIGHT: choose a card or the bet"
 msgstr "SINISTRA / DESTRA: scegli una carta o la puntata"
@@ -1809,8 +1924,8 @@ msgstr "Lancia la pallina (tieni premuto e rilascia)"
 msgid "Lay tiles with 1-7"
 msgstr "Metti le tessere con 1-7"
 
-msgid "Lean the way the rope swings to swing higher: towards the lake when it swings out, towards the shore when it swings back. Let go on the way out to fly far; the hands slip after 20 seconds."
-msgstr "Inclinati con l'oscillazione per salire più in alto: verso il lago quando la corda va fuori, verso la riva quando torna. Lascia andare mentre va fuori per volare lontano; dopo 20 secondi le mani scivolano."
+msgid "Lean the way you swing to swing higher - fast enough and you go round and round. Let go to fly: forwards the metres count, backwards they count down. The most metres in all win."
+msgstr "Piegati nella direzione dell'oscillazione per salire di più - abbastanza veloce e fai il giro completo. Lascia per volare: in avanti i metri contano, all'indietro si sottraggono. Vincono i più metri in tutto."
 
 msgid "Leave the game"
 msgstr "Esci dalla partita"
@@ -1891,6 +2006,9 @@ msgstr "Cerco una parola..."
 msgid "Lost"
 msgstr "Perse"
 
+msgid "Lost rounds"
+msgstr "Turni persi"
+
 #, python-format
 msgid "Lost with %d points"
 msgstr "Perso con %d punti"
@@ -1906,6 +2024,10 @@ msgstr "MENU: scegli il livello"
 
 msgid "Mahjong"
 msgstr "Mahjong"
+
+#, python-format
+msgid "Map of the day %d"
+msgstr "Mappa del giorno %d"
 
 msgid "Mark a mine / take the mark away"
 msgstr "Segna una mina / togli il segno"
@@ -2017,6 +2139,13 @@ msgstr "Nuova partita quando è risolto"
 msgid "New game when the game is over"
 msgstr "Nuova partita quando la partita è finita"
 
+#, python-format
+msgid "New game: %s"
+msgstr "Nuova partita: %s"
+
+msgid "New game: choose your seat."
+msgstr "Nuova partita: scegli il tuo posto."
+
 msgid "New high score!"
 msgstr "Nuovo record!"
 
@@ -2091,6 +2220,13 @@ msgstr "Nessuna armatura"
 msgid "No ball potted - turn changes"
 msgstr "Nessuna palla imbucata - cambio turno"
 
+msgid "No card fits"
+msgstr "Nessuna carta va bene"
+
+#, python-format
+msgid "No card fits - OK: take a card from %s"
+msgstr "Nessuna carta va bene - OK: prendi una carta da %s"
+
 msgid "No card fits - choose the deck to draw"
 msgstr "Nessuna carta adatta - scegli il mazzo per pescare"
 
@@ -2123,6 +2259,9 @@ msgstr "Nessuna buona mossa"
 
 msgid "No hearts left"
 msgstr "Cuori finiti"
+
+msgid "No more card"
+msgstr "Niente altre carte"
 
 msgid "No more groups"
 msgstr "Nessun altro gruppo"
@@ -2159,6 +2298,9 @@ msgstr "Nonogramma"
 
 msgid "Normal"
 msgstr "Normale"
+
+msgid "Normal or big shell"
+msgstr "Proiettile normale o grande"
 
 msgid "Not enough pieces to mate"
 msgstr "Pezzi insufficienti per il matto"
@@ -2221,8 +2363,14 @@ msgstr "OK: scegli una pedina, poi dove metterla"
 msgid "OK: choose a peg, then where it goes"
 msgstr "OK: scegli una pedina, poi dove metterla"
 
+msgid "OK: choose for the attack / beat"
+msgstr "OK: scegli per l'attacco / batti"
+
 msgid "OK: choose two cards for the skat, then RED"
 msgstr "OK: scegli due carte per lo skat, poi ROSSO"
+
+msgid "OK: cross out / keep / blank"
+msgstr "OK: cancella / tieni / vuoto"
 
 msgid "OK: deal / draw / take the win"
 msgstr "OK: dai le carte / cambia / incassa la vincita"
@@ -2311,20 +2459,23 @@ msgstr "OK: gioca / pesca"
 msgid "OK: play the card - GREEN: keep it"
 msgstr "OK: gioca la carta - VERDE: tienila"
 
+msgid "OK: play the card / take one"
+msgstr "OK: gioca la carta / prendine una"
+
 msgid "OK: play the word"
 msgstr "OK: gioca la parola"
 
 msgid "OK: power meter, OK again: putt"
 msgstr "OK: indicatore di potenza, di nuovo OK: tira"
 
-msgid "OK: push off the bank / let go"
-msgstr "OK: parti dalla riva / lascia"
-
 msgid "OK: put a chip down"
 msgstr "OK: metti una fiche"
 
 msgid "OK: put a disc on a marked square"
 msgstr "OK: metti una pedina su una casella segnata"
+
+msgid "OK: put a stone"
+msgstr "OK: metti una pietra"
 
 msgid "OK: put the ship down / fire"
 msgstr "OK: posa la nave / fuoco"
@@ -2361,6 +2512,9 @@ msgstr "OK: inizia / nuova partita"
 
 msgid "OK: start / turbo"
 msgstr "OK: inizia / turbo"
+
+msgid "OK: start swinging / let go"
+msgstr "OK: inizia a oscillare / lascia"
 
 msgid "OK: start the ball / go on"
 msgstr "OK: lancia la palla / continua"
@@ -2401,6 +2555,12 @@ msgstr "Su una linea la fiche vale per tutti i numeri che tocca. Un numero paga 
 msgid "One card must be left to discard"
 msgstr "Deve restare una carta da scartare"
 
+msgid "One more card - or GREEN: no more"
+msgstr "Un'altra carta - o VERDE: basta"
+
+msgid "One more card, if you like"
+msgstr "Un'altra carta, se vuoi"
+
 msgid "One suit"
 msgstr "Un seme"
 
@@ -2410,9 +2570,6 @@ msgstr "Uno"
 msgid "Only the first three go on - OK: try again"
 msgstr "Passano solo i primi tre - OK: riprova"
 
-msgid "Onto the shore - no jump!"
-msgstr "Sulla riva - salto nullo!"
-
 msgid "Open on the phone:"
 msgstr "Apri sul telefono:"
 
@@ -2421,12 +2578,6 @@ msgstr "Tavolo aperto"
 
 msgid "Open the square / new game"
 msgstr "Apri la casella / nuova partita"
-
-msgid "Opponent (computer level / two players)"
-msgstr "Avversario (livello del computer / due giocatori)"
-
-msgid "Opponent (computer level / two players), new game"
-msgstr "Avversario (livello del computer / due giocatori), nuova partita"
 
 msgid "Out of time!"
 msgstr "Tempo scaduto!"
@@ -2467,6 +2618,13 @@ msgstr "Pausa"
 
 msgid "Paused"
 msgstr "In pausa"
+
+msgid "Phone"
+msgstr "Telefono"
+
+#, python-format
+msgid "Phone: %s"
+msgstr "Telefono: %s"
 
 msgid "Pick a tile / continue"
 msgstr "Scegli una tessera / continua"
@@ -2529,6 +2687,9 @@ msgstr "Gioca la tessera / pesca / round successivo"
 msgid "Play with phones"
 msgstr "Gioca con i telefoni"
 
+msgid "Play with phones:"
+msgstr "Gioca con i telefoni:"
+
 msgid "Play with white / black (new game)"
 msgstr "Gioca con il bianco / il nero (nuova partita)"
 
@@ -2536,18 +2697,17 @@ msgstr "Gioca con il bianco / il nero (nuova partita)"
 msgid "Player %d"
 msgstr "Giocatore %d"
 
-#, python-format
-msgid "Player %d wins!"
-msgstr "Il giocatore %d vince!"
-
-msgid "Player 1"
-msgstr "Giocatore 1"
-
-msgid "Player 2"
-msgstr "Giocatore 2"
-
 msgid "Players"
 msgstr "Giocatori"
+
+msgid "Players (new game)"
+msgstr "Giocatori (nuova partita)"
+
+msgid "Players (new match)"
+msgstr "Giocatori (nuovo incontro)"
+
+msgid "Players and seats"
+msgstr "Giocatori e posti"
 
 msgid "Playing with phones does not work here."
 msgstr "Qui non si può giocare con i telefoni."
@@ -2558,6 +2718,9 @@ msgstr "Tasca"
 msgid "Point for the computer"
 msgstr "Punto per il computer"
 
+msgid "Points"
+msgstr "Punti"
+
 #, python-format
 msgid "Points (to %d)"
 msgstr "Punti (a %d)"
@@ -2565,6 +2728,9 @@ msgstr "Punti (a %d)"
 #, python-format
 msgid "Points against you (to %d)"
 msgstr "Punti contro (fino a %d)"
+
+msgid "Points that end the match"
+msgstr "Punti per finire"
 
 msgid "Points to win"
 msgstr "Punti per vincere"
@@ -2612,8 +2778,14 @@ msgstr "Premi OK"
 msgid "Press OK for a new game"
 msgstr "Premi OK per una nuova partita"
 
+msgid "Press OK for a new map"
+msgstr "Premi OK per una nuova mappa"
+
 msgid "Press OK for a new match"
 msgstr "Premi OK per un nuovo incontro"
+
+msgid "Press OK for a new puzzle"
+msgstr "Premi OK per un nuovo rompicapo"
 
 msgid "Press OK for a new word"
 msgstr "Premi OK per una nuova parola"
@@ -2749,6 +2921,9 @@ msgstr "ROSSO: livello del computer (nuovo incontro)"
 msgid "RED: computer level (starts a new game)"
 msgstr "ROSSO: livello del computer (inizia una nuova partita)"
 
+msgid "RED: cross out - GREEN: keep"
+msgstr "ROSSO: cancella - VERDE: tieni"
+
 msgid "RED: difficulty (new game)"
 msgstr "ROSSO: difficoltà (nuova partita)"
 
@@ -2791,6 +2966,9 @@ msgstr "ROSSO: togli una linea"
 msgid "RED: take back a move"
 msgstr "ROSSO: ritira una mossa"
 
+msgid "RED: take the stone back"
+msgstr "ROSSO: riprendi la pietra"
+
 msgid "RED: turn the other way"
 msgstr "ROSSO: gira nell'altro verso"
 
@@ -2813,6 +2991,9 @@ msgstr "DESTRA: flipper destro"
 msgid "Race %d of %d"
 msgstr "Gara %d di %d"
 
+msgid "Random map"
+msgstr "Mappa casuale"
+
 msgid "Random puzzle"
 msgstr "Puzzle casuale"
 
@@ -2829,8 +3010,8 @@ msgstr "Record: %s"
 msgid "Red"
 msgstr "Rosso"
 
-msgid "Red wins!"
-msgstr "Il rosso vince!"
+msgid "Remote control"
+msgstr "Telecomando"
 
 msgid "Remove favourite"
 msgstr "Togli dai preferiti"
@@ -2861,6 +3042,9 @@ msgstr "Tiro %d di 3"
 msgid "Roll / pick up / move"
 msgstr "Tira / prendi / muovi"
 
+msgid "Roll the dice"
+msgstr "Lancia i dadi"
+
 msgid "Roll through all three top lanes for a bonus and a higher multiplier. The saucer holds the ball for extra points."
 msgstr "Passa per tutte e tre le corsie in alto per un bonus e un moltiplicatore più alto. La buca trattiene la pallina e dà punti extra."
 
@@ -2883,6 +3067,10 @@ msgstr "Turno %d"
 #, python-format
 msgid "Round %d of %d"
 msgstr "Turno %d di %d"
+
+#, python-format
+msgid "Round and round: %d"
+msgstr "Giri: %d"
 
 #, python-format
 msgid "Rounds: %d"
@@ -2925,6 +3113,10 @@ msgstr "SPARE!"
 msgid "STRIKE!"
 msgstr "STRIKE!"
 
+#, python-format
+msgid "Safe! %d squares of land with %d stones"
+msgstr "Al sicuro! %d caselle di terra con %d pietre"
+
 msgid "Same position three times"
 msgstr "Stessa posizione per tre volte"
 
@@ -2962,6 +3154,10 @@ msgstr "Scorri su"
 msgid "Sea Battle"
 msgstr "Battaglia navale"
 
+#, python-format
+msgid "Seat %d: %s"
+msgstr "Posto %d: %s"
+
 msgid "Select / go on"
 msgstr "Seleziona / continua"
 
@@ -2970,6 +3166,9 @@ msgstr "Fai uscire la freccia / continua"
 
 msgid "Settings & info"
 msgstr "Impostazioni e info"
+
+msgid "Seven of Clubs"
+msgstr "Sette di fiori"
 
 #, python-format
 msgid "Shell: %s"
@@ -3056,6 +3255,10 @@ msgid "Solved in %d moves!"
 msgstr "Risolto in %d mosse!"
 
 #, python-format
+msgid "Solved in %s!"
+msgstr "Risolto in %s!"
+
+#, python-format
 msgid "Solved levels: %d"
 msgstr "Livelli risolti: %d"
 
@@ -3089,6 +3292,9 @@ msgstr "Velocità: %d %%"
 #, python-format
 msgid "Speed: %s"
 msgstr "Velocità: %s"
+
+msgid "Spin"
+msgstr "Effetto"
 
 msgid "Spin (none / follow / draw)"
 msgstr "Effetto (nessuno / avanti / indietro)"
@@ -3135,6 +3341,9 @@ msgstr "Livello iniziale: %d (SINISTRA / DESTRA)"
 msgid "Start the cave / hold with an arrow to dig without moving"
 msgstr "Inizia la caverna / tieni premuto con una freccia per scavare senza muoverti"
 
+msgid "Start the game"
+msgstr "Inizia la partita"
+
 msgid "Start the level again"
 msgstr "Ricomincia il livello"
 
@@ -3156,8 +3365,16 @@ msgid "Steps: %d"
 msgstr "Passi: %d"
 
 #, python-format
+msgid "Stock: %d"
+msgstr "Mazzo: %d"
+
+#, python-format
 msgid "Stones left: %d"
 msgstr "Pietre rimaste: %d"
+
+#, python-format
+msgid "Stones: %d    The nearest crocodile: %d squares away"
+msgstr "Pietre: %d    Il coccodrillo più vicino: a %d caselle"
 
 msgid "Stop right there"
 msgstr "Fermo lì"
@@ -3193,6 +3410,10 @@ msgstr "Tavolo"
 msgid "Table Tennis"
 msgstr "Ping pong"
 
+#, python-format
+msgid "Take a card from %s"
+msgstr "Prendi una carta da %s"
+
 msgid "Take a line away"
 msgstr "Togli una linea"
 
@@ -3204,6 +3425,9 @@ msgstr "Togli coppie di tessere libere. Una tessera è libera se non ha nulla so
 
 msgid "Take back a move"
 msgstr "Ritira una mossa"
+
+msgid "Take the rest"
+msgstr "Prendi il resto"
 
 msgid "Take the skat"
 msgstr "Prendi lo skat"
@@ -3232,6 +3456,10 @@ msgstr "La nera è finita in buca con un fallo"
 msgid "The board is full."
 msgstr "Il tabellone è pieno."
 
+#, python-format
+msgid "The camp is safe: %d squares of land!"
+msgstr "Il campo è al sicuro: %d caselle di terra!"
+
 msgid "The car drives by itself. Overtake the other cars: the first three go on to the next race. Cans bring a turbo; oil and grass cost speed."
 msgstr "L'auto va da sola. Supera le altre: i primi tre passano alla gara successiva. Le taniche danno un turbo; olio ed erba rallentano."
 
@@ -3259,6 +3487,9 @@ msgstr "Il computer vince!"
 msgid "The computer's sea"
 msgstr "Il mare del computer"
 
+msgid "The crocodiles want to get to your tent. Wall the camp in with stones on the grass: after every stone each crocodile comes one square nearer, through grass and water but not through trees or stones. When none can get to the tent, the camp is safe - the more land within the walls, the better."
+msgstr "I coccodrilli vogliono arrivare alla tua tenda. Chiudi il campo con pietre sull'erba: dopo ogni pietra ogni coccodrillo si avvicina di una casella, attraverso erba e acqua ma non alberi o pietre. Quando nessuno può arrivare alla tenda, il campo è al sicuro - più terra dentro i muri, meglio è."
+
 msgid "The dealer draws"
 msgstr "Il banco prende carta"
 
@@ -3271,6 +3502,9 @@ msgstr "La prima volta servono 40 punti (ora %d) - BLU: annulla"
 
 msgid "The first word goes over the middle"
 msgstr "La prima parola passa per il centro"
+
+msgid "The game at a table"
+msgstr "Il gioco al tavolo"
 
 msgid "The game ends at"
 msgstr "La partita finisce a"
@@ -3286,6 +3520,9 @@ msgstr "La partita viene salvata quando esci e continua la prossima volta."
 
 msgid "The game on the TV was closed."
 msgstr "La partita sulla TV è stata chiusa."
+
+msgid "The game starts when OK is pressed on the TV."
+msgstr "La partita inizia quando si preme OK sulla TV."
 
 msgid "The graveyard"
 msgstr "Il cimitero"
@@ -3329,6 +3566,9 @@ msgstr "L'altro capo della fila"
 
 msgid "The remote control seat for a phone too"
 msgstr "Anche il posto del telecomando a un telefono"
+
+msgid "The seven of clubs begins. A six goes on a seven, the eight after the six, the five after the eight; then the rows grow card by card down to the ace and up to the king. Who can not play takes a card from the player before. After a king or an ace you may play once more. The cards left count as points: the fewest points win."
+msgstr "Inizia il sette di fiori. Un sei va accanto a un sette, l'otto dopo il sei, il cinque dopo l'otto; poi le file crescono carta per carta fino all'asso e al re. Chi non può giocare prende una carta dal giocatore precedente. Dopo un re o un asso puoi giocare ancora. Le carte rimaste contano come punti: vincono meno punti."
 
 msgid "The tiles must lie in one line"
 msgstr "Le tessere devono stare su una linea"
@@ -3390,6 +3630,10 @@ msgstr "Tre"
 
 msgid "Through and down"
 msgstr "Attraverso e giù"
+
+#, python-format
+msgid "Through the clouds: %.0f m high!"
+msgstr "Tra le nuvole: %.0f m di altezza!"
 
 msgid "Throw / start"
 msgstr "Lancia / inizia"
@@ -3458,6 +3702,10 @@ msgstr "Totale"
 #, python-format
 msgid "Total %d (par %d)"
 msgstr "Totale %d (par %d)"
+
+#, python-format
+msgid "Trump: %s"
+msgstr "Briscola: %s"
 
 msgid "Trumps: all obers, all unters, then hearts. The suit that is led must be followed, trumps too. The player calls an ace he does not have: its owner is the partner and stays hidden. 61 points win. Wenz: only the unters are trumps."
 msgstr "Briscole: tutti gli Ober, tutti gli Unter, poi i cuori. Si deve rispondere al seme e alla briscola. Il giocatore chiama un asso che non ha: chi lo ha è il compagno segreto. Si vince con 61 punti. Wenz: solo gli Unter sono briscole."
@@ -3551,6 +3799,13 @@ msgstr "SU / GIÙ: scegli    SINISTRA / DESTRA / OK: cambia    EXIT: indietro"
 msgid "UP / DOWN: choose a ring"
 msgstr "SU / GIÙ: scegli un anello"
 
+msgid ""
+"UP / DOWN: choose a row - LEFT / RIGHT: change\n"
+"OK: start the game - EXIT: back to the game"
+msgstr ""
+"SU / GIÙ: scegli una riga - SINISTRA / DESTRA: cambia\n"
+"OK: inizia la partita - EXIT: torna alla partita"
+
 msgid "UP / DOWN: power"
 msgstr "SU / GIÙ: potenza"
 
@@ -3605,6 +3860,9 @@ msgstr "Cammina a destra (tieni premuto)"
 msgid "Wall"
 msgstr "Muro"
 
+msgid "Wall in the camp"
+msgstr "Chiudi il campo"
+
 msgid "Walls / obstacles (starts a new game)"
 msgstr "Muri / ostacoli (inizia una nuova partita)"
 
@@ -3643,12 +3901,6 @@ msgstr "Quale seme?"
 
 msgid "White"
 msgstr "Bianco"
-
-msgid "White wins"
-msgstr "Il bianco vince"
-
-msgid "White wins!"
-msgstr "Il bianco vince!"
 
 msgid "Wide or normal field"
 msgstr "Campo largo o normale"
@@ -3738,9 +3990,6 @@ msgstr "GIALLO: ricomincia il puzzle"
 msgid "Yellow"
 msgstr "Giallo"
 
-msgid "Yellow wins!"
-msgstr "Il giallo vince!"
-
 msgid "Yes"
 msgstr "Sì"
 
@@ -3749,6 +3998,9 @@ msgstr "Tu"
 
 msgid "You (red)"
 msgstr "Tu (rosso)"
+
+msgid "You are out - well done!"
+msgstr "Sei fuori - ben fatto!"
 
 msgid "You brought back all three keys!"
 msgstr "Hai riportato tutte e tre le chiavi!"
@@ -3868,6 +4120,9 @@ msgstr "Zigzag"
 msgid "all at home"
 msgstr "tutte a casa"
 
+msgid "attack / take the rest"
+msgstr "attacca / prendi il resto"
+
 msgid "balloon picture"
 msgstr "immagine della mongolfiera"
 
@@ -3893,6 +4148,9 @@ msgstr "cambia tessere / passa"
 msgid "choose a race"
 msgstr "scegli una gara"
 
+msgid "clubs"
+msgstr "fiori"
+
 msgid "colours can repeat"
 msgstr "i colori possono ripetersi"
 
@@ -3902,8 +4160,17 @@ msgstr "livello del computer (nuova partita)"
 msgid "computer level (new race)"
 msgstr "livello del computer (nuova gara)"
 
+msgid "crocodiles (new map)"
+msgstr "coccodrilli (nuova mappa)"
+
+msgid "cross out"
+msgstr "cancella"
+
 msgid "delete a letter"
 msgstr "cancella una lettera"
+
+msgid "diamonds"
+msgstr "quadri"
 
 msgid "discard"
 msgstr "scarta"
@@ -3947,6 +4214,9 @@ msgstr "a mano"
 msgid "hard"
 msgstr "difficile"
 
+msgid "hearts"
+msgstr "cuori"
+
 msgid "help: another question"
 msgstr "aiuto: un'altra domanda"
 
@@ -3968,6 +4238,9 @@ msgstr "tieni in automatico sì / no"
 msgid "jumps each (new game)"
 msgstr "salti a testa (nuova partita)"
 
+msgid "keep"
+msgstr "tieni"
+
 msgid "lake picture"
 msgstr "immagine del lago"
 
@@ -3986,6 +4259,9 @@ msgstr "caricamento..."
 msgid "low: ace to 6"
 msgstr "bassa: dall'asso al 6"
 
+msgid "map of the day"
+msgstr "mappa del giorno"
+
 msgid "mark"
 msgstr "segna"
 
@@ -3994,6 +4270,9 @@ msgstr "mancato"
 
 msgid "new game"
 msgstr "nuova partita"
+
+msgid "new map"
+msgstr "nuova mappa"
 
 msgid "new puzzle"
 msgstr "nuovo puzzle"
@@ -4016,6 +4295,9 @@ msgstr "nessun colore doppio"
 
 msgid "no end"
 msgstr "senza fine"
+
+msgid "no more card"
+msgstr "niente altre carte"
 
 msgid "none"
 msgstr "nessuno"
@@ -4041,14 +4323,17 @@ msgstr "sì"
 msgid "one man out"
 msgstr "una pedina fuori"
 
+msgid "one round"
+msgstr "un turno"
+
 msgid "one, two or four suits (new game)"
 msgstr "uno, due o quattro semi (nuova partita)"
 
 msgid "open"
 msgstr "scoperto"
 
-msgid "opponent (new game)"
-msgstr "avversario (nuova partita)"
+msgid "out"
+msgstr "fuori"
 
 msgid "pass / done"
 msgstr "passa / fatto"
@@ -4099,6 +4384,9 @@ msgstr "schneider"
 msgid "schwarz"
 msgstr "schwarz"
 
+msgid "size (new puzzle)"
+msgstr "dimensione (nuovo rompicapo)"
+
 msgid "size of the chip"
 msgstr "valore della fiche"
 
@@ -4107,6 +4395,9 @@ msgstr "lento"
 
 msgid "sort the cards"
 msgstr "ordina le carte"
+
+msgid "spades"
+msgstr "picche"
 
 msgid "speed"
 msgstr "velocità"
@@ -4143,6 +4434,9 @@ msgstr "incassa metà della vincita"
 
 msgid "take the chips back"
 msgstr "riprendi le fiche"
+
+msgid "take the stone back"
+msgstr "riprendi la pietra"
 
 msgid "take the tiles back"
 msgstr "riprendi le tessere"

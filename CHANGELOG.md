@@ -4,42 +4,66 @@
 
 Changes since 0.9.001.
 
-Playing with phones:
+Players and seats:
 
-- **Last Card with phones:** key 0 shows a QR code, the address (`http://<receiver>/e2games`) and a code of four
-  digits. Players open the page in the browser of their phone, type the code and a name and take the seats of the
-  computer players: their own cards, the colour and the swap of hands are on the phone, the table is on the TV
-- The page is added to OpenWebif; without OpenWebif, or when it asks for a login, E2games serves it on port 8088
-- The phone asks again and again and gets an answer when something changes, so moves show at once; a phone that
-  leaves, or stops for a minute and a half, gives its seat back to the computer
-- The cards of the TV player are face down while it is not their turn; in the panel, 1 gives the seat of the
-  remote control to a phone too, so that nobody plays with the remote control and no cards show on the TV
-- When a round is over, the phones can start the next one
+- **A new game asks who plays:** in the games for more players YELLOW (new game) opens the screen of the seats: the
+  number of players, and on each seat the remote control or the computer; the other settings of a new game are on
+  the same screen. Board games: Chess, Checkers, Nine Men's Morris, Halma, Reversi, Four in a Row, Backgammon, Ludo,
+  Barricade; Five Dice, Pairs, Darts, Minigolf, Billiards, Tank Wars, Rope Swing; the card games Last Card, Mau-Mau,
+  Rummy, Word Tiles, Seven of Clubs and Black Maria
+- **Phones on any seat:** the screen of the seats shows a QR code, the address (`http://<receiver>/e2games`) and a code
+  of four digits. A phone that joins takes seat 1, or the next seat without a phone, and can move to another seat on
+  the phone. On its turn a phone is the remote control of its seat (the arrows and OK, in Darts and Rope Swing also
+  held down); in Last Card, Seven of Clubs and Black Maria it shows its own cards
+- The page is added to OpenWebif; without OpenWebif, or when it asks for a login, E2games serves it on port 8088.
+  The phone asks again and again and gets an answer when something changes; a phone that leaves, or stops for a
+  minute and a half, gives its seat back
+- Last Card: the seat of the remote control may go to a phone too, so that nobody plays with the remote control and
+  no cards show on the TV; the cards of the TV player are face down while it is not their turn; when a round is
+  over, the phones can start the next one
+- The settings of older versions (two players, playing black, the number of players) become seats
 
 The rules of every game:
 
 - The INFO key shows the rules of the game on a page of their own (UP / DOWN scroll), in every game and in the
   start menu for the chosen game; in English and Finnish (`rules_en.txt` is made from GAMES.md, `rules_fi.txt`), the
   other languages show the help of the game or the English rules until `rules_<language>.txt` is translated
+- Under them, "The game at a table": the rules of the original game in its usual form (35 games, written for
+  E2games in English and Finnish, `rules_original_<language>.txt`), with a link to Wikipedia
 
-New games (60 now):
+New games (64 now):
 
 - **Darts** on two boards: the cottage board of ten rings and the darts board. Games: cottage board (5, 10 or 3
-  rounds), 501 and 301 (double out or not, with a finish shown) and around the clock; against the computer (three
-  levels) or 2 to 4 players at one remote. The hand is never quite still: wait a moment after aiming
-- **Rope Swing**: swing on a rope over the lake, lean with the swing (LEFT / RIGHT) to swing higher and let go with
-  OK to fly as far as you can; the wind, three jumps each (or 5, or 1) for 1 to 4 players, and the record
+  rounds), 501 and 301 (double out or not, with a finish shown) and around the clock; 1 to 4 players, the computer
+  (three levels) on any seat. The hand is never quite still: wait a moment after aiming
+- **Rope Swing**: a rope hangs from a high frame in the middle of a lake; lean with the swing (LEFT / RIGHT) to swing
+  higher - round and round over the beam when you are fast enough - and let go with OK. The view goes with the
+  jumper, up through the clouds; jumps backwards count minus. Players take turns, 3 players and 3 jumps each at first,
+  the most metres in all win; computer jumpers, the wind and the longest jump
+- **Seven of Clubs** (Ristiseiska), the Finnish card game: the rows of the suits from the seven, a card from the
+  player before for who can not play, one more card after a king or an ace; 3 to 5 players, matches to 50, 100 or
+  200 points or one round
+- **Black Maria** (Musta Maija), the Finnish card game: attack the next player with cards of one suit, beat with
+  higher cards or trumps, take the rest; the queen of spades can not be beaten, and who keeps her last loses
+- **Cross Out**: cross numbers out until every row and column adds up to its sum; 3 x 3 to 8 x 8, hints, best times
+- **Crocodile Camp**: wall the tent in with stones while the crocodiles come one square nearer after every stone;
+  the bigger the safe camp, the better; a map of the day for everybody, random maps, 3 to 6 crocodiles
 
 Other changes:
 
 - Last Card: the marks of the player on turn and of the direction show with every skin font
+- Board games: GREEN is now the computer level, BLUE swaps the colours of the seats
 
 For developers:
 
+- `seats.py`: the plan of the seats of a game, the screen of the seats and a phone as the remote control of its seat
+  (by the actions of the screen's ActionMaps); `handseats.py` for the card games with hidden hands
 - `remote.py`: tables, seats, codes and the web page for phones (docs/MULTIPLAYER.md); `qr.py`: a small QR code maker
-  (tested against the qrcode package); `tools/test_remote.py`, `tools/test_phones.py`, `tools/test_qr.py`,
-  `tools/test_darts.py`, `tools/test_rope.py`, `tools/test_rules.py`
+  (tested against the qrcode package); `tools/test_remote.py`, `tools/test_phones.py`, `tools/test_seats.py`,
+  `tools/test_qr.py`, `tools/test_darts.py`, `tools/test_rope.py`, `tools/test_rules.py`, `tools/test_newcards.py`,
+  `tools/test_puzzles2.py`
 - `rules.py`: the page of the rules, added to every game by `imageload.attachSkinImages()`; `tools/make_rules.py`
+- `tools/make_newgames.py`: the pictures of Cross Out and Crocodile Camp; "Sumplete" in names/registered.json
 
 ## 0.9.001
 

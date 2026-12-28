@@ -1,16 +1,29 @@
 # Playing with phones
 
-Built for Last Card in 1.0 (`src/E2games/remote.py`, `src/E2games/qr.py`); the other games can follow on the same
-module. Several people play one game together, each with their own phone: the TV shows the table, every phone
-shows that player's own cards.
+Built in 1.0 (`src/E2games/remote.py`, `src/E2games/qr.py`, `src/E2games/seats.py`). Several people play one game
+together, each with their own phone: the TV shows the table; in the card games every phone shows that player's own
+cards, in the other games a phone is the remote control of its seat on its turn.
 
 ## How it looks
 
-1. A game (for example Last Card) is started on the receiver and "Play with phones" chosen.
-2. The TV shows a QR code with the address `http://<receiver>/e2games` and a four-digit code.
-3. Each player opens the address in the phone's browser, types the code and a name.
-4. The phone shows the player's own cards and whose turn it is; on their turn they play from the phone.
-5. Free seats are taken by the computer, as now.
+1. A game is started on the receiver and YELLOW (new game) pressed: the screen of the seats.
+2. The TV shows the seats, a QR code with the address `http://<receiver>/e2games` and a four-digit code.
+3. Each player opens the address in the phone's browser, types the code and a name. The phone takes seat 1, or the
+   next seat without a phone, and shows buttons to move to another seat.
+4. OK on the remote control starts the game. The phone shows whose turn it is; on its turn the phone plays: with
+   the arrows and OK (Darts and Rope Swing: held down), or with its own cards (Last Card, Seven of Clubs, Black Maria).
+5. The other seats are the remote control or the computer, as chosen on the TV.
+
+## The seats in the code
+
+- `seats.Plan(low, high, default, kinds, first, phones, hold, extra)`: how many players, what a seat may be.
+- A game screen with the mixin `seats.Seats` gives `seatPlan()`, `useSeats(kinds)` and `turnSeat()`, calls
+  `startSeats()` when it starts (the table for the phones) and `openSeats()` for a new game. The seats are kept in the
+  settings of the game (`"seats": ["remote", "computer", "phone", ...]`); older settings are turned into seats.
+- The usual view of a phone shows the message and status of the screen and a pad; `phoneAct()` calls the action of
+  the screen's ActionMaps for that key (`ok`, `left`, ...), only on the turn of that seat. Games with cards give
+  `phoneView()` / `phoneAct()` of their own (`handseats.HandSeats`).
+- Every half second the views of the seated phones are compared, and the phones are told when one has changed.
 
 ## How it works
 

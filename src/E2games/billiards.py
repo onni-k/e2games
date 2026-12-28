@@ -14,12 +14,13 @@ from Screens.Screen import Screen
 from . import _
 from .aimkeys import AimKeys
 from .drawing import Drawing
-from .registry import groupName
+from .registry import gameName, groupName
 from .screenscale import screenScale
 from .imageload import attachSkinImages, imageFolder, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import billiards_engine as be
 from . import gamesave
+from .seats import COMPUTER, REMOTE, Plan, Seats
 from .storage import loadSettings, saveSettings
 
 RAIL = 40
@@ -42,10 +43,12 @@ COMPUTER_DELAY = 0.7
 SAVE_FILE = "/etc/enigma2/e2games_billiards.json"
 
 
-class E2Billiards(AimKeys, Drawing, Screen, HelpableScreen):
+class E2Billiards(Seats, AimKeys, Drawing, Screen, HelpableScreen):
+	NAME = "billiards"
+
 	def __init__(self, session):
 		self.colorKeys = {"red": _("RED: back to aiming"), "green": _("GREEN: spin (none / follow / draw)"),
-			"yellow": _("YELLOW: new game"), "blue": _("BLUE: opponent (computer level / two players)")}
+			"yellow": _("YELLOW: new game"), "blue": _("BLUE: computer level (new game)")}
 		scale, res = screenScale()
 		self.tableScale = scale
 		self.imgDir = imageFolder("billiards")
@@ -138,16 +141,19 @@ class E2Billiards(AimKeys, Drawing, Screen, HelpableScreen):
 		self["colorActions"] = HelpableActionMap(self, "ColorActions", {
 			"red": (self.keyBack, _("Back to aiming")),
 			"green": (self.keySpin, _("Spin (none / follow / draw)")),
-			"yellow": (self.keyNewGame, _("New game")),
-			"blue": (self.keyOpponent, _("Opponent (computer level / two players)")),
+			"yellow": (self.openSeats, _("New game")),
+			"blue": (self.keyOpponent, _("Computer level (new game)")),
 		}, -1)
 
 		data = loadSettings(SAVE_FILE)
+		self.settings = data
+		if "seats" not in data:                       # the settings of older versions
+			data["seats"] = [REMOTE, REMOTE if data.get("two") else COMPUTER]
 		saved, extra = gamesave.restore("billiards", be, be.Game)
 		if saved is not None and saved.state in (saved.PLACE, saved.AIM):
 			self.game = saved            # the game you left last time
 		else:
-			self.game = be.Game(level=int(data.get("level", 1)) % len(be.LEVELS), two_players=bool(data.get("two", False)))
+			self.game = be.Game(level=int(data.get("level", 1)) % len(be.LEVELS), two_players=self.seats()[1] != COMPUTER)
 		wins = data.get("wins", [0, 0])
 		if isinstance(wins, list) and len(wins) == 2:
 			self.game.wins = [int(wins[0]), int(wins[1])]
@@ -174,6 +180,7 @@ class E2Billiards(AimKeys, Drawing, Screen, HelpableScreen):
 		for name in self.pixNames:
 			self[name].hide()
 		self.place("powerFrame", "power", POWER_X, POWER_Y)
+		self.startSeats()
 		self.bindArrows()
 		self.startTurn()
 		self.lastTick = monotonic()
@@ -196,7 +203,7 @@ class E2Billiards(AimKeys, Drawing, Screen, HelpableScreen):
 
 	def store(self):
 		game = self.game
-		saveSettings(SAVE_FILE, {"level": game.level, "two": game.two_players, "wins": game.wins})
+		saveSettings(SAVE_FILE, {"level": game.level, "two": game.two_players, "wins": game.wins, "seats": self.settings.get("seats")})
 
 	def startTurn(self):
 		"""A new shot begins: aim at something sensible, reset the meter."""
@@ -288,15 +295,29 @@ class E2Billiards(AimKeys, Drawing, Screen, HelpableScreen):
 
 	def keyOpponent(self):
 		game = self.game
-		if game.two_players:
-			game.two_players = False
-			game.level = 0
-		elif game.level == len(be.LEVELS) - 1:
-			game.two_players = True
-		else:
-			game.level += 1
+		game.level = (game.level + 1) % len(be.LEVELS)
 		game.wins = [0, 0]
 		self.keyNewGame()
+
+	# ---- the players ----------------------------------------------------
+	def seatPlan(self):
+		return Plan(2, 2, [REMOTE, COMPUTER], first=(REMOTE,), extra=[("green", _("Spin"))])
+
+	def gameTitle(self):
+		return gameName("billiards")
+
+	def useSeats(self, kinds):
+		game = self.game
+		if game.two_players != (kinds[1] != COMPUTER):
+			game.wins = [0, 0]
+		game.two_players = kinds[1] != COMPUTER
+		self.keyNewGame()
+
+	def turnSeat(self):
+		return self.game.turn if self.humanTurn() else None
+
+	def playerName(self, p):
+		return self.phoneName(p) or _("Player %d") % (p + 1)
 
 	# ---- main loop ------------------------------------------------------
 	def tick(self):
@@ -437,7 +458,7 @@ class E2Billiards(AimKeys, Drawing, Screen, HelpableScreen):
 		game = self.game
 		for p in range(2):
 			if game.two_players:
-				name = _("Player %d") % (p + 1)
+				name = self.playerName(p)
 			else:
 				name = _("You") if p == 0 else _("Computer")
 			mark = "▶ " if game.turn == p and game.state != game.OVER else ""
@@ -453,7 +474,7 @@ class E2Billiards(AimKeys, Drawing, Screen, HelpableScreen):
 				self.place("pot%d_%d" % (p, i), "icon%d" % potted[i] if i < len(potted) else None)
 		spins = {0: _("none"), 1: _("follow"), -1: _("draw")}
 		self.setText("spin", _("Spin: %s") % spins[self.spin] + "\n" + _("Aim: %.1f°") % self.angle)
-		who = (_("Player %d") % (game.turn + 1)) if game.two_players else (_("You") if game.turn == 0 else _("Computer"))
+		who = self.playerName(game.turn) if game.two_players else (_("You") if game.turn == 0 else _("Computer"))
 		messages = {"break": _("Break!"), "again": _("Potted - shoot again"), "miss": _("No ball potted - turn changes"),
 			"foul_cue": _("Foul: the white ball went in. Ball in hand."), "foul_miss": _("Foul: no ball was hit. Ball in hand."),
 			"foul_wrong": _("Foul: wrong ball hit first. Ball in hand.")}
@@ -461,7 +482,7 @@ class E2Billiards(AimKeys, Drawing, Screen, HelpableScreen):
 			self.setText("status", "")
 			reasons = {"eight": _("The black went in"), "eight_early": _("The black went in too early"), "eight_foul": _("The black went in with a foul")}
 			if game.two_players:
-				won = _("Player %d wins!") % (game.winner + 1)
+				won = _("%s wins!") % self.playerName(game.winner)
 			else:
 				won = _("You win!") if game.winner == 0 else _("The computer wins")
 			self.setText("message", won + "\n" + reasons.get(game.message, "") + "\n" + _("Press OK for a new game"))

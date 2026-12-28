@@ -4,6 +4,8 @@
 # rules_<language>.txt ([game] and the text below it; rules_en.txt is made from
 # GAMES.md by tools/make_rules.py).  A game that a language has no text for
 # shows the help of the game itself when it has one, else the English text.
+# Under them come the rules of the game as it is played at a table, when it has
+# such a game: rules_original_<language>.txt, else rules_original_en.txt.
 import os
 
 from Components.ActionMap import ActionMap, HelpableActionMap
@@ -20,12 +22,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 _texts = {}
 
 
-def load(lang):
+def load(lang, kind="rules"):
 	"""{game: text} of a language ({} when it has no file)."""
-	if lang not in _texts:
+	key = kind + "_" + lang
+	if key not in _texts:
 		out, game, lines = {}, None, []
 		try:
-			with open(os.path.join(HERE, "rules_%s.txt" % lang), encoding="utf-8") as f:
+			with open(os.path.join(HERE, "%s_%s.txt" % (kind, lang)), encoding="utf-8") as f:
 				for line in f:
 					line = line.rstrip("\n")
 					if line.startswith("#") and game is None:
@@ -40,18 +43,21 @@ def load(lang):
 				out[game] = "\n".join(lines).strip()
 		except OSError:
 			pass
-		_texts[lang] = out
-	return _texts[lang]
+		_texts[key] = out
+	return _texts[key]
 
 
 def text(game, lang, helpLines=None):
-	"""The rules of a game in a language."""
+	"""The rules of a game in a language, and under them those of the game at a table."""
 	own = load(lang).get(game)
-	if own:
-		return own
-	if lang != "en" and helpLines:
-		return "\n".join(helpLines).strip()
-	return load("en").get(game, "")
+	if not own and lang != "en" and helpLines:
+		own = "\n".join(helpLines).strip()
+	if not own:
+		own = load("en").get(game, "")
+	table = load(lang, "rules_original").get(game) or load("en", "rules_original").get(game)
+	if table:
+		own += "\n\n" + _("The game at a table") + "\n\n" + table
+	return own
 
 
 def gameOf(screen):

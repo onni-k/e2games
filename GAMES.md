@@ -3,6 +3,13 @@
 In every game the INFO key shows the rules of the game (also in the start menu, for the chosen game), and the HELP key
 opens the receiver's own remote control help for that screen.
 
+Players and seats: in the games for more players YELLOW (new game) opens the screen of the seats. LEFT / RIGHT change
+the number of players; UP / DOWN choose a seat, and LEFT / RIGHT say who plays there: the remote control or the
+computer. The other settings of a new game are below the seats. OK starts the game, EXIT goes back to it. The screen
+shows a QR code, the address and a code of four digits for phones (in the same home network): a phone that joins
+takes seat 1, or the next seat without a phone, and can choose another seat on the phone. On its turn a phone is the
+remote control of its seat (the arrows and OK); in the card games for phones it shows its own cards instead.
+
 Pinball: LEFT / RED = left flipper, RIGHT / BLUE = right flipper, UP = both flippers,
 OK / DOWN = hold and release to launch, YELLOW = change table (between games), EXIT = back to the menu.
 
@@ -16,7 +23,7 @@ game, EXIT = back to the menu.
 Minigolf: LEFT / RIGHT aim, UP / DOWN aim finely; the dotted line shows the way (with the first
 bounce). OK starts the power meter and OK again putts; RED = back to aiming. Each player plays the
 hole to the end in turn; water costs a penalty stroke and the ball goes back, and a hole ends at
-seven strokes. GREEN = number of players (1-4, new game), YELLOW = new game, BLUE = scorecard,
+seven strokes. GREEN or YELLOW = new game (1-4 players, also with phones), BLUE = scorecard,
 EXIT = back to the menu. The best one-player total is kept.
 
 Mahjong: arrows move between the free tiles (tiles that can not be taken yet are a little darker),
@@ -152,7 +159,7 @@ menu. Every apple makes the snake longer and a little faster; after every fifth 
 bonus points if caught quickly. High scores are kept for each speed and wall setting.
 
 Four in a Row: LEFT / RIGHT = choose a column, OK = drop the disc, RED = computer level (easy / normal /
-hard), GREEN = against the computer / two players, YELLOW = new game, EXIT = back to the menu.
+hard), GREEN or YELLOW = new game (players and seats: against the computer or two players), EXIT = back to the menu.
 The players take turns to start; wins, losses and draws are kept for each computer level.
 
 Mouse Maze: arrows run (the mouse turns at the next corner), GREEN = game speed (40-100 %, remembered),
@@ -168,15 +175,15 @@ it gets smaller; shields wear away from both sides; the saucer is worth 50-300 p
 life every 1500 points.
 
 Chess: arrows move the cursor, OK picks up a piece and OK on a marked square moves it (a pawn reaching the
-last row: LEFT / RIGHT chooses the new piece, OK), RED = take back a move, GREEN = opponent (computer
-easy / normal / hard, or two players), YELLOW = new game, BLUE = play white / black (new game),
+last row: LEFT / RIGHT chooses the new piece, OK), RED = take back a move, GREEN = computer level (easy /
+normal / hard), YELLOW = new game (players and seats: white and black), BLUE = swap white and black (new game),
 EXIT = save and back to the menu. Full rules: castling, en passant, promotion, check, mate, stalemate,
 and draws by repetition, the 50-move rule and too few pieces. The game continues next time.
 
 Backgammon: OK rolls the dice; LEFT / RIGHT (or UP / DOWN) choose a checker, OK picks it up, LEFT /
 RIGHT choose where it goes, OK moves it. RED = take back a move (or put the checker down), GREEN =
-opponent (computer easy / normal, or two players; starts a new game), YELLOW = new game, EXIT = save
-and back to the menu. You play white. Full rules: hitting, the bar, bearing off, doubles, and using as
+computer level (easy / normal; starts a new game), YELLOW = new game (players and seats), EXIT = save
+and back to the menu. Seat 1 plays white. Full rules: hitting, the bar, bearing off, doubles, and using as
 many dice as possible (the larger one if only one fits). Gammons count 2 points and backgammons 3.
 
 Bowling: a throw has four steps, each ended with OK: where you stand (LEFT / RIGHT), direction
@@ -187,8 +194,8 @@ follows the ball, the strip on the left shows the whole lane, and the best game 
 
 Billiards: LEFT / RIGHT aim, UP / DOWN aim finely, OK starts the power meter and OK again shoots; the
 dotted line shows where the white ball meets the first ball and where that ball goes. RED = back to
-aiming, GREEN = spin (none / follow / draw), YELLOW = new game, BLUE = opponent (computer easy / normal,
-or two players), EXIT = back to the menu. Eight-ball rules: solids or stripes are decided by the first
+aiming, GREEN = spin (none / follow / draw), YELLOW = new game (players and seats), BLUE = computer level
+(easy / normal), EXIT = back to the menu. Eight-ball rules: solids or stripes are decided by the first
 ball potted after the break; a foul (white ball potted, no ball hit, wrong ball hit first) gives the
 other player the ball in hand (arrows move the white ball, OK puts it down). Pot the black after your
 own balls to win; potting it too early or with a foul loses. Players take turns to break.
@@ -198,7 +205,7 @@ card of the same colour or symbol; skip, reverse and +2 cards act on the next pl
 lets you choose the colour (LEFT / RIGHT, OK) and a wild +4 may only be played when you have no card of
 the current colour. A drawn card that fits can be played at once. The first to empty the hand wins
 the round and scores the cards left in the other hands; the first to 500 points wins the match.
-RED = computer level, GREEN = number of computer players (1-3), YELLOW = new match, EXIT = menu.
+RED = computer level, GREEN or YELLOW = new match (2-4 players and their seats), EXIT = menu.
 BLUE = house rules: after a 0 everybody passes the whole hand on to the next player, after a 7 the player swaps
 hands with somebody (LEFT / RIGHT, OK).
 
@@ -209,8 +216,8 @@ and the water round a sunk ship is marked. YELLOW = new game, BLUE = computer le
 EXIT = back to the menu.
 
 Pairs: arrows move, OK turns a card up; two cards with the same picture stay open, and whoever finds a
-pair goes on. RED = board size, GREEN = players, YELLOW = new game, BLUE = computer level, EXIT = save
-and back to the menu.
+pair goes on. RED = board size, GREEN or YELLOW = new game (one player, two players or against the computer),
+BLUE = computer level, EXIT = save and back to the menu.
 
 Black Jack: LEFT / RIGHT set the bet, OK deals and takes a card, RED = stand, GREEN = take a card, YELLOW =
 double the bet, BLUE = split a pair, UP = a tip, EXIT = save and back to the menu. Black Jack pays 3 to 2
@@ -223,17 +230,17 @@ back to the menu. Play money only.
 
 Five Dice: three throws a turn, then write the result into a free row. OK rolls, holds a die or writes, 1-5
 hold a die, LEFT / RIGHT change between the dice and the table, UP / DOWN choose. 63 points in the upper
-part give 35 more. RED = players, GREEN = roll, YELLOW = new game, BLUE = computer level.
+part give 35 more. RED or YELLOW = new game (1-4 players and their seats), GREEN = roll, BLUE = computer level.
 
 eSame: arrows move, OK takes a group of equal stones away; the larger the group, the more points, and an
 empty board gives 1000 more. RED = undo, GREEN = number of colours, YELLOW = new game.
 
 Checkers, Nine Men's Morris and Halma: arrows move the cursor, OK chooses a man and then where it goes. RED =
-take back a move, GREEN = opponent (three computer levels or two players), YELLOW = new game, BLUE =
-choose your colour, EXIT = save and back to the menu. In Checkers, 0 changes how the kings move.
+take back a move, GREEN = computer level (easy / normal / hard), YELLOW = new game (players and seats: seat 1
+white, seat 2 black), BLUE = swap the colours, EXIT = save and back to the menu. In Checkers, 0 changes how the kings move.
 
-Ludo: OK rolls the die and moves the man, LEFT / RIGHT choose a man. RED = players, GREEN = computer level,
-YELLOW = new game, BLUE = speed, 0 = start with one man out or all at home, EXIT = save and back to the menu.
+Ludo: OK rolls the die and moves the man, LEFT / RIGHT choose a man. RED or YELLOW = new game (2-4 players and
+their seats), GREEN = computer level, BLUE = speed, 0 = start with one man out or all at home, EXIT = save and back to the menu.
 With all men at home there are three throws for a six.
 
 Box Pusher: arrows walk and push the boxes onto the marks; boxes cannot be pulled. Forty levels, and the screen
@@ -241,7 +248,8 @@ shows a number of pushes that is enough. RED = take back a step, GREEN / BLUE = 
 YELLOW = start the level again, OK = next level when solved.
 
 Tank Wars: LEFT / RIGHT turn the barrel, UP / DOWN change the power (1 / 3 and 2 / 8 in big steps), OK fires.
-Mind the wind; three rounds win the match. RED = normal or big shell, GREEN = opponent, YELLOW = new game.
+Mind the wind; three rounds win the match. RED = normal or big shell, GREEN = computer level, YELLOW = new game
+(against the computer or two players).
 
 Quiz: twelve questions that get harder; UP / DOWN or 1-4 choose, OK answers. Quick answers give more points.
 RED = take two wrong answers away, GREEN = another question (once each), YELLOW = new game, BLUE = subject.
@@ -249,10 +257,10 @@ The questions are in `src/E2games/quiz_en.txt`, `quiz_de.txt`, `quiz_el.txt` and
 
 Barricade: OK rolls the die, the arrows choose the move, OK moves. Any throw brings a man out, all of it has to be
 used, and one man has to reach the top exactly. Barricades cannot be jumped; who lands on one puts it somewhere
-else (not in the lowest row). YELLOW = new game with settings (players, computer players, level, speed).
+else (not in the lowest row). YELLOW = new game: 2-4 players and their seats, the computer level and the speed.
 
-Reversi: arrows move the cursor, OK puts a disc on a marked square. RED = take back a move, GREEN = opponent, YELLOW
-= new game, BLUE = choose your colour.
+Reversi: arrows move the cursor, OK puts a disc on a marked square. RED = take back a move, GREEN = computer level,
+YELLOW = new game (players and seats), BLUE = swap the colours.
 
 Brick Breaker: hold LEFT / RIGHT to move the bat, OK starts the ball. RED = pause, GREEN = game speed, YELLOW = new
 game. Ten levels; E, S, 3 and + are a wider bat, a slower ball, more balls and a life.
@@ -279,30 +287,31 @@ that is taken must be used at once; the last card is discarded. The cards left i
 Darts: on the cottage board of ten rings (10 in the middle) or on the darts board with doubles and trebles. Hold the
 arrows to aim, OK throws; the hand is never quite still, so wait a moment after aiming. Three darts a turn. Games:
 cottage board (the most points after 5, 10 or 3 rounds), 501 and 301 (down to exactly 0, the last dart a double when
-double out is on; a finish is shown) and around the clock (1 to 20, then the bull). RED = game, GREEN = against the
-computer or 2 to 4 players at one remote, YELLOW = computer level, BLUE = rounds or double out.
+double out is on; a finish is shown) and around the clock (1 to 20, then the bull). RED = game, GREEN = new game
+(1-4 players: the remote control, the computer or phones), YELLOW = computer level, BLUE = rounds or double out.
 
-Rope Swing: a rope hangs from a branch at the shore of a lake. OK pushes off the bank; hold LEFT / RIGHT to lean
-the way the rope swings (towards the lake when it swings out, towards the shore when it swings back) and the swing
-grows; leaning against it makes it smaller. OK lets go: let go on the way out to fly far into the lake, on the way
-back you land on the shore and the jump counts nothing. The hands slip after 20 seconds. The wind blows a little,
-one way or the other. Three jumps each (BLUE: 3, 5 or 1), the best one counts; GREEN = 1 to 4 players at one
-remote, YELLOW = new game. The record is kept.
+Rope Swing: a rope hangs from the beam of a high frame in the middle of a lake. OK gives the first push; hold LEFT /
+RIGHT to lean the way you swing and the swing grows - fast enough and you go round and round over the beam; leaning
+against it makes it smaller. OK lets go. In the air the view goes with the jumper; straight up you fly through the
+clouds. Forwards (to the right) the metres count, backwards they count down. The hands slip after 25 seconds, and the
+wind blows a little, one way or the other. The players take turns, three jumps each (BLUE: 3, 5 or 1), and the most
+metres in all win. GREEN or YELLOW = new game (1-4 players: the remote control, the computer or phones, which hold
+LEFT / RIGHT on the screen), RED = computer level. The longest jump is kept.
 
 Table Tennis: hold UP / DOWN to move the blue bat on the left, OK starts. The ball flies off the edge of the bat at an
 angle and gets faster with every hit. RED = pause, GREEN = computer level, YELLOW = new game, BLUE = 11, 21 or 5 points
 to win.
 
-Last Card with phones: key 0 shows a QR code, the address and a code of four digits. Players open the address in
-the browser of their phone (in the same home network), type the code and a name and take the seat of a computer
-player; their own cards and moves are on the phone. In the panel, 1 gives the seat of the remote control to a phone too:
-then nobody plays with the remote control and no cards show on the TV. The cards of the TV player are face down
+Last Card with phones: the screen of a new match (GREEN or YELLOW), and key 0 during the game, show a QR code, the
+address and a code of four digits. Players open the address in the browser of their phone (in the same home network),
+type the code and a name and take a seat; their own cards and moves are on the phone. A phone may also take seat 1 (in
+the panel of key 0: key 1): then nobody plays with the remote control and no cards show on the TV. The cards of the TV player are face down
 while it is not their turn. A phone that leaves, or stops for a minute and a half, gives its seat back to the computer.
 
 Mau-Mau: LEFT / RIGHT choose a card or the deck, OK plays or draws. 7: the next player draws two, sevens add up; 8:
 the next player is passed over; a jack goes on everything but a jack and chooses the suit. Points: ace 11, jack
 20, king, queen and ten 10. RED = say "Mau" before or right after the last card but one, else you draw two cards.
-YELLOW = new game with settings; there the calling can be switched off.
+YELLOW = new game: the number of players and the settings; there the calling can be switched off.
 
 Road Race: eight races against seven cars, seen from above. The car drives by itself: hold LEFT / RIGHT to steer,
 hold DOWN to brake, OK uses a turbo. The first three go on to the next race. Cans on the road bring another turbo;
@@ -314,7 +323,8 @@ the fields and the lines between them. RED = take back, GREEN = spin, YELLOW = t
 
 Rummy (as in Germany: two packs, six jokers, 13 cards): OK draws and chooses cards, GREEN lays down the chosen cards
 or adds them to the table, RED discards, BLUE takes back what was laid down in this turn, 0 sorts. The first time at
-least 40 points; the open card must be used in the same turn. YELLOW = new game with settings.
+least 40 points; the open card must be used in the same turn. YELLOW = new game: the number of players and the
+settings.
 
 Schafkopf: LEFT / RIGHT choose, OK says or plays it. Called ace, Wenz and suit solo, with the prices 20 / 50 / 50 and
 10 for schneider, schwarz and every runner (from three, in a Wenz from two); one round of bidding. Not in it:
@@ -332,7 +342,33 @@ tip, YELLOW = new puzzle, BLUE = pictures or random puzzles of 5, 10 or 15 squar
 
 Word Tiles: 1-7 lay a tile at the cursor, 8 = across / down, 9 = mix, 0 = take the last tile back, OK plays the word;
 its points are shown before. RED = take the tiles back, GREEN = change tiles or pass, BLUE = tip, YELLOW = new game
-with settings (language, computer players, level).
+(the number of players, the language and the level).
 
 Word Guess: the arrows choose a letter on the keyboard, OK writes it, and with five letters OK tries the word. RED =
 delete, GREEN = try, YELLOW = new word, BLUE = language, 0 = a tip (once).
+
+Seven of Clubs (Ristiseiska): all 52 cards are dealt; the seven of clubs begins. LEFT / RIGHT choose a card, OK plays
+it. The cards are laid in a row for each suit: a six goes on its seven, the eight only after the six, the five only
+after the eight, and then the rows grow card by card down to the ace and up to the king. Who can not play presses OK
+and takes a card from the player before, who chooses which one to give. After a king or an ace you may play once more
+(GREEN = no more card). The first with no cards wins the round; the others count their cards (ace 1, king 13). The
+match ends at 100 points (or 50, 200, one round): the fewest points win. 3-5 players; phones may take the seats.
+
+Black Maria (Musta Maija): five cards each, the rest is the stock; the card under it shows the trump (never spades).
+The attacker plays one or more cards of one suit to the next player (OK chooses the cards, GREEN attacks), no more
+cards than that player holds. The defender beats a card with a higher card of its suit or with a trump (OK on a card
+of the hand), and takes the rest (GREEN). Both fill their hands up to five from the stock. Who beat everything attacks
+next; who took cards loses the turn. The queen of spades - Musta Maija - beats nothing and can not be beaten. When the
+stock is empty, a player without cards is out; the last one with cards loses the round. 3-5 players; phones may take
+the seats.
+
+Cross Out: cross numbers out until the numbers left in each row and column add up to the sum at its end. The arrows
+move; OK changes a number from blank to crossed out to kept (a circle) and back; RED crosses out, GREEN keeps. A row or
+column that is right lights up. 0 = a hint, YELLOW = new puzzle, BLUE = size (3 x 3 to 8 x 8). The best time for
+every size is kept.
+
+Crocodile Camp: the crocodiles of the lake want to get to your tent. The arrows move, OK puts a stone on the grass.
+After every stone each crocodile comes one square nearer, through the grass and the water but never through trees
+or stones. When no crocodile can get to the tent any more, the camp is safe: the more squares of land within the
+walls, the better. A crocodile at the tent ends the game; RED takes stones back. GREEN = the map of the day (the same
+for everybody that day), YELLOW = a new random map, BLUE = the number of crocodiles. The best camps are kept.

@@ -33,7 +33,17 @@ for lang in ("en", "fi"):
 	assert sorted(texts) == sorted(GAMES), (lang, sorted(set(GAMES) ^ set(texts)))
 	assert all(len(t) > 60 and not t.startswith("[") for t in texts.values()), lang
 assert "\n\n" in rules.text("lastcard", "fi") and "Viimeinen kortti puhelimilla" in rules.text("lastcard", "fi")
-assert rules.text("darts", "sv", ["Pilar: sikta", "", "Handen..."]) == "Pilar: sikta\n\nHanden..."
+assert rules.text("darts", "sv", ["Pilar: sikta", "", "Handen..."]).startswith("Pilar: sikta\n\nHanden...\n\n")
+assert rules.text("darts", "sv").endswith(rules.load("en", "rules_original")["darts"]), "the game at a table in English"
+# the rules of the games at a table: the same games in English and Finnish, each with a link
+originals = {lang: rules.load(lang, "rules_original") for lang in ("en", "fi")}
+assert sorted(originals["en"]) == sorted(originals["fi"]) and len(originals["en"]) > 30
+assert set(originals["en"]) <= set(GAMES), set(originals["en"]) - set(GAMES)
+for lang, texts in originals.items():
+	for game, t in texts.items():
+		assert len(t) > 150 and ("Wikipedia: https://" in t or game in ("four", "seabattle")), (lang, game)
+assert "Wikipedia: https://fi.wikipedia.org/wiki/Shakki" in rules.text("chess", "fi")
+assert rules.text("rope", "fi") == rules.load("fi")["rope"], "no game at a table for Rope Swing"
 assert rules.text("blocks", "sv") == rules.text("blocks", "en")
 assert rules.load("xx") == {}
 

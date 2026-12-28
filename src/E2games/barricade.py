@@ -4,6 +4,7 @@ from . import _
 from . import barricade_engine as engine
 from .boardscreen import nearest
 from .panelscreen import PanelScreen
+from .seats import COMPUTER, REMOTE, Plan, Seats
 
 CELL, X, Y = 48, 52, 16       # tools/make_more.py; the middle of field (0, 0) is X + 24, Y + 20
 ROW = 41
@@ -17,7 +18,7 @@ def home(seat, man):
 	return [(x - 48, 628), (x, 628), (x + 48, 628), (x - 24, 672), (x + 24, 672)][man]
 
 
-class E2Barricade(PanelScreen):
+class E2Barricade(Seats, PanelScreen):
 	NAME = "barricade"
 	ENGINE = engine
 	GAME_CLASS = engine.Game
@@ -41,13 +42,32 @@ class E2Barricade(PanelScreen):
 		self.buildPanel()
 
 	def options(self):
-		return [("humans", _("Players"), [(n, str(n)) for n in (1, 2, 3, 4)]), ("computers", _("Computer players"), [(n, str(n)) for n in (2, 1, 3, 0)]),
-			("level", _("Computer level"), [(1, _("normal")), (0, _("easy"))]), ("fast", _("Speed"), [(False, _("normal")), (True, _("fast"))])]
+		return [("level", _("Computer level"), [(1, _("normal")), (0, _("easy"))]), ("fast", _("Speed"), [(False, _("normal")), (True, _("fast"))])]
 
 	def newGame(self):
-		humans = self.option("humans")
-		computers = max(0 if humans > 1 else 1, min(4 - humans, self.option("computers")))
-		return engine.Game(humans, computers, self.option("level"))
+		kinds = self.seats()
+		humans = len([k for k in kinds if k != COMPUTER])
+		g = engine.Game(humans, len(kinds) - humans, self.option("level"))
+		g.robots = [k == COMPUTER for k in kinds]
+		return g
+
+	# ---- the players --------------------------------------------------------------------
+	def seatPlan(self):
+		return Plan(2, 4, [REMOTE, COMPUTER, COMPUTER])
+
+	def seats(self):
+		s = self.settings
+		if "seats" not in s:                          # the settings of older versions
+			humans = s.get("humans", 1) if s.get("humans") in (1, 2, 3, 4) else 1
+			computers = max(0 if humans > 1 else 1, min(4 - humans, s.get("computers", 2) if s.get("computers") in (0, 1, 2, 3) else 2))
+			s["seats"] = [REMOTE] * humans + [COMPUTER] * computers
+		return Seats.seats(self)
+
+	def turnSeat(self):
+		g = self.game
+		if g.state == engine.OVER or g.isComputer() or self.thought or self.stepTimer.isActive():
+			return None
+		return g.turn
 
 	def finished(self):
 		return self.game.state == engine.OVER
@@ -129,7 +149,9 @@ class E2Barricade(PanelScreen):
 	def playerName(self, p):
 		g = self.game
 		colour = (_("Red"), _("Green"), _("Yellow"), _("Blue"))[g.seats[p]]
-		return colour + (" (%s)" % (_("You") if g.humans == 1 else _("Player %d") % (p + 1)) if p < g.humans else "")
+		if g.isComputer(p):
+			return colour
+		return colour + " (%s)" % (self.phoneName(p) or (_("You") if g.humans == 1 else _("Player %d") % (p + 1)))
 
 	def draw(self):
 		g = self.game
@@ -178,6 +200,6 @@ class E2Barricade(PanelScreen):
 				status += _("%d - no move") % g.die
 			elif mine:
 				status += {engine.ROLL: _("OK: roll the die"), engine.MOVE: _("Choose the move, then OK"), engine.PLACE: _("Place the barricade, then OK")}[g.state]
-		sub = _("Level: %s") % (_("easy"), _("normal"))[g.level] if g.players > g.humans else ""
+		sub = _("Level: %s") % (_("easy"), _("normal"))[g.level] if g.humans < g.players else ""
 		self.side(sub, ["%s: %s" % (self.playerName(p), _("%d at home") % g.men[p].count(engine.HOME)) for p in range(g.players)], status)
 		self.message(text)

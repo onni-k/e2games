@@ -6,6 +6,7 @@
   "blocks": "Tetris",
   "bricks": "Breakout",
   "codebreak": "Mastermind",
+  "crossout": "Sumplete",
   "dice": {"": "Yahtzee", "de": "Kniffel"},
   "dots": "Flow Free",
   "four": {"": "Connect Four", "de": "Vier gewinnt"},

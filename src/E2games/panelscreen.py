@@ -73,6 +73,8 @@ class PanelScreen(GameScreen):
 			"yellow": (_("new game"), self.keyPanel)}
 
 	def keyPanel(self):
+		if getattr(self, "openSeats", None):         # the players and the settings on the screen of the seats
+			return self.openSeats()
 		if self.panelOpen:
 			return self.closePanel()
 		self.panelOpen = True
@@ -122,8 +124,13 @@ class PanelScreen(GameScreen):
 		self.draw()
 
 	def started(self):
+		if getattr(self, "startSeats", None):
+			self.startSeats()
 		self.drawPanel()
 		self.begin()
+
+	def useSeats(self, kinds):
+		self.restart()
 
 	def drawPanel(self):
 		on = self.panelOpen

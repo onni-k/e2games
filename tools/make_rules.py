@@ -28,7 +28,7 @@ def sections():
 	out = {}
 	for block in re.split(r"\n\s*\n", text):
 		block = " ".join(line.strip() for line in block.strip().splitlines())
-		m = re.match(r"([A-Za-z0-9][A-Za-z0-9' &-]*): (.*)", block)
+		m = re.match(r"([A-Za-z0-9][A-Za-z0-9' &-]*)(?: \([^)]*\))?: (.*)", block)
 		if not m:
 			continue
 		name, body = m.groups()

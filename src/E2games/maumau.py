@@ -5,6 +5,7 @@ from . import maumau_engine as engine
 from . import theme
 from .cardtools import SUITS, cardName
 from .panelscreen import PanelScreen
+from .seats import ComputerSeats
 
 ROOM, BACKS = 20, 9
 CW, CH = 90, 126
@@ -14,7 +15,7 @@ DECK_X, PILE_X, MID_Y = 350, 480, 250
 SEATS = {2: (460,), 3: (240, 680), 4: (165, 460, 755)}
 
 
-class E2MauMau(PanelScreen):
+class E2MauMau(ComputerSeats, PanelScreen):
 	NAME = "maumau"
 	ENGINE = engine
 	GAME_CLASS = engine.Game
