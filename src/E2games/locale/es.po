@@ -1413,6 +1413,9 @@ msgstr "Cierre: %s"
 msgid "Finishing..."
 msgstr "Terminando..."
 
+msgid "Finnish"
+msgstr "Finés"
+
 msgid "First fill the empty columns"
 msgstr "Primero llena las columnas vacías"
 
@@ -1621,6 +1624,9 @@ msgstr "¡Gol!"
 msgid "Graveyard Knight"
 msgstr "Caballero sepulcral"
 
+msgid "Greek"
+msgstr "Griego"
+
 msgid "Green"
 msgstr "Verde"
 
@@ -1753,6 +1759,9 @@ msgstr "Movimiento no válido"
 
 msgid "It cannot go here"
 msgstr "No cabe aquí"
+
+msgid "Italian"
+msgstr "Italiano"
 
 msgid "Jacks are the highest trumps: clubs, spades, hearts, diamonds. In a suit game that suit is trump too, in grand only the jacks. The suit that is led must be followed. The single player needs 61 points, in null not one trick. A lost game counts double."
 msgstr "Las jotas son los triunfos más altos: tréboles, picas, corazones, diamantes. Con palo, ese palo también es triunfo; en Grand solo las jotas. Hay que seguir el palo. El solista necesita 61 puntos, en Null ninguna baza. Perder cuenta doble."
@@ -2143,7 +2152,7 @@ msgid "New game: %s"
 msgstr "Partida nueva: %s"
 
 msgid "New game: choose your seat."
-msgstr "Partida nueva: elige tu asiento."
+msgstr "Partida nueva: elige tu puesto."
 
 msgid "New high score!"
 msgstr "¡Nuevo récord!"
@@ -2220,11 +2229,11 @@ msgid "No ball potted - turn changes"
 msgstr "Ninguna bola metida - cambia el turno"
 
 msgid "No card fits"
-msgstr "Ninguna carta vale"
+msgstr "Ninguna carta sirve"
 
 #, python-format
 msgid "No card fits - OK: take a card from %s"
-msgstr "Ninguna carta vale - OK: coge una carta de %s"
+msgstr "Ninguna carta sirve - OK: coge una carta de %s"
 
 msgid "No card fits - choose the deck to draw"
 msgstr "Ninguna carta sirve - elige el mazo para robar"
@@ -2706,7 +2715,7 @@ msgid "Players (new match)"
 msgstr "Jugadores (partida nueva)"
 
 msgid "Players and seats"
-msgstr "Jugadores y asientos"
+msgstr "Jugadores y puestos"
 
 msgid "Playing with phones does not work here."
 msgstr "Aquí no se puede jugar con móviles."
@@ -2748,6 +2757,9 @@ msgstr "Puntos: tú %d, ordenador %d"
 
 msgid "Pond"
 msgstr "Estanque"
+
+msgid "Portuguese"
+msgstr "Portugués"
 
 msgid "Potted - shoot again"
 msgstr "Metida - tira otra vez"
@@ -3155,7 +3167,7 @@ msgstr "Hundir la flota"
 
 #, python-format
 msgid "Seat %d: %s"
-msgstr "Asiento %d: %s"
+msgstr "Puesto %d: %s"
 
 msgid "Select / go on"
 msgstr "Elegir / seguir"
@@ -3277,6 +3289,9 @@ msgstr "Algunos juegos se parecen a juegos cuyos nombres son marcas registradas.
 
 msgid "Spades"
 msgstr "Picas"
+
+msgid "Spanish"
+msgstr "Español"
 
 msgid "Speed"
 msgstr "Velocidad"
@@ -3402,6 +3417,9 @@ msgstr "Cambiar cartas con: %s (IZQUIERDA / DERECHA, OK)"
 
 msgid "Swap with the next bubble"
 msgstr "Cambiar por la siguiente burbuja"
+
+msgid "Swedish"
+msgstr "Sueco"
 
 msgid "Table"
 msgstr "Mesa"

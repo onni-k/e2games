@@ -173,7 +173,7 @@ msgstr "%s παίζει"
 
 #, python-format
 msgid "%s plays no more card"
-msgstr "Ο/Η %s δεν παίζει άλλη φύλλο"
+msgstr "Ο/Η %s δεν παίζει άλλο φύλλο"
 
 #, python-format
 msgid "%s scores nothing this turn"
@@ -189,7 +189,7 @@ msgstr "Ο/Η %s πήρε %d φύλλα"
 
 #, python-format
 msgid "%s took a card"
-msgstr "Ο/Η %s πήρε μια φύλλο"
+msgstr "Ο/Η %s πήρε ένα φύλλο"
 
 #, python-format
 msgid "%s took the open card"
@@ -642,10 +642,10 @@ msgstr "Επίθεση στον/στην %s: OK διαλέγει φύλλα εν
 
 #, python-format
 msgid "Attack %s: choose the cards"
-msgstr "Επίθεση στον/στην %s: διαλέξτε τις φύλλα"
+msgstr "Επίθεση στον/στην %s: διαλέξτε τα φύλλα"
 
 msgid "Attack the next player with one or more cards of one suit. Beat with a higher card of the suit or with a trump; take what you can not beat. Fill up to five cards from the stock. The queen of spades - Musta Maija - beats nothing and can not be beaten: the last one with cards loses."
-msgstr "Επιτεθείτε στον επόμενο παίκτη με μία ή περισσότερες φύλλα του ίδιου χρώματος. Κερδίστε με μεγαλύτερη φύλλο του χρώματος ή με ατού· πάρτε ό,τι δεν μπορείτε να κερδίσεις. Συμπληρώστε ως πέντε φύλλα από την τράπουλα. Η ντάμα μπαστούνι - η Μαύρη Μαρία - δεν κερδίζει τίποτα και δεν κερδίζεται: ο τελευταίος με φύλλα χάνει."
+msgstr "Επιτεθείτε στον επόμενο παίκτη με ένα ή περισσότερα φύλλα του ίδιου χρώματος. Κερδίστε με μεγαλύτερο φύλλο του χρώματος ή με ατού· πάρτε ό,τι δεν μπορείτε να κερδίσετε. Συμπληρώστε ως πέντε φύλλα από την τράπουλα. Η ντάμα μπαστούνι - η Μαύρη Μαρία - δεν κερδίζει τίποτα και δεν κερδίζεται: ο τελευταίος με φύλλα χάνει."
 
 #, python-format
 msgid "Attack with %d"
@@ -746,7 +746,7 @@ msgid "Basher"
 msgstr "Κατεδαφιστής"
 
 msgid "Beat the cards - or take them"
-msgstr "Κερδίστε τις φύλλα - ή πάρτε τα"
+msgstr "Κερδίστε τα φύλλα - ή πάρτε τα"
 
 msgid "Beat the clock!"
 msgstr "Νικήστε το χρονόμετρο!"
@@ -1414,6 +1414,9 @@ msgstr "Κλείσιμο: %s"
 msgid "Finishing..."
 msgstr "Ολοκλήρωση..."
 
+msgid "Finnish"
+msgstr "Φινλανδικά"
+
 msgid "First fill the empty columns"
 msgstr "Γεμίστε πρώτα τις κενές στήλες"
 
@@ -1533,7 +1536,7 @@ msgid "GREEN: level (new game)"
 msgstr "ΠΡΑΣΙΝΟ: επίπεδο (νέο παιχνίδι)"
 
 msgid "GREEN: no more card (after a king or an ace)"
-msgstr "ΠΡΑΣΙΝΟ: όχι άλλη φύλλο (μετά από ρήγα ή άσο)"
+msgstr "ΠΡΑΣΙΝΟ: όχι άλλο φύλλο (μετά από ρήγα ή άσο)"
 
 msgid "GREEN: number of computer players (new match)"
 msgstr "ΠΡΑΣΙΝΟ: αριθμός παικτών-υπολογιστών (νέα παρτίδα)"
@@ -1621,6 +1624,9 @@ msgstr "Γκολ!"
 
 msgid "Graveyard Knight"
 msgstr "Ιππότης νεκροταφείου"
+
+msgid "Greek"
+msgstr "Ελληνικά"
 
 msgid "Green"
 msgstr "Πράσινο"
@@ -1754,6 +1760,9 @@ msgstr "Μη έγκυρη κίνηση"
 
 msgid "It cannot go here"
 msgstr "Δεν χωράει εδώ"
+
+msgid "Italian"
+msgstr "Ιταλικά"
 
 msgid "Jacks are the highest trumps: clubs, spades, hearts, diamonds. In a suit game that suit is trump too, in grand only the jacks. The suit that is led must be followed. The single player needs 61 points, in null not one trick. A lost game counts double."
 msgstr "Οι βαλέδες είναι τα ανώτερα ατού: σπαθιά, μπαστούνια, κούπες, καρό. Στο παιχνίδι χρώματος ατού είναι και το χρώμα, στο Grand μόνο οι βαλέδες. Ακολουθείτε υποχρεωτικά. Ο μονός παίκτης χρειάζεται 61 πόντους, στο Null καμία μπάζα. Η ήττα μετρά διπλά."
@@ -2750,6 +2759,9 @@ msgstr "Βαθμοί: εσείς %d, υπολογιστής %d"
 msgid "Pond"
 msgstr "Λιμνούλα"
 
+msgid "Portuguese"
+msgstr "Πορτογαλικά"
+
 msgid "Potted - shoot again"
 msgstr "Η μπάλα μπήκε - ξαναπαίξτε"
 
@@ -3279,6 +3291,9 @@ msgstr "Ορισμένα παιχνίδια μοιάζουν με παιχνίδ
 msgid "Spades"
 msgstr "Μπαστούνια"
 
+msgid "Spanish"
+msgstr "Ισπανικά"
+
 msgid "Speed"
 msgstr "Ταχύτητα"
 
@@ -3403,6 +3418,9 @@ msgstr "Ανταλλαγή φύλλων με: %s (ΑΡΙΣΤΕΡΑ/ΔΕΞΙΑ, O
 
 msgid "Swap with the next bubble"
 msgstr "Εναλλαγή με την επόμενη φούσκα"
+
+msgid "Swedish"
+msgstr "Σουηδικά"
 
 msgid "Table"
 msgstr "Τραπέζι"

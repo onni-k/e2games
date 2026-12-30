@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Tests the rules of the games (rules.py): every game has its rules in English
-# (rules_en.txt, made from GAMES.md) and in Finnish, the files are read right,
-# a language without a file shows the help of the game or the English rules,
+# (rules_en.txt, made from GAMES.md) and in every language of E2games, the files
+# are read right, a language without a file shows the help of the game or the
+# English rules,
 # and the INFO key opens them in a game and in the start menu.
 import importlib
 import os
@@ -28,23 +29,28 @@ with open(os.path.join(ROOT, "src", "E2games", "rules_en.txt"), encoding="utf-8"
 
 e2sim.install("hd", tempfile.mkdtemp(), "fi")
 rules = importlib.import_module("E2games.rules")
-for lang in ("en", "fi"):
+LANGS = ("en", "de", "el", "es", "fi", "it", "pt", "sv")
+for lang in LANGS:
 	texts = rules.load(lang)
 	assert sorted(texts) == sorted(GAMES), (lang, sorted(set(GAMES) ^ set(texts)))
 	assert all(len(t) > 60 and not t.startswith("[") for t in texts.values()), lang
 assert "\n\n" in rules.text("lastcard", "fi") and "Viimeinen kortti puhelimilla" in rules.text("lastcard", "fi")
-assert rules.text("darts", "sv", ["Pilar: sikta", "", "Handen..."]).startswith("Pilar: sikta\n\nHanden...\n\n")
-assert rules.text("darts", "sv").endswith(rules.load("en", "rules_original")["darts"]), "the game at a table in English"
-# the rules of the games at a table: the same games in English and Finnish, each with a link
-originals = {lang: rules.load(lang, "rules_original") for lang in ("en", "fi")}
-assert sorted(originals["en"]) == sorted(originals["fi"]) and len(originals["en"]) > 30
+assert rules.text("darts", "sv", ["Pilar: sikta"]).startswith(rules.load("sv")["darts"]), "own rules before the help"
+assert rules.text("darts", "xx", ["Help", "", "more"]).startswith("Help\n\nmore\n\n")
+assert rules.text("darts", "xx").endswith(rules.load("en", "rules_original")["darts"]), "the game at a table in English"
+assert rules.text("darts", "sv").endswith(rules.load("sv", "rules_original")["darts"])
+# the rules of the games at a table: the same games in every language, each with a link
+originals = {lang: rules.load(lang, "rules_original") for lang in LANGS}
+assert len(originals["en"]) > 30
+for lang in LANGS:
+	assert sorted(originals[lang]) == sorted(originals["en"]), (lang, set(originals[lang]) ^ set(originals["en"]))
 assert set(originals["en"]) <= set(GAMES), set(originals["en"]) - set(GAMES)
 for lang, texts in originals.items():
 	for game, t in texts.items():
 		assert len(t) > 150 and ("Wikipedia: https://" in t or game in ("four", "seabattle")), (lang, game)
 assert "Wikipedia: https://fi.wikipedia.org/wiki/Shakki" in rules.text("chess", "fi")
 assert rules.text("rope", "fi") == rules.load("fi")["rope"], "no game at a table for Rope Swing"
-assert rules.text("blocks", "sv") == rules.text("blocks", "en")
+assert rules.text("blocks", "xx") == rules.text("blocks", "en")
 assert rules.load("xx") == {}
 
 plugin = importlib.import_module("E2games.plugin")
@@ -66,4 +72,4 @@ e2sim.press(session, "info")
 assert type(session.top).__name__ == "E2gamesRules"
 e2sim.press(session, "info")
 assert session.top is menu
-print("rules ok: %d games in English and Finnish" % len(GAMES))
+print("rules ok: %d games in %d languages" % (len(GAMES), len(LANGS)))

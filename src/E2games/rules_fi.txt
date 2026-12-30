@@ -113,7 +113,7 @@ VASEN / PUNAINEN = vasen läppä, OIKEA / SININEN = oikea läppä, YLÖS = molem
 Flipperipöydät: Klassinen (pystymaalit), Maalipankki (pudotusmaalit ja kuppi), Tähtikaistat (rullakaistat, tolpat ja kuppi). Jokaisella pöydällä on oma ennätyksensä.
 
 [quiz]
-Kaksitoista kysymystä, jotka vaikeutuvat; YLÖS / ALAS tai 1–4 valitsevat, OK vastaa. Nopeat vastaukset tuovat enemmän pisteitä. PUNAINEN = poista kaksi väärää vastausta, VIHREÄ = toinen kysymys (kumpikin kerran), KELTAINEN = uusi peli, SININEN = aihe. Kysymykset ovat tiedostoissa quiz_fi.txt, quiz_en.txt, quiz_de.txt ja quiz_el.txt.
+Kaksitoista kysymystä, jotka vaikeutuvat; YLÖS / ALAS tai 1–4 valitsevat, OK vastaa. Nopeat vastaukset tuovat enemmän pisteitä. PUNAINEN = poista kaksi väärää vastausta, VIHREÄ = toinen kysymys (kumpikin kerran), KELTAINEN = uusi peli, SININEN = aihe. Kysymykset ovat tiedostoissa quiz_<kieli>.txt, kaikilla E2gamesin kahdeksalla kielellä.
 
 [racing]
 Kahdeksan kisaa seitsemää autoa vastaan ylhäältä nähtynä. Auto ajaa itsestään: pidä VASEN / OIKEA pohjassa ohjataksesi, pidä ALAS jarruttaaksesi, OK käyttää turbon. Kolme ensimmäistä pääsee seuraavaan kisaan. Tiellä olevat kanisterit tuovat uuden turbon; öljy, nurmi ja muut autot hidastavat. PUNAINEN = tauko, VIHREÄ = tietokoneen taso, KELTAINEN = uusi peli, SININEN = valitse jokin tähän mennessä saavutetuista kisoista.
@@ -179,10 +179,10 @@ Pidä YLÖS / ALAS pohjassa liikuttaaksesi sinistä mailaa vasemmalla, OK aloitt
 Vaeltajat kävelevät ja kävelevät; vie tarpeeksi monta ovelle. Nuolet liikuttavat osoitinta (pidä pohjassa, hetken päästä nopeammin), 1–8 tai CH+ / CH- valitsevat työn, OK antaa sen osoittimen alla olevalle vaeltajalle (osoitin muuttuu vihreäksi sellaisen kohdalla, joka voi ottaa sen). Kiipeilijät kiipeävät seiniä, liitäjät avaavat sateenvarjon, pommittaja räjähtää viiden sekunnin päästä, pysäyttäjä kääntää muut takaisin, rakentaja tekee kahdentoista tiilen portaat, puskija kaivaa suoraan eteenpäin, kaivosmies kaivaa vinosti alas ja kaivaja suoraan alas; terästä ei voi kaivaa. Pitkä pudotus, vesi ja kentän pohja ovat kohtalokkaita. PUNAINEN = tauko, VIHREÄ = pikakelaus, KELTAINEN = aloita taso alusta, SININEN kahdesti = räjäytä kaikki, MENU = valitse taso, EXIT = takaisin valikkoon. Kaksitoista tasoa; peli alkaa tason valinnalla (VASEN / OIKEA saavutettujen tasojen välillä, OK pelaa), jossa keskeneräistä tasoa voi myös jatkaa.
 
 [wordguess]
-Nuolet valitsevat kirjaimen näppäimistöltä, OK kirjoittaa sen, ja viidellä kirjaimella OK kokeilee sanaa. PUNAINEN = poista, VIHREÄ = kokeile, KELTAINEN = uusi sana, SININEN = kieli, 0 = vinkki (kerran).
+Nuolet valitsevat kirjaimen näppäimistöltä, OK kirjoittaa sen, ja viidellä kirjaimella OK kokeilee sanaa. PUNAINEN = poista, VIHREÄ = kokeile, KELTAINEN = uusi sana, SININEN = kieli (suomi, englanti, saksa, ruotsi, espanja, italia, portugali tai kreikka), 0 = vinkki (kerran).
 
 [wordtiles]
-1–7 laskevat laatan kohdistimen kohdalle, 8 = vaakaan / pystyyn, 9 = sekoita, 0 = ota viimeinen laatta takaisin, OK pelaa sanan; sen pisteet näkyvät ennen. PUNAINEN = ota laatat takaisin, VIHREÄ = vaihda laattoja tai passaa, SININEN = vinkki, KELTAINEN = uusi peli (pelaajien määrä, kieli ja taso).
+1–7 laskevat laatan kohdistimen kohdalle, 8 = vaakaan / pystyyn, 9 = sekoita, 0 = ota viimeinen laatta takaisin, OK pelaa sanan; sen pisteet näkyvät ennen. PUNAINEN = ota laatat takaisin, VIHREÄ = vaihda laattoja tai passaa, SININEN = vinkki, KELTAINEN = uusi peli (pelaajien määrä, kieli ja taso). Suomeksi kelpaavat sanojen perusmuodot, kuten suomalaisissa sanapeleissä yleensä.
 
 [ristiseiska]
 Kaikki 52 korttia jaetaan; ristiseiska aloittaa. VASEN / OIKEA valitsevat kortin, OK pelaa sen. Kortit lasketaan kunkin maan riviin: kutonen menee seiskan viereen, kasi vasta kutosen jälkeen ja vitonen vasta kasin jälkeen, ja sitten rivit kasvavat kortti kerrallaan alas ässään ja ylös kuninkaaseen asti. Joka ei voi pelata, painaa OK ja ottaa kortin edelliseltä pelaajalta, joka valitsee annettavan kortin. Kuninkaan tai ässän jälkeen saa pelata vielä kerran (VIHREÄ = ei enempää). Ensimmäisenä korteistaan päässyt voittaa kierroksen; muut laskevat korttinsa (ässä 1, kuningas 13). Ottelu päättyy 100 pisteeseen (tai 50, 200, yksi kierros): vähiten pisteitä voittaa. 3–5 pelaajaa; puhelimet voivat ottaa paikkoja.

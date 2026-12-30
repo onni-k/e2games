@@ -1,0 +1,199 @@
+# As regras dos jogos (traduzidas de rules_en.txt), GPL-3.0-or-later
+
+[2048]
+As setas deslizam os mosaicos, VERMELHO = desfazer a última jogada, AMARELO = jogo novo, OK = continuar depois de 2048 / jogo novo quando não há jogadas, EXIT = guardar e voltar ao menu.
+
+[arrows]
+As setas movem o cursor, OK manda para fora do tabuleiro a seta escolhida. Uma seta pode sair quando não há nada à frente da ponta até à borda; escolher uma seta bloqueada custa um dos teus três corações. Limpa o tabuleiro para passar ao nível seguinte (os tabuleiros crescem de 5 x 5 a 12 x 12). VERDE = dica, AMARELO = recomeçar o nível, AZUL = escolher o nível (até ao seguinte ao melhor concluído), EXIT = voltar ao menu. O teu melhor nível fica guardado.
+
+[backgammon]
+OK lança os dados; ESQUERDA / DIREITA (ou CIMA / BAIXO) escolhem uma peça, OK pega nela, ESQUERDA / DIREITA escolhem para onde vai, OK move-a. VERMELHO = desfazer uma jogada (ou pousar a peça), VERDE = nível do computador (fácil / normal; jogo novo), AMARELO = jogo novo (jogadores e lugares), EXIT = guardar e voltar ao menu. O lugar 1 joga com as brancas. Todas as regras: bater, a barra, retirar peças, duplos e usar o maior número possível de dados (o maior se só um couber). O gammon vale 2 pontos e o backgammon 3.
+
+[balloon]
+Mantém OK (ou CIMA) premido para acender o queimador e subir; larga e o balão desce devagar, BAIXO deixa sair ar quente para descer mais depressa. A paisagem passa sozinha: apanha as moedas e afasta-te de árvores, edifícios, pássaros, rochas, morcegos, caixotes, gruas e drones. Nove níveis no campo, em grutas e em fábricas; três balões, e cada 100 moedas dão mais um. ESQUERDA / DIREITA escolhem o nível inicial entre os alcançados. VERMELHO = pausa, VERDE = velocidade, AMARELO = jogo novo, EXIT = voltar ao menu.
+
+[barricade]
+OK lança o dado, as setas escolhem a jogada, OK move. Qualquer lançamento tira uma peça, tem de ser usado todo e uma peça tem de chegar ao topo exatamente. As barricadas não se podem saltar; quem cai numa põe-na noutro sítio (não na fila de baixo). AMARELO = jogo novo: 2-4 jogadores e os seus lugares, o nível do computador e a velocidade.
+
+[billiards]
+ESQUERDA / DIREITA apontam, CIMA / BAIXO apontam com precisão, OK inicia o medidor de força e OK outra vez dá a tacada; a linha pontilhada mostra onde a bola branca bate na primeira bola e para onde vai essa bola. VERMELHO = voltar a apontar, VERDE = efeito (nenhum / seguir / puxar), AMARELO = jogo novo (jogadores e lugares), AZUL = nível do computador (fácil / normal), EXIT = voltar ao menu. Regras da bola 8: lisas ou riscadas decide a primeira bola metida depois da abertura; uma falta (branca metida, nenhuma bola tocada, bola errada tocada primeiro) dá ao outro jogador bola na mão (as setas movem a branca, OK pousa-a). Mete a preta depois das tuas bolas para ganhar; metê-la cedo demais ou com falta perde. Os jogadores abrem à vez.
+
+[blackjack]
+ESQUERDA / DIREITA definem a aposta, OK dá e tira uma carta, VERMELHO = ficar, VERDE = tirar uma carta, AMARELO = dobrar a aposta, AZUL = separar um par, CIMA = uma dica, EXIT = guardar e voltar ao menu. O Black Jack paga 3 para 2 e a banca fica nos 17. As fichas são dinheiro a fingir e não se podem comprar.
+
+[blocks]
+ESQUERDA / DIREITA = mover uma casa (manter para repetir), CIMA = rodar no sentido dos ponteiros, VERMELHO = rodar ao contrário, BAIXO = cair mais depressa (manter), OK = cair de uma vez, VERDE = guardar a peça para depois, AZUL = pausa, AMARELO = jogo novo, EXIT = voltar ao menu. 0 muda entre o campo normal e um largo com 16 colunas; cada um tem o seu jogo guardado e o seu recorde.
+
+[bowling]
+Um lançamento tem quatro passos, cada um termina com OK: onde ficas (ESQUERDA / DIREITA), a direção (ESQUERDA / DIREITA), o efeito (ESQUERDA / DIREITA; a bola curva depois da parte oleada da pista) e a força (OK quando o medidor que oscila está onde queres). VERMELHO = um passo atrás, AMARELO = jogo novo, EXIT = voltar ao menu. Dez frames com a pontuação habitual (strikes, spares, três bolas no décimo frame); a vista segue a bola, a faixa à esquerda mostra a pista inteira e o melhor jogo fica guardado.
+
+[bricks]
+Mantém ESQUERDA / DIREITA para mover a raquete, OK lança a bola. VERMELHO = pausa, VERDE = velocidade do jogo, AMARELO = jogo novo. Dez níveis; E, S, 3 e + são uma raquete mais larga, uma bola mais lenta, mais bolas e uma vida.
+
+[bubble]
+ESQUERDA / DIREITA = apontar (manter para rodar), OK / CIMA = disparar, BAIXO / AZUL = trocar pela bolha seguinte, VERDE = velocidade da mira (lenta / normal / rápida / muito rápida, fica lembrada), AMARELO = jogo novo, EXIT = voltar ao menu.
+
+[checkers]
+As setas movem o cursor, OK escolhe uma peça e depois a casa para onde vai. As peças avançam uma casa nas casas escuras e capturam saltando por cima de uma peça do outro lado; capturar é obrigatório e uma peça pode capturar várias vezes seguidas. Uma peça que chega à última fila passa a dama. 0 = as damas voam qualquer distância ou andam uma casa (jogo novo). VERMELHO = desfazer uma jogada, VERDE = nível do computador, AMARELO = jogo novo (jogadores e lugares: lugar 1 brancas, lugar 2 pretas), AZUL = trocar as cores. Quem fica sem jogadas perde. EXIT = guardar e voltar ao menu.
+
+[chess]
+As setas movem o cursor, OK pega numa peça e OK numa casa marcada move-a (um peão na última fila: ESQUERDA / DIREITA escolhem a peça nova, OK), VERMELHO = desfazer uma jogada, VERDE = nível do computador (fácil / normal / difícil), AMARELO = jogo novo (jogadores e lugares: brancas e pretas), AZUL = trocar brancas e pretas (jogo novo), EXIT = guardar e voltar ao menu. Todas as regras: roque, en passant, promoção, xeque, mate, afogamento e empate por repetição, a regra dos 50 lances e material insuficiente. O jogo continua da próxima vez.
+
+[codebreak]
+ESQUERDA / DIREITA escolhem um lugar da fila, CIMA / BAIXO ou as teclas numéricas escolhem a sua cor (uma tecla numérica também passa ao lugar seguinte), OK experimenta a fila. Um pino preto é uma cor certa no lugar certo, um branco uma cor certa noutro lugar. Fácil: 4 lugares, 6 cores, nenhuma cor repetida, 10 tentativas; normal: as cores podem repetir-se; difícil: 5 lugares, 8 cores, 12 tentativas. VERMELHO = nível, VERDE = dica (mostra um lugar do código), AMARELO = jogo novo, EXIT = voltar ao menu.
+
+[crocs]
+Os crocodilos do lago querem chegar à tua tenda. As setas movem, OK põe uma pedra na relva. Depois de cada pedra cada crocodilo aproxima-se uma casa, pela relva e pela água, mas nunca por árvores ou pedras. Quando nenhum crocodilo consegue chegar à tenda, o acampamento está a salvo: quanto mais casas de terra dentro dos muros, melhor. Um crocodilo na tenda acaba o jogo; VERMELHO tira pedras. VERDE = o mapa do dia (igual para todos nesse dia), AMARELO = um mapa novo ao acaso, AZUL = o número de crocodilos. Os melhores acampamentos ficam guardados.
+
+[crossout]
+Risca números até que os que ficam em cada linha e coluna somem o número no seu fim. As setas movem; OK muda um número de vazio para riscado para mantido (um círculo) e volta; VERMELHO risca, VERDE mantém. Uma linha ou coluna certa acende-se. 0 = uma dica, AMARELO = quebra-cabeças novo, AZUL = tamanho (3 x 3 a 8 x 8). O melhor tempo de cada tamanho fica guardado.
+
+[darts]
+No alvo de cabana de dez anéis (10 no meio) ou no alvo de dardos com duplos e triplos. Mantém as setas para apontar, OK lança; a mão nunca está totalmente parada, por isso espera um momento depois de apontar. Três dardos por vez. Jogos: alvo de cabana (mais pontos depois de 5, 10 ou 3 rondas), 501 e 301 (até 0 exato, o último dardo num duplo se o fecho duplo estiver ligado; é mostrado um fecho) e a volta ao relógio (do 1 ao 20, depois o centro). VERMELHO = jogo, VERDE = jogo novo (1-4 jogadores: o comando, o computador ou telemóveis), AMARELO = nível do computador, AZUL = rondas ou fecho duplo.
+
+[dice]
+Três lançamentos por vez, depois escreve-se o resultado numa linha livre. OK lança, guarda um dado ou escreve, 1-5 guardam um dado, ESQUERDA / DIREITA mudam entre os dados e a tabela, CIMA / BAIXO escolhem. 63 pontos na parte de cima dão mais 35. VERMELHO ou AMARELO = jogo novo (1-4 jogadores e os seus lugares), VERDE = lançar, AZUL = nível do computador.
+
+[domino]
+Um jogo de duplo seis; tu e um a três jogadores do computador recebem 7 peças (5 cada um com três ou quatro jogadores). ESQUERDA / DIREITA escolhem uma peça (as que servem estão mais altas e a mesa mostra onde iria), CIMA / BAIXO escolhem a outra ponta da linha quando a peça serve nas duas, OK joga-a. Quando nada serve, OK compra do monte, e quando o monte está vazio, OK passa. O primeiro a jogar todas as peças ganha os pontos das outras mãos; uma ronda fechada vai para a mão mais leve. O primeiro a 100 pontos ganha a partida. VERMELHO = nível do computador (fácil / normal, partida nova), VERDE = número de jogadores do computador (partida nova), AMARELO = partida nova, EXIT = voltar ao menu.
+
+[dots]
+As setas movem; OK num ponto começa uma linha, as setas desenham-na e acaba no outro ponto da sua cor (OK para de desenhar antes). OK numa linha continua a partir dessa casa; desenhar por cima de outra linha corta-a. Um quebra-cabeças está resolvido quando todos os pares estão ligados e todas as casas cheias. VERMELHO = tirar uma linha, VERDE = tamanho da grelha (5 x 5 a 10 x 10), AMARELO = quebra-cabeças seguinte, AZUL = dica (desenha uma linha), EXIT = voltar ao menu. Os quebra-cabeças nascem de um caminho por toda a grelha, por isso têm sempre solução; o teu ponto em cada tamanho fica guardado.
+
+[four]
+ESQUERDA / DIREITA = escolher uma coluna, OK = largar o disco, VERMELHO = nível do computador (fácil / normal / difícil), VERDE ou AMARELO = jogo novo (jogadores e lugares: contra o computador ou dois jogadores), EXIT = voltar ao menu. Os jogadores começam à vez; vitórias, derrotas e empates ficam guardados para cada nível.
+
+[halma]
+As setas movem o cursor, OK escolhe uma peça e depois para onde vai. Leva as dez peças para a ponta oposta da estrela: uma peça anda uma casa ou salta por cima de outras peças (tuas ou dos outros) tantas vezes quantas puder numa vez. VERMELHO = desfazer uma jogada, VERDE = nível do computador, AMARELO = jogo novo (jogadores e lugares), AZUL = trocar vermelho e azul (jogo novo). EXIT = guardar e voltar ao menu.
+
+[hexsort]
+Em baixo esperam três pilhas de peças hexagonais; 1 / 2 / 3 (ou VERDE) escolhem uma, as setas andam pelo tabuleiro e OK pousa a pilha num lugar vazio. Pilhas vizinhas com a mesma cor em cima juntam-se, e dez ou mais peças de uma cor em cima desaparecem. Tira peças suficientes para acabar o nível antes de o tabuleiro encher; os níveis seguintes têm mais cores e tabuleiros maiores. Cada cor tem uma marca própria. AMARELO = recomeçar o nível, MENU = escolher o nível, EXIT = voltar ao menu. O jogo começa com a escolha do nível.
+
+[hockey]
+Mantém as setas premidas para mover o teu malho vermelho (também na diagonal, com duas setas); manda o disco para a baliza do computador, à direita. Ganha quem chegar primeiro aos sete golos. OK começa e continua, VERMELHO = pausa, VERDE = nível do computador (fácil / normal / difícil, jogo novo), AMARELO = jogo novo, EXIT = voltar ao menu.
+
+[invaders]
+ESQUERDA / DIREITA = mover (manter), OK / CIMA = disparar (manter para continuar), VERDE = velocidade do jogo (40-100 %, fica lembrada), AMARELO = jogo novo, AZUL = pausa, EXIT = voltar ao menu. Só um tiro no ar de cada vez. A formação marcha mais depressa à medida que fica mais pequena; os escudos gastam-se dos dois lados; o disco voador vale 50-300 pontos. Uma vida extra a cada 1500 pontos.
+
+[jpoker]
+ESQUERDA / DIREITA escolhem a aposta ou uma carta, OK dá, troca e recebe o prémio, 1-5 ou CIMA / BAIXO guardam uma carta. Depois de um prémio: VERMELHO = baixa (ás a 6), VERDE = alta (8 a rei), um sete perde; AMARELO = receber metade do prémio. Só se pode dobrar um prémio até 20000. AZUL = guardar as boas cartas automaticamente, EXIT = guardar e voltar ao menu. Só dinheiro a fingir.
+
+[knight]
+ESQUERDA / DIREITA andam (manter), CIMA salta para onde andas (a direito para cima se estiveres parado) ou sobe uma escada, 1 / 2 / 3 saltam para a esquerda / para cima / para a direita, BAIXO agacha-se ou desce, OK atira (manter para continuar). Um golpe tira a armadura ao cavaleiro e um segundo uma vida; um buraco custa logo uma vida. A cada 1000 pontos um inimigo deixa uma armadura nova, os zombies muitas vezes quando não tens nenhuma, e a cada 5000 pontos há uma vida extra. Inimigos vencidos às vezes deixam um punhal, um machado, uma lança ou um saco de ouro. O demónio no fim de cada nível tem a chave do seguinte; a partir da quarta sala de um nível recomeças lá. No título, ESQUERDA / DIREITA escolhem o nível inicial entre os alcançados. VERMELHO = pausa, AMARELO = jogo novo, EXIT = voltar ao menu (o jogo espera, em pausa, pela próxima vez).
+
+[lastcard]
+ESQUERDA / DIREITA escolhem uma carta da mão ou o baralho, OK joga a carta ou compra uma. Joga uma carta da mesma cor ou símbolo; saltar, inverter e +2 atuam sobre o jogador seguinte, um curinga deixa escolher a cor (ESQUERDA / DIREITA, OK) e um curinga +4 só pode ser jogado quando não tens nenhuma carta da cor atual. Uma carta comprada que sirva pode ser jogada logo. O primeiro a esvaziar a mão ganha a ronda e soma as cartas das outras mãos; o primeiro a 500 pontos ganha a partida. VERMELHO = nível do computador, VERDE ou AMARELO = partida nova (2-4 jogadores e os seus lugares), EXIT = menu. AZUL = regras da casa: depois de um 0 todos passam a mão inteira ao jogador seguinte, depois de um 7 o jogador troca de mão com alguém (ESQUERDA / DIREITA, OK).
+
+Última carta com telemóveis: O ecrã de uma partida nova (VERDE ou AMARELO), e a tecla 0 durante o jogo, mostram um código QR, o endereço e um código de quatro algarismos. Os jogadores abrem o endereço no navegador do telemóvel (na mesma rede de casa), escrevem o código e um nome e ocupam um lugar; as suas cartas e jogadas estão no telemóvel. Um telemóvel também pode ocupar o lugar 1 (no painel da tecla 0: tecla 1): então ninguém joga com o comando e não se vê nenhuma carta na TV. As cartas do jogador da TV ficam voltadas para baixo enquanto não é a vez dele. Um telemóvel que sai, ou fica calado minuto e meio, devolve o lugar ao computador.
+
+[ludo]
+OK lança o dado e move a peça, ESQUERDA / DIREITA escolhem uma peça. VERMELHO ou AMARELO = jogo novo (2-4 jogadores e os seus lugares), VERDE = nível do computador, AZUL = velocidade, 0 = começar com uma peça fora ou todas em casa, EXIT = guardar e voltar ao menu. Com todas as peças em casa há três lançamentos para tirar um seis.
+
+[mahjong]
+As setas andam entre as peças livres (as que ainda não se podem tirar são um pouco mais escuras), OK escolhe uma peça e OK numa peça livre igual tira o par. Uma peça está livre quando não tem nada por cima e o lado esquerdo ou direito está aberto; duas flores quaisquer fazem par, e duas estações também. VERMELHO = desfazer, VERDE = dica, AMARELO = jogo novo, AZUL = figura seguinte (Tartaruga, Pirâmide, Muralha, Fortaleza), EXIT = voltar ao menu. Quando não se pode tirar nenhum par, OK baralha as peças que restam (de modo que ainda se possam tirar). O melhor tempo de cada figura fica guardado.
+
+[maumau]
+ESQUERDA / DIREITA escolhem uma carta ou o baralho, OK joga ou compra. 7: o jogador seguinte compra duas, os setes somam-se; 8: o jogador seguinte passa a vez; um valete vai em cima de tudo menos de um valete e escolhe o naipe. Pontos: ás 11, valete 20, rei, dama e dez 10. VERMELHO = dizer "Mau" antes ou logo depois da penúltima carta, senão compras duas cartas. AMARELO = jogo novo: o número de jogadores e as definições; lá pode desligar-se o aviso.
+
+[maze]
+As setas correm (o rato vira na próxima esquina), VERDE = velocidade do jogo (40-100 %, fica lembrada), VERMELHO = dificuldade (fácil / normal / difícil, jogo novo; cada uma tem o seu recorde), AMARELO = jogo novo, AZUL = pausa, OK = jogo novo quando acaba, EXIT = voltar ao menu. Come todas as migalhas de queijo; depois de um pedaço grande os gatos ficam com medo e podem ser apanhados (200, 400, 800, 1600 pontos). Uma fatia de bolo aparece duas vezes por nível. Dois labirintos alternam; os gatos ficam mais rápidos. Uma vida extra a cada 10000 pontos.
+
+[memory]
+As setas movem, OK vira uma carta; duas cartas com a mesma imagem ficam abertas, e quem encontra um par continua. VERMELHO = tamanho do tabuleiro, VERDE ou AMARELO = jogo novo (um jogador, dois jogadores ou contra o computador), AZUL = nível do computador, EXIT = guardar e voltar ao menu.
+
+[mill]
+As setas movem o cursor, OK põe, escolhe ou tira uma peça. Primeiro os dois jogadores põem nove peças, depois movem-nas pelas linhas para um ponto livre vizinho. Três em linha são um moinho e tiram uma peça ao outro jogador. Com três peças, um jogador pode saltar para qualquer ponto livre. Quem fica com duas peças ou sem jogadas perde. VERMELHO = desfazer uma jogada, VERDE = nível do computador, AMARELO = jogo novo (jogadores e lugares), AZUL = trocar as cores, EXIT = guardar e voltar ao menu.
+
+[mine]
+As setas movem (manter para continuar a andar), OK + seta = escavar ou apanhar sem sair do sítio, VERMELHO = desistir da gruta (custa uma vida), AMARELO = escolher uma gruta, AZUL = pausa, EXIT = voltar ao menu. Apanha pedras preciosas suficientes para abrir a saída. As rochas e as pedras preciosas que caem são perigosas; os pirilampos e as borboletas explodem quando te tocam, e as borboletas transformam-se em pedras preciosas. Dez grutas; cada gruta concluída abre a seguinte. A vista é quadrada e mantém sempre o jogador ao centro.
+
+[minigolf]
+ESQUERDA / DIREITA apontam, CIMA / BAIXO apontam com precisão; a linha pontilhada mostra o caminho (com o primeiro ressalto). OK inicia o medidor de força e OK outra vez dá a tacada; VERMELHO = voltar a apontar. Cada jogador acaba o buraco à vez; a água custa uma tacada de penalização e a bola volta, e um buraco acaba às sete tacadas. VERDE ou AMARELO = jogo novo (1-4 jogadores, também com telemóveis), AZUL = cartão de pontos, EXIT = voltar ao menu. O melhor total de um jogador fica guardado.
+
+[mustamaija]
+Cinco cartas para cada um, o resto é o baralho; a carta de baixo mostra o trunfo (nunca espadas). O atacante joga ao jogador seguinte uma ou mais cartas de um naipe (OK escolhe as cartas, VERDE ataca), não mais cartas do que esse jogador tem. O defensor bate uma carta com uma carta mais alta do seu naipe ou com um trunfo (OK numa carta da mão) e leva o resto (VERDE). Os dois completam a mão até cinco a partir do baralho. Quem bateu tudo ataca a seguir; quem levou cartas perde a vez. A dama de espadas - a Maija Preta - não bate nada e não pode ser batida. Quando o baralho acaba, um jogador sem cartas sai; o último com cartas perde a ronda. 3-5 jogadores; os telemóveis podem ocupar os lugares.
+
+[nonogram]
+OK enche uma casa, VERMELHO marca uma que fica vazia, 1 / 3 = imagem anterior / seguinte, 0 = desfazer. VERDE = dica, AMARELO = quebra-cabeças novo, AZUL = imagens ou quebra-cabeças ao acaso de 5, 10 ou 15 casas.
+
+[pinball]
+ESQUERDA / VERMELHO = batedor esquerdo, DIREITA / AZUL = batedor direito, CIMA = os dois batedores, OK / BAIXO = manter e largar para lançar, AMARELO = mudar de mesa (entre jogos), EXIT = voltar ao menu.
+
+As mesas: Classic (alvos fixos), Target Bank (alvos que caem e um buraco), Star Lanes (corredores, postes e um buraco). Cada mesa tem o seu recorde.
+
+[quiz]
+Doze perguntas cada vez mais difíceis; CIMA / BAIXO ou 1-4 escolhem, OK responde. Respostas rápidas dão mais pontos. VERMELHO = tirar duas respostas erradas, VERDE = outra pergunta (uma vez cada), AMARELO = jogo novo, AZUL = tema. As perguntas estão nos ficheiros quiz_<língua>.txt, nas oito línguas do E2games.
+
+[racing]
+Oito corridas contra sete carros, vistos de cima. O carro anda sozinho: mantém ESQUERDA / DIREITA para virar, mantém BAIXO para travar, OK usa um turbo. Os três primeiros passam à corrida seguinte. As latas na estrada dão mais um turbo; óleo, relva e outros carros tiram velocidade. VERMELHO = pausa, VERDE = nível do computador, AMARELO = jogo novo, AZUL = escolher uma das corridas alcançadas até agora.
+
+[reversi]
+As setas movem o cursor, OK põe um disco numa casa marcada. VERMELHO = desfazer uma jogada, VERDE = nível do computador, AMARELO = jogo novo (jogadores e lugares), AZUL = trocar as cores.
+
+[ristiseiska]
+Dão-se as 52 cartas; começa o sete de paus. ESQUERDA / DIREITA escolhem uma carta, OK joga-a. As cartas põem-se numa fila para cada naipe: um seis vai junto ao seu sete, o oito só depois do seis, o cinco só depois do oito, e depois as filas crescem carta a carta até ao ás e até ao rei. Quem não pode jogar prime OK e recebe uma carta do jogador anterior, que escolhe qual dar. Depois de um rei ou de um ás podes jogar outra vez (VERDE = sem mais cartas). O primeiro sem cartas ganha a ronda; os outros contam as suas cartas (ás 1, rei 13). A partida acaba aos 100 pontos (ou 50, 200, uma ronda): ganham menos pontos. 3-5 jogadores; os telemóveis podem ocupar os lugares.
+
+[rings]
+CIMA / BAIXO escolhem um anel (as suas contas ganham uma borda dourada), ESQUERDA / DIREITA rodam-no uma conta. Roda os anéis até que cada raio, do centro para fora, seja de uma só cor (cada cor tem também a sua marca). Um sinal entre dois anéis liga-os: rodar o anel de onde vem a seta roda também o outro, verde no mesmo sentido, laranja ao contrário. Os níveis crescem de três anéis de seis contas a cinco anéis de doze. VERMELHO = desfazer, AMARELO = recomeçar o quebra-cabeças, AZUL = um quebra-cabeças novo do mesmo nível, OK = nível seguinte quando resolvido, MENU = escolher o nível, EXIT = voltar ao menu. O jogo começa com a escolha do nível (até ao seguinte ao melhor resolvido), onde também se pode continuar um quebra-cabeças por acabar.
+
+[roulette]
+As setas escolhem um lugar na mesa, OK põe uma ficha, 1-5 ou AZUL mudam o seu valor, 0 muda entre as casas e as linhas entre elas. VERMELHO = desfazer, VERDE = girar, AMARELO = as mesmas apostas outra vez. Só dinheiro a fingir.
+
+[rope]
+Uma corda pende da trave de uma estrutura alta no meio de um lago. OK dá o primeiro empurrão; mantém ESQUERDA / DIREITA para te inclinares para onde balanças e o balanço cresce: com velocidade suficiente dás a volta completa por cima da trave; inclinares-te ao contrário diminui-o. OK larga. No ar a vista segue o saltador; a direito para cima voas pelas nuvens. Para a frente (para a direita) os metros contam, para trás descontam. As mãos escorregam aos 25 segundos, e o vento sopra um pouco para um lado ou para o outro. Os jogadores saltam à vez, três saltos cada (AZUL: 3, 5 ou 1), e ganham os mais metros no total. VERDE ou AMARELO = jogo novo (1-4 jogadores: o comando, o computador ou telemóveis, que mantêm ESQUERDA / DIREITA no ecrã), VERMELHO = nível do computador. O salto mais longo fica guardado.
+
+[rummy]
+OK compra uma carta ou escolhe cartas da mão. Baixa combinações de três ou mais: o mesmo valor, ou uma sequência de um naipe; da primeira vez têm de valer pelo menos 40 pontos. VERDE = baixar as cartas escolhidas ou juntá-las a uma combinação da mesa, VERMELHO = descartar uma carta (o fim da vez), AZUL = desfazer, 0 = ordenar por naipe ou valor. A carta aberta que se tira tem de ser usada logo; a última carta é descartada. As cartas que ficam nas mãos contam contra elas.
+
+OK compra e escolhe cartas, VERDE baixa as cartas escolhidas ou junta-as à mesa, VERMELHO descarta, AZUL desfaz o que foi baixado nesta vez, 0 ordena. Da primeira vez pelo menos 40 pontos; a carta aberta tem de ser usada na mesma vez. AMARELO = jogo novo: o número de jogadores e as definições.
+
+[runner]
+ESQUERDA / DIREITA = andar (manter para continuar), OK = saltar para a frente, CIMA = saltar para cima e bater no bloco de cima, AMARELO = jogo novo, AZUL = pausa, EXIT = voltar ao menu. Chega à bandeira no fim de cada um dos oito mundos; o ecrã avança sozinho (ou o relógio corre nos mundos com tempo). Salta buracos e carapaças voadoras, espera que as chamas se apaguem, anda nos elevadores e bate nos blocos por baixo para uma estrela (10 s invencível) ou uma vida extra. Depois do mundo 8 começa a volta seguinte, mais difícil, com carapaças a partir da volta 2 e uma nuvem que atira martelos a partir da volta 3. Se ficares parado, a borda esquerda do ecrã empurra-te e só cais onde não há nada por baixo. Uma vida extra vem com cada quarto mundo concluído. O jogo é guardado com EXIT e continua da próxima vez.
+
+[same]
+As setas movem, OK tira um grupo de pedras iguais; quanto maior o grupo, mais pontos, e um tabuleiro vazio dá mais 1000. VERMELHO = desfazer, VERDE = número de cores, AMARELO = jogo novo.
+
+[schafkopf]
+ESQUERDA / DIREITA escolhem, OK di-lo ou joga-o. Jogo de chamada, Wenz e solo de naipe, com os preços 20 / 50 / 50 e 10 por schneider, schwarz e cada trunfo seguido (a partir de três, no Wenz a partir de dois); uma volta de licitação. Não incluído: Farbwenz, Tout, Sie e dobrar. VERDE = ordenar, AZUL = a última vaza, AMARELO = jogo novo com definições.
+
+[seabattle]
+Primeiro põe a tua frota (5, 4, 3, 3 e 2 casas): as setas movem o navio, VERMELHO roda-o, OK pousa-o, VERDE põe a frota toda ao acaso. Os navios não se podem tocar, nem pelos cantos. Depois aponta ao mar do computador com as setas e dispara com OK; um acerto dá outro tiro, e a água à volta de um navio afundado fica marcada. AMARELO = jogo novo, AZUL = nível do computador (fácil / normal), EXIT = voltar ao menu.
+
+[skat]
+Regras e pontos do Regulamento Internacional do Skat, um jogo perdido conta a dobrar; sem anunciar schneider e schwarz. ESQUERDA / DIREITA escolhem, OK di-lo ou joga-o, VERMELHO = passar, ou pronto quando as duas cartas para o skat estão escolhidas. VERDE = ordenar, AZUL = a última vaza, AMARELO = jogo novo com definições.
+
+[slide]
+As setas deslizam uma peça para a casa vazia (a peça anda no sentido da seta). Põe as peças por ordem com a casa vazia em baixo à direita. VERMELHO = números ou imagem, VERDE = tamanho do tabuleiro (3 x 3, 4 x 4, 5 x 5), AMARELO = jogo novo, OK = jogo novo quando resolvido, EXIT = voltar ao menu. O menor número de jogadas de cada tamanho fica guardado.
+
+[snake]
+As setas viram, OK = começar / jogo novo, VERMELHO = velocidade (lenta / normal / rápida), VERDE = com paredes / sem paredes (a cobra atravessa a borda) / paredes e obstáculos (pedras na relva), AMARELO = jogo novo, AZUL = pausa, EXIT = voltar ao menu. Cada maçã faz a cobra mais comprida e um pouco mais rápida; depois de cada quinta maçã uma estrela dá pontos extra se for apanhada depressa. Os recordes ficam guardados para cada velocidade e cada escolha de paredes.
+
+[sokoban]
+As setas andam e empurram as caixas para as marcas; as caixas não se podem puxar. Quarenta níveis, e o ecrã mostra um número de empurrões que chega. VERMELHO = desfazer um passo, VERDE / AZUL = nível seguinte / anterior, AMARELO = recomeçar o nível, OK = nível seguinte quando resolvido.
+
+[solitaire]
+As setas movem o cursor (CIMA dentro de uma coluna escolhe mais cartas), OK pega e pousa cartas, OK duas vezes numa carta manda-a para a base, OK no baralho vira uma carta. VERMELHO = desfazer, VERDE = carta para a base, AMARELO = jogo novo, AZUL = virar uma carta do baralho, EXIT = cancelar a escolha / voltar ao menu.
+
+[spider]
+As setas movem, OK pega e pousa cartas, OK duas vezes leva-as ao melhor lugar, 0 dá cartas novas. VERMELHO = desfazer, VERDE = dica, AMARELO = jogo novo, AZUL = um, dois ou quatro naipes.
+
+[sudoku]
+As setas movem, 1-9 escrevem um número, 0 apaga, OK avança o número na casa, VERMELHO = desfazer, VERDE = dica, AMARELO = jogo novo, AZUL = dificuldade do próximo jogo (fácil / média / difícil), EXIT = guardar e voltar ao menu. Um jogo por acabar continua da próxima vez; os melhores tempos ficam guardados por dificuldade (jogos resolvidos sem dicas).
+
+[sweeper]
+As setas movem, OK abre uma casa, VERMELHO marca uma mina (ou tira a marca). Um número diz quantas minas há à volta da casa; OK num número cujas minas estão todas marcadas abre as casas à volta. A primeira casa que abres nunca é uma mina. VERDE = nível (fácil 9 x 9 com 10 minas, normal 16 x 16 com 40, difícil 24 x 14 com 66), AMARELO = jogo novo, EXIT = voltar ao menu. Cada nível guarda o seu jogo em curso e o seu melhor tempo.
+
+[tanks]
+ESQUERDA / DIREITA rodam o cano, CIMA / BAIXO mudam a força (1 / 3 e 2 / 8 em passos grandes), OK dispara. Atenção ao vento; três rondas ganham a partida. VERMELHO = projétil normal ou grande, VERDE = nível do computador, AMARELO = jogo novo (contra o computador ou dois jogadores).
+
+[tennis]
+Mantém CIMA / BAIXO para mover a raquete azul à esquerda, OK começa. A bola sai da borda da raquete em ângulo e fica mais rápida a cada pancada. VERMELHO = pausa, VERDE = nível do computador, AMARELO = jogo novo, AZUL = 11, 21 ou 5 pontos para ganhar.
+
+[wanderers]
+Os caminhantes andam sem parar; leva um número suficiente até à porta. As setas movem o ponteiro (mantém-nas, mais depressa ao fim de um momento), 1-8 ou CH+ / CH- escolhem uma tarefa, OK dá-a ao caminhante sob o ponteiro (o ponteiro fica verde sobre um que a pode receber). Os trepadores sobem paredes, os flutuadores abrem um guarda-chuva, um bombista explode ao fim de cinco segundos, um bloqueador faz voltar os outros, um construtor põe uma escada de doze tijolos, um escavador cava a direito, um mineiro cava em diagonal para baixo e um cavador cava a direito para baixo; o aço não se pode cavar. Uma queda longa, a água e o fundo do campo são mortais. VERMELHO = pausa, VERDE = avançar depressa, AMARELO = recomeçar o nível, AZUL duas vezes = fazê-los explodir a todos, MENU = escolher o nível, EXIT = voltar ao menu. Doze níveis; o jogo começa com a escolha do nível (ESQUERDA / DIREITA entre os alcançados, OK para jogar), onde também se pode continuar um nível por acabar.
+
+[wordguess]
+As setas escolhem uma letra no teclado, OK escreve-a, e com cinco letras OK experimenta a palavra. VERMELHO = apagar, VERDE = experimentar, AMARELO = palavra nova, AZUL = língua (inglês, alemão, finlandês, sueco, espanhol, italiano, português ou grego), 0 = uma dica (uma vez).
+
+[wordtiles]
+1-7 põem uma peça no cursor, 8 = horizontal / vertical, 9 = baralhar, 0 = tirar a última peça, OK joga a palavra; antes mostram-se os seus pontos. VERMELHO = recolher as peças, VERDE = trocar peças ou passar, AZUL = dica, AMARELO = jogo novo (o número de jogadores, a língua e o nível). Há listas de palavras em inglês, alemão, finlandês, sueco, espanhol, italiano, português e grego; em português os acentos não contam (o Ç sim), e em finlandês só valem as formas básicas, como é costume nos jogos de palavras finlandeses.

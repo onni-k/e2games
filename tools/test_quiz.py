@@ -9,7 +9,7 @@ PLUGIN = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "
 sys.path.insert(0, PLUGIN)
 import quiz_engine as qe  # noqa: E402
 
-both = {lang: qe.load(PLUGIN, lang) for lang in ("de", "el", "en", "fi")}
+both = {lang: qe.load(PLUGIN, lang) for lang in ("de", "el", "en", "es", "fi", "it", "pt", "sv")}
 assert qe.load(PLUGIN, "xx") == both["en"]
 for lang, questions in both.items():
 	with open(os.path.join(PLUGIN, "quiz_%s.txt" % lang), "rb") as f:
@@ -21,7 +21,7 @@ for lang, questions in both.items():
 		assert len(q[2]) <= 95 and max(len(a) for a in (q[3],) + q[4]) <= 32, q
 	for group in qe.GROUPS:
 		assert sum(1 for q in questions if q[0] == group) >= 13, group
-assert [q[:2] for q in both["de"]] == [q[:2] for q in both["en"]] == [q[:2] for q in both["el"]] == [q[:2] for q in both["fi"]]
+assert all([q[:2] for q in both[lang]] == [q[:2] for q in both["en"]] for lang in both), "the same questions in every language"
 
 for seed in range(50):
 	rng = random.Random(seed)

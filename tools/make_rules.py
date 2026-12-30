@@ -3,7 +3,8 @@
 # Writes src/E2games/rules_en.txt from GAMES.md: the rules of every game, shown
 # by the INFO key (rules.py).  "Pinball tables" goes with Pinball, "Last Card with
 # phones" with Last Card.  Other languages: rules_<lang>.txt in the same form,
-# written by hand (a game that is missing there is shown in English).
+# translated by hand from this file (all eight languages have one; a game that
+# is missing there is shown with its help, or in English).
 # Usage: python3 tools/make_rules.py
 import os
 import re

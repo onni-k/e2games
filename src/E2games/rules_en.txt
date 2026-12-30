@@ -122,7 +122,7 @@ LEFT / RED = left flipper, RIGHT / BLUE = right flipper, UP = both flippers, OK 
 Pinball tables: Classic (stand-up targets), Target Bank (drop targets and a saucer), Star Lanes (rollover lanes, posts and a saucer). Each table keeps its own high score.
 
 [quiz]
-Twelve questions that get harder; UP / DOWN or 1-4 choose, OK answers. Quick answers give more points. RED = take two wrong answers away, GREEN = another question (once each), YELLOW = new game, BLUE = subject. The questions are in `src/E2games/quiz_en.txt`, `quiz_de.txt`, `quiz_el.txt` and `quiz_fi.txt`.
+Twelve questions that get harder; UP / DOWN or 1-4 choose, OK answers. Quick answers give more points. RED = take two wrong answers away, GREEN = another question (once each), YELLOW = new game, BLUE = subject. The questions are in `src/E2games/quiz_<language>.txt`, in all eight languages of E2games.
 
 [racing]
 Eight races against seven cars, seen from above. The car drives by itself: hold LEFT / RIGHT to steer, hold DOWN to brake, OK uses a turbo. The first three go on to the next race. Cans on the road bring another turbo; oil, grass and other cars cost speed. RED = pause, GREEN = computer level, YELLOW = new game, BLUE = choose one of the races reached so far.
@@ -193,7 +193,7 @@ Hold UP / DOWN to move the blue bat on the left, OK starts. The ball flies off t
 The wanderers walk on and on; bring enough of them to the door. Arrows move the pointer (hold them down, faster after a moment), 1-8 or CH+ / CH- choose a job, OK gives it to the wanderer under the pointer (the pointer turns green over one who can take it). Climbers climb walls, floaters open an umbrella, a bomber goes off after five seconds, a blocker turns the others back, a builder lays a stair of twelve bricks, a basher digs straight ahead, a miner digs down at a slant and a digger digs straight down; steel can not be dug. A long fall, water and the bottom of the playfield are fatal. RED = pause, GREEN = fast forward, YELLOW = start the level again, BLUE twice = blow them all up, MENU = choose the level, EXIT = back to the menu. Twelve levels; the game starts with the level choice (LEFT / RIGHT among the levels reached, OK to play), where an unfinished level can also be continued.
 
 [wordguess]
-The arrows choose a letter on the keyboard, OK writes it, and with five letters OK tries the word. RED = delete, GREEN = try, YELLOW = new word, BLUE = language, 0 = a tip (once).
+The arrows choose a letter on the keyboard, OK writes it, and with five letters OK tries the word. RED = delete, GREEN = try, YELLOW = new word, BLUE = language (English, German, Finnish, Swedish, Spanish, Italian, Portuguese or Greek), 0 = a tip (once).
 
 [wordtiles]
-1-7 lay a tile at the cursor, 8 = across / down, 9 = mix, 0 = take the last tile back, OK plays the word; its points are shown before. RED = take the tiles back, GREEN = change tiles or pass, BLUE = tip, YELLOW = new game (the number of players, the language and the level).
+1-7 lay a tile at the cursor, 8 = across / down, 9 = mix, 0 = take the last tile back, OK plays the word; its points are shown before. RED = take the tiles back, GREEN = change tiles or pass, BLUE = tip, YELLOW = new game (the number of players, the language and the level). The word lists are in English, German, Finnish, Swedish, Spanish, Italian, Portuguese and Greek; in Finnish only the base forms count, as usual in Finnish word games.

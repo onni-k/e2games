@@ -1,0 +1,199 @@
+# Die Regeln der Spiele (übersetzt aus rules_en.txt), GPL-3.0-or-later
+
+[2048]
+Die Pfeile schieben die Kacheln, ROT = den letzten Zug zurücknehmen, GELB = neues Spiel, OK = nach 2048 weiterspielen / neues Spiel, wenn kein Zug mehr geht, EXIT = speichern und zurück zum Menü.
+
+[arrows]
+Die Pfeile bewegen den Cursor, OK schickt den gewählten Pfeil vom Brett. Ein Pfeil kann gehen, wenn vor seiner Spitze bis zum Rand nichts liegt; ein blockierter Pfeil kostet eines deiner drei Herzen. Ist das Brett leer, geht es zur nächsten Stufe (die Bretter wachsen von 5 x 5 auf 12 x 12). GRÜN = Tipp, GELB = die Stufe neu beginnen, BLAU = die Stufe wählen (bis zu der nach der besten geschafften), EXIT = zurück zum Menü. Deine beste Stufe bleibt gespeichert.
+
+[backgammon]
+OK würfelt; LINKS / RECHTS (oder OBEN / UNTEN) wählen einen Stein, OK nimmt ihn, LINKS / RECHTS wählen das Ziel, OK zieht. ROT = einen Zug zurücknehmen (oder den Stein wieder hinlegen), GRÜN = Computerstärke (leicht / normal; neues Spiel), GELB = neues Spiel (Spieler und Plätze), EXIT = speichern und zurück zum Menü. Platz 1 spielt Weiß. Alle Regeln: Schlagen, die Bar, Auswürfeln, Pasch und so viele Würfel wie möglich nutzen (den größeren, wenn nur einer passt). Gammon zählt 2 Punkte, Backgammon 3.
+
+[balloon]
+OK (oder OBEN) gedrückt halten zündet den Brenner, der Ballon steigt; loslassen, und er sinkt langsam, UNTEN lässt heiße Luft ab, damit er schneller sinkt. Die Landschaft zieht von selbst vorbei: sammle die Münzen und halte Abstand von Bäumen, Häusern, Vögeln, Felsen, Fledermäusen, Kisten, Kränen und Drohnen. Neun Stufen auf dem Land, in Höhlen und Fabrikhallen; drei Ballons, und alle 100 Münzen gibt es einen mehr. LINKS / RECHTS wählen die Startstufe unter den erreichten. ROT = Pause, GRÜN = Tempo, GELB = neues Spiel, EXIT = zurück zum Menü.
+
+[barricade]
+OK würfelt, die Pfeile wählen den Zug, OK zieht. Jeder Wurf bringt eine Figur heraus, er muss ganz genutzt werden, und eine Figur muss das Ziel genau erreichen. Barrikaden können nicht übersprungen werden; wer auf einer landet, stellt sie woanders hin (nicht in die unterste Reihe). GELB = neues Spiel: 2-4 Spieler und ihre Plätze, die Computerstärke und das Tempo.
+
+[billiards]
+LINKS / RECHTS zielen, OBEN / UNTEN zielen fein, OK startet die Kraftanzeige und OK noch einmal stößt; die gepunktete Linie zeigt, wo die weiße Kugel die erste Kugel trifft und wohin diese läuft. ROT = zurück zum Zielen, GRÜN = Effet (keiner / Nachläufer / Rückläufer), GELB = neues Spiel (Spieler und Plätze), BLAU = Computerstärke (leicht / normal), EXIT = zurück zum Menü. 8-Ball-Regeln: Volle oder Halbe entscheidet die erste Kugel, die nach dem Anstoß versenkt wird; ein Foul (weiße Kugel versenkt, keine Kugel getroffen, falsche Kugel zuerst getroffen) gibt dem anderen Spieler Ball in der Hand (die Pfeile bewegen die weiße Kugel, OK legt sie hin). Versenke die Schwarze nach deinen eigenen Kugeln, um zu gewinnen; zu früh oder mit Foul versenkt verliert. Der Anstoß wechselt.
+
+[blackjack]
+LINKS / RECHTS stellen den Einsatz ein, OK gibt und nimmt eine Karte, ROT = stehen bleiben, GRÜN = eine Karte nehmen, GELB = Einsatz verdoppeln, BLAU = ein Paar teilen, OBEN = ein Tipp, EXIT = speichern und zurück zum Menü. Black Jack zahlt 3 zu 2, und die Bank bleibt bei 17 stehen. Die Chips sind Spielgeld und können nicht gekauft werden.
+
+[blocks]
+LINKS / RECHTS = ein Feld zur Seite (halten wiederholt), OBEN = im Uhrzeigersinn drehen, ROT = andersherum drehen, UNTEN = schneller fallen (halten), OK = sofort fallen lassen, GRÜN = den Stein für später aufheben, BLAU = Pause, GELB = neues Spiel, EXIT = zurück zum Menü. 0 wechselt zwischen dem normalen Feld und einem breiten mit 16 Spalten; jedes hat sein eigenes gespeichertes Spiel und seinen eigenen Rekord.
+
+[bowling]
+Ein Wurf hat vier Schritte, jeder endet mit OK: wo du stehst (LINKS / RECHTS), die Richtung (LINKS / RECHTS), der Drall (LINKS / RECHTS; die Kugel dreht nach dem geölten Teil der Bahn ab) und die Kraft (OK, wenn die schwingende Anzeige dort ist, wo du willst). ROT = einen Schritt zurück, GELB = neues Spiel, EXIT = zurück zum Menü. Zehn Frames mit der üblichen Wertung (Strikes, Spares, drei Kugeln im zehnten Frame); die Ansicht folgt der Kugel, der Streifen links zeigt die ganze Bahn, und das beste Spiel bleibt gespeichert.
+
+[bricks]
+LINKS / RECHTS halten bewegt den Schläger, OK startet den Ball. ROT = Pause, GRÜN = Spieltempo, GELB = neues Spiel. Zehn Stufen; E, S, 3 und + sind ein breiterer Schläger, ein langsamerer Ball, mehr Bälle und ein Leben.
+
+[bubble]
+LINKS / RECHTS = zielen (halten dreht), OK / OBEN = schießen, UNTEN / BLAU = mit der nächsten Blase tauschen, GRÜN = Zieltempo (langsam / normal / schnell / sehr schnell, wird gemerkt), GELB = neues Spiel, EXIT = zurück zum Menü.
+
+[checkers]
+Die Pfeile bewegen den Cursor, OK wählt einen Stein und dann das Feld, auf das er zieht. Steine ziehen einen Schritt vorwärts auf den dunklen Feldern und schlagen, indem sie über einen Stein der anderen Seite springen; Schlagen ist Pflicht, und ein Stein darf mehrmals hintereinander schlagen. Ein Stein, der die letzte Reihe erreicht, wird Dame. 0 = Damen ziehen beliebig weit oder einen Schritt (neues Spiel). ROT = einen Zug zurücknehmen, GRÜN = Computerstärke, GELB = neues Spiel (Spieler und Plätze: Platz 1 Weiß, Platz 2 Schwarz), BLAU = die Farben tauschen. Wer keinen Zug mehr hat, verliert. EXIT = speichern und zurück zum Menü.
+
+[chess]
+Die Pfeile bewegen den Cursor, OK nimmt eine Figur und OK auf einem markierten Feld zieht sie (ein Bauer auf der letzten Reihe: LINKS / RECHTS wählen die neue Figur, OK), ROT = einen Zug zurücknehmen, GRÜN = Computerstärke (leicht / normal / schwer), GELB = neues Spiel (Spieler und Plätze: Weiß und Schwarz), BLAU = Weiß und Schwarz tauschen (neues Spiel), EXIT = speichern und zurück zum Menü. Alle Regeln: Rochade, en passant, Umwandlung, Schach, Matt, Patt und Remis durch Wiederholung, die 50-Züge-Regel und zu wenig Material. Das Spiel geht beim nächsten Mal weiter.
+
+[codebreak]
+LINKS / RECHTS wählen einen Platz in der Reihe, OBEN / UNTEN oder die Zifferntasten wählen seine Farbe (eine Zifferntaste geht auch zum nächsten Platz), OK probiert die Reihe. Ein schwarzer Stift ist eine richtige Farbe am richtigen Platz, ein weißer eine richtige Farbe an einem anderen Platz. Leicht: 4 Plätze, 6 Farben, keine Farbe doppelt, 10 Versuche; normal: Farben dürfen sich wiederholen; schwer: 5 Plätze, 8 Farben, 12 Versuche. ROT = Stufe, GRÜN = Tipp (zeigt einen Platz des Codes), GELB = neues Spiel, EXIT = zurück zum Menü.
+
+[crocs]
+Die Krokodile des Sees wollen zu deinem Zelt. Die Pfeile bewegen, OK legt einen Stein auf das Gras. Nach jedem Stein kommt jedes Krokodil ein Feld näher, durch Gras und Wasser, aber nie durch Bäume oder Steine. Kann kein Krokodil mehr zum Zelt, ist das Camp sicher: je mehr Felder Land innerhalb der Mauern, desto besser. Ein Krokodil am Zelt beendet das Spiel; ROT nimmt Steine zurück. GRÜN = die Karte des Tages (an diesem Tag für alle gleich), GELB = eine neue zufällige Karte, BLAU = die Zahl der Krokodile. Die besten Camps bleiben gespeichert.
+
+[crossout]
+Streiche Zahlen durch, bis die übrigen Zahlen jeder Zeile und Spalte die Summe an ihrem Ende ergeben. Die Pfeile bewegen; OK wechselt eine Zahl von leer zu durchgestrichen zu behalten (ein Kreis) und zurück; ROT streicht durch, GRÜN behält. Eine richtige Zeile oder Spalte leuchtet auf. 0 = ein Tipp, GELB = neues Rätsel, BLAU = Größe (3 x 3 bis 8 x 8). Die beste Zeit jeder Größe bleibt gespeichert.
+
+[darts]
+Auf der Hüttenscheibe mit zehn Ringen (10 in der Mitte) oder auf der Dartscheibe mit Doppel und Triple. Die Pfeile halten zum Zielen, OK wirft; die Hand ist nie ganz ruhig, also nach dem Zielen einen Moment warten. Drei Darts pro Runde. Spiele: Hüttenscheibe (die meisten Punkte nach 5, 10 oder 3 Runden), 501 und 301 (genau auf 0, der letzte Dart ein Doppel, wenn Double Out an ist; ein Finish wird gezeigt) und Rund um die Uhr (1 bis 20, dann das Bull). ROT = Spiel, GRÜN = neues Spiel (1-4 Spieler: Fernbedienung, Computer oder Handys), GELB = Computerstärke, BLAU = Runden oder Double Out.
+
+[dice]
+Drei Würfe pro Runde, dann das Ergebnis in eine freie Zeile schreiben. OK würfelt, hält einen Würfel oder schreibt, 1-5 halten einen Würfel, LINKS / RECHTS wechseln zwischen den Würfeln und der Tabelle, OBEN / UNTEN wählen. 63 Punkte im oberen Teil geben 35 dazu. ROT oder GELB = neues Spiel (1-4 Spieler und ihre Plätze), GRÜN = würfeln, BLAU = Computerstärke.
+
+[domino]
+Ein Doppel-Sechs-Spiel; du und ein bis drei Computerspieler bekommen 7 Steine (bei drei oder vier Spielern je 5). LINKS / RECHTS wählen einen Stein (die passenden stehen höher, und der Tisch zeigt, wo er hinkäme), OBEN / UNTEN nehmen das andere Ende der Reihe, wenn der Stein an beide passt, OK spielt ihn. Passt nichts, zieht OK aus dem Vorrat, und ist der Vorrat leer, passt OK. Wer zuerst alle Steine gespielt hat, gewinnt die Augen in den anderen Händen; eine blockierte Runde geht an die leichteste Hand. Wer zuerst 100 Punkte hat, gewinnt das Match. ROT = Computerstärke (leicht / normal, neues Match), GRÜN = Zahl der Computerspieler (neues Match), GELB = neues Match, EXIT = zurück zum Menü.
+
+[dots]
+Die Pfeile bewegen; OK auf einem Punkt beginnt eine Linie, die Pfeile zeichnen sie, und sie endet am anderen Punkt ihrer Farbe (OK hört vorher auf). OK auf einer Linie zeichnet von diesem Feld weiter; über eine andere Linie zeichnen schneidet sie. Ein Rätsel ist gelöst, wenn jedes Paar verbunden und jedes Feld gefüllt ist. ROT = eine Linie entfernen, GRÜN = Gittergröße (5 x 5 bis 10 x 10), GELB = nächstes Rätsel, BLAU = Tipp (zeichnet eine Linie), EXIT = zurück zum Menü. Die Rätsel entstehen aus einem Weg durch das ganze Gitter und sind daher immer lösbar; dein Stand bei jeder Größe bleibt gespeichert.
+
+[four]
+LINKS / RECHTS = eine Spalte wählen, OK = die Scheibe einwerfen, ROT = Computerstärke (leicht / normal / schwer), GRÜN oder GELB = neues Spiel (Spieler und Plätze: gegen den Computer oder zu zweit), EXIT = zurück zum Menü. Die Spieler beginnen abwechselnd; Siege, Niederlagen und Unentschieden werden für jede Computerstärke gezählt.
+
+[halma]
+Die Pfeile bewegen den Cursor, OK wählt einen Stein und dann sein Ziel. Bringe alle zehn Steine in die gegenüberliegende Spitze des Sterns: ein Stein geht einen Schritt oder springt über andere Steine (eigene oder fremde), so oft er in einem Zug kann. ROT = einen Zug zurücknehmen, GRÜN = Computerstärke, GELB = neues Spiel (Spieler und Plätze), BLAU = Rot und Blau tauschen (neues Spiel). EXIT = speichern und zurück zum Menü.
+
+[hexsort]
+Drei Stapel Sechseckplättchen warten unten; 1 / 2 / 3 (oder GRÜN) wählen einen, die Pfeile bewegen sich auf dem Brett, und OK setzt den Stapel auf einen leeren Platz. Nebeneinander liegende Stapel mit derselben Farbe oben rutschen zusammen, und zehn oder mehr Plättchen einer Farbe oben verschwinden. Räume genug Plättchen ab, um die Stufe zu schaffen, bevor das Brett voll ist; spätere Stufen haben mehr Farben und größere Bretter. Jede Farbe hat ein eigenes Zeichen. GELB = die Stufe neu beginnen, MENU = die Stufe wählen, EXIT = zurück zum Menü. Das Spiel beginnt mit der Wahl der Stufe.
+
+[hockey]
+Die Pfeile halten bewegt deinen roten Schläger (auch schräg, mit zwei Pfeilen); schieße den Puck in das Tor des Computers rechts. Wer zuerst sieben Tore hat, gewinnt. OK startet und geht weiter, ROT = Pause, GRÜN = Computerstärke (leicht / normal / schwer, neues Spiel), GELB = neues Spiel, EXIT = zurück zum Menü.
+
+[invaders]
+LINKS / RECHTS = bewegen (halten), OK / OBEN = schießen (halten schießt weiter), GRÜN = Spieltempo (40-100 %, wird gemerkt), GELB = neues Spiel, BLAU = Pause, EXIT = zurück zum Menü. Immer nur ein Schuss in der Luft. Die Formation marschiert schneller, je kleiner sie wird; die Schilde nutzen sich von beiden Seiten ab; die Untertasse bringt 50-300 Punkte. Alle 1500 Punkte ein Extraleben.
+
+[jpoker]
+LINKS / RECHTS wählen den Einsatz oder eine Karte, OK gibt, tauscht und nimmt den Gewinn, 1-5 oder OBEN / UNTEN halten eine Karte. Nach einem Gewinn: ROT = niedrig (Ass bis 6), GRÜN = hoch (8 bis König), eine Sieben verliert; GELB = die Hälfte des Gewinns nehmen. Nur ein Gewinn bis 20000 kann verdoppelt werden. BLAU = gute Karten automatisch halten, EXIT = speichern und zurück zum Menü. Nur Spielgeld.
+
+[knight]
+LINKS / RECHTS gehen (halten), OBEN springt in Gehrichtung (im Stand gerade nach oben) oder klettert eine Leiter hinauf, 1 / 2 / 3 springen nach links / gerade hoch / nach rechts, UNTEN duckt sich oder klettert hinunter, OK wirft (halten wirft weiter). Ein Treffer kostet die Rüstung des Ritters und ein zweiter ein Leben; eine Grube kostet sofort ein Leben. Alle 1000 Punkte hinterlässt ein Gegner eine neue Rüstung, Zombies oft, wenn du keine hast, und alle 5000 Punkte gibt es ein Extraleben. Besiegte Gegner hinterlassen manchmal einen Dolch, eine Axt, eine Lanze oder einen Beutel Gold. Der Dämon am Ende jeder Stufe hat den Schlüssel zur nächsten; ab dem vierten Raum einer Stufe beginnst du wieder dort. Im Titel wählen LINKS / RECHTS die Startstufe unter den erreichten. ROT = Pause, GELB = neues Spiel, EXIT = zurück zum Menü (das Spiel wartet pausiert auf das nächste Mal).
+
+[lastcard]
+LINKS / RECHTS wählen eine Karte deiner Hand oder den Stapel, OK spielt die Karte oder zieht eine. Spiele eine Karte derselben Farbe oder desselben Symbols; Aussetzen, Richtungswechsel und +2 wirken auf den nächsten Spieler, mit einer Farbwahlkarte wählst du die Farbe (LINKS / RECHTS, OK), und eine +4 darf nur gespielt werden, wenn du keine Karte der aktuellen Farbe hast. Eine gezogene Karte, die passt, kann sofort gespielt werden. Wer zuerst keine Karten mehr hat, gewinnt die Runde und bekommt die Karten der anderen Hände gutgeschrieben; wer zuerst 500 Punkte hat, gewinnt das Match. ROT = Computerstärke, GRÜN oder GELB = neues Match (2-4 Spieler und ihre Plätze), EXIT = Menü. BLAU = Hausregeln: nach einer 0 geben alle ihre ganze Hand an den nächsten Spieler weiter, nach einer 7 tauscht der Spieler die Hand mit jemandem (LINKS / RECHTS, OK).
+
+Letzte Karte mit Handys: Der Bildschirm eines neuen Matches (GRÜN oder GELB) und während des Spiels die Taste 0 zeigen einen QR-Code, die Adresse und einen vierstelligen Code. Die Spieler öffnen die Adresse im Browser ihres Handys (im selben Heimnetz), geben den Code und einen Namen ein und nehmen einen Platz; ihre Karten und Züge sind auf dem Handy. Ein Handy kann auch Platz 1 nehmen (im Fenster der Taste 0: Taste 1): dann spielt niemand mit der Fernbedienung, und auf dem Fernseher sind keine Karten zu sehen. Die Karten des Fernsehspielers liegen verdeckt, solange er nicht dran ist. Ein Handy, das geht oder anderthalb Minuten nichts tut, gibt seinen Platz an den Computer zurück.
+
+[ludo]
+OK würfelt und zieht die Figur, LINKS / RECHTS wählen eine Figur. ROT oder GELB = neues Spiel (2-4 Spieler und ihre Plätze), GRÜN = Computerstärke, BLAU = Tempo, 0 = mit einer Figur draußen oder allen zu Hause beginnen, EXIT = speichern und zurück zum Menü. Mit allen Figuren zu Hause gibt es drei Würfe für eine Sechs.
+
+[mahjong]
+Die Pfeile bewegen zwischen den freien Steinen (Steine, die noch nicht genommen werden können, sind etwas dunkler), OK wählt einen Stein, und OK auf einem passenden freien Stein nimmt das Paar weg. Ein Stein ist frei, wenn nichts auf ihm liegt und seine linke oder rechte Seite offen ist; zwei Blumen passen immer zusammen, ebenso zwei Jahreszeiten. ROT = rückgängig, GRÜN = Tipp, GELB = neues Spiel, BLAU = nächstes Muster (Schildkröte, Pyramide, Mauer, Festung), EXIT = zurück zum Menü. Lässt sich kein Paar nehmen, mischt OK die übrigen Steine (so, dass sie noch abgeräumt werden können). Die beste Zeit jedes Musters bleibt gespeichert.
+
+[maumau]
+LINKS / RECHTS wählen eine Karte oder den Stapel, OK spielt oder zieht. 7: der nächste Spieler zieht zwei, Siebenen addieren sich; 8: der nächste Spieler setzt aus; ein Bube geht auf alles außer einen Buben und wünscht die Farbe. Punkte: Ass 11, Bube 20, König, Dame und Zehn 10. ROT = vor oder gleich nach der vorletzten Karte "Mau" sagen, sonst ziehst du zwei Karten. GELB = neues Spiel: die Zahl der Spieler und die Einstellungen; dort lässt sich das Sagen abschalten.
+
+[maze]
+Die Pfeile laufen (die Maus biegt an der nächsten Ecke ab), GRÜN = Spieltempo (40-100 %, wird gemerkt), ROT = Schwierigkeit (leicht / normal / schwer, neues Spiel; jede hat ihren eigenen Rekord), GELB = neues Spiel, BLAU = Pause, OK = neues Spiel, wenn das Spiel vorbei ist, EXIT = zurück zum Menü. Friss jeden Käsekrümel; nach einem großen Stück Käse haben die Katzen Angst und können gefangen werden (200, 400, 800, 1600 Punkte). Ein Stück Kuchen erscheint zweimal pro Stufe. Zwei Labyrinthe wechseln sich ab; die Katzen werden schneller. Alle 10000 Punkte ein Extraleben.
+
+[memory]
+Die Pfeile bewegen, OK deckt eine Karte auf; zwei Karten mit demselben Bild bleiben offen, und wer ein Paar findet, macht weiter. ROT = Brettgröße, GRÜN oder GELB = neues Spiel (allein, zu zweit oder gegen den Computer), BLAU = Computerstärke, EXIT = speichern und zurück zum Menü.
+
+[mill]
+Die Pfeile bewegen den Cursor, OK setzt, wählt oder nimmt einen Stein. Zuerst setzen beide Spieler neun Steine, dann ziehen sie sie die Linien entlang auf einen freien Nachbarpunkt. Drei in einer Reihe sind eine Mühle und nehmen dem anderen Spieler einen Stein weg. Mit drei Steinen darf ein Spieler auf jeden freien Punkt springen. Wer zwei Steine oder keinen Zug mehr hat, verliert. ROT = einen Zug zurücknehmen, GRÜN = Computerstärke, GELB = neues Spiel (Spieler und Plätze), BLAU = die Farben tauschen, EXIT = speichern und zurück zum Menü.
+
+[mine]
+Die Pfeile bewegen (halten geht weiter), OK + Pfeil = graben oder sammeln, ohne sich zu bewegen, ROT = die Höhle aufgeben (kostet ein Leben), GELB = eine Höhle wählen, BLAU = Pause, EXIT = zurück zum Menü. Sammle genug Edelsteine, um den Ausgang zu öffnen. Fallende Felsen und Edelsteine sind gefährlich; Glühwürmchen und Schmetterlinge explodieren, wenn sie dich berühren, und Schmetterlinge werden zu Edelsteinen. Zehn Höhlen; jede geschaffte Höhle öffnet die nächste. Die Ansicht ist quadratisch und hält den Spieler immer in der Mitte.
+
+[minigolf]
+LINKS / RECHTS zielen, OBEN / UNTEN zielen fein; die gepunktete Linie zeigt den Weg (mit dem ersten Abprall). OK startet die Kraftanzeige und OK noch einmal schlägt; ROT = zurück zum Zielen. Jeder Spieler spielt das Loch der Reihe nach zu Ende; Wasser kostet einen Strafschlag und der Ball kommt zurück, und ein Loch endet nach sieben Schlägen. GRÜN oder GELB = neues Spiel (1-4 Spieler, auch mit Handys), BLAU = Scorekarte, EXIT = zurück zum Menü. Das beste Ergebnis allein bleibt gespeichert.
+
+[mustamaija]
+Fünf Karten für jeden, der Rest ist der Stapel; die Karte darunter zeigt den Trumpf (nie Pik). Der Angreifer spielt dem nächsten Spieler eine oder mehrere Karten einer Farbe zu (OK wählt die Karten, GRÜN greift an), nicht mehr Karten, als dieser hat. Der Verteidiger sticht eine Karte mit einer höheren Karte ihrer Farbe oder mit einem Trumpf (OK auf einer Karte der Hand) und nimmt den Rest (GRÜN). Beide füllen ihre Hände aus dem Stapel auf fünf auf. Wer alles gestochen hat, greift als Nächster an; wer Karten genommen hat, setzt aus. Die Pik-Dame - die Schwarze Maria - sticht nichts und kann nicht gestochen werden. Ist der Stapel leer, scheidet ein Spieler ohne Karten aus; wer zuletzt noch Karten hat, verliert die Runde. 3-5 Spieler; Handys können die Plätze nehmen.
+
+[nonogram]
+OK füllt ein Feld, ROT markiert eines, das leer bleibt, 1 / 3 = voriges / nächstes Bild, 0 = zurücknehmen. GRÜN = Tipp, GELB = neues Rätsel, BLAU = Bilder oder zufällige Rätsel mit 5, 10 oder 15 Feldern.
+
+[pinball]
+LINKS / ROT = linker Flipper, RECHTS / BLAU = rechter Flipper, OBEN = beide Flipper, OK / UNTEN = halten und loslassen zum Abschießen, GELB = Tisch wechseln (zwischen den Spielen), EXIT = zurück zum Menü.
+
+Die Tische: Classic (Stehziele), Target Bank (Fallziele und ein Kickout), Star Lanes (Rollover-Bahnen, Pfosten und ein Kickout). Jeder Tisch hat seinen eigenen Rekord.
+
+[quiz]
+Zwölf Fragen, die schwerer werden; OBEN / UNTEN oder 1-4 wählen, OK antwortet. Schnelle Antworten bringen mehr Punkte. ROT = zwei falsche Antworten wegnehmen, GRÜN = eine andere Frage (jedes einmal), GELB = neues Spiel, BLAU = Thema. Die Fragen stehen in den Dateien quiz_<Sprache>.txt, in allen acht Sprachen von E2games.
+
+[racing]
+Acht Rennen gegen sieben Autos, von oben gesehen. Das Auto fährt von selbst: LINKS / RECHTS halten lenkt, UNTEN halten bremst, OK zündet einen Turbo. Die ersten drei kommen ins nächste Rennen. Dosen auf der Straße bringen einen weiteren Turbo; Öl, Gras und andere Autos kosten Tempo. ROT = Pause, GRÜN = Computerstärke, GELB = neues Spiel, BLAU = eines der bisher erreichten Rennen wählen.
+
+[reversi]
+Die Pfeile bewegen den Cursor, OK legt einen Stein auf ein markiertes Feld. ROT = einen Zug zurücknehmen, GRÜN = Computerstärke, GELB = neues Spiel (Spieler und Plätze), BLAU = die Farben tauschen.
+
+[ristiseiska]
+Alle 52 Karten werden verteilt; die Kreuz-Sieben beginnt. LINKS / RECHTS wählen eine Karte, OK spielt sie. Die Karten werden in einer Reihe für jede Farbe gelegt: eine Sechs kommt an ihre Sieben, die Acht erst nach der Sechs, die Fünf erst nach der Acht, und dann wachsen die Reihen Karte für Karte hinunter zum Ass und hinauf zum König. Wer nicht spielen kann, drückt OK und bekommt eine Karte vom Spieler davor, der aussucht, welche er gibt. Nach einem König oder einem Ass darfst du noch einmal spielen (GRÜN = keine Karte mehr). Wer zuerst keine Karten hat, gewinnt die Runde; die anderen zählen ihre Karten (Ass 1, König 13). Das Match endet bei 100 Punkten (oder 50, 200, einer Runde): die wenigsten Punkte gewinnen. 3-5 Spieler; Handys können die Plätze nehmen.
+
+[rings]
+OBEN / UNTEN wählen einen Ring (seine Perlen bekommen einen goldenen Rand), LINKS / RECHTS drehen ihn um eine Perle. Drehe die Ringe, bis jede Speiche von der Mitte nach außen eine Farbe hat (jede Farbe hat auch ein eigenes Zeichen). Ein Zeichen zwischen zwei Ringen verbindet sie: wer den Ring dreht, von dem der Pfeil kommt, dreht den anderen mit, grün in dieselbe Richtung, orange andersherum. Die Stufen wachsen von drei Ringen mit sechs Perlen auf fünf Ringe mit zwölf. ROT = rückgängig, GELB = das Rätsel neu beginnen, BLAU = ein neues Rätsel derselben Stufe, OK = nächste Stufe, wenn gelöst, MENU = die Stufe wählen, EXIT = zurück zum Menü. Das Spiel beginnt mit der Wahl der Stufe (bis zu der nach der besten gelösten), wo sich auch ein unfertiges Rätsel fortsetzen lässt.
+
+[roulette]
+Die Pfeile wählen einen Platz auf dem Tisch, OK setzt einen Chip, 1-5 oder BLAU ändern seinen Wert, 0 wechselt zwischen den Feldern und den Linien dazwischen. ROT = zurücknehmen, GRÜN = drehen, GELB = dieselben Einsätze noch einmal. Nur Spielgeld.
+
+[rope]
+Ein Seil hängt vom Balken eines hohen Gestells mitten in einem See. OK gibt den ersten Schwung; halte LINKS / RECHTS, um dich in die Schwungrichtung zu lehnen, und der Schwung wächst - schnell genug, und es geht rundherum über den Balken; dagegen lehnen macht ihn kleiner. OK lässt los. In der Luft folgt die Ansicht dem Springer; gerade nach oben fliegst du durch die Wolken. Vorwärts (nach rechts) zählen die Meter, rückwärts zählen sie ab. Nach 25 Sekunden rutschen die Hände ab, und der Wind weht ein wenig in die eine oder andere Richtung. Die Spieler springen abwechselnd, je drei Sprünge (BLAU: 3, 5 oder 1), und die meisten Meter insgesamt gewinnen. GRÜN oder GELB = neues Spiel (1-4 Spieler: Fernbedienung, Computer oder Handys, die LINKS / RECHTS auf dem Bildschirm halten), ROT = Computerstärke. Der weiteste Sprung bleibt gespeichert.
+
+[rummy]
+OK zieht eine Karte oder wählt Karten deiner Hand. Lege Sätze aus drei oder mehr Karten aus: gleicher Rang oder eine Reihe in einer Farbe; beim ersten Mal müssen sie mindestens 40 Punkte bringen. GRÜN = die gewählten Karten auslegen oder an einen Satz auf dem Tisch anlegen, ROT = eine Karte abwerfen (das Ende des Zuges), BLAU = zurücknehmen, 0 = nach Farbe oder Rang sortieren. Die genommene offene Karte muss sofort verwendet werden; die letzte Karte wird abgeworfen. Die Karten, die in den Händen bleiben, zählen gegen sie.
+
+OK zieht und wählt Karten, GRÜN legt die gewählten Karten aus oder legt sie an, ROT wirft ab, BLAU nimmt zurück, was in diesem Zug ausgelegt wurde, 0 sortiert. Beim ersten Mal mindestens 40 Punkte; die offene Karte muss im selben Zug verwendet werden. GELB = neues Spiel: die Zahl der Spieler und die Einstellungen.
+
+[runner]
+LINKS / RECHTS = gehen (halten geht weiter), OK = nach vorn springen, OBEN = hochspringen und den Block darüber treffen, GELB = neues Spiel, BLAU = Pause, EXIT = zurück zum Menü. Erreiche die Fahne am Ende jeder der acht Welten; der Bildschirm rollt von selbst weiter (oder die Uhr läuft in Welten mit Zeit). Springe über Lücken und fliegende Panzer, warte, bis Flammen erlöschen, fahre mit den Aufzügen und triff Blöcke von unten für einen Stern (10 s unverwundbar) oder ein Extraleben. Nach Welt 8 beginnt die nächste Runde, schwerer, mit Panzern ab Runde 2 und einer hammerwerfenden Wolke ab Runde 3. Wer stehen bleibt, wird vom linken Bildschirmrand mitgeschoben und fällt nur, wo unten nichts ist. Mit jeder vierten geschafften Welt kommt ein Extraleben. Das Spiel wird bei EXIT gespeichert und geht beim nächsten Mal weiter.
+
+[same]
+Die Pfeile bewegen, OK nimmt eine Gruppe gleicher Steine weg; je größer die Gruppe, desto mehr Punkte, und ein leeres Brett bringt 1000 mehr. ROT = rückgängig, GRÜN = Zahl der Farben, GELB = neues Spiel.
+
+[schafkopf]
+LINKS / RECHTS wählen, OK sagt oder spielt es. Rufspiel, Wenz und Farbsolo, mit den Tarifen 20 / 50 / 50 und 10 für Schneider, Schwarz und jeden Laufenden (ab drei, beim Wenz ab zwei); eine Runde Ansagen. Nicht dabei: Farbwenz, Tout, Sie und Doppeln. GRÜN = sortieren, BLAU = der letzte Stich, GELB = neues Spiel mit Einstellungen.
+
+[seabattle]
+Stelle zuerst deine Flotte auf (5, 4, 3, 3 und 2 Felder): die Pfeile bewegen das Schiff, ROT dreht es, OK setzt es ab, GRÜN stellt die ganze Flotte zufällig auf. Schiffe dürfen sich nicht berühren, auch nicht an den Ecken. Dann ziele mit den Pfeilen auf das Meer des Computers und schieße mit OK; ein Treffer gibt einen weiteren Schuss, und das Wasser um ein versenktes Schiff wird markiert. GELB = neues Spiel, BLAU = Computerstärke (leicht / normal), EXIT = zurück zum Menü.
+
+[skat]
+Regeln und Wertung der Internationalen Skatordnung, ein verlorenes Spiel zählt doppelt; ohne Ansage von Schneider und Schwarz. LINKS / RECHTS wählen, OK sagt oder spielt es, ROT = passen, oder fertig, wenn die zwei Karten für den Skat gewählt sind. GRÜN = sortieren, BLAU = der letzte Stich, GELB = neues Spiel mit Einstellungen.
+
+[slide]
+Die Pfeile schieben ein Plättchen in das leere Feld (das Plättchen bewegt sich in Pfeilrichtung). Bringe die Plättchen in Ordnung, mit dem leeren Feld unten rechts. ROT = Zahlen oder Bild, GRÜN = Brettgröße (3 x 3, 4 x 4, 5 x 5), GELB = neues Spiel, OK = neues Spiel, wenn gelöst, EXIT = zurück zum Menü. Die wenigsten Züge jeder Größe bleiben gespeichert.
+
+[snake]
+Die Pfeile lenken, OK = Start / neues Spiel, ROT = Tempo (langsam / normal / schnell), GRÜN = Wände an / Wände aus (die Schlange geht durch den Rand) / Wände und Hindernisse (Steine im Gras), GELB = neues Spiel, BLAU = Pause, EXIT = zurück zum Menü. Jeder Apfel macht die Schlange länger und ein wenig schneller; nach jedem fünften Apfel bringt ein Stern Extrapunkte, wenn er schnell gefangen wird. Rekorde gibt es für jedes Tempo und jede Wandeinstellung.
+
+[sokoban]
+Die Pfeile gehen und schieben die Kisten auf die Markierungen; Kisten können nicht gezogen werden. Vierzig Stufen, und der Bildschirm zeigt eine Zahl von Schüben, die reicht. ROT = einen Schritt zurück, GRÜN / BLAU = nächste / vorige Stufe, GELB = die Stufe neu beginnen, OK = nächste Stufe, wenn gelöst.
+
+[solitaire]
+Die Pfeile bewegen den Cursor (OBEN in einer Spalte wählt mehr Karten), OK nimmt und legt Karten, zweimal OK auf einer Karte schickt sie auf die Ablage, OK auf dem Stapel dreht eine Karte um. ROT = rückgängig, GRÜN = Karte auf die Ablage, GELB = neues Spiel, BLAU = eine Karte vom Stapel umdrehen, EXIT = Auswahl abbrechen / zurück zum Menü.
+
+[spider]
+Die Pfeile bewegen, OK nimmt Karten und legt sie ab, zweimal OK legt sie an den besten Platz, 0 gibt neue Karten. ROT = zurücknehmen, GRÜN = Tipp, GELB = neues Spiel, BLAU = eine, zwei oder vier Farben.
+
+[sudoku]
+Die Pfeile bewegen, 1-9 tragen eine Zahl ein, 0 löscht, OK zählt die Zahl im Feld weiter, ROT = rückgängig, GRÜN = Tipp, GELB = neues Spiel, BLAU = Schwierigkeit des nächsten Spiels (leicht / mittel / schwer), EXIT = speichern und zurück zum Menü. Ein unfertiges Spiel geht beim nächsten Mal weiter; die besten Zeiten werden je Schwierigkeit gespeichert (Spiele ohne Tipps).
+
+[sweeper]
+Die Pfeile bewegen, OK öffnet ein Feld, ROT markiert eine Mine (oder nimmt die Markierung weg). Eine Zahl sagt, wie viele Minen um das Feld liegen; OK auf einer Zahl, deren Minen alle markiert sind, öffnet die Felder ringsum. Das erste geöffnete Feld ist nie eine Mine. GRÜN = Stufe (leicht 9 x 9 mit 10 Minen, normal 16 x 16 mit 40, schwer 24 x 14 mit 66), GELB = neues Spiel, EXIT = zurück zum Menü. Jede Stufe behält ihr laufendes Spiel und ihre beste Zeit.
+
+[tanks]
+LINKS / RECHTS drehen das Rohr, OBEN / UNTEN ändern die Kraft (1 / 3 und 2 / 8 in großen Schritten), OK schießt. Achte auf den Wind; drei Runden gewinnen das Match. ROT = normale oder große Granate, GRÜN = Computerstärke, GELB = neues Spiel (gegen den Computer oder zu zweit).
+
+[tennis]
+OBEN / UNTEN halten bewegt den blauen Schläger links, OK startet. Der Ball fliegt vom Rand des Schlägers schräg ab und wird mit jedem Treffer schneller. ROT = Pause, GRÜN = Computerstärke, GELB = neues Spiel, BLAU = 11, 21 oder 5 Punkte zum Sieg.
+
+[wanderers]
+Die Wanderer laufen immer weiter; bringe genug von ihnen zur Tür. Die Pfeile bewegen den Zeiger (halten, nach einem Moment schneller), 1-8 oder CH+ / CH- wählen eine Aufgabe, OK gibt sie dem Wanderer unter dem Zeiger (der Zeiger wird über einem, der sie nehmen kann, grün). Kletterer klettern Wände hoch, Schwebende öffnen einen Schirm, ein Sprenger explodiert nach fünf Sekunden, ein Blocker schickt die anderen zurück, ein Bauer legt eine Treppe aus zwölf Steinen, ein Gräber gräbt geradeaus, ein Bergmann gräbt schräg nach unten und ein Buddler gerade nach unten; Stahl lässt sich nicht graben. Ein tiefer Sturz, Wasser und der Boden des Spielfelds sind tödlich. ROT = Pause, GRÜN = schneller Vorlauf, GELB = die Stufe neu beginnen, zweimal BLAU = alle sprengen, MENU = die Stufe wählen, EXIT = zurück zum Menü. Zwölf Stufen; das Spiel beginnt mit der Wahl der Stufe (LINKS / RECHTS unter den erreichten, OK zum Spielen), wo sich auch eine unfertige Stufe fortsetzen lässt.
+
+[wordguess]
+Die Pfeile wählen einen Buchstaben auf der Tastatur, OK schreibt ihn, und mit fünf Buchstaben probiert OK das Wort. ROT = löschen, GRÜN = probieren, GELB = neues Wort, BLAU = Sprache (Englisch, Deutsch, Finnisch, Schwedisch, Spanisch, Italienisch, Portugiesisch oder Griechisch), 0 = ein Tipp (einmal).
+
+[wordtiles]
+1-7 legen ein Plättchen an den Cursor, 8 = waagerecht / senkrecht, 9 = mischen, 0 = das letzte Plättchen zurücknehmen, OK spielt das Wort; seine Punkte werden vorher gezeigt. ROT = die Plättchen zurücknehmen, GRÜN = Plättchen tauschen oder passen, BLAU = Tipp, GELB = neues Spiel (die Zahl der Spieler, die Sprache und die Stufe). Die Wortlisten gibt es auf Englisch, Deutsch, Finnisch, Schwedisch, Spanisch, Italienisch, Portugiesisch und Griechisch; auf Finnisch zählen nur die Grundformen, wie in finnischen Wortspielen üblich.

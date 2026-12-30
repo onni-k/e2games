@@ -1,0 +1,136 @@
+# Die Regeln der Spiele, wie sie am Tisch gespielt werden (rules.py zeigt sie unter den Regeln von E2games), GPL-3.0-or-later.
+# Für E2games geschrieben; die Links führen weiter.
+
+[backgammon]
+Zwei Spieler mit je 15 Steinen ziehen nach zwei Würfeln in entgegengesetzter Richtung um 24 Zungen; ein Pasch wird viermal gespielt. Ein einzelner Stein, der geschlagen wird, kommt auf die Bar und muss wieder eingesetzt werden, bevor etwas anderes zieht. Sind alle eigenen Steine im Heimfeld, werden sie ausgewürfelt; wer zuerst alle hinausgebracht hat, gewinnt, doppelt (Gammon) oder dreifach (Backgammon), wenn der andere noch keinen hinausgebracht hat. Viele spielen auch mit dem Verdopplungswürfel.
+Wikipedia: https://en.wikipedia.org/wiki/Backgammon
+
+[billiards]
+8-Ball wird mit der weißen Kugel und fünfzehn Kugeln gespielt: sieben Volle, sieben Halbe und die schwarze 8. Nach dem Anstoß bekommt ein Spieler eine Gruppe, wenn er regelgerecht eine ihrer Kugeln versenkt, und spielt weiter, solange eine Kugel seiner Gruppe fällt. Fouls (weiße Kugel versenkt, falsche Kugel zuerst getroffen, keine Kugel an der Bande) geben dem Gegner Ball in der Hand. Die Schwarze wird zuletzt in eine angesagte Tasche versenkt; wer sie zu früh versenkt, verliert.
+Wikipedia: https://en.wikipedia.org/wiki/Eight-ball
+
+[blackjack]
+Die Spieler spielen gegen die Bank, nicht gegeneinander. Die Karten zählen ihre Zahl, Bilder 10 und das Ass 1 oder 11. Jeder Spieler nimmt Karten oder bleibt stehen und versucht, näher an 21 zu kommen als die Bank, ohne darüber zu gehen. Die Bank muss bis 16 ziehen und bei 17 stehen bleiben. Ein Ass und eine Zehnerkarte als erste zwei Karten sind ein Black Jack, meist 3 zu 2 bezahlt. Verdoppeln, Teilen und Versicherung sind übliche Möglichkeiten.
+Wikipedia: https://en.wikipedia.org/wiki/Blackjack
+
+[bowling]
+Beim Bowling stehen zehn Pins im Dreieck am Ende einer Bahn, und ein Spiel hat zehn Frames mit zwei Würfen. Alle Pins mit dem ersten Wurf sind ein Strike (10 und die nächsten zwei Würfe), mit beiden Würfen ein Spare (10 und der nächste Wurf). Der zehnte Frame gibt nach Strike oder Spare ein oder zwei Extrawürfe. Ein perfektes Spiel mit zwölf Strikes bringt 300 Punkte.
+Wikipedia: https://en.wikipedia.org/wiki/Ten-pin_bowling
+
+[checkers]
+Englisches Dame wird auf den dunklen Feldern eines 8 x 8-Bretts mit je 12 Steinen gespielt; Schwarz beginnt. Steine ziehen schräg ein Feld vorwärts und schlagen, indem sie über einen gegnerischen Stein auf das leere Feld dahinter springen; Schlagen ist Pflicht, und ein Stein darf in einem Zug mehrmals springen. Ein Stein auf der letzten Reihe wird zur Dame und darf auch rückwärts ziehen und schlagen. Wer nicht ziehen kann, verliert. In vielen Ländern ziehen Damen beliebig weit.
+Wikipedia: https://en.wikipedia.org/wiki/Draughts
+
+[chess]
+Zwei Spieler mit je sechzehn Figuren - König, Dame, zwei Türme, Läufer und Springer und acht Bauern - ziehen abwechselnd, Weiß zuerst. Jede Figurenart zieht auf ihre eigene Weise; eine Figur schlägt, indem sie auf das Feld einer gegnerischen zieht. Das Ziel ist Schachmatt: der König wird angegriffen und kann nicht entkommen. Besondere Züge sind die Rochade, en passant und die Umwandlung eines Bauern auf der letzten Reihe. Remis gibt es durch Patt, Einigung, dreifache Wiederholung oder die 50-Züge-Regel.
+Wikipedia: https://de.wikipedia.org/wiki/Schach
+
+[codebreak]
+Bulls and Cows ist ein altes Spiel für zwei mit Papier und Bleistift: einer denkt sich eine geheime Zahl aus vier verschiedenen Ziffern aus, der andere rät. Jeder Versuch wird mit der Zahl der Bullen (richtige Ziffer am richtigen Platz) und Kühe (richtige Ziffer am falschen Platz) beantwortet. Je weniger Versuche, desto besser. Brettspiele mit farbigen Stiften folgen derselben Idee.
+Wikipedia: https://en.wikipedia.org/wiki/Bulls_and_cows
+
+[darts]
+Darts werden zu dritt auf eine runde Scheibe mit zwanzig nummerierten Feldern geworfen, mit einem Doppelring, einem Triple-Ring und dem Bull in der Mitte (25 und 50). Das häufigste Spiel ist 501: jeder beginnt bei 501 und zieht seine Punkte ab; der letzte Dart muss ein Doppel treffen, um genau auf null zu kommen, und zu viele Punkte (Bust) beenden die Runde ohne Wertung. Rund um die Uhr und Cricket sind andere bekannte Spiele.
+Wikipedia: https://en.wikipedia.org/wiki/Darts
+
+[dice]
+Würfelspiele der Yacht-Familie werden mit fünf Würfeln und einem Block gespielt. In jeder Runde darf ein Spieler dreimal würfeln und zwischendurch Würfel liegen lassen, dann muss er das Ergebnis in ein freies Feld schreiben: Einer bis Sechser, Dreier- und Viererpasch, Full House, kleine und große Straße, Fünf gleiche und Chance. Für einen guten oberen Teil gibt es einen Bonus. Sind alle Felder voll, gewinnt die höchste Summe.
+Wikipedia: https://en.wikipedia.org/wiki/Yacht_(dice_game)
+
+[domino]
+Ein Doppel-Sechs-Spiel hat 28 Steine, jeder mit zwei Hälften von 0 bis 6 Augen. Im Blockspiel nimmt jeder sieben Steine (bei mehr Spielern weniger), und reihum wird ein Stein so an ein Ende der Kette gelegt, dass die Hälften passen; wer nicht kann, passt. Wer zuerst alle Steine gelegt hat, gewinnt das Spiel und bekommt die Augen der anderen Hände. Im Ziehspiel zieht, wer nicht legen kann, aus dem Vorrat.
+Wikipedia: https://en.wikipedia.org/wiki/Dominoes
+
+[four]
+Zwei Spieler werfen abwechselnd Scheiben ihrer Farbe in die sieben Spalten eines senkrechten Gitters mit sechs Reihen; eine Scheibe fällt auf den untersten freien Platz. Wer zuerst vier Scheiben in einer Reihe hat - waagerecht, senkrecht oder schräg - gewinnt; ein volles Gitter ohne eine solche Reihe ist unentschieden. Bei perfektem Spiel gewinnt der Spieler, der beginnt, immer.
+
+[halma]
+Halma wurde um 1883 erfunden und wird auf einem Brett mit 16 x 16 Feldern gespielt; Sternhalma ist sein sternförmiger Verwandter. Jeder Spieler beginnt mit Steinen in einer Ecke und versucht, alle in die gegenüberliegende Ecke zu bringen. Ein Stein zieht einen Schritt auf ein freies Nachbarfeld oder springt über einen Nachbarstein (jeder Farbe) auf das freie Feld dahinter; Sprünge dürfen in einem Zug aneinandergereiht werden. Geschlagen wird nichts.
+Wikipedia: https://en.wikipedia.org/wiki/Halma
+
+[hockey]
+Airhockey wird auf einem Tisch gespielt, durch dessen kleine Löcher Luft bläst. Zwei Spieler schlagen einen leichten Puck mit runden Schlägern und versuchen, ihn in den Torschlitz des Gegners zu schießen; der Puck darf nur in der eigenen Hälfte geschlagen werden. Meist gewinnt, wer zuerst sieben Tore hat.
+Wikipedia: https://en.wikipedia.org/wiki/Air_hockey
+
+[jpoker]
+Videopoker wird an einem Automaten gespielt: fünf Karten werden gegeben, der Spieler behält beliebige davon, und die anderen werden einmal ersetzt. Die Endhand wird nach einer Tabelle bezahlt: ein Paar Buben oder besser, zwei Paare, ein Drilling und so weiter bis zum Royal Flush. Beim Joker Poker kommt ein Joker dazu, der für jede Karte steht, und der kleinste Gewinn ist meist ein Paar Könige.
+Wikipedia: https://en.wikipedia.org/wiki/Video_poker
+
+[ludo]
+Zwei bis vier Spieler haben je vier Figuren im Haus. Eine Sechs bringt eine Figur auf das Startfeld und gibt einen weiteren Wurf; die Figuren ziehen um das Brett und dann in die Zielfelder ihrer Farbe. Eine Figur, die auf einer fremden landet, schickt diese ins Haus zurück. Wer zuerst alle vier Figuren im Ziel hat, gewinnt. Viele Familien haben eigene Regeln, zum Beispiel drei Würfe für eine Sechs.
+Wikipedia: https://en.wikipedia.org/wiki/Ludo
+
+[mahjong]
+Mahjong-Solitär nutzt die 144 Steine des chinesischen Mahjong, aufgetürmt zu einem Muster wie der Schildkröte. Ein Stein ist frei, wenn nichts auf ihm liegt und seine linke oder rechte Seite offen ist. Zwei freie gleiche Steine werden weggenommen (zwei Blumen und zwei Jahreszeiten passen auch). Gewonnen ist, wenn alle Steine weg sind, verloren, wenn kein freies Paar mehr bleibt.
+Wikipedia: https://en.wikipedia.org/wiki/Mahjong_solitaire
+
+[maumau]
+Mau-Mau wird in Deutschland mit 32 Karten und fünf Karten pro Spieler gespielt. Eine Karte wird abgelegt, wenn sie in Farbe oder Wert passt; wer nicht kann, zieht eine Karte. Siebenen lassen den Nächsten zwei ziehen, Achten setzen den Nächsten aus, und Buben gehen auf alles und wünschen die Farbe. Wer noch eine Karte hat, sagt "Mau", mit der letzten "Mau-Mau"; wer es vergisst, bekommt Strafkarten.
+Wikipedia: https://en.wikipedia.org/wiki/Mau-Mau_(card_game)
+
+[memory]
+Memory wird mit Kartenpaaren gespielt, die verdeckt liegen. Ein Spieler deckt zwei Karten auf; passen sie, behält er sie und ist noch einmal dran, sonst werden sie wieder umgedreht und der Nächste versucht es. Die ganze Kunst ist, sich zu merken, wo die Karten liegen. Wer am Ende die meisten Paare hat, gewinnt.
+Wikipedia: https://en.wikipedia.org/wiki/Concentration_(card_game)
+
+[mill]
+Mühle wird auf einem Brett aus drei Quadraten gespielt, die in der Mitte ihrer Seiten verbunden sind, mit 24 Punkten. Jeder Spieler setzt zuerst abwechselnd neun Steine, dann zieht er sie die Linien entlang auf einen freien Nachbarpunkt. Drei Steine auf einer Linie sind eine Mühle, und der Spieler nimmt einen gegnerischen Stein weg (nicht aus einer Mühle, wenn es einen anderen gibt). Wer nur noch drei Steine hat, darf auf jeden freien Punkt springen; mit zwei Steinen oder ohne Zug verliert er.
+Wikipedia: https://en.wikipedia.org/wiki/Nine_men%27s_morris
+
+[minigolf]
+Minigolf wird auf kurzen Bahnen mit Hindernissen wie Kurven, Hügeln, Brücken und Wasser gespielt. Jeder Spieler schlägt den Ball vom Abschlag mit so wenigen Schlägen wie möglich ins Loch; ein Ball außerhalb oder im Wasser kostet meist einen Strafschlag. Viele Anlagen haben eine Höchstzahl von Schlägen pro Bahn. Nach allen Bahnen gewinnt die kleinste Summe.
+Wikipedia: https://en.wikipedia.org/wiki/Miniature_golf
+
+[mustamaija]
+Musta Maija ist ein finnisches Kartenspiel für drei bis fünf Spieler mit 52 Karten; das Ass ist hoch. Jeder hat fünf Karten, der Rest ist der Stapel, und seine unterste Karte zeigt den Trumpf (Pik ist nie Trumpf). Der Angreifer spielt dem Nächsten eine oder mehrere Karten einer Farbe zu, und dieser sticht sie mit höheren Karten derselben Farbe oder mit Trümpfen und nimmt den Rest auf. Solange der Stapel reicht, füllen alle auf fünf auf. Die Pik-Dame kann nicht gestochen werden und sticht nichts; wer zuletzt Karten hat - mit der Dame -, verliert.
+Wikipedia: https://en.wikipedia.org/wiki/Musta_Maija
+
+[nonogram]
+Ein Nonogramm ist ein Bilderrätsel der Logik: die Zahlen neben jeder Zeile und über jeder Spalte nennen der Reihe nach die Längen der gefüllten Felder in dieser Linie, mit mindestens einem leeren Feld dazwischen. Aus den Hinweisen der Zeilen und Spalten lässt sich das ganze Bild ohne Raten finden.
+Wikipedia: https://en.wikipedia.org/wiki/Nonogram
+
+[reversi]
+Reversi wird auf einem 8 x 8-Brett mit Steinen gespielt, die auf einer Seite schwarz und auf der anderen weiß sind; zu Beginn stehen vier in der Mitte. Ein Spieler legt einen Stein so, dass eine oder mehrere Reihen gegnerischer Steine zwischen dem neuen und einem eigenen Stein eingeschlossen sind; alle eingeschlossenen werden umgedreht. Wer nicht so ziehen kann, setzt aus. Kann keiner mehr ziehen, gewinnt, wer mehr Steine hat.
+Wikipedia: https://en.wikipedia.org/wiki/Reversi
+
+[ristiseiska]
+Ristiseiska ("Kreuz-Sieben") ist ein beliebtes finnisches Spiel für drei bis fünf Spieler, bei dem alle 52 Karten verteilt werden. Wer die Kreuz-Sieben hat, beginnt. Die Siebenen beginnen die Reihen der Farben; in einer Reihe kommt die Sechs vor der Acht und die Acht vor der Fünf, dann werden die Karten einzeln bis zum König und bis zum Ass angelegt. Wer nicht spielen kann, nimmt eine Karte vom Spieler davor. Ein König oder ein Ass erlaubt eine weitere Karte. Wer zuerst keine Karten mehr hat, gewinnt, und die anderen bekommen Punkte für ihre übrigen Karten.
+Wikipedia: https://en.wikipedia.org/wiki/Ristiseiska
+
+[roulette]
+Eine Kugel läuft in einem Rad mit nummerierten Fächern, beim europäischen Rad 0 bis 36. Die Spieler setzen auf einzelne Zahlen oder Gruppen (Rot oder Schwarz, gerade oder ungerade, niedrig oder hoch, Dutzende, Kolonnen, Reihen), und ein Einsatz auf eine Zahl bringt 35 zu 1. Die Null gehört zu keiner der einfachen Chancen, was der Bank ihren Vorteil gibt.
+Wikipedia: https://en.wikipedia.org/wiki/Roulette
+
+[rummy]
+Beim Rommé zieht jeder in seinem Zug eine Karte vom Stapel oder vom Ablagestapel und wirft eine ab und versucht, Kombinationen zu bilden: drei oder vier Karten gleichen Werts und Reihen von drei oder mehr Karten einer Farbe. Kombinationen werden ausgelegt, und man darf an sie anlegen. Wer alle Karten los ist, beendet das Spiel, und die anderen zählen ihre Karten. Das deutsche Rommé nutzt zwei Blätter mit Jokern und verlangt 40 Punkte für das erste Auslegen.
+Wikipedia: https://en.wikipedia.org/wiki/Rummy
+
+[same]
+SameGame wird auf einem Rechteck voller Steine in wenigen Farben gespielt. Eine Gruppe aus zwei oder mehr Steinen einer Farbe wird entfernt; die Steine darüber fallen nach unten, und leere Spalten rücken zusammen. Große Gruppen bringen viel mehr Punkte als kleine, und ein leeres Brett gibt einen Bonus.
+Wikipedia: https://en.wikipedia.org/wiki/SameGame
+
+[schafkopf]
+Schafkopf ist das klassische Kartenspiel Bayerns für vier Spieler mit 32 Karten deutschen Blatts. Ober und Unter sind immer die höchsten Trümpfe, dann die Herz. Im Rufspiel ruft der Spieler ein Ass, das er nicht hat, und dessen Besitzer wird sein geheimer Partner; zusammen brauchen sie 61 der 120 Augen. Solo und Wenz sind Spiele eines Spielers gegen die drei anderen.
+Wikipedia: https://de.wikipedia.org/wiki/Schafkopf
+
+[seabattle]
+Schiffe versenken ist ein altes Spiel für zwei mit Papier und Bleistift: jeder zeichnet seine Flotte verdeckt in ein Gitter von 10 x 10 Feldern, und abwechselnd werden Schüsse mit Koordinaten angesagt. Der andere antwortet "Wasser", "Treffer" oder "versenkt". Wer zuerst die ganze gegnerische Flotte versenkt, gewinnt.
+
+[skat]
+Skat ist das deutsche Nationalkartenspiel für drei Spieler mit 32 Karten. Nach dem Reizen spielt der Höchstbietende als Alleinspieler gegen die beiden anderen; er darf die zwei Karten des Skats aufnehmen. Im Farbspiel sind die vier Buben und die gewählte Farbe Trumpf, im Grand nur die Buben, und im Null gibt es keinen Trumpf und der Alleinspieler darf keinen Stich machen. Der Alleinspieler braucht 61 der 120 Augen.
+Wikipedia: https://de.wikipedia.org/wiki/Skat
+
+[slide]
+Das 15-Puzzle hat fünfzehn nummerierte Steine in einem Rahmen von 4 x 4 mit einem leeren Platz. Ein Stein neben dem leeren Platz rutscht hinein, und das Ziel ist, die Steine zu ordnen. Nur die Hälfte aller gemischten Stellungen ist lösbar, was das Rätsel in den 1880er Jahren berühmt machte.
+Wikipedia: https://en.wikipedia.org/wiki/15_puzzle
+
+[solitaire]
+Klondike ist die bekannteste Patience: 28 Karten werden in sieben Spalten gelegt, die obersten offen, der Rest ist der Stapel. In den Spalten wird abwärts in wechselnden Farben gebaut, und ein König oder eine Reihe ab einem König darf in eine leere Spalte. Asse beginnen vier Ablagen, die nach Farbe bis zum König aufgebaut werden. Vom Stapel werden eine oder drei Karten auf einmal umgedreht. Gewonnen ist, wenn alle Karten auf den Ablagen liegen.
+Wikipedia: https://en.wikipedia.org/wiki/Klondike_(solitaire)
+
+[spider]
+Spider ist eine Patience mit zwei Blättern: 54 Karten werden in zehn Spalten gelegt, der Rest ist der Stapel. Gebaut wird abwärts in beliebiger Farbe, aber nur Reihen einer Farbe lassen sich als Ganzes bewegen. Eine volle Reihe vom König bis zum Ass in einer Farbe wird weggenommen. Hilft kein Zug mehr, werden zehn neue Karten gegeben, eine auf jede Spalte. Spider kann mit einer, zwei oder vier Farben gespielt werden.
+Wikipedia: https://en.wikipedia.org/wiki/Spider_(solitaire)
+
+[sudoku]
+Beim Sudoku ist ein Gitter von 9 x 9 Feldern, geteilt in neun Blöcke von 3 x 3, teilweise mit Ziffern gefüllt. Die leeren Felder müssen so gefüllt werden, dass jede Zeile, jede Spalte und jeder Block jede Ziffer von 1 bis 9 genau einmal enthält. Ein gutes Rätsel hat nur eine Lösung, die sich allein durch Logik finden lässt.
+Wikipedia: https://de.wikipedia.org/wiki/Sudoku

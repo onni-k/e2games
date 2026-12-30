@@ -1414,6 +1414,9 @@ msgstr "Chiusura: %s"
 msgid "Finishing..."
 msgstr "Sto finendo..."
 
+msgid "Finnish"
+msgstr "Finlandese"
+
 msgid "First fill the empty columns"
 msgstr "Prima riempi le colonne vuote"
 
@@ -1622,6 +1625,9 @@ msgstr "Gol!"
 msgid "Graveyard Knight"
 msgstr "Il cavaliere del cimitero"
 
+msgid "Greek"
+msgstr "Greco"
+
 msgid "Green"
 msgstr "Verde"
 
@@ -1754,6 +1760,9 @@ msgstr "Mossa non valida"
 
 msgid "It cannot go here"
 msgstr "Qui non può andare"
+
+msgid "Italian"
+msgstr "Italiano"
 
 msgid "Jacks are the highest trumps: clubs, spades, hearts, diamonds. In a suit game that suit is trump too, in grand only the jacks. The suit that is led must be followed. The single player needs 61 points, in null not one trick. A lost game counts double."
 msgstr "I fanti sono le briscole più alte: fiori, picche, cuori, quadri. Nel gioco a seme anche quel seme è briscola, nel Grand solo i fanti. Si deve rispondere al seme. Il solista ha bisogno di 61 punti, nel Null di nessuna presa. Perdere conta doppio."
@@ -2750,6 +2759,9 @@ msgstr "Punti: tu %d, computer %d"
 msgid "Pond"
 msgstr "Stagno"
 
+msgid "Portuguese"
+msgstr "Portoghese"
+
 msgid "Potted - shoot again"
 msgstr "Imbucata - tira ancora"
 
@@ -3279,6 +3291,9 @@ msgstr "Alcuni giochi somigliano a giochi i cui nomi sono marchi registrati. Sì
 msgid "Spades"
 msgstr "Picche"
 
+msgid "Spanish"
+msgstr "Spagnolo"
+
 msgid "Speed"
 msgstr "Velocità"
 
@@ -3403,6 +3418,9 @@ msgstr "Scambia le carte con: %s (SINISTRA / DESTRA, OK)"
 
 msgid "Swap with the next bubble"
 msgstr "Scambia con la bolla successiva"
+
+msgid "Swedish"
+msgstr "Svedese"
 
 msgid "Table"
 msgstr "Tavolo"

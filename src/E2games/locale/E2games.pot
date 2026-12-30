@@ -1420,6 +1420,9 @@ msgstr ""
 msgid "Finishing..."
 msgstr ""
 
+msgid "Finnish"
+msgstr ""
+
 msgid "First fill the empty columns"
 msgstr ""
 
@@ -1628,6 +1631,9 @@ msgstr ""
 msgid "Graveyard Knight"
 msgstr ""
 
+msgid "Greek"
+msgstr ""
+
 msgid "Green"
 msgstr ""
 
@@ -1759,6 +1765,9 @@ msgid "Invalid move"
 msgstr ""
 
 msgid "It cannot go here"
+msgstr ""
+
+msgid "Italian"
 msgstr ""
 
 msgid "Jacks are the highest trumps: clubs, spades, hearts, diamonds. In a suit game that suit is trump too, in grand only the jacks. The suit that is led must be followed. The single player needs 61 points, in null not one trick. A lost game counts double."
@@ -2756,6 +2765,9 @@ msgstr ""
 msgid "Pond"
 msgstr ""
 
+msgid "Portuguese"
+msgstr ""
+
 msgid "Potted - shoot again"
 msgstr ""
 
@@ -3285,6 +3297,9 @@ msgstr ""
 msgid "Spades"
 msgstr ""
 
+msgid "Spanish"
+msgstr ""
+
 msgid "Speed"
 msgstr ""
 
@@ -3408,6 +3423,9 @@ msgid "Swap hands with: %s (LEFT / RIGHT, OK)"
 msgstr ""
 
 msgid "Swap with the next bubble"
+msgstr ""
+
+msgid "Swedish"
 msgstr ""
 
 msgid "Table"

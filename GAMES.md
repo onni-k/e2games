@@ -253,7 +253,7 @@ Mind the wind; three rounds win the match. RED = normal or big shell, GREEN = co
 
 Quiz: twelve questions that get harder; UP / DOWN or 1-4 choose, OK answers. Quick answers give more points.
 RED = take two wrong answers away, GREEN = another question (once each), YELLOW = new game, BLUE = subject.
-The questions are in `src/E2games/quiz_en.txt`, `quiz_de.txt`, `quiz_el.txt` and `quiz_fi.txt`.
+The questions are in `src/E2games/quiz_<language>.txt`, in all eight languages of E2games.
 
 Barricade: OK rolls the die, the arrows choose the move, OK moves. Any throw brings a man out, all of it has to be
 used, and one man has to reach the top exactly. Barricades cannot be jumped; who lands on one puts it somewhere
@@ -342,10 +342,12 @@ tip, YELLOW = new puzzle, BLUE = pictures or random puzzles of 5, 10 or 15 squar
 
 Word Tiles: 1-7 lay a tile at the cursor, 8 = across / down, 9 = mix, 0 = take the last tile back, OK plays the word;
 its points are shown before. RED = take the tiles back, GREEN = change tiles or pass, BLUE = tip, YELLOW = new game
-(the number of players, the language and the level).
+(the number of players, the language and the level). The word lists are in English, German, Finnish, Swedish,
+Spanish, Italian, Portuguese and Greek; in Finnish only the base forms count, as usual in Finnish word games.
 
 Word Guess: the arrows choose a letter on the keyboard, OK writes it, and with five letters OK tries the word. RED =
-delete, GREEN = try, YELLOW = new word, BLUE = language, 0 = a tip (once).
+delete, GREEN = try, YELLOW = new word, BLUE = language (English, German, Finnish, Swedish, Spanish, Italian,
+Portuguese or Greek), 0 = a tip (once).
 
 Seven of Clubs (Ristiseiska): all 52 cards are dealt; the seven of clubs begins. LEFT / RIGHT choose a card, OK plays
 it. The cards are laid in a row for each suit: a six goes on its seven, the eight only after the six, the five only

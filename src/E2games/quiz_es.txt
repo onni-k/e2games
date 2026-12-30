@@ -1,0 +1,118 @@
+# Preguntas del concurso de E2games, GPL-3.0-or-later
+# grupo|nivel|pregunta|respuesta correcta|falsa|falsa|falsa
+geo|1|¿Qué ciudad es la capital de Francia?|París|Lyon|Marsella|Niza
+geo|1|¿En qué continente está la mayor parte de Egipto?|África|Asia|Europa|América del Sur
+geo|1|¿Qué océano está entre Europa y América del Norte?|Atlántico|Pacífico|Océano Índico|Océano Ártico
+geo|1|¿Qué país tiene forma de bota?|Italia|Grecia|Portugal|Noruega
+geo|1|¿Cuál es la montaña más alta de la Tierra?|Monte Everest|K2|Mont Blanc|Kilimanjaro
+geo|1|¿En qué país está la Gran Pirámide de Guiza?|Egipto|México|Sudán|Irak
+geo|1|¿Qué río atraviesa Londres?|Támesis|Sena|Rin|Danubio
+geo|2|¿Qué ciudad es la capital de Australia?|Canberra|Sídney|Melbourne|Perth
+geo|2|¿Qué ciudad es la capital de Canadá?|Ottawa|Toronto|Montreal|Vancouver
+geo|2|¿Qué país tiene la mayor superficie?|Rusia|Canadá|China|EE. UU.
+geo|2|¿En qué mar desemboca el Danubio?|Mar Negro|Mar Mediterráneo|Mar Adriático|Mar del Norte
+geo|2|¿Qué país no tiene frontera con Alemania?|Italia|Dinamarca|Luxemburgo|Polonia
+geo|2|¿Cuál es la isla más grande de la Tierra?|Groenlandia|Madagascar|Borneo|Islandia
+geo|2|¿Qué estrecho separa España de Marruecos?|Estrecho de Gibraltar|Bósforo|Canal de la Mancha|Estrecho de Bering
+geo|2|¿En qué país está Machu Picchu?|Perú|Chile|Bolivia|México
+geo|3|¿Qué ciudad es la capital de Kazajistán?|Astaná|Almaty|Taskent|Biskek
+geo|3|¿Cuál es el lago más profundo de la Tierra?|Lago Baikal|Mar Caspio|Lago Tanganica|Lago de Constanza
+geo|3|¿Qué país limita con más países de América del Sur?|Brasil|Argentina|Perú|Colombia
+geo|3|¿Qué ciudad está en dos continentes?|Estambul|Atenas|El Cairo|Moscú
+geo|3|¿Cuál es la capital de Nueva Zelanda?|Wellington|Auckland|Christchurch|Hamilton
+nat|1|¿Cuántas patas tiene una araña?|Ocho|Seis|Diez|Cuatro
+nat|1|¿Qué planeta está más cerca del Sol?|Mercurio|Venus|Marte|Tierra
+nat|1|¿Cuál es el animal más grande de la Tierra?|Ballena azul|Elefante africano|Tiburón ballena|Jirafa
+nat|1|¿A cuántos grados Celsius se congela el agua al nivel del mar?|0|10|-10|100
+nat|1|¿Qué gas necesitamos para respirar?|Oxígeno|Nitrógeno|Helio|Hidrógeno
+nat|1|¿Cómo se llama un caballo joven?|Potro|Ternero|Cordero|Cachorro
+nat|1|¿Qué órgano bombea la sangre por el cuerpo?|Corazón|Pulmón|Hígado|Riñón
+nat|2|¿Cuál es el símbolo químico del oro?|Au|Ag|Go|Fe
+nat|2|¿Cuántos planetas tiene nuestro sistema solar?|Ocho|Siete|Nueve|Diez
+nat|2|¿Cuál es el animal terrestre más rápido?|Guepardo|León|Caballo|Avestruz
+nat|2|¿Cuántos huesos tiene más o menos un adulto?|206|106|306|406
+nat|2|¿De qué está hecho un diamante?|Carbono|Silicio|Cuarzo|Hierro
+nat|2|¿Qué planeta tiene el mayor diámetro?|Júpiter|Saturno|Neptuno|Urano
+nat|2|¿Qué ave pone sus huevos en nidos de otras aves?|Cuco|Mirlo|Pájaro carpintero|Golondrina
+nat|2|¿Qué mide un barómetro?|Presión del aire|Humedad|Temperatura|Velocidad del viento
+nat|3|¿Qué gas forma la mayor parte del aire?|Nitrógeno|Oxígeno|Dióxido de carbono|Argón
+nat|3|¿Cuántos corazones tiene un pulpo?|Tres|Uno|Dos|Cinco
+nat|3|¿Qué metal es líquido a temperatura ambiente?|Mercurio|Plomo|Estaño|Zinc
+nat|3|¿Qué vitamina produce la piel con la luz del sol?|Vitamina D|Vitamina C|Vitamina A|Vitamina K
+nat|3|¿Qué elemento tiene el número atómico 1?|Hidrógeno|Helio|Oxígeno|Litio
+his|1|¿En qué año cayó el Muro de Berlín?|1989|1961|1979|1999
+his|1|¿Quién fue la primera persona que caminó sobre la Luna?|Neil Armstrong|Buzz Aldrin|Yuri Gagarin|Michael Collins
+his|1|¿Qué barco se hundió en 1912 tras chocar con un iceberg?|Titanic|Lusitania|Bismarck|Santa María
+his|1|¿Quién construyó el Coliseo?|Los romanos|Los griegos|Los egipcios|Los vikingos
+his|2|¿En qué año llegó Colón a América?|1492|1392|1592|1692
+his|2|¿Quién fue el primer canciller de la República Federal de Alemania?|Konrad Adenauer|Ludwig Erhard|Willy Brandt|Helmut Schmidt
+his|2|¿En qué año empezó la Revolución francesa?|1789|1689|1815|1848
+his|2|¿Quién fue el primer presidente de EE. UU.?|George Washington|Abraham Lincoln|Thomas Jefferson|John Adams
+his|2|¿En qué año terminó la Segunda Guerra Mundial?|1945|1918|1939|1949
+his|2|¿Qué ciudad sepultó el Vesubio en el año 79?|Pompeya|Roma|Cartago|Troya
+his|3|¿Quién habría clavado las 95 tesis en 1517?|Martín Lutero|Juan Calvino|Jan Hus|Thomas Müntzer
+his|3|¿En qué año fue coronado emperador Carlomagno?|800|600|1000|1200
+his|3|¿Qué tratado puso fin a la guerra de los Treinta Años?|Paz de Westfalia|Tratado de Versalles|Congreso de Viena|Paz de Augsburgo
+his|3|¿Quién fue el primer ser humano en el espacio?|Yuri Gagarin|Alan Shepard|John Glenn|Neil Armstrong
+his|3|¿Qué reina gobernó Gran Bretaña de 1837 a 1901?|Victoria|Isabel I|Ana|María II
+kul|1|¿Quién pintó la Mona Lisa?|Leonardo da Vinci|Vincent van Gogh|Pablo Picasso|Rembrandt
+kul|1|¿Cuántas cuerdas tiene una guitarra normal?|Seis|Cuatro|Cinco|Ocho
+kul|1|¿Quién recopiló cuentos como "Hansel y Gretel"?|Los hermanos Grimm|Goethe y Schiller|Wilhelm Busch|Astrid Lindgren
+kul|1|¿Qué detective vive en el 221B de Baker Street?|Sherlock Holmes|Hercule Poirot|Miss Marple|Philip Marlowe
+kul|1|¿Cuántas teclas tiene un piano normal?|88|66|100|72
+kul|2|¿Quién escribió "Fausto"?|Johann Wolfgang von Goethe|Friedrich Schiller|Thomas Mann|Heinrich Heine
+kul|2|¿Quién compuso "La flauta mágica"?|Wolfgang Amadeus Mozart|Ludwig van Beethoven|Richard Wagner|Johann Sebastian Bach
+kul|2|¿Quién escribió "Romeo y Julieta"?|William Shakespeare|Charles Dickens|Oscar Wilde|Molière
+kul|2|¿Qué pintor se cortó una oreja?|Vincent van Gogh|Claude Monet|Paul Gauguin|Salvador Dalí
+kul|2|¿En qué ciudad está el Louvre?|París|Madrid|Roma|Viena
+kul|2|¿Cuántas sinfonías completó Beethoven?|Nueve|Cinco|Siete|Doce
+kul|3|¿Quién escribió "La metamorfosis"?|Franz Kafka|Hermann Hesse|Robert Musil|Stefan Zweig
+kul|3|¿Quién pintó "El grito"?|Edvard Munch|Gustav Klimt|Egon Schiele|Paul Klee
+kul|3|¿De qué país viene el poema breve haiku?|Japón|China|India|Corea
+kul|3|¿Quién escribió "Cien años de soledad"?|Gabriel García Márquez|Pablo Neruda|Isabel Allende|Mario Vargas Llosa
+kul|3|¿Cuál es la única ópera de Beethoven?|Fidelio|Tosca|Carmen|Lohengrin
+spo|1|¿Cuántos jugadores de un equipo de fútbol empiezan en el campo?|11|9|10|12
+spo|1|¿Cuántos anillos tiene el símbolo olímpico?|Cinco|Cuatro|Seis|Siete
+spo|1|¿En qué deporte hay mates (slam dunk)?|Baloncesto|Voleibol|Tenis|Balonmano
+spo|1|¿De qué color es el maillot del líder del Tour de Francia?|Amarillo|Verde|Rojo|Blanco
+spo|2|¿Cuánto mide un maratón?|42,195 km|40 km|45,5 km|38,195 km
+spo|2|¿Qué país ganó el Mundial de fútbol masculino de 2014?|Alemania|Argentina|Brasil|España
+spo|2|¿En qué ciudad se juega el torneo de tenis de Wimbledon?|Londres|París|Nueva York|Melbourne
+spo|2|¿Cuántas casillas tiene un tablero de ajedrez?|64|49|81|100
+spo|2|¿Cuántos jugadores de un equipo de voleibol están en la pista?|Seis|Cinco|Siete|Ocho
+spo|3|¿Dónde se celebraron los primeros Juegos Olímpicos modernos en 1896?|Atenas|París|Londres|Roma
+spo|3|¿Cuántas pruebas del decatlón se disputan el primer día?|Cinco|Cuatro|Seis|Tres
+spo|3|¿Cuántos puntos vale la bola negra en el snooker?|Siete|Cinco|Seis|Ocho
+spo|3|¿En qué país se creó el judo?|Japón|China|Corea|Tailandia
+spo|3|¿Cuánto pesa la bala masculina en el lanzamiento de peso?|7,26 kg|5 kg|6 kg|8,5 kg
+tec|1|¿Qué significa TV?|Televisión|Televisión Vídeo|Tele Vídeo|Tono Vídeo
+tec|1|¿Cuántos bits hay en un byte?|8|4|10|16
+tec|1|¿Qué unidad mide la tensión eléctrica?|Voltio|Vatio|Amperio|Ohmio
+tec|1|¿Qué instrumento apunta siempre al norte?|Brújula|Velocímetro|Termómetro|Sextante
+tec|2|¿Cuántos píxeles de ancho tiene Full HD?|1920|1280|1080|2560
+tec|2|¿A quién se considera inventor de la imprenta de tipos móviles en Europa?|Johannes Gutenberg|Galileo Galilei|Isaac Newton|Alberto Durero
+tec|2|¿Cómo se llama la mascota de Linux?|Tux|Beastie|Clippy|Duke
+tec|2|¿Qué significa "USB"?|Universal Serial Bus|United System Board|Universal System Base|Unified Serial Board
+tec|2|¿Quién patentó el automóvil en 1886?|Carl Benz|Henry Ford|Rudolf Diesel|Ferdinand Porsche
+tec|2|¿Qué sistema numérico usan los ordenadores?|Binario|Decimal|Números romanos|Duodecimal
+tec|3|¿Qué significa "DVB"?|Digital Video Broadcasting|Direct Video Band|Digital Visual Base|Dual Video Broadcast
+tec|3|¿Quién construyó el ordenador Z3 en 1941?|Konrad Zuse|Alan Turing|John von Neumann|Charles Babbage
+tec|3|¿En qué posición están los satélites Astra para Alemania?|19,2° Este|13° Este|28,2° Este|5° Oeste
+tec|3|¿Qué lenguaje de programación lleva el nombre de un grupo de humor?|Python|Java|Ruby|Perl
+tec|3|¿En qué año se presentó el primer iPhone?|2007|2001|2004|2010
+all|1|¿Cuántos minutos tiene un día?|1440|1240|1400|2400
+all|1|¿Qué color forman el azul y el amarillo?|Verde|Naranja|Morado|Marrón
+all|1|¿Cuántos días tiene un año bisiesto?|366|365|364|367
+all|1|¿Cuántos vértices tiene un hexágono?|Seis|Cinco|Siete|Ocho
+all|1|¿De qué fruta se hacen las pasas?|Uva|Ciruela|Cereza|Higo
+all|2|¿Qué número romano representa el 50?|L|C|D|X
+all|2|¿Cuál es el ingrediente principal del hummus?|Garbanzos|Lentejas|Alubias|Guisantes
+all|2|¿Cuál es el número primo más pequeño?|2|1|3|0
+all|2|¿Qué especia es la más cara?|Azafrán|Vainilla|Canela|Pimienta
+all|2|¿Cuántas cartas tiene una baraja alemana de skat?|32|36|52|24
+all|2|¿Qué idioma tiene más hablantes nativos?|Mandarín|Inglés|Español|Hindi
+all|3|¿Cómo se llama el miedo a los espacios cerrados?|Claustrofobia|Acrofobia|Aracnofobia|Agorafobia
+all|3|¿Cuántos lados tiene cada cara de un dado de 20 caras?|Tres|Cuatro|Cinco|Seis
+all|3|¿Cuál es la moneda de Suiza?|Franco|Euro|Corona|Florín
+all|3|¿Cuál es la raíz cuadrada de 169?|13|12|14|17
+all|3|¿Qué letra griega es la última del alfabeto?|Omega|Alfa|Sigma|Zeta

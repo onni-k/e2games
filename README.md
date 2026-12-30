@@ -32,7 +32,7 @@ owners; E2games is not connected with them.
 - **HD, FHD and WQHD:** the pictures are SVG drawings, one packed file per game; Enigma2 draws them in the size of the screen
 - **Saved games:** leave with EXIT and go on later (`/etc/enigma2/e2games_<game>.save`)
 - **Help:** the HELP key shows the keys of every game, see also [GAMES.md](GAMES.md)
-- **Languages:** English, Finnish, German, Greek, Italian, Portuguese, Spanish and Swedish (the quiz questions in English, German and Greek, the word games in English and German)
+- **Languages:** English, Finnish, German, Greek, Italian, Portuguese, Spanish and Swedish - the rules of the games, the quiz questions and the word games too
 
 Package: `enigma2-plugin-extensions-e2games`
 
@@ -129,7 +129,13 @@ This is free software; you can redistribute it and/or modify it under the terms 
 Data from other projects:
 
 - `words_en.dat` is made from ENABLE (public domain), `words_de.dat` from igerman98 by Björn Jacke and the
-  Hunspell file de_DE_frami derived from it (GPL-2.0 or GPL-3.0); `tools/make_words.py` makes both files.
+  Hunspell file de_DE_frami derived from it (GPL-2.0 or GPL-3.0); `words_fi.dat` from the word list of Kotus, the
+  Institute for the Languages of Finland (LGPL, EUPL-1.1 or CC BY 3.0); `words_sv.dat` from the Swedish dictionary
+  of Göran Andersson (LGPL-3.0), `words_es.dat` from the dictionary of RLA-ES (GPL-3.0+, LGPL-3.0+ or MPL-1.1),
+  `words_it.dat` from the dictionary of LibreItalia (GPL-3.0), `words_pt.dat` from the dictionary of Projecto
+  Natura (GPL-2.0+, LGPL-2.1 or MPL-1.1) and `words_el.dat` from elspell (MPL-1.1, GPL-2.0 or LGPL-2.1), the last
+  five as in [LibreOffice's dictionaries](https://github.com/LibreOffice/dictionaries); `tools/make_words.py` makes
+  all of them.
 - `nonogram_pictures.txt` has the pictures of [nonogram.koplugin](https://github.com/omer-faruq/nonogram.koplugin) (GPL-3.0-only).
 
 This plugin is released under GPLv3. See [LICENSE](https://www.gnu.org/licenses/gpl-3.0.html#license-text) for full details.

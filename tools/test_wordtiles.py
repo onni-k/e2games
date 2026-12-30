@@ -63,10 +63,15 @@ for lang in ("en", "de"):
 						two = {s: c, t: d}
 						assert (g.check(two, words[lang])[0] is None) == (frozenset(two.items()) in found), (lang, two)
 
-# whole games
+# whole games, two in English and German, one in every other language
 worst = 0
-for seed in range(6):
-	lang = ("de", "en")[seed % 2]
+import wordlist  # noqa: E402
+
+for lang in wordlist.LANGUAGES:
+	if lang not in words:
+		words[lang] = Words(FOLDER, lang)
+	assert set(c for letters, _n, _p in wt.TILES[lang] for c in letters if c != "?") <= set(wordlist.ALPHABETS[lang]), lang
+for seed, lang in enumerate(("de", "en") * 3 + tuple(lang for lang in wordlist.LANGUAGES if lang not in ("de", "en"))):
 	g = wt.Game(lang, 1 + seed % 3, 2, random.Random(seed))
 	total = len(g.bag) + sum(map(len, g.racks))
 	while g.state == wt.PLAY:

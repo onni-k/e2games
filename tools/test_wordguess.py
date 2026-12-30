@@ -14,13 +14,16 @@ N, Y, G = wg.NO, wg.NEAR, wg.RIGHT
 assert wg.compare("APPLE", "APPLE") == [G] * 5 and wg.compare("LEVEL", "HELLO") == [Y, G, N, N, Y]
 assert wg.compare("EERIE", "THREE") == [Y, N, G, N, G] and wg.compare("SPEED", "ABIDE") == [N, N, Y, N, Y]
 
-for lang in ("en", "de"):
+import wordlist  # noqa: E402
+
+for lang in wordlist.LANGUAGES:
 	words, answers = Words(FOLDER, lang), wg.answers(lang)
 	unknown = [w for w in answers if w not in words]
 	assert not unknown, unknown
-	assert len(set(answers)) == len(answers) >= 250, len(answers)
+	assert len(set(answers)) == len(answers) >= (250 if lang in ("en", "de") else 120), (lang, len(answers))
 	keys = "".join(wg.KEYS[lang])
-	assert len(set(keys)) == len(keys) == (26, 29)[lang == "de"] and all(c in keys for w in answers for c in w)
+	assert sorted(keys) == sorted(wordlist.ALPHABETS[lang]), lang
+	assert len(set(keys)) == len(keys) and all(c in keys for w in answers for c in w), lang
 
 words = Words(FOLDER, "en")
 g = wg.Game("en", rng=random.Random(1))

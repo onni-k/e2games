@@ -7,7 +7,7 @@ from .imageload import PLUGIN_DIR
 from .panelscreen import PanelScreen
 from .seats import ComputerSeats
 from .registry import language
-from .wordlist import LANGUAGES, Words
+from .wordlist import LANGUAGES, Words, languageNames
 
 CELL, X, Y = 41, 152, 8
 RACK_X, RACK_Y, TILE, RACK_STEP = 206, 640, 60, 74
@@ -50,7 +50,7 @@ class E2WordTiles(ComputerSeats, PanelScreen):
 	# ---- settings ---------------------------------------------------------------------------
 	def options(self):
 		own = language() if language() in LANGUAGES else "en"
-		names = {"en": _("English"), "de": _("German")}
+		names = languageNames()
 		return [("language", _("Language"), [(lang, names[lang]) for lang in sorted(LANGUAGES, key=lambda x: x != own)]),
 			("players", _("Computer players"), [(n, str(n)) for n in (1, 2, 3)]),
 			("level", _("Computer level"), [(1, _("normal")), (2, _("hard")), (0, _("easy"))])]
@@ -111,7 +111,7 @@ class E2WordTiles(ComputerSeats, PanelScreen):
 		self.draw()
 
 	def letters(self):
-		return 29 if self.game.language == "de" else 26
+		return len(self.game.letters)
 
 	def gameNumber(self, n):
 		if not self.mine() or self.blank is not None:
@@ -168,7 +168,7 @@ class E2WordTiles(ComputerSeats, PanelScreen):
 		if not self.mine():
 			return None
 		if self.blank is not None:
-			self.laid[self.blank] = engine.LETTERS[self.letter].lower()
+			self.laid[self.blank] = self.game.letters[self.letter].lower()
 			self.cursor, self.blank = self.blank, None
 			self.goAhead()
 		elif self.swapping is not None:
@@ -252,7 +252,7 @@ class E2WordTiles(ComputerSeats, PanelScreen):
 			if c:
 				key = "new" if s in self.laid else "last" if s in g.fresh else "tile"
 				if s == self.blank:
-					c = engine.LETTERS[self.letter]
+					c = self.game.letters[self.letter]
 			self.place("s%d" % s, key)
 			self.setText("l%d" % s, "" if not c else c.upper() + ("\u00b7" if c.islower() else ""))
 		y, x = divmod(self.cursor, SIZE)
@@ -288,5 +288,5 @@ class E2WordTiles(ComputerSeats, PanelScreen):
 			status = self.lastText()
 		level = (_("easy"), _("normal"), _("hard"))[g.level]
 		info = ["%s: %d" % (self.playerName(p), g.scores[p]) for p in range(g.players)] + [_("Tiles left: %d") % len(g.bag)]
-		self.side({"en": _("English"), "de": _("German")}[g.language] + " - " + _("Level: %s") % level, info, status)
+		self.side(languageNames()[g.language] + " - " + _("Level: %s") % level, info, status)
 		self.message(text)

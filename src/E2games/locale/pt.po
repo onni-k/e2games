@@ -1413,6 +1413,9 @@ msgstr "Fecho: %s"
 msgid "Finishing..."
 msgstr "A terminar..."
 
+msgid "Finnish"
+msgstr "Finlandês"
+
 msgid "First fill the empty columns"
 msgstr "Primeiro enche as colunas vazias"
 
@@ -1621,6 +1624,9 @@ msgstr "Golo!"
 msgid "Graveyard Knight"
 msgstr "Cavaleiro do cemitério"
 
+msgid "Greek"
+msgstr "Grego"
+
 msgid "Green"
 msgstr "Verde"
 
@@ -1753,6 +1759,9 @@ msgstr "Jogada inválida"
 
 msgid "It cannot go here"
 msgstr "Não cabe aqui"
+
+msgid "Italian"
+msgstr "Italiano"
 
 msgid "Jacks are the highest trumps: clubs, spades, hearts, diamonds. In a suit game that suit is trump too, in grand only the jacks. The suit that is led must be followed. The single player needs 61 points, in null not one trick. A lost game counts double."
 msgstr "Os valetes são os trunfos mais altos: paus, espadas, copas, ouros. No jogo de naipe esse naipe também é trunfo, no Grand só os valetes. É obrigatório seguir. O solista precisa de 61 pontos, no Null de nenhuma vaza. Perder conta a dobrar."
@@ -2749,6 +2758,9 @@ msgstr "Pontos: tu %d, computador %d"
 msgid "Pond"
 msgstr "Lago"
 
+msgid "Portuguese"
+msgstr "Português"
+
 msgid "Potted - shoot again"
 msgstr "Metida - taque outra vez"
 
@@ -3278,6 +3290,9 @@ msgstr "Alguns jogos parecem-se com jogos cujos nomes são marcas registadas. Si
 msgid "Spades"
 msgstr "Espadas"
 
+msgid "Spanish"
+msgstr "Espanhol"
+
 msgid "Speed"
 msgstr "Velocidade"
 
@@ -3402,6 +3417,9 @@ msgstr "Trocar cartas com: %s (ESQUERDA / DIREITA, OK)"
 
 msgid "Swap with the next bubble"
 msgstr "Trocar com a bolha seguinte"
+
+msgid "Swedish"
+msgstr "Sueco"
 
 msgid "Table"
 msgstr "Mesa"

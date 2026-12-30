@@ -1413,6 +1413,9 @@ msgstr "Avslutning: %s"
 msgid "Finishing..."
 msgstr "Avslutar..."
 
+msgid "Finnish"
+msgstr "Finska"
+
 msgid "First fill the empty columns"
 msgstr "Fyll först de tomma kolumnerna"
 
@@ -1621,6 +1624,9 @@ msgstr "Mål!"
 msgid "Graveyard Knight"
 msgstr "Kyrkogårdsriddaren"
 
+msgid "Greek"
+msgstr "Grekiska"
+
 msgid "Green"
 msgstr "Grön"
 
@@ -1753,6 +1759,9 @@ msgstr "Ogiltigt drag"
 
 msgid "It cannot go here"
 msgstr "Det får inte plats här"
+
+msgid "Italian"
+msgstr "Italienska"
 
 msgid "Jacks are the highest trumps: clubs, spades, hearts, diamonds. In a suit game that suit is trump too, in grand only the jacks. The suit that is led must be followed. The single player needs 61 points, in null not one trick. A lost game counts double."
 msgstr "Knektarna är högsta trumf: klöver, spader, hjärter, ruter. I färgspel är även färgen trumf, i Grand bara knektarna. Färg måste bekännas. Ensamspelaren behöver 61 poäng, i Null inget stick. Förlust räknas dubbelt."
@@ -2749,6 +2758,9 @@ msgstr "Poäng: du %d, datorn %d"
 msgid "Pond"
 msgstr "Damm"
 
+msgid "Portuguese"
+msgstr "Portugisiska"
+
 msgid "Potted - shoot again"
 msgstr "Sänkt - stöt igen"
 
@@ -3278,6 +3290,9 @@ msgstr "Några spel liknar spel vars namn är registrerade varumärken. Ja hämt
 msgid "Spades"
 msgstr "Spader"
 
+msgid "Spanish"
+msgstr "Spanska"
+
 msgid "Speed"
 msgstr "Fart"
 
@@ -3402,6 +3417,9 @@ msgstr "Byt hand med: %s (VÄNSTER / HÖGER, OK)"
 
 msgid "Swap with the next bubble"
 msgstr "Byt med nästa bubbla"
+
+msgid "Swedish"
+msgstr "Svenska"
 
 msgid "Table"
 msgstr "Bord"

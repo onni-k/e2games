@@ -1414,6 +1414,9 @@ msgstr "Finish: %s"
 msgid "Finishing..."
 msgstr "Gleich fertig..."
 
+msgid "Finnish"
+msgstr "Finnisch"
+
 msgid "First fill the empty columns"
 msgstr "Erst die leeren Spalten füllen"
 
@@ -1622,6 +1625,9 @@ msgstr "Tor!"
 msgid "Graveyard Knight"
 msgstr "Friedhofsritter"
 
+msgid "Greek"
+msgstr "Griechisch"
+
 msgid "Green"
 msgstr "Grün"
 
@@ -1754,6 +1760,9 @@ msgstr "Ungültiger Zug"
 
 msgid "It cannot go here"
 msgstr "Hier passt es nicht hin"
+
+msgid "Italian"
+msgstr "Italienisch"
 
 msgid "Jacks are the highest trumps: clubs, spades, hearts, diamonds. In a suit game that suit is trump too, in grand only the jacks. The suit that is led must be followed. The single player needs 61 points, in null not one trick. A lost game counts double."
 msgstr "Buben sind die höchsten Trümpfe: Kreuz, Pik, Herz, Karo. Im Farbspiel ist auch die Farbe Trumpf, im Grand nur die Buben. Bedienen ist Pflicht. Der Alleinspieler braucht 61 Punkte, beim Null darf er keinen Stich machen. Verlorene Spiele zählen doppelt."
@@ -2750,6 +2759,9 @@ msgstr "Punkte: du %d, Computer %d"
 msgid "Pond"
 msgstr "Teich"
 
+msgid "Portuguese"
+msgstr "Portugiesisch"
+
 msgid "Potted - shoot again"
 msgstr "Gefallen - nochmal stoßen"
 
@@ -3279,6 +3291,9 @@ msgstr "Einige Spiele ähneln Spielen, deren Namen eingetragene Marken sind. Ja 
 msgid "Spades"
 msgstr "Pik"
 
+msgid "Spanish"
+msgstr "Spanisch"
+
 msgid "Speed"
 msgstr "Tempo"
 
@@ -3403,6 +3418,9 @@ msgstr "Karten tauschen mit: %s (LINKS / RECHTS, OK)"
 
 msgid "Swap with the next bubble"
 msgstr "Mit der nächsten Kugel tauschen"
+
+msgid "Swedish"
+msgstr "Schwedisch"
 
 msgid "Table"
 msgstr "Tisch"
@@ -3810,7 +3828,7 @@ msgid "UP / DOWN: power"
 msgstr "AUF / AB: Kraft"
 
 msgid "UP / DOWN: scroll    OK / EXIT / INFO: back"
-msgstr "HOCH / RUNTER: blättern    OK / EXIT / INFO: zurück"
+msgstr "OBEN / UNTEN: blättern    OK / EXIT / INFO: zurück"
 
 msgid "UP: a tip"
 msgstr "AUF: ein Tipp"

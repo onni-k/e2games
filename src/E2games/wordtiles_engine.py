@@ -10,12 +10,25 @@ except ImportError:                    # the tests
 	import wordlist
 
 SIZE, RACK, ALL_TILES = 15, 7, 50
-LETTERS = wordlist.LETTERS
-TILES = {                     # language: "letters: how many each, points"
+LETTERS = wordlist.LETTERS   # older name; each game has the letters of its language
+TILES = {                     # language: "letters: how many each, points" (as in the usual sets of each language)
 	"de": (("E", 15, 1), ("N", 9, 1), ("S", 7, 1), ("IRTU", 6, 1), ("A", 5, 1), ("D", 4, 1), ("H", 4, 2), ("GLO", 3, 2), ("M", 4, 3), ("B", 2, 3),
 		("WZ", 1, 3), ("CFK", 2, 4), ("P", 1, 4), ("\u00c4J\u00dcV", 1, 6), ("\u00d6X", 1, 8), ("QY", 1, 10), ("?", 2, 0)),
 	"en": (("E", 12, 1), ("AI", 9, 1), ("O", 8, 1), ("NRT", 6, 1), ("LSU", 4, 1), ("D", 4, 2), ("G", 3, 2), ("BCMP", 2, 3), ("FHVWY", 2, 4), ("K", 1, 5),
 		("JX", 1, 8), ("QZ", 1, 10), ("?", 2, 0)),
+	"fi": (("AI", 10, 1), ("NT", 9, 1), ("E", 8, 1), ("S", 7, 1), ("KL", 5, 2), ("O\u00c4", 5, 2), ("U", 4, 3), ("M", 3, 3), ("HJPRVY", 2, 4),
+		("D\u00d6", 1, 7), ("BFG", 1, 8), ("C", 1, 10), ("?", 2, 0)),
+	"sv": (("ARST", 8, 1), ("E", 7, 1), ("N", 6, 1), ("DIL", 5, 1), ("O", 5, 2), ("GKM", 3, 2), ("H", 2, 2), ("F\u00c4V", 2, 3), ("U", 3, 4),
+		("BP\u00c5\u00d6", 2, 4), ("JY", 1, 7), ("CX", 1, 8), ("Z", 1, 10), ("?", 2, 0)),
+	"es": (("AE", 12, 1), ("O", 9, 1), ("R", 6, 1), ("IS", 6, 1), ("NLU", 5, 1), ("T", 4, 1), ("D", 5, 2), ("G", 2, 2), ("C", 5, 3), ("BMP", 2, 3),
+		("H", 2, 4), ("FVY", 1, 4), ("Q", 1, 5), ("J\u00d1X", 1, 8), ("Z", 1, 10), ("?", 2, 0)),
+	"it": (("O", 15, 1), ("A", 14, 1), ("I", 12, 1), ("E", 11, 1), ("CRST", 6, 2), ("LMN", 5, 3), ("U", 5, 3), ("BFPV", 3, 5), ("D", 3, 5),
+		("G", 2, 8), ("H", 2, 8), ("Z", 2, 8), ("Q", 1, 10), ("?", 2, 0)),
+	"pt": (("A", 14, 1), ("E", 11, 1), ("IO", 10, 1), ("S", 8, 1), ("U", 7, 1), ("MR", 6, 1), ("T", 5, 1), ("DL", 5, 2), ("CP", 4, 2), ("N", 4, 3),
+		("B", 3, 3), ("\u00c7", 2, 3), ("FGHV", 2, 4), ("J", 2, 5), ("Q", 1, 6), ("XZ", 1, 8), ("?", 3, 0)),
+	"el": (("\u0391", 12, 1), ("\u039f", 9, 1), ("\u0395\u0399\u03a4", 8, 1), ("\u0397\u03a3", 7, 1), ("\u039d", 6, 1), ("\u03a1", 5, 2),
+		("\u039a\u03a0\u03a5", 4, 2), ("\u039b\u039c\u03a9", 3, 3), ("\u0393\u0394", 2, 4), ("\u0392\u03a6\u03a7", 1, 8),
+		("\u0396\u0398\u039e\u03a8", 1, 10), ("?", 2, 0)),
 }
 _QUARTER = ("3..l...3", ".2...L..", "..2...l.", "l..2...l", "....2...", ".L...L..", "..l...l.", "3..l...2")       # 3, 2: word; L, l: letter times 3, 2
 BONUS = [_QUARTER[min(y, 14 - y)][min(x, 14 - x)] for y in range(SIZE) for x in range(SIZE)]
@@ -34,6 +47,7 @@ class Game:
 	def __init__(self, language="en", computers=1, level=1, rng=None):
 		self.rng = rng or random.Random()
 		self.language, self.level = language, level
+		self.letters = wordlist.ALPHABETS[language]
 		self.players = computers + 1
 		self.board = [""] * (SIZE * SIZE)
 		self.bag = [c for letters, n, _points in TILES[language] for c in letters * n]
@@ -172,6 +186,7 @@ class Game:
 		"""Every move of the player on turn, bit by bit: a dict {square: letter}, or
 		None now and then, so that the caller can take a break."""
 		rack = self.racks[self.turn]
+		LETTERS = self.letters        # noqa: N806
 		counts = [0] * (len(LETTERS) + 1)                 # 0: the blanks
 		for t in rack:
 			counts[LETTERS.find(t) + 1] += 1
@@ -184,6 +199,7 @@ class Game:
 
 	def lineMoves(self, words, step, line, counts, tiles, empty):
 		other = SIZE if step == 1 else 1
+		LETTERS = self.letters        # noqa: N806
 		have = [LETTERS.index(self.board[s].upper()) + 1 if self.board[s] else 0 for s in line]
 		cross, anchor = [None] * SIZE, [False] * SIZE
 		for i, s in enumerate(line):

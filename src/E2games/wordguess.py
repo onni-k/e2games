@@ -6,7 +6,7 @@ from . import wordguess_engine as engine
 from .gamescreen import GameScreen
 from .imageload import PLUGIN_DIR
 from .registry import language
-from .wordlist import LANGUAGES, Words
+from .wordlist import LANGUAGES, Words, languageNames
 
 CELL, STEP, X, Y = 66, 72, 283, 20
 KEY_W, KEY_H, KEY_STEP, KEY_Y = 66, 62, 72, 470
@@ -155,7 +155,7 @@ class E2WordGuess(GameScreen):
 		info = [_("Words found: %d of %d") % (s.get("won", 0), s.get("played", 0)), _("In a row: %d (best %d)") % (s.get("row", 0), s.get("bestRow", 0)),
 			_("Tip: letter %d is %s") % (g.tip + 1, g.answer[g.tip]) if g.tip is not None else _("0: a tip (once)")]
 		status = self.note or (_("OK: try the word") if len(g.word) == engine.LENGTH else "")
-		self.side(_("Language: %s") % {"en": _("English"), "de": _("German")}[g.language], info, status)
+		self.side(_("Language: %s") % languageNames()[g.language], info, status)
 		text = ""
 		if g.state != engine.PLAY:
 			text = (_("Found!") if g.state == engine.WON else _("The word was %s") % g.answer) + "\n" + _("Press OK for a new word")

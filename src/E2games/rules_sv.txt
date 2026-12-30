@@ -1,0 +1,199 @@
+# Spelens regler (översatta från rules_en.txt), GPL-3.0-or-later
+
+[2048]
+Pilarna skjuter brickorna, RÖD = ångra det senaste draget, GUL = nytt spel, OK = fortsätt spela efter 2048 / nytt spel när inga drag finns kvar, EXIT = spara och tillbaka till menyn.
+
+[arrows]
+Pilarna flyttar markören, OK skickar den valda pilen av brädet. En pil kan gå när inget ligger framför dess spets ända till kanten; att välja en blockerad pil kostar ett av dina tre hjärtan. Töm brädet för att gå till nästa nivå (bräden växer från 5 x 5 till 12 x 12). GRÖN = tips, GUL = börja om nivån, BLÅ = välj nivå (upp till den efter den bästa klarade), EXIT = tillbaka till menyn. Din bästa nivå sparas.
+
+[backgammon]
+OK slår tärningarna; VÄNSTER / HÖGER (eller UPP / NER) väljer en pjäs, OK tar upp den, VÄNSTER / HÖGER väljer vart den ska, OK flyttar den. RÖD = ta tillbaka ett drag (eller lägga ner pjäsen), GRÖN = datorns nivå (lätt / normal; nytt spel), GUL = nytt spel (spelare och platser), EXIT = spara och tillbaka till menyn. Plats 1 spelar vit. Alla regler: slå ut, baren, spela ut, dubbelslag och att använda så många tärningar som möjligt (den större om bara en passar). Gammon räknas som 2 poäng och backgammon som 3.
+
+[balloon]
+Håll OK (eller UPP) nedtryckt för att tända brännaren och stiga; släpp, och ballongen sjunker sakta, NER släpper ut varm luft så att den sjunker fortare. Landskapet glider förbi av sig självt: samla mynten och håll dig borta från träd, hus, fåglar, klippor, fladdermöss, lådor, kranar och drönare. Nio nivåer på landet, i grottor och fabrikshallar; tre ballonger, och var 100:e mynt ger en extra. VÄNSTER / HÖGER väljer startnivå bland de nådda. RÖD = paus, GRÖN = fart, GUL = nytt spel, EXIT = tillbaka till menyn.
+
+[barricade]
+OK slår tärningen, pilarna väljer draget, OK flyttar. Varje slag tar ut en pjäs, hela slaget måste användas, och en pjäs måste nå toppen exakt. Barrikader kan inte hoppas över; den som landar på en ställer den någon annanstans (inte i nedersta raden). GUL = nytt spel: 2-4 spelare och deras platser, datorns nivå och farten.
+
+[billiards]
+VÄNSTER / HÖGER siktar, UPP / NER siktar fint, OK startar kraftmätaren och OK igen stöter; den prickade linjen visar var den vita bollen träffar den första bollen och vart den bollen går. RÖD = tillbaka till siktandet, GRÖN = skruv (ingen / framåt / bakåt), GUL = nytt spel (spelare och platser), BLÅ = datorns nivå (lätt / normal), EXIT = tillbaka till menyn. Regler för åtta-boll: hela eller halva avgörs av den första bollen som sänks efter avslaget; en foul (vita bollen sänkt, ingen boll träffad, fel boll träffad först) ger den andra spelaren fri boll (pilarna flyttar vita bollen, OK lägger ner den). Sänk den svarta efter dina egna bollar för att vinna; att sänka den för tidigt eller med en foul förlorar. Spelarna slår av i tur och ordning.
+
+[blackjack]
+VÄNSTER / HÖGER ställer in insatsen, OK ger och tar ett kort, RÖD = stanna, GRÖN = ta ett kort, GUL = dubbla insatsen, BLÅ = dela ett par, UPP = ett tips, EXIT = spara och tillbaka till menyn. Black Jack betalar 3 till 2 och given stannar på 17. Markerna är lekpengar och kan inte köpas.
+
+[blocks]
+VÄNSTER / HÖGER = flytta en ruta (håll för att upprepa), UPP = vrid medurs, RÖD = vrid åt andra hållet, NER = släpp fortare (håll), OK = släpp direkt, GRÖN = spara biten till senare, BLÅ = paus, GUL = nytt spel, EXIT = tillbaka till menyn. 0 växlar mellan det vanliga fältet och ett brett med 16 kolumner; vart och ett har sitt eget sparade spel och rekord.
+
+[bowling]
+Ett slag har fyra steg, vart och ett avslutas med OK: var du står (VÄNSTER / HÖGER), riktning (VÄNSTER / HÖGER), skruv (VÄNSTER / HÖGER; klotet svänger efter den oljade delen av banan) och kraft (OK när den svängande mätaren är där du vill). RÖD = tillbaka ett steg, GUL = nytt spel, EXIT = tillbaka till menyn. Tio rutor med vanlig poängräkning (strikes, spärrar, tre klot i tionde rutan); vyn följer klotet, remsan till vänster visar hela banan, och det bästa spelet sparas.
+
+[bricks]
+Håll VÄNSTER / HÖGER för att flytta racketen, OK startar bollen. RÖD = paus, GRÖN = spelets fart, GUL = nytt spel. Tio nivåer; E, S, 3 och + är en bredare racket, en långsammare boll, fler bollar och ett liv.
+
+[bubble]
+VÄNSTER / HÖGER = sikta (håll för att vrida), OK / UPP = skjut, NER / BLÅ = byt med nästa bubbla, GRÖN = siktets fart (långsam / normal / snabb / mycket snabb, sparas), GUL = nytt spel, EXIT = tillbaka till menyn.
+
+[checkers]
+Pilarna flyttar markören, OK väljer en pjäs och sedan rutan den ska till. Pjäser går ett steg framåt på de mörka rutorna och slår genom att hoppa över en pjäs från andra sidan; att slå är tvång, och en pjäs får slå flera gånger i rad. En pjäs som når sista raden blir dam. 0 = damer flyger över valfritt avstånd eller går ett steg (nytt spel). RÖD = ta tillbaka ett drag, GRÖN = datorns nivå, GUL = nytt spel (spelare och platser: plats 1 vit, plats 2 svart), BLÅ = byt färger. Den som inte har något drag kvar förlorar. EXIT = spara och tillbaka till menyn.
+
+[chess]
+Pilarna flyttar markören, OK tar upp en pjäs och OK på en markerad ruta flyttar den (en bonde på sista raden: VÄNSTER / HÖGER väljer den nya pjäsen, OK), RÖD = ta tillbaka ett drag, GRÖN = datorns nivå (lätt / normal / svår), GUL = nytt spel (spelare och platser: vit och svart), BLÅ = byt vit och svart (nytt spel), EXIT = spara och tillbaka till menyn. Alla regler: rockad, en passant, förvandling, schack, matt, patt och remi genom upprepning, 50-dragsregeln och för lite material. Partiet fortsätter nästa gång.
+
+[codebreak]
+VÄNSTER / HÖGER väljer en plats i raden, UPP / NER eller sifferknapparna väljer dess färg (en sifferknapp går också till nästa plats), OK provar raden. En svart pinne är en rätt färg på rätt plats, en vit pinne en rätt färg på en annan plats. Lätt: 4 platser, 6 färger, ingen färg två gånger, 10 försök; normal: färger kan upprepas; svår: 5 platser, 8 färger, 12 försök. RÖD = nivå, GRÖN = tips (visar en plats i koden), GUL = nytt spel, EXIT = tillbaka till menyn.
+
+[crocs]
+Sjöns krokodiler vill komma till ditt tält. Pilarna flyttar, OK lägger en sten på gräset. Efter varje sten kommer varje krokodil en ruta närmare, genom gräset och vattnet men aldrig genom träd eller stenar. När ingen krokodil längre kan nå tältet är lägret säkert: ju fler rutor land innanför murarna, desto bättre. En krokodil vid tältet avslutar spelet; RÖD tar tillbaka stenar. GRÖN = dagens karta (samma för alla den dagen), GUL = en ny slumpad karta, BLÅ = antalet krokodiler. De bästa lägren sparas.
+
+[crossout]
+Stryk siffror tills de som är kvar i varje rad och kolumn blir summan vid dess slut. Pilarna flyttar; OK ändrar en siffra från tom till struken till behållen (en ring) och tillbaka; RÖD stryker, GRÖN behåller. En rad eller kolumn som stämmer lyser upp. 0 = ett tips, GUL = ny gåta, BLÅ = storlek (3 x 3 till 8 x 8). Den bästa tiden för varje storlek sparas.
+
+[darts]
+På stugtavlan med tio ringar (10 i mitten) eller på darttavlan med dubblar och tripplar. Håll pilarna för att sikta, OK kastar; handen är aldrig helt stilla, så vänta ett ögonblick efter siktandet. Tre pilar per tur. Spel: stugtavla (flest poäng efter 5, 10 eller 3 omgångar), 501 och 301 (ner till exakt 0, sista pilen en dubbel när double out är på; en utgång visas) och runt klockan (1 till 20, sedan bull). RÖD = spel, GRÖN = nytt spel (1-4 spelare: fjärrkontrollen, datorn eller telefoner), GUL = datorns nivå, BLÅ = omgångar eller double out.
+
+[dice]
+Tre kast per tur, sedan skrivs resultatet in i en fri rad. OK kastar, håller en tärning eller skriver, 1-5 håller en tärning, VÄNSTER / HÖGER växlar mellan tärningarna och tabellen, UPP / NER väljer. 63 poäng i övre delen ger 35 till. RÖD eller GUL = nytt spel (1-4 spelare och deras platser), GRÖN = kasta, BLÅ = datorns nivå.
+
+[domino]
+Ett dubbel-sex-spel; du och en till tre datorspelare får 7 brickor (5 var med tre eller fyra spelare). VÄNSTER / HÖGER väljer en bricka (de som passar står högre, och bordet visar var den skulle hamna), UPP / NER tar radens andra ände när brickan passar i båda, OK spelar den. När inget passar drar OK från högen, och när högen är tom passar OK. Den som först spelat alla brickor vinner prickarna i de andras händer; en låst omgång går till den lättaste handen. Först till 100 poäng vinner matchen. RÖD = datorns nivå (lätt / normal, ny match), GRÖN = antal datorspelare (ny match), GUL = ny match, EXIT = tillbaka till menyn.
+
+[dots]
+Pilarna flyttar; OK på en prick börjar en linje, pilarna ritar den och den slutar vid den andra pricken i samma färg (OK slutar rita innan dess). OK på en linje fortsätter från den rutan; att rita över en annan linje klipper den. En gåta är löst när varje par är förbundet och varje ruta fylld. RÖD = ta bort en linje, GRÖN = rutnätets storlek (5 x 5 till 10 x 10), GUL = nästa gåta, BLÅ = tips (ritar en linje), EXIT = tillbaka till menyn. Gåtorna görs av en väg genom hela rutnätet, så de kan alltid lösas; din plats i varje storlek sparas.
+
+[four]
+VÄNSTER / HÖGER = välj en kolumn, OK = släpp brickan, RÖD = datorns nivå (lätt / normal / svår), GRÖN eller GUL = nytt spel (spelare och platser: mot datorn eller två spelare), EXIT = tillbaka till menyn. Spelarna börjar i tur och ordning; vinster, förluster och oavgjorda sparas för varje nivå.
+
+[halma]
+Pilarna flyttar markören, OK väljer en pjäs och sedan vart den ska. För alla tio pjäserna till stjärnans motsatta spets: en pjäs går ett steg eller hoppar över andra pjäser (egna eller andras) så ofta den kan i en tur. RÖD = ta tillbaka ett drag, GRÖN = datorns nivå, GUL = nytt spel (spelare och platser), BLÅ = byt röd och blå (nytt spel). EXIT = spara och tillbaka till menyn.
+
+[hexsort]
+Tre staplar med sexkantiga brickor väntar längst ner; 1 / 2 / 3 (eller GRÖN) väljer en, pilarna flyttar på brädet och OK ställer stapeln på en tom plats. Staplar bredvid varandra med samma färg överst glider ihop, och tio eller fler brickor av en färg överst försvinner. Ta bort tillräckligt många brickor för att klara nivån innan brädet är fullt; senare nivåer har fler färger och större bräden. Varje färg har ett eget märke. GUL = börja om nivån, MENU = välj nivå, EXIT = tillbaka till menyn. Spelet börjar med valet av nivå.
+
+[hockey]
+Håll pilarna nedtryckta för att flytta din röda klubba (även snett, med två pilar); slå pucken in i datorns mål till höger. Först till sju mål vinner. OK startar och fortsätter, RÖD = paus, GRÖN = datorns nivå (lätt / normal / svår, nytt spel), GUL = nytt spel, EXIT = tillbaka till menyn.
+
+[invaders]
+VÄNSTER / HÖGER = flytta (håll), OK / UPP = skjut (håll för att fortsätta skjuta), GRÖN = spelets fart (40-100 %, sparas), GUL = nytt spel, BLÅ = paus, EXIT = tillbaka till menyn. Ett skott i luften åt gången. Formationen marscherar fortare ju mindre den blir; skölden nöts från båda håll; tefatet är värt 50-300 poäng. Ett extra liv var 1500:e poäng.
+
+[jpoker]
+VÄNSTER / HÖGER väljer insatsen eller ett kort, OK ger, byter och tar vinsten, 1-5 eller UPP / NER håller ett kort. Efter en vinst: RÖD = lågt (ess till 6), GRÖN = högt (8 till kung), en sjua förlorar; GUL = ta hälften av vinsten. Bara en vinst upp till 20000 kan dubblas. BLÅ = håll bra kort automatiskt, EXIT = spara och tillbaka till menyn. Bara lekpengar.
+
+[knight]
+VÄNSTER / HÖGER går (håll), UPP hoppar åt det håll du går (rakt upp när du står) eller klättrar upp för en stege, 1 / 2 / 3 hoppar åt vänster / rakt upp / åt höger, NER hukar sig eller klättrar ner, OK kastar (håll för att fortsätta kasta). En träff tar riddarens rustning och en andra träff ett liv; en grop kostar ett liv direkt. Var 1000:e poäng lämnar en fiende en ny rustning, zombier gör det ofta när du inte har någon, och var 5000:e poäng ger ett extra liv. Besegrade fiender lämnar ibland en dolk, en yxa, en lans eller en påse guld. Demonen i slutet av varje nivå har nyckeln till nästa; från fjärde rummet i en nivå börjar du om där. På titelbilden väljer VÄNSTER / HÖGER startnivå bland de nådda. RÖD = paus, GUL = nytt spel, EXIT = tillbaka till menyn (spelet väntar, pausat, till nästa gång).
+
+[lastcard]
+VÄNSTER / HÖGER väljer ett kort på handen eller högen, OK spelar kortet eller drar ett. Spela ett kort med samma färg eller symbol; hoppa över, byt håll och +2 verkar på nästa spelare, ett jokerkort låter dig välja färg (VÄNSTER / HÖGER, OK) och en joker +4 får bara spelas när du inte har något kort i den aktuella färgen. Ett draget kort som passar kan spelas direkt. Den som först tömmer handen vinner omgången och får poäng för korten i de andras händer; först till 500 poäng vinner matchen. RÖD = datorns nivå, GRÖN eller GUL = ny match (2-4 spelare och deras platser), EXIT = meny. BLÅ = husregler: efter en 0 skickar alla hela handen vidare till nästa spelare, efter en 7 byter spelaren hand med någon (VÄNSTER / HÖGER, OK).
+
+Sista kortet med telefoner: Skärmen för en ny match (GRÖN eller GUL), och knappen 0 under spelet, visar en QR-kod, adressen och en fyrsiffrig kod. Spelarna öppnar adressen i telefonens webbläsare (i samma hemnätverk), skriver koden och ett namn och tar en plats; deras egna kort och drag finns på telefonen. En telefon kan också ta plats 1 (i knappen 0:s panel: knappen 1): då spelar ingen med fjärrkontrollen och inga kort syns på TV:n. TV-spelarens kort ligger med baksidan upp när det inte är hans tur. En telefon som går, eller är tyst i en och en halv minut, lämnar tillbaka sin plats till datorn.
+
+[ludo]
+OK slår tärningen och flyttar pjäsen, VÄNSTER / HÖGER väljer en pjäs. RÖD eller GUL = nytt spel (2-4 spelare och deras platser), GRÖN = datorns nivå, BLÅ = fart, 0 = börja med en pjäs ute eller alla hemma, EXIT = spara och tillbaka till menyn. Med alla pjäser hemma får man tre kast för en sexa.
+
+[mahjong]
+Pilarna flyttar mellan de fria brickorna (brickor som inte kan tas ännu är lite mörkare), OK väljer en bricka och OK på en matchande fri bricka tar bort paret. En bricka är fri när inget ligger på den och dess vänstra eller högra sida är öppen; två blommor passar alltid ihop, liksom två årstider. RÖD = ångra, GRÖN = tips, GUL = nytt spel, BLÅ = nästa mönster (Sköldpadda, Pyramid, Mur, Fästning), EXIT = tillbaka till menyn. När inget par kan tas blandar OK de brickor som är kvar (så att de fortfarande kan rensas). Den bästa tiden för varje mönster sparas.
+
+[maumau]
+VÄNSTER / HÖGER väljer ett kort eller högen, OK spelar eller drar. 7: nästa spelare drar två, sjuor läggs ihop; 8: nästa spelare hoppas över; en knekt går på allt utom en knekt och väljer färg. Poäng: ess 11, knekt 20, kung, dam och tia 10. RÖD = säg "Mau" före eller direkt efter det näst sista kortet, annars drar du två kort. GUL = nytt spel: antalet spelare och inställningarna; där kan sägandet stängas av.
+
+[maze]
+Pilarna springer (musen svänger vid nästa hörn), GRÖN = spelets fart (40-100 %, sparas), RÖD = svårighet (lätt / normal / svår, nytt spel; var och en har sitt eget rekord), GUL = nytt spel, BLÅ = paus, OK = nytt spel när spelet är slut, EXIT = tillbaka till menyn. Ät varje ostsmula; efter en stor bit ost är katterna rädda och kan fångas (200, 400, 800, 1600 poäng). En tårtbit dyker upp två gånger per nivå. Två labyrinter turas om; katterna blir snabbare. Ett extra liv var 10000:e poäng.
+
+[memory]
+Pilarna flyttar, OK vänder upp ett kort; två kort med samma bild stannar uppe, och den som hittar ett par fortsätter. RÖD = brädets storlek, GRÖN eller GUL = nytt spel (en spelare, två spelare eller mot datorn), BLÅ = datorns nivå, EXIT = spara och tillbaka till menyn.
+
+[mill]
+Pilarna flyttar markören, OK placerar, väljer eller tar en pjäs. Först placerar båda spelarna nio pjäser, sedan flyttar de dem längs linjerna till en fri punkt bredvid. Tre i rad är en kvarn och tar bort en pjäs från den andra spelaren. Med tre pjäser kvar får en spelare hoppa till valfri fri punkt. Den som har två pjäser eller inget drag kvar förlorar. RÖD = ta tillbaka ett drag, GRÖN = datorns nivå, GUL = nytt spel (spelare och platser), BLÅ = byt färger, EXIT = spara och tillbaka till menyn.
+
+[mine]
+Pilarna flyttar (håll för att fortsätta gå), OK + pil = gräv eller samla utan att flytta, RÖD = ge upp grottan (kostar ett liv), GUL = välj en grotta, BLÅ = paus, EXIT = tillbaka till menyn. Samla tillräckligt många ädelstenar för att öppna utgången. Fallande stenar och ädelstenar är farliga; eldflugor och fjärilar exploderar när de rör vid dig, och fjärilar blir ädelstenar. Tio grottor; varje klarad grotta öppnar nästa. Vyn är kvadratisk och håller alltid spelaren i mitten.
+
+[minigolf]
+VÄNSTER / HÖGER siktar, UPP / NER siktar fint; den prickade linjen visar vägen (med första studsen). OK startar kraftmätaren och OK igen puttar; RÖD = tillbaka till siktandet. Varje spelare spelar hålet till slut i tur och ordning; vatten kostar ett straffslag och bollen går tillbaka, och ett hål slutar vid sju slag. GRÖN eller GUL = nytt spel (1-4 spelare, även med telefoner), BLÅ = scorekort, EXIT = tillbaka till menyn. Det bästa resultatet för en spelare sparas.
+
+[mustamaija]
+Fem kort var, resten är högen; kortet under den visar trumf (aldrig spader). Anfallaren spelar ett eller flera kort i en färg till nästa spelare (OK väljer korten, GRÖN anfaller), inte fler kort än den spelaren har. Försvararen slår ett kort med ett högre kort i dess färg eller med trumf (OK på ett kort på handen) och tar resten (GRÖN). Båda fyller på handen till fem från högen. Den som slog allt anfaller härnäst; den som tog kort förlorar sin tur. Spaderdam - Svarta Maja - slår ingenting och kan inte slås. När högen är slut är en spelare utan kort ute; den sista med kort förlorar omgången. 3-5 spelare; telefoner kan ta platserna.
+
+[nonogram]
+OK fyller en ruta, RÖD markerar en som förblir tom, 1 / 3 = föregående / nästa bild, 0 = ta tillbaka. GRÖN = tips, GUL = ny gåta, BLÅ = bilder eller slumpade gåtor med 5, 10 eller 15 rutor.
+
+[pinball]
+VÄNSTER / RÖD = vänster flipper, HÖGER / BLÅ = höger flipper, UPP = båda flipprarna, OK / NER = håll och släpp för att skjuta iväg, GUL = byt bord (mellan spelen), EXIT = tillbaka till menyn.
+
+Borden: Classic (stående mål), Target Bank (fallmål och ett hål), Star Lanes (rullbanor, stolpar och ett hål). Varje bord har sitt eget rekord.
+
+[quiz]
+Tolv frågor som blir svårare; UPP / NER eller 1-4 väljer, OK svarar. Snabba svar ger fler poäng. RÖD = ta bort två fel svar, GRÖN = en annan fråga (en gång var), GUL = nytt spel, BLÅ = ämne. Frågorna finns i filerna quiz_<språk>.txt, på alla E2games åtta språk.
+
+[racing]
+Åtta race mot sju bilar, sedda uppifrån. Bilen kör av sig själv: håll VÄNSTER / HÖGER för att styra, håll NER för att bromsa, OK använder en turbo. De tre första går vidare till nästa race. Burkar på vägen ger en turbo till; olja, gräs och andra bilar kostar fart. RÖD = paus, GRÖN = datorns nivå, GUL = nytt spel, BLÅ = välj ett av de race som nåtts hittills.
+
+[reversi]
+Pilarna flyttar markören, OK lägger en bricka på en markerad ruta. RÖD = ta tillbaka ett drag, GRÖN = datorns nivå, GUL = nytt spel (spelare och platser), BLÅ = byt färger.
+
+[ristiseiska]
+Alla 52 kort delas ut; klöversjuan börjar. VÄNSTER / HÖGER väljer ett kort, OK spelar det. Korten läggs i en rad för varje färg: en sexa läggs vid sin sjua, åttan först efter sexan, femman först efter åttan, och sedan växer raderna kort för kort ner till esset och upp till kungen. Den som inte kan spela trycker OK och får ett kort av spelaren före, som väljer vilket kort han ger. Efter en kung eller ett ess får du spela en gång till (GRÖN = inget mer kort). Den som först blir av med korten vinner omgången; de andra räknar sina kort (ess 1, kung 13). Matchen slutar vid 100 poäng (eller 50, 200, en omgång): minst poäng vinner. 3-5 spelare; telefoner kan ta platserna.
+
+[rings]
+UPP / NER väljer en ring (dess pärlor får en gyllene kant), VÄNSTER / HÖGER vrider den en pärla. Vrid ringarna tills varje eker från mitten och utåt har en färg (varje färg har också ett eget märke). Ett tecken mellan två ringar kopplar ihop dem: att vrida ringen som pilen kommer från vrider också den andra, grön åt samma håll, orange åt andra hållet. Nivåerna växer från tre ringar med sex pärlor till fem ringar med tolv. RÖD = ångra, GUL = börja om gåtan, BLÅ = en ny gåta på samma nivå, OK = nästa nivå när den är löst, MENU = välj nivå, EXIT = tillbaka till menyn. Spelet börjar med valet av nivå (upp till den efter den bästa lösta), där en oavslutad gåta också kan fortsätta.
+
+[roulette]
+Pilarna väljer en plats på bordet, OK lägger en mark, 1-5 eller BLÅ ändrar dess storlek, 0 växlar mellan fälten och linjerna mellan dem. RÖD = ta tillbaka, GRÖN = snurra, GUL = samma insatser igen. Bara lekpengar.
+
+[rope]
+Ett rep hänger från bommen på en hög ställning mitt i en sjö. OK ger första knuffen; håll VÄNSTER / HÖGER för att luta dig åt det håll du svingar, så växer svingen - tillräckligt fort och du går runt och runt över bommen; att luta dig emot gör den mindre. OK släpper. I luften följer vyn hopparen; rakt upp flyger du genom molnen. Framåt (åt höger) räknas metrarna, bakåt dras de av. Händerna halkar efter 25 sekunder, och vinden blåser lite åt ena eller andra hållet. Spelarna turas om, tre hopp var (BLÅ: 3, 5 eller 1), och flest meter totalt vinner. GRÖN eller GUL = nytt spel (1-4 spelare: fjärrkontrollen, datorn eller telefoner, som håller VÄNSTER / HÖGER på skärmen), RÖD = datorns nivå. Det längsta hoppet sparas.
+
+[rummy]
+OK drar ett kort eller väljer kort på handen. Lägg ut serier om tre eller fler: samma valör eller en följd i en färg; första gången måste de ge minst 40 poäng. GRÖN = lägg ut de valda korten eller lägg till dem till en serie på bordet, RÖD = kasta ett kort (turens slut), BLÅ = ta tillbaka, 0 = sortera efter färg eller valör. Det öppna kortet som tas måste användas direkt; det sista kortet kastas. Korten som är kvar på händerna räknas emot dem.
+
+OK drar och väljer kort, GRÖN lägger ut de valda korten eller lägger till dem på bordet, RÖD kastar, BLÅ tar tillbaka det som lagts ut i denna tur, 0 sorterar. Första gången minst 40 poäng; det öppna kortet måste användas i samma tur. GUL = nytt spel: antalet spelare och inställningarna.
+
+[runner]
+VÄNSTER / HÖGER = gå (håll för att fortsätta gå), OK = hoppa framåt, UPP = hoppa upp och slå i blocket ovanför, GUL = nytt spel, BLÅ = paus, EXIT = tillbaka till menyn. Nå flaggan i slutet av var och en av de åtta världarna; skärmen rullar vidare av sig själv (eller klockan går i världar med tid). Hoppa över hål och flygande skal, vänta tills lågor slocknar, åk med hissarna och slå på block underifrån för en stjärna (10 s osårbar) eller ett extra liv. Efter värld 8 börjar nästa runda, svårare, med skal från runda 2 och ett hammarkastande moln från runda 3. Står du still bärs du med av vänstra skärmkanten och faller bara där det inte finns något under. Ett extra liv kommer med var fjärde klarad värld. Spelet sparas vid EXIT och fortsätter nästa gång.
+
+[same]
+Pilarna flyttar, OK tar bort en grupp lika stenar; ju större grupp, desto fler poäng, och ett tomt bräde ger 1000 till. RÖD = ångra, GRÖN = antal färger, GUL = nytt spel.
+
+[schafkopf]
+VÄNSTER / HÖGER väljer, OK säger eller spelar det. Rufspiel, Wenz och färgsolo, med priserna 20 / 50 / 50 och 10 för schneider, schwarz och varje löpare (från tre, i en Wenz från två); en budrunda. Inte med: Farbwenz, Tout, Sie och dubbling. GRÖN = sortera, BLÅ = det senaste sticket, GUL = nytt spel med inställningar.
+
+[seabattle]
+Placera först din flotta (5, 4, 3, 3 och 2 rutor): pilarna flyttar skeppet, RÖD vrider det, OK lägger ner det, GRÖN placerar hela flottan slumpvis. Skepp får inte röra varandra, inte ens i hörnen. Sikta sedan på datorns hav med pilarna och skjut med OK; en träff ger ett skott till, och vattnet runt ett sänkt skepp markeras. GUL = nytt spel, BLÅ = datorns nivå (lätt / normal), EXIT = tillbaka till menyn.
+
+[skat]
+Regler och poäng enligt den internationella skatordningen, ett förlorat spel räknas dubbelt; utan att meddela schneider och schwarz. VÄNSTER / HÖGER väljer, OK säger eller spelar det, RÖD = passa, eller klar när de två korten till skatten är valda. GRÖN = sortera, BLÅ = det senaste sticket, GUL = nytt spel med inställningar.
+
+[slide]
+Pilarna skjuter en bricka in i den tomma rutan (brickan rör sig åt pilens håll). Lägg brickorna i ordning med den tomma rutan längst ner till höger. RÖD = siffror eller bild, GRÖN = brädets storlek (3 x 3, 4 x 4, 5 x 5), GUL = nytt spel, OK = nytt spel när det är löst, EXIT = tillbaka till menyn. Det minsta antalet drag för varje storlek sparas.
+
+[snake]
+Pilarna svänger, OK = start / nytt spel, RÖD = fart (långsam / normal / snabb), GRÖN = väggar på / väggar av (ormen går genom kanten) / väggar och hinder (stenar i gräset), GUL = nytt spel, BLÅ = paus, EXIT = tillbaka till menyn. Varje äpple gör ormen längre och lite snabbare; efter vart femte äpple ger en stjärna bonuspoäng om den fångas snabbt. Rekord sparas för varje fart och varje väggval.
+
+[sokoban]
+Pilarna går och skjuter lådorna till märkena; lådor kan inte dras. Fyrtio nivåer, och skärmen visar ett antal knuffar som räcker. RÖD = ta tillbaka ett steg, GRÖN / BLÅ = nästa / föregående nivå, GUL = börja om nivån, OK = nästa nivå när den är löst.
+
+[solitaire]
+Pilarna flyttar markören (UPP i en kolumn väljer fler kort), OK tar upp och lägger kort, OK två gånger på ett kort skickar det till grundhögen, OK på högen vänder ett kort. RÖD = ångra, GRÖN = kort till grundhögen, GUL = nytt spel, BLÅ = vänd ett kort från högen, EXIT = avbryt valet / tillbaka till menyn.
+
+[spider]
+Pilarna flyttar, OK tar upp kort och lägger ner dem, OK två gånger flyttar dem till bästa platsen, 0 delar ut nya kort. RÖD = ta tillbaka, GRÖN = tips, GUL = nytt spel, BLÅ = en, två eller fyra färger.
+
+[sudoku]
+Pilarna flyttar, 1-9 skriver en siffra, 0 rensar, OK stegar siffran i rutan, RÖD = ångra, GRÖN = tips, GUL = nytt spel, BLÅ = svårighet för nästa spel (lätt / medel / svår), EXIT = spara och tillbaka till menyn. Ett oavslutat spel fortsätter nästa gång; bästa tider sparas per svårighet (spel lösta utan tips).
+
+[sweeper]
+Pilarna flyttar, OK öppnar en ruta, RÖD markerar en mina (eller tar bort markeringen). En siffra visar hur många minor som ligger runt rutan; OK på en siffra vars minor alla är markerade öppnar rutorna runt den. Den första rutan du öppnar är aldrig en mina. GRÖN = nivå (lätt 9 x 9 med 10 minor, normal 16 x 16 med 40, svår 24 x 14 med 66), GUL = nytt spel, EXIT = tillbaka till menyn. Varje nivå behåller sitt pågående spel och sin bästa tid.
+
+[tanks]
+VÄNSTER / HÖGER vrider kanonröret, UPP / NER ändrar kraften (1 / 3 och 2 / 8 i stora steg), OK skjuter. Tänk på vinden; tre omgångar vinner matchen. RÖD = vanlig eller stor granat, GRÖN = datorns nivå, GUL = nytt spel (mot datorn eller två spelare).
+
+[tennis]
+Håll UPP / NER för att flytta det blå racketet till vänster, OK startar. Bollen flyger av kanten på racketet i en vinkel och blir snabbare för varje slag. RÖD = paus, GRÖN = datorns nivå, GUL = nytt spel, BLÅ = 11, 21 eller 5 poäng för att vinna.
+
+[wanderers]
+Vandrarna går och går; för tillräckligt många av dem till dörren. Pilarna flyttar pekaren (håll dem nedtryckta, fortare efter en stund), 1-8 eller CH+ / CH- väljer ett jobb, OK ger det till vandraren under pekaren (pekaren blir grön över en som kan ta det). Klättrare klättrar på väggar, svävare öppnar ett paraply, en bombare smäller efter fem sekunder, en blockerare vänder de andra, en byggare lägger en trappa av tolv stenar, en grävare gräver rakt fram, en gruvarbetare gräver snett nedåt och en schaktare rakt ner; stål kan inte grävas. Ett långt fall, vatten och spelplanens botten är dödliga. RÖD = paus, GRÖN = snabbspola, GUL = börja om nivån, BLÅ två gånger = spräng alla, MENU = välj nivå, EXIT = tillbaka till menyn. Tolv nivåer; spelet börjar med valet av nivå (VÄNSTER / HÖGER bland de nådda, OK för att spela), där en oavslutad nivå också kan fortsätta.
+
+[wordguess]
+Pilarna väljer en bokstav på tangentbordet, OK skriver den, och med fem bokstäver provar OK ordet. RÖD = radera, GRÖN = prova, GUL = nytt ord, BLÅ = språk (engelska, tyska, finska, svenska, spanska, italienska, portugisiska eller grekiska), 0 = ett tips (en gång).
+
+[wordtiles]
+1-7 lägger en bricka vid markören, 8 = vågrätt / lodrätt, 9 = blanda, 0 = ta tillbaka den sista brickan, OK spelar ordet; dess poäng visas innan. RÖD = ta tillbaka brickorna, GRÖN = byt brickor eller passa, BLÅ = tips, GUL = nytt spel (antalet spelare, språket och nivån). Ordlistorna finns på engelska, tyska, finska, svenska, spanska, italienska, portugisiska och grekiska; på finska gäller bara grundformerna, som brukligt i finska ordspel.

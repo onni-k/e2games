@@ -1,0 +1,199 @@
+# Las reglas de los juegos (traducidas de rules_en.txt), GPL-3.0-or-later
+
+[2048]
+Las flechas deslizan las fichas, ROJO = deshacer el último movimiento, AMARILLO = partida nueva, OK = seguir jugando después de 2048 / partida nueva cuando no quedan movimientos, EXIT = guardar y volver al menú.
+
+[arrows]
+Las flechas mueven el cursor, OK saca del tablero la flecha elegida. Una flecha puede salir cuando no hay nada delante de su punta hasta el borde; elegir una flecha bloqueada cuesta uno de tus tres corazones. Vacía el tablero para pasar al nivel siguiente (los tableros crecen de 5 x 5 a 12 x 12). VERDE = pista, AMARILLO = empezar el nivel de nuevo, AZUL = elegir el nivel (hasta el siguiente al mejor superado), EXIT = volver al menú. Tu mejor nivel se guarda.
+
+[backgammon]
+OK tira los dados; IZQUIERDA / DERECHA (o ARRIBA / ABAJO) eligen una ficha, OK la coge, IZQUIERDA / DERECHA eligen adónde va, OK la mueve. ROJO = deshacer un movimiento (o soltar la ficha), VERDE = nivel del ordenador (fácil / normal; partida nueva), AMARILLO = partida nueva (jugadores y asientos), EXIT = guardar y volver al menú. El asiento 1 juega con blancas. Todas las reglas: comer, la barra, sacar fichas, dobles y usar tantos dados como sea posible (el mayor si solo cabe uno). El gammon vale 2 puntos y el backgammon 3.
+
+[balloon]
+Mantén OK (o ARRIBA) para encender el quemador y subir; suelta y el globo baja despacio, ABAJO deja salir aire caliente para bajar más rápido. El paisaje pasa solo: recoge las monedas y no choques con árboles, edificios, pájaros, rocas, murciélagos, cajas, grúas ni drones. Nueve niveles en el campo, en cuevas y en naves de fábrica; tres globos, y cada 100 monedas dan uno más. IZQUIERDA / DERECHA eligen el nivel inicial entre los alcanzados. ROJO = pausa, VERDE = velocidad, AMARILLO = partida nueva, EXIT = volver al menú.
+
+[barricade]
+OK tira el dado, las flechas eligen el movimiento, OK mueve. Cualquier tirada saca una ficha, hay que usarla entera y una ficha tiene que llegar a la meta exactamente. Las barricadas no se pueden saltar; quien cae en una la pone en otro sitio (no en la fila de abajo). AMARILLO = partida nueva: 2-4 jugadores y sus asientos, el nivel del ordenador y la velocidad.
+
+[billiards]
+IZQUIERDA / DERECHA apuntan, ARRIBA / ABAJO apuntan con precisión, OK pone en marcha el medidor de fuerza y otro OK golpea; la línea de puntos muestra dónde toca la bola blanca a la primera bola y adónde va esta. ROJO = volver a apuntar, VERDE = efecto (ninguno / seguir / retroceso), AMARILLO = partida nueva (jugadores y asientos), AZUL = nivel del ordenador (fácil / normal), EXIT = volver al menú. Reglas de la bola 8: lisas o rayadas se deciden con la primera bola metida tras el saque; una falta (bola blanca metida, ninguna bola tocada, bola equivocada tocada primero) da al otro jugador bola en mano (las flechas mueven la blanca, OK la coloca). Mete la negra después de tus bolas para ganar; meterla antes de tiempo o con falta pierde. Los jugadores sacan por turnos.
+
+[blackjack]
+IZQUIERDA / DERECHA fijan la apuesta, OK reparte y pide carta, ROJO = plantarse, VERDE = pedir carta, AMARILLO = doblar la apuesta, AZUL = separar una pareja, ARRIBA = un consejo, EXIT = guardar y volver al menú. El Black Jack paga 3 a 2 y la banca se planta con 17. Las fichas son dinero de juego y no se pueden comprar.
+
+[blocks]
+IZQUIERDA / DERECHA = mover una casilla (mantener para repetir), ARRIBA = girar en el sentido del reloj, ROJO = girar al revés, ABAJO = caer más rápido (mantener), OK = caer de golpe, VERDE = guardar la pieza para después, AZUL = pausa, AMARILLO = partida nueva, EXIT = volver al menú. 0 cambia entre el campo normal y uno ancho de 16 columnas; cada uno tiene su propia partida guardada y su récord.
+
+[bowling]
+Un lanzamiento tiene cuatro pasos, cada uno termina con OK: dónde te colocas (IZQUIERDA / DERECHA), la dirección (IZQUIERDA / DERECHA), el efecto (IZQUIERDA / DERECHA; la bola se curva después de la parte aceitada de la pista) y la fuerza (OK cuando el medidor que oscila está donde quieres). ROJO = un paso atrás, AMARILLO = partida nueva, EXIT = volver al menú. Diez cuadros con la puntuación habitual (plenos, semiplenos, tres bolas en el décimo cuadro); la vista sigue la bola, la franja de la izquierda muestra toda la pista y la mejor partida se guarda.
+
+[bricks]
+Mantén IZQUIERDA / DERECHA para mover la paleta, OK lanza la bola. ROJO = pausa, VERDE = velocidad del juego, AMARILLO = partida nueva. Diez niveles; E, S, 3 y + son una paleta más ancha, una bola más lenta, más bolas y una vida.
+
+[bubble]
+IZQUIERDA / DERECHA = apuntar (mantener para girar), OK / ARRIBA = disparar, ABAJO / AZUL = cambiar por la burbuja siguiente, VERDE = velocidad de puntería (lenta / normal / rápida / muy rápida, se recuerda), AMARILLO = partida nueva, EXIT = volver al menú.
+
+[checkers]
+Las flechas mueven el cursor, OK elige una ficha y luego la casilla adonde va. Las fichas avanzan una casilla por las casillas oscuras y comen saltando sobre una ficha del otro bando; comer es obligatorio y una ficha puede comer varias veces seguidas. Una ficha que llega a la última fila se corona dama. 0 = las damas vuelan a cualquier distancia o van de una en una (partida nueva). ROJO = deshacer un movimiento, VERDE = nivel del ordenador, AMARILLO = partida nueva (jugadores y asientos: asiento 1 blancas, asiento 2 negras), AZUL = cambiar los colores. Quien no tiene movimiento pierde. EXIT = guardar y volver al menú.
+
+[chess]
+Las flechas mueven el cursor, OK coge una pieza y OK en una casilla marcada la mueve (un peón en la última fila: IZQUIERDA / DERECHA eligen la pieza nueva, OK), ROJO = deshacer un movimiento, VERDE = nivel del ordenador (fácil / normal / difícil), AMARILLO = partida nueva (jugadores y asientos: blancas y negras), AZUL = cambiar blancas y negras (partida nueva), EXIT = guardar y volver al menú. Todas las reglas: enroque, captura al paso, coronación, jaque, mate, ahogado y tablas por repetición, la regla de los 50 movimientos y falta de material. La partida sigue la próxima vez.
+
+[codebreak]
+IZQUIERDA / DERECHA eligen un hueco de la fila, ARRIBA / ABAJO o las teclas numéricas eligen su color (una tecla numérica también pasa al hueco siguiente), OK prueba la fila. Una clavija negra es un color correcto en el sitio correcto, una blanca un color correcto en otro sitio. Fácil: 4 huecos, 6 colores, ningún color repetido, 10 intentos; normal: los colores pueden repetirse; difícil: 5 huecos, 8 colores, 12 intentos. ROJO = nivel, VERDE = pista (muestra un hueco del código), AMARILLO = partida nueva, EXIT = volver al menú.
+
+[crocs]
+Los cocodrilos del lago quieren llegar a tu tienda. Las flechas mueven, OK pone una piedra sobre la hierba. Después de cada piedra cada cocodrilo se acerca una casilla, por la hierba y el agua, pero nunca a través de árboles o piedras. Cuando ningún cocodrilo puede llegar ya a la tienda, el campamento está a salvo: cuantas más casillas de tierra dentro de los muros, mejor. Un cocodrilo en la tienda acaba la partida; ROJO quita piedras. VERDE = el mapa del día (el mismo para todos ese día), AMARILLO = un mapa nuevo al azar, AZUL = el número de cocodrilos. Los mejores campamentos se guardan.
+
+[crossout]
+Tacha números hasta que los que quedan en cada fila y columna sumen el número de su extremo. Las flechas mueven; OK cambia un número de vacío a tachado a conservado (un círculo) y vuelta; ROJO tacha, VERDE conserva. Una fila o columna correcta se ilumina. 0 = una pista, AMARILLO = puzle nuevo, AZUL = tamaño (3 x 3 a 8 x 8). El mejor tiempo de cada tamaño se guarda.
+
+[darts]
+En la diana de cabaña de diez anillos (10 en el centro) o en la diana de dardos con dobles y triples. Mantén las flechas para apuntar, OK lanza; la mano nunca está del todo quieta, así que espera un momento después de apuntar. Tres dardos por turno. Juegos: diana de cabaña (más puntos tras 5, 10 o 3 rondas), 501 y 301 (bajar a 0 exacto, el último dardo un doble si el cierre doble está activado; se muestra un cierre) y la vuelta al reloj (del 1 al 20, después el centro). ROJO = juego, VERDE = partida nueva (1-4 jugadores: el mando, el ordenador o móviles), AMARILLO = nivel del ordenador, AZUL = rondas o cierre doble.
+
+[dice]
+Tres tiradas por turno, luego se apunta el resultado en una fila libre. OK tira, guarda un dado o apunta, 1-5 guardan un dado, IZQUIERDA / DERECHA cambian entre los dados y la tabla, ARRIBA / ABAJO eligen. 63 puntos en la parte de arriba dan 35 más. ROJO o AMARILLO = partida nueva (1-4 jugadores y sus asientos), VERDE = tirar, AZUL = nivel del ordenador.
+
+[domino]
+Un juego de doble seis; tú y de uno a tres jugadores del ordenador recibís 7 fichas (5 cada uno con tres o cuatro jugadores). IZQUIERDA / DERECHA eligen una ficha (las que encajan están más altas y la mesa muestra dónde iría), ARRIBA / ABAJO toman el otro extremo de la línea cuando la ficha encaja en los dos, OK la juega. Cuando nada encaja, OK roba del pozo, y cuando el pozo está vacío, OK pasa. El primero en jugar todas sus fichas gana los puntos de las otras manos; una ronda cerrada es para la mano más ligera. El primero en llegar a 100 puntos gana la partida. ROJO = nivel del ordenador (fácil / normal, partida nueva), VERDE = número de jugadores del ordenador (partida nueva), AMARILLO = partida nueva, EXIT = volver al menú.
+
+[dots]
+Las flechas mueven; OK en un punto empieza una línea, las flechas la dibujan y termina en el otro punto de su color (OK deja de dibujar antes). OK en una línea sigue desde esa casilla; dibujar sobre otra línea la corta. Un puzle está resuelto cuando cada pareja está unida y cada casilla llena. ROJO = quitar una línea, VERDE = tamaño de la cuadrícula (5 x 5 a 10 x 10), AMARILLO = puzle siguiente, AZUL = pista (dibuja una línea), EXIT = volver al menú. Los puzles salen de un camino por toda la cuadrícula, así que siempre tienen solución; tu avance en cada tamaño se guarda.
+
+[four]
+IZQUIERDA / DERECHA = elegir una columna, OK = soltar la ficha, ROJO = nivel del ordenador (fácil / normal / difícil), VERDE o AMARILLO = partida nueva (jugadores y asientos: contra el ordenador o dos jugadores), EXIT = volver al menú. Los jugadores empiezan por turnos; las victorias, derrotas y empates se guardan para cada nivel.
+
+[halma]
+Las flechas mueven el cursor, OK elige una ficha y luego adónde va. Lleva las diez fichas a la punta opuesta de la estrella: una ficha avanza un paso o salta sobre otras fichas (tuyas o ajenas) tantas veces como pueda en un turno. ROJO = deshacer un movimiento, VERDE = nivel del ordenador, AMARILLO = partida nueva (jugadores y asientos), AZUL = cambiar rojo y azul (partida nueva). EXIT = guardar y volver al menú.
+
+[hexsort]
+Abajo esperan tres pilas de fichas hexagonales; 1 / 2 / 3 (o VERDE) eligen una, las flechas se mueven por el tablero y OK deja la pila en un hueco libre. Las pilas vecinas con el mismo color arriba se juntan, y diez o más fichas de un color arriba desaparecen. Quita fichas suficientes para superar el nivel antes de que el tablero se llene; los niveles siguientes tienen más colores y tableros más grandes. Cada color tiene una marca propia. AMARILLO = empezar el nivel de nuevo, MENU = elegir el nivel, EXIT = volver al menú. El juego empieza con la elección del nivel.
+
+[hockey]
+Mantén las flechas para mover tu mazo rojo (también en diagonal, con dos flechas); mete el disco en la portería del ordenador a la derecha. Gana quien llegue primero a siete goles. OK empieza y continúa, ROJO = pausa, VERDE = nivel del ordenador (fácil / normal / difícil, partida nueva), AMARILLO = partida nueva, EXIT = volver al menú.
+
+[invaders]
+IZQUIERDA / DERECHA = mover (mantener), OK / ARRIBA = disparar (mantener para seguir disparando), VERDE = velocidad del juego (40-100 %, se recuerda), AMARILLO = partida nueva, AZUL = pausa, EXIT = volver al menú. Solo un disparo en el aire a la vez. La formación avanza más deprisa cuanto más pequeña es; los escudos se desgastan por los dos lados; el platillo vale 50-300 puntos. Una vida extra cada 1500 puntos.
+
+[jpoker]
+IZQUIERDA / DERECHA eligen la apuesta o una carta, OK reparte, cambia y cobra el premio, 1-5 o ARRIBA / ABAJO guardan una carta. Tras un premio: ROJO = baja (as a 6), VERDE = alta (8 a rey), un siete pierde; AMARILLO = cobrar la mitad del premio. Solo se puede doblar un premio de hasta 20000. AZUL = guardar las buenas cartas automáticamente, EXIT = guardar y volver al menú. Solo dinero de juego.
+
+[knight]
+IZQUIERDA / DERECHA caminan (mantener), ARRIBA salta hacia donde caminas (recto hacia arriba si estás quieto) o sube una escalera, 1 / 2 / 3 saltan a la izquierda / hacia arriba / a la derecha, ABAJO se agacha o baja, OK lanza (mantener para seguir lanzando). Un golpe quita la armadura del caballero y un segundo una vida; un foso cuesta una vida de inmediato. Cada 1000 puntos un enemigo deja una armadura nueva, los zombis a menudo cuando no tienes, y cada 5000 puntos dan una vida extra. Los enemigos vencidos a veces dejan una daga, un hacha, una lanza o una bolsa de oro. El demonio al final de cada nivel tiene la llave del siguiente; desde la cuarta sala de un nivel vuelves a empezar allí. En el título, IZQUIERDA / DERECHA eligen el nivel inicial entre los alcanzados. ROJO = pausa, AMARILLO = partida nueva, EXIT = volver al menú (la partida espera, en pausa, a la próxima vez).
+
+[lastcard]
+IZQUIERDA / DERECHA eligen una carta de tu mano o el mazo, OK juega la carta o roba una. Juega una carta del mismo color o símbolo; salto, cambio de sentido y +2 afectan al siguiente jugador, un comodín te deja elegir el color (IZQUIERDA / DERECHA, OK) y un comodín +4 solo se puede jugar si no tienes ninguna carta del color actual. Una carta robada que encaja se puede jugar en el acto. El primero en vaciar la mano gana la ronda y se apunta las cartas de las otras manos; el primero en llegar a 500 puntos gana la partida. ROJO = nivel del ordenador, VERDE o AMARILLO = partida nueva (2-4 jugadores y sus asientos), EXIT = menú. AZUL = reglas de la casa: tras un 0 todos pasan su mano entera al siguiente jugador, tras un 7 el jugador cambia la mano con alguien (IZQUIERDA / DERECHA, OK).
+
+Última carta con móviles: La pantalla de una partida nueva (VERDE o AMARILLO), y la tecla 0 durante la partida, muestran un código QR, la dirección y un código de cuatro cifras. Los jugadores abren la dirección en el navegador del móvil (en la misma red de casa), escriben el código y un nombre y ocupan un asiento; sus cartas y jugadas están en el móvil. Un móvil también puede ocupar el asiento 1 (en el panel de la tecla 0: tecla 1): entonces nadie juega con el mando y no se ve ninguna carta en la tele. Las cartas del jugador de la tele están boca abajo mientras no es su turno. Un móvil que se va, o que no da señales durante minuto y medio, devuelve su asiento al ordenador.
+
+[ludo]
+OK tira el dado y mueve la ficha, IZQUIERDA / DERECHA eligen una ficha. ROJO o AMARILLO = partida nueva (2-4 jugadores y sus asientos), VERDE = nivel del ordenador, AZUL = velocidad, 0 = empezar con una ficha fuera o todas en casa, EXIT = guardar y volver al menú. Con todas las fichas en casa hay tres tiradas para sacar un seis.
+
+[mahjong]
+Las flechas se mueven entre las fichas libres (las que aún no se pueden coger son algo más oscuras), OK elige una ficha y OK en una ficha libre igual quita la pareja. Una ficha está libre cuando no tiene nada encima y su lado izquierdo o derecho está abierto; dos flores cualesquiera son pareja, y dos estaciones también. ROJO = deshacer, VERDE = pista, AMARILLO = partida nueva, AZUL = siguiente figura (Tortuga, Pirámide, Muralla, Fortaleza), EXIT = volver al menú. Cuando no se puede quitar ninguna pareja, OK baraja las fichas que quedan (de modo que aún se puedan quitar). El mejor tiempo de cada figura se guarda.
+
+[maumau]
+IZQUIERDA / DERECHA eligen una carta o el mazo, OK juega o roba. 7: el siguiente jugador roba dos, los sietes se suman; 8: se salta al siguiente jugador; una sota va sobre todo menos sobre una sota y elige el palo. Puntos: as 11, sota 20, rey, reina y diez 10. ROJO = decir "Mau" antes o justo después de la penúltima carta, si no robas dos cartas. AMARILLO = partida nueva: el número de jugadores y los ajustes; allí se puede quitar el aviso.
+
+[maze]
+Las flechas corren (el ratón gira en la próxima esquina), VERDE = velocidad del juego (40-100 %, se recuerda), ROJO = dificultad (fácil / normal / difícil, partida nueva; cada una tiene su récord), AMARILLO = partida nueva, AZUL = pausa, OK = partida nueva cuando se acaba, EXIT = volver al menú. Cómete todas las migas de queso; después de un trozo grande los gatos se asustan y se pueden atrapar (200, 400, 800, 1600 puntos). Un trozo de tarta aparece dos veces por nivel. Dos laberintos se alternan; los gatos van cada vez más rápido. Una vida extra cada 10000 puntos.
+
+[memory]
+Las flechas mueven, OK da la vuelta a una carta; dos cartas con el mismo dibujo se quedan abiertas, y quien encuentra una pareja sigue. ROJO = tamaño del tablero, VERDE o AMARILLO = partida nueva (un jugador, dos jugadores o contra el ordenador), AZUL = nivel del ordenador, EXIT = guardar y volver al menú.
+
+[mill]
+Las flechas mueven el cursor, OK coloca, elige o quita una ficha. Primero los dos jugadores colocan nueve fichas, luego las mueven por las líneas a un punto libre vecino. Tres en raya son un molino y quitan una ficha al otro jugador. Con tres fichas, un jugador puede saltar a cualquier punto libre. Quien se queda con dos fichas o sin movimiento pierde. ROJO = deshacer un movimiento, VERDE = nivel del ordenador, AMARILLO = partida nueva (jugadores y asientos), AZUL = cambiar los colores, EXIT = guardar y volver al menú.
+
+[mine]
+Las flechas mueven (mantener para seguir andando), OK + flecha = cavar o recoger sin moverse, ROJO = abandonar la cueva (cuesta una vida), AMARILLO = elegir una cueva, AZUL = pausa, EXIT = volver al menú. Recoge gemas suficientes para abrir la salida. Las rocas y gemas que caen son peligrosas; las luciérnagas y mariposas explotan al tocarte, y las mariposas se convierten en gemas. Diez cuevas; cada cueva superada abre la siguiente. La vista es cuadrada y siempre deja al jugador en el centro.
+
+[minigolf]
+IZQUIERDA / DERECHA apuntan, ARRIBA / ABAJO apuntan con precisión; la línea de puntos muestra el camino (con el primer rebote). OK pone en marcha el medidor de fuerza y otro OK golpea; ROJO = volver a apuntar. Cada jugador termina el hoyo por turnos; el agua cuesta un golpe de castigo y la bola vuelve, y un hoyo acaba a los siete golpes. VERDE o AMARILLO = partida nueva (1-4 jugadores, también con móviles), AZUL = tarjeta de puntos, EXIT = volver al menú. El mejor total de un jugador se guarda.
+
+[mustamaija]
+Cinco cartas para cada uno, el resto es el mazo; la carta de debajo muestra el triunfo (nunca picas). El atacante juega al siguiente jugador una o más cartas de un palo (OK elige las cartas, VERDE ataca), no más cartas de las que tiene ese jugador. El defensor gana una carta con una carta mayor de su palo o con un triunfo (OK sobre una carta de la mano) y se lleva el resto (VERDE). Los dos completan la mano hasta cinco desde el mazo. Quien lo ganó todo ataca a continuación; quien se llevó cartas pierde el turno. La reina de picas - Maija Negra - no gana nada y no se puede ganar. Cuando el mazo se acaba, un jugador sin cartas sale; el último con cartas pierde la ronda. 3-5 jugadores; los móviles pueden ocupar asientos.
+
+[nonogram]
+OK llena una casilla, ROJO marca una que queda vacía, 1 / 3 = dibujo anterior / siguiente, 0 = deshacer. VERDE = pista, AMARILLO = puzle nuevo, AZUL = dibujos o puzles al azar de 5, 10 o 15 casillas.
+
+[pinball]
+IZQUIERDA / ROJO = pala izquierda, DERECHA / AZUL = pala derecha, ARRIBA = las dos palas, OK / ABAJO = mantener y soltar para lanzar, AMARILLO = cambiar de mesa (entre partidas), EXIT = volver al menú.
+
+Las mesas: Classic (dianas fijas), Target Bank (dianas abatibles y un agujero), Star Lanes (carriles, postes y un agujero). Cada mesa tiene su propio récord.
+
+[quiz]
+Doce preguntas cada vez más difíciles; ARRIBA / ABAJO o 1-4 eligen, OK responde. Las respuestas rápidas dan más puntos. ROJO = quitar dos respuestas falsas, VERDE = otra pregunta (una vez cada una), AMARILLO = partida nueva, AZUL = tema. Las preguntas están en los archivos quiz_<idioma>.txt, en los ocho idiomas de E2games.
+
+[racing]
+Ocho carreras contra siete coches, vistos desde arriba. El coche avanza solo: mantén IZQUIERDA / DERECHA para girar, mantén ABAJO para frenar, OK usa un turbo. Los tres primeros pasan a la carrera siguiente. Las latas de la carretera dan otro turbo; el aceite, la hierba y los demás coches restan velocidad. ROJO = pausa, VERDE = nivel del ordenador, AMARILLO = partida nueva, AZUL = elegir una de las carreras alcanzadas hasta ahora.
+
+[reversi]
+Las flechas mueven el cursor, OK pone una ficha en una casilla marcada. ROJO = deshacer un movimiento, VERDE = nivel del ordenador, AMARILLO = partida nueva (jugadores y asientos), AZUL = cambiar los colores.
+
+[ristiseiska]
+Se reparten las 52 cartas; empieza el siete de tréboles. IZQUIERDA / DERECHA eligen una carta, OK la juega. Las cartas se ponen en una fila para cada palo: un seis va junto a su siete, el ocho solo después del seis, el cinco solo después del ocho, y luego las filas crecen carta a carta hasta el as y hasta el rey. Quien no puede jugar pulsa OK y recibe una carta del jugador anterior, que elige cuál dar. Tras un rey o un as puedes jugar otra vez (VERDE = no más cartas). El primero sin cartas gana la ronda; los demás cuentan sus cartas (as 1, rey 13). La partida termina a los 100 puntos (o 50, 200, una ronda): ganan los menos puntos. 3-5 jugadores; los móviles pueden ocupar asientos.
+
+[rings]
+ARRIBA / ABAJO eligen un anillo (sus cuentas tienen un borde dorado), IZQUIERDA / DERECHA lo giran una cuenta. Gira los anillos hasta que cada radio, del centro hacia fuera, sea de un solo color (cada color tiene además su marca). Un signo entre dos anillos los une: al girar el anillo del que sale la flecha también gira el otro, verde en el mismo sentido, naranja al revés. Los niveles crecen de tres anillos de seis cuentas a cinco anillos de doce. ROJO = deshacer, AMARILLO = empezar el puzle de nuevo, AZUL = un puzle nuevo del mismo nivel, OK = nivel siguiente cuando está resuelto, MENU = elegir el nivel, EXIT = volver al menú. El juego empieza con la elección del nivel (hasta el siguiente al mejor resuelto), donde también se puede seguir un puzle sin terminar.
+
+[roulette]
+Las flechas eligen un sitio en la mesa, OK pone una ficha, 1-5 o AZUL cambian su valor, 0 cambia entre las casillas y las líneas entre ellas. ROJO = deshacer, VERDE = girar, AMARILLO = las mismas apuestas otra vez. Solo dinero de juego.
+
+[rope]
+Una cuerda cuelga de la viga de un armazón alto en medio de un lago. OK da el primer impulso; mantén IZQUIERDA / DERECHA para inclinarte hacia donde te balanceas y el balanceo crece: con bastante velocidad das vueltas completas por encima de la viga; inclinarse en contra lo reduce. OK suelta. En el aire la vista sigue al saltador; recto hacia arriba vuelas entre las nubes. Hacia delante (a la derecha) los metros suman, hacia atrás restan. Las manos resbalan a los 25 segundos, y el viento sopla un poco hacia un lado u otro. Los jugadores saltan por turnos, tres saltos cada uno (AZUL: 3, 5 o 1), y gana quien sume más metros. VERDE o AMARILLO = partida nueva (1-4 jugadores: el mando, el ordenador o móviles, que mantienen IZQUIERDA / DERECHA en la pantalla), ROJO = nivel del ordenador. El salto más largo se guarda.
+
+[rummy]
+OK roba una carta o elige cartas de tu mano. Baja combinaciones de tres o más: del mismo valor o una escalera de un palo; la primera vez deben sumar al menos 40 puntos. VERDE = bajar las cartas elegidas o añadirlas a una combinación de la mesa, ROJO = descartar una carta (el final del turno), AZUL = deshacer, 0 = ordenar por palo o valor. La carta abierta que se coge hay que usarla enseguida; la última carta se descarta. Las cartas que quedan en las manos cuentan en contra.
+
+OK roba y elige cartas, VERDE baja las cartas elegidas o las añade a la mesa, ROJO descarta, AZUL deshace lo bajado en este turno, 0 ordena. La primera vez al menos 40 puntos; la carta abierta hay que usarla en el mismo turno. AMARILLO = partida nueva: el número de jugadores y los ajustes.
+
+[runner]
+IZQUIERDA / DERECHA = caminar (mantener para seguir), OK = saltar hacia delante, ARRIBA = saltar hacia arriba y golpear el bloque de encima, AMARILLO = partida nueva, AZUL = pausa, EXIT = volver al menú. Llega a la bandera al final de cada uno de los ocho mundos; la pantalla avanza sola (o el reloj corre en los mundos con tiempo). Salta huecos y caparazones voladores, espera a que se apaguen las llamas, sube a los ascensores y golpea bloques desde abajo para una estrella (10 s invencible) o una vida extra. Después del mundo 8 empieza la vuelta siguiente, más difícil, con caparazones desde la vuelta 2 y una nube que lanza martillos desde la vuelta 3. Si te quedas quieto, el borde izquierdo de la pantalla te empuja y solo caes donde no hay nada debajo. Con cada cuarto mundo superado llega una vida extra. La partida se guarda con EXIT y sigue la próxima vez.
+
+[same]
+Las flechas mueven, OK quita un grupo de piedras iguales; cuanto mayor es el grupo, más puntos, y un tablero vacío da 1000 más. ROJO = deshacer, VERDE = número de colores, AMARILLO = partida nueva.
+
+[schafkopf]
+IZQUIERDA / DERECHA eligen, OK lo dice o lo juega. Juego de llamada, Wenz y solo de palo, con los precios 20 / 50 / 50 y 10 por schneider, schwarz y cada triunfo seguido (desde tres, en un Wenz desde dos); una ronda de apuestas. No incluye: Farbwenz, Tout, Sie ni doblar. VERDE = ordenar, AZUL = la última baza, AMARILLO = partida nueva con ajustes.
+
+[seabattle]
+Primero coloca tu flota (5, 4, 3, 3 y 2 casillas): las flechas mueven el barco, ROJO lo gira, OK lo deja, VERDE coloca toda la flota al azar. Los barcos no pueden tocarse, ni siquiera por las esquinas. Luego apunta al mar del ordenador con las flechas y dispara con OK; un acierto da otro disparo, y el agua alrededor de un barco hundido se marca. AMARILLO = partida nueva, AZUL = nivel del ordenador (fácil / normal), EXIT = volver al menú.
+
+[skat]
+Reglas y puntuación del Reglamento Internacional de Skat, una partida perdida cuenta doble; sin anunciar schneider ni schwarz. IZQUIERDA / DERECHA eligen, OK lo dice o lo juega, ROJO = pasar, o listo cuando están elegidas las dos cartas del skat. VERDE = ordenar, AZUL = la última baza, AMARILLO = partida nueva con ajustes.
+
+[slide]
+Las flechas deslizan una pieza al hueco vacío (la pieza se mueve en el sentido de la flecha). Ordena las piezas con el hueco abajo a la derecha. ROJO = números o dibujo, VERDE = tamaño del tablero (3 x 3, 4 x 4, 5 x 5), AMARILLO = partida nueva, OK = partida nueva cuando está resuelto, EXIT = volver al menú. Se guarda el menor número de movimientos de cada tamaño.
+
+[snake]
+Las flechas giran, OK = empezar / partida nueva, ROJO = velocidad (lenta / normal / rápida), VERDE = con paredes / sin paredes (la serpiente atraviesa el borde) / paredes y obstáculos (piedras en la hierba), AMARILLO = partida nueva, AZUL = pausa, EXIT = volver al menú. Cada manzana hace la serpiente más larga y un poco más rápida; tras cada quinta manzana una estrella da puntos extra si se coge rápido. Los récords se guardan para cada velocidad y cada ajuste de paredes.
+
+[sokoban]
+Las flechas caminan y empujan las cajas a las marcas; las cajas no se pueden arrastrar. Cuarenta niveles, y la pantalla muestra un número de empujes que basta. ROJO = deshacer un paso, VERDE / AZUL = nivel siguiente / anterior, AMARILLO = empezar el nivel de nuevo, OK = nivel siguiente cuando está resuelto.
+
+[solitaire]
+Las flechas mueven el cursor (ARRIBA dentro de una columna elige más cartas), OK coge y deja cartas, dos veces OK sobre una carta la manda a la base, OK sobre el mazo da la vuelta a una carta. ROJO = deshacer, VERDE = carta a la base, AMARILLO = partida nueva, AZUL = dar la vuelta a una carta del mazo, EXIT = cancelar la selección / volver al menú.
+
+[spider]
+Las flechas mueven, OK coge cartas y las deja, dos veces OK las lleva al mejor sitio, 0 reparte cartas nuevas. ROJO = deshacer, VERDE = pista, AMARILLO = partida nueva, AZUL = uno, dos o cuatro palos.
+
+[sudoku]
+Las flechas mueven, 1-9 escriben un número, 0 borra, OK avanza el número de la casilla, ROJO = deshacer, VERDE = pista, AMARILLO = partida nueva, AZUL = dificultad de la próxima partida (fácil / media / difícil), EXIT = guardar y volver al menú. Una partida sin terminar sigue la próxima vez; los mejores tiempos se guardan por dificultad (partidas resueltas sin pistas).
+
+[sweeper]
+Las flechas mueven, OK abre una casilla, ROJO marca una mina (o quita la marca). Un número dice cuántas minas hay alrededor de la casilla; OK en un número cuyas minas están todas marcadas abre las casillas de alrededor. La primera casilla que abres nunca es una mina. VERDE = nivel (fácil 9 x 9 con 10 minas, normal 16 x 16 con 40, difícil 24 x 14 con 66), AMARILLO = partida nueva, EXIT = volver al menú. Cada nivel conserva su partida en curso y su mejor tiempo.
+
+[tanks]
+IZQUIERDA / DERECHA giran el cañón, ARRIBA / ABAJO cambian la fuerza (1 / 3 y 2 / 8 en pasos grandes), OK dispara. Ojo con el viento; tres rondas ganan la partida. ROJO = proyectil normal o grande, VERDE = nivel del ordenador, AMARILLO = partida nueva (contra el ordenador o dos jugadores).
+
+[tennis]
+Mantén ARRIBA / ABAJO para mover la pala azul de la izquierda, OK empieza. La bola sale del borde de la pala en ángulo y va más rápida con cada golpe. ROJO = pausa, VERDE = nivel del ordenador, AMARILLO = partida nueva, AZUL = 11, 21 o 5 puntos para ganar.
+
+[wanderers]
+Los caminantes andan sin parar; lleva suficientes hasta la puerta. Las flechas mueven el puntero (mantenlas, más rápido al cabo de un momento), 1-8 o CH+ / CH- eligen un oficio, OK se lo da al caminante bajo el puntero (el puntero se pone verde sobre uno que puede aceptarlo). Los escaladores trepan paredes, los flotadores abren un paraguas, un bombardero estalla a los cinco segundos, un bloqueador hace dar la vuelta a los demás, un constructor pone una escalera de doce ladrillos, un excavador cava hacia delante, un minero cava en diagonal hacia abajo y un cavador cava recto hacia abajo; el acero no se puede cavar. Una caída larga, el agua y el fondo del campo de juego son mortales. ROJO = pausa, VERDE = avance rápido, AMARILLO = empezar el nivel de nuevo, AZUL dos veces = hacerlos estallar a todos, MENU = elegir el nivel, EXIT = volver al menú. Doce niveles; el juego empieza con la elección del nivel (IZQUIERDA / DERECHA entre los alcanzados, OK para jugar), donde también se puede seguir un nivel sin terminar.
+
+[wordguess]
+Las flechas eligen una letra del teclado, OK la escribe, y con cinco letras OK prueba la palabra. ROJO = borrar, VERDE = probar, AMARILLO = palabra nueva, AZUL = idioma (inglés, alemán, finés, sueco, español, italiano, portugués o griego), 0 = una pista (una vez).
+
+[wordtiles]
+1-7 ponen una ficha en el cursor, 8 = horizontal / vertical, 9 = mezclar, 0 = quitar la última ficha, OK juega la palabra; antes se muestran sus puntos. ROJO = recoger las fichas, VERDE = cambiar fichas o pasar, AZUL = pista, AMARILLO = partida nueva (el número de jugadores, el idioma y el nivel). Hay listas de palabras en inglés, alemán, finés, sueco, español, italiano, portugués y griego; en español no cuentan los acentos, y en finés solo valen las formas básicas, como es costumbre en los juegos de palabras finlandeses.

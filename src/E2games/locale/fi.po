@@ -641,10 +641,10 @@ msgstr "Hyökkää: %s. OK valitsee yhden maan kortit, VIHREÄ hyökkää"
 
 #, python-format
 msgid "Attack %s: choose the cards"
-msgstr "Hyökkää: %s – valitse kortit"
+msgstr "Hyökkää: %s - valitse kortit"
 
 msgid "Attack the next player with one or more cards of one suit. Beat with a higher card of the suit or with a trump; take what you can not beat. Fill up to five cards from the stock. The queen of spades - Musta Maija - beats nothing and can not be beaten: the last one with cards loses."
-msgstr "Hyökkää seuraavan pelaajan kimppuun yhdellä tai useammalla saman maan kortilla. Kaada saman maan isommalla kortilla tai valtilla; ota, mitä et voi kaataa. Täydennä pakasta viiteen korttiin. Patarouva – Musta Maija – ei kaada mitään eikä sitä voi kaataa: viimeinen, jolla on kortteja, häviää."
+msgstr "Hyökkää seuraavan pelaajan kimppuun yhdellä tai useammalla saman maan kortilla. Kaada saman maan isommalla kortilla tai valtilla; ota, mitä et voi kaataa. Täydennä pakasta viiteen korttiin. Patarouva - Musta Maija - ei kaada mitään eikä sitä voi kaataa: viimeinen, jolla on kortteja, häviää."
 
 #, python-format
 msgid "Attack with %d"
@@ -745,13 +745,13 @@ msgid "Basher"
 msgstr "Murtaja"
 
 msgid "Beat the cards - or take them"
-msgstr "Kaada kortit – tai ota ne"
+msgstr "Kaada kortit - tai ota ne"
 
 msgid "Beat the clock!"
 msgstr "Ehdi ennen ajan loppumista!"
 
 msgid "Beat with OK - GREEN: take the rest"
-msgstr "Kaada OK:lla – VIHREÄ: ota loput"
+msgstr "Kaada OK:lla - VIHREÄ: ota loput"
 
 msgid "Bells"
 msgstr "Tiu'ut"
@@ -1413,6 +1413,9 @@ msgstr "Lopetus: %s"
 msgid "Finishing..."
 msgstr "Viimeistellään..."
 
+msgid "Finnish"
+msgstr "Suomi"
+
 msgid "First fill the empty columns"
 msgstr "Täytä ensin tyhjät sarakkeet"
 
@@ -1599,7 +1602,7 @@ msgid "Get closer to 21 than the dealer, but not over it. Pictures count 10, an 
 msgstr "Pääse lähemmäs 21:tä kuin jakaja, mutta älä yli. Kuvakortit ovat 10, ässä 1 tai 11. Pelimerkit ovat leikkirahaa."
 
 msgid "Get four of your discs in a row - across, up and down or diagonally - before your opponent does. The players take turns to start."
-msgstr "Saa neljä omaa nappulaasi riviin – vaakaan, pystyyn tai vinoon – ennen vastustajaa. Pelaajat aloittavat vuorotellen."
+msgstr "Saa neljä omaa nappulaasi riviin - vaakaan, pystyyn tai vinoon - ennen vastustajaa. Pelaajat aloittavat vuorotellen."
 
 #, python-format
 msgid "Give %s a card"
@@ -1620,6 +1623,9 @@ msgstr "Maali!"
 
 msgid "Graveyard Knight"
 msgstr "Hautausmaan ritari"
+
+msgid "Greek"
+msgstr "Kreikka"
 
 msgid "Green"
 msgstr "Vihreä"
@@ -1753,6 +1759,9 @@ msgstr "Siirto ei kelpaa"
 
 msgid "It cannot go here"
 msgstr "Laiva ei mahdu tähän"
+
+msgid "Italian"
+msgstr "Italia"
 
 msgid "Jacks are the highest trumps: clubs, spades, hearts, diamonds. In a suit game that suit is trump too, in grand only the jacks. The suit that is led must be followed. The single player needs 61 points, in null not one trick. A lost game counts double."
 msgstr "Jätkät ovat korkeimmat valtit: risti, pata, hertta, ruutu. Maapelissä myös se maa on valttia, Grandissa vain jätkät. Maata on tunnustettava. Yksinpelaaja tarvitsee 61 pistettä, Nullissa ei yhtään tikkiä. Tappio lasketaan kaksinkertaisena."
@@ -1924,7 +1933,7 @@ msgid "Lay tiles with 1-7"
 msgstr "Aseta laattoja 1-7"
 
 msgid "Lean the way you swing to swing higher - fast enough and you go round and round. Let go to fly: forwards the metres count, backwards they count down. The most metres in all win."
-msgstr "Kallistu heilunnan suuntaan, niin heilut korkeammalle – tarpeeksi kovaa mennessä köysi kiertää ympäri. Päästä irti lentääksesi: eteenpäin metrit kasvavat, taaksepäin ne vähenevät. Eniten metrejä yhteensä voittaa."
+msgstr "Kallistu heilunnan suuntaan, niin heilut korkeammalle - tarpeeksi kovaa mennessä köysi kiertää ympäri. Päästä irti lentääksesi: eteenpäin metrit kasvavat, taaksepäin ne vähenevät. Eniten metrejä yhteensä voittaa."
 
 msgid "Leave the game"
 msgstr "Poistu pelistä"
@@ -2224,7 +2233,7 @@ msgstr "Mikään kortti ei sovi"
 
 #, python-format
 msgid "No card fits - OK: take a card from %s"
-msgstr "Mikään kortti ei sovi – OK: ota kortti pelaajalta %s"
+msgstr "Mikään kortti ei sovi - OK: ota kortti pelaajalta %s"
 
 msgid "No card fits - choose the deck to draw"
 msgstr "Mikään kortti ei sovi - nosta pakasta"
@@ -2555,7 +2564,7 @@ msgid "One card must be left to discard"
 msgstr "Yhden kortin on jäätävä hylättäväksi"
 
 msgid "One more card - or GREEN: no more"
-msgstr "Vielä yksi kortti – tai VIHREÄ: ei enempää"
+msgstr "Vielä yksi kortti - tai VIHREÄ: ei enempää"
 
 msgid "One more card, if you like"
 msgstr "Vielä yksi kortti, jos haluat"
@@ -2749,6 +2758,9 @@ msgstr "Pisteet: sinä %d, tietokone %d"
 msgid "Pond"
 msgstr "Lampi"
 
+msgid "Portuguese"
+msgstr "Portugali"
+
 msgid "Potted - shoot again"
 msgstr "Pussiin - lyö uudelleen"
 
@@ -2921,7 +2933,7 @@ msgid "RED: computer level (starts a new game)"
 msgstr "PUNAINEN: tietokoneen taso (aloittaa uuden pelin)"
 
 msgid "RED: cross out - GREEN: keep"
-msgstr "PUNAINEN: yliviivaa – VIHREÄ: pidä"
+msgstr "PUNAINEN: yliviivaa - VIHREÄ: pidä"
 
 msgid "RED: difficulty (new game)"
 msgstr "PUNAINEN: vaikeustaso (uusi peli)"
@@ -3278,6 +3290,9 @@ msgstr "Osa peleistä muistuttaa pelejä, joiden nimet ovat rekisteröityjä tav
 msgid "Spades"
 msgstr "Padat"
 
+msgid "Spanish"
+msgstr "Espanja"
+
 msgid "Speed"
 msgstr "Nopeus"
 
@@ -3379,7 +3394,7 @@ msgid "Stop right there"
 msgstr "Seis siihen"
 
 msgid "Stop the creatures before they land. Hide behind the shields; they wear away from both sides. Hit the saucer for bonus points. An extra life every 1500 points."
-msgstr "Pysäytä otukset ennen kuin ne laskeutuvat. Suojaudu suojamuurien taakse – ne kuluvat molemmilta puolilta. Osuma lautaseen antaa lisäpisteitä. Lisäelämä joka 1500 pisteellä."
+msgstr "Pysäytä otukset ennen kuin ne laskeutuvat. Suojaudu suojamuurien taakse - ne kuluvat molemmilta puolilta. Osuma lautaseen antaa lisäpisteitä. Lisäelämä joka 1500 pisteellä."
 
 msgid "Straight"
 msgstr "Suora"
@@ -3402,6 +3417,9 @@ msgstr "Vaihda kättä: %s (VASEN / OIKEA, OK)"
 
 msgid "Swap with the next bubble"
 msgstr "Vaihda seuraavaan kuplaan"
+
+msgid "Swedish"
+msgstr "Ruotsi"
 
 msgid "Table"
 msgstr "Pöytä"
@@ -3487,7 +3505,7 @@ msgid "The computer's sea"
 msgstr "Tietokoneen meri"
 
 msgid "The crocodiles want to get to your tent. Wall the camp in with stones on the grass: after every stone each crocodile comes one square nearer, through grass and water but not through trees or stones. When none can get to the tent, the camp is safe - the more land within the walls, the better."
-msgstr "Krokotiilit haluavat telttasi luo. Muuraa leiri kivillä nurmelle: jokaisen kiven jälkeen jokainen krokotiili tulee ruudun lähemmäksi nurmen ja veden kautta, mutta ei puiden tai kivien läpi. Kun yksikään ei enää pääse teltalle, leiri on turvassa – mitä enemmän maata muurien sisällä, sen parempi."
+msgstr "Krokotiilit haluavat telttasi luo. Muuraa leiri kivillä nurmelle: jokaisen kiven jälkeen jokainen krokotiili tulee ruudun lähemmäksi nurmen ja veden kautta, mutta ei puiden tai kivien läpi. Kun yksikään ei enää pääse teltalle, leiri on turvassa - mitä enemmän maata muurien sisällä, sen parempi."
 
 msgid "The dealer draws"
 msgstr "Jakaja ottaa kortteja"
@@ -3802,8 +3820,8 @@ msgid ""
 "UP / DOWN: choose a row - LEFT / RIGHT: change\n"
 "OK: start the game - EXIT: back to the game"
 msgstr ""
-"YLÖS / ALAS: valitse rivi – VASEN / OIKEA: vaihda\n"
-"OK: aloita peli – EXIT: takaisin peliin"
+"YLÖS / ALAS: valitse rivi - VASEN / OIKEA: vaihda\n"
+"OK: aloita peli - EXIT: takaisin peliin"
 
 msgid "UP / DOWN: power"
 msgstr "YLÖS / ALAS: voima"
@@ -3999,7 +4017,7 @@ msgid "You (red)"
 msgstr "Sinä (punainen)"
 
 msgid "You are out - well done!"
-msgstr "Pääsit pois – hienoa!"
+msgstr "Pääsit pois - hienoa!"
 
 msgid "You brought back all three keys!"
 msgstr "Toit takaisin kaikki kolme avainta!"

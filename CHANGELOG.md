@@ -26,10 +26,21 @@ Players and seats:
 The rules of every game:
 
 - The INFO key shows the rules of the game on a page of their own (UP / DOWN scroll), in every game and in the
-  start menu for the chosen game; in English and Finnish (`rules_en.txt` is made from GAMES.md, `rules_fi.txt`), the
-  other languages show the help of the game or the English rules until `rules_<language>.txt` is translated
-- Under them, "The game at a table": the rules of the original game in its usual form (35 games, written for
-  E2games in English and Finnish, `rules_original_<language>.txt`), with a link to Wikipedia
+  start menu for the chosen game; in all eight languages (`rules_en.txt` is made from GAMES.md, the others are
+  `rules_<language>.txt`)
+- Under them, "The game at a table": the rules of the original game in its usual form (34 games, written for
+  E2games, `rules_original_<language>.txt` in all eight languages), with a link to Wikipedia
+
+All languages:
+
+- **Word Tiles and Word Guess** in all eight languages: new word lists in Finnish (the base forms of the word list of
+  the Institute for the Languages of Finland, as in Finnish word games), Swedish, Spanish, Italian, Portuguese and
+  Greek, made from free spelling dictionaries (tools/make_words.py); in Greek the accents do not count. Each
+  language has its own tiles, letter values and Word Guess keyboard and answers. BLUE in Word Guess and the settings
+  of a new game in Word Tiles choose the language
+- **The quiz** in all eight languages: the 116 questions also in Swedish, Spanish, Italian and Portuguese
+- The translations were checked in all languages (terms, the keys, grammar and fit), and every new text of 1.0 is
+  translated
 
 New games (64 now):
 

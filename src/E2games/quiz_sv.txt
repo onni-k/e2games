@@ -1,0 +1,118 @@
+# Frågesportfrågor för E2games, GPL-3.0-or-later
+# grupp|nivå|fråga|rätt svar|fel|fel|fel
+geo|1|Vilken stad är Frankrikes huvudstad?|Paris|Lyon|Marseille|Nice
+geo|1|På vilken kontinent ligger största delen av Egypten?|Afrika|Asien|Europa|Sydamerika
+geo|1|Vilket hav ligger mellan Europa och Nordamerika?|Atlanten|Stilla havet|Indiska oceanen|Norra ishavet
+geo|1|Vilket land har formen av en stövel?|Italien|Grekland|Portugal|Norge
+geo|1|Vilket är jordens högsta berg?|Mount Everest|K2|Mont Blanc|Kilimanjaro
+geo|1|I vilket land ligger den stora pyramiden i Giza?|Egypten|Mexiko|Sudan|Irak
+geo|1|Vilken flod rinner genom London?|Themsen|Seine|Rhen|Donau
+geo|2|Vilken stad är Australiens huvudstad?|Canberra|Sydney|Melbourne|Perth
+geo|2|Vilken stad är Kanadas huvudstad?|Ottawa|Toronto|Montreal|Vancouver
+geo|2|Vilket land har störst yta?|Ryssland|Kanada|Kina|USA
+geo|2|I vilket hav mynnar Donau?|Svarta havet|Medelhavet|Adriatiska havet|Nordsjön
+geo|2|Vilket land gränsar inte till Tyskland?|Italien|Danmark|Luxemburg|Polen
+geo|2|Vilken är jordens största ö?|Grönland|Madagaskar|Borneo|Island
+geo|2|Vilket sund skiljer Spanien från Marocko?|Gibraltarsundet|Bosporen|Engelska kanalen|Berings sund
+geo|2|I vilket land ligger Machu Picchu?|Peru|Chile|Bolivia|Mexiko
+geo|3|Vilken stad är Kazakstans huvudstad?|Astana|Almaty|Tasjkent|Bisjkek
+geo|3|Vilken är jordens djupaste sjö?|Bajkalsjön|Kaspiska havet|Tanganyikasjön|Bodensjön
+geo|3|Vilket land gränsar till flest andra länder i Sydamerika?|Brasilien|Argentina|Peru|Colombia
+geo|3|Vilken stad ligger på två kontinenter?|Istanbul|Aten|Kairo|Moskva
+geo|3|Vilken är Nya Zeelands huvudstad?|Wellington|Auckland|Christchurch|Hamilton
+nat|1|Hur många ben har en spindel?|Åtta|Sex|Tio|Fyra
+nat|1|Vilken planet ligger närmast solen?|Merkurius|Venus|Mars|Jorden
+nat|1|Vilket är jordens största djur?|Blåval|Afrikansk elefant|Valhaj|Giraff
+nat|1|Vid hur många grader Celsius fryser vatten vid havsytan?|0|10|-10|100
+nat|1|Vilken gas behöver vi för att andas?|Syre|Kväve|Helium|Väte
+nat|1|Vad kallas en ung häst?|Föl|Kalv|Lamm|Unge
+nat|1|Vilket organ pumpar blodet genom kroppen?|Hjärtat|Lungan|Levern|Njuren
+nat|2|Vilken är den kemiska beteckningen för guld?|Au|Ag|Go|Fe
+nat|2|Hur många planeter har vårt solsystem?|Åtta|Sju|Nio|Tio
+nat|2|Vilket är det snabbaste landdjuret?|Gepard|Lejon|Häst|Struts
+nat|2|Ungefär hur många ben har en vuxen människa?|206|106|306|406
+nat|2|Vad består en diamant av?|Kol|Kisel|Kvarts|Järn
+nat|2|Vilken planet har störst diameter?|Jupiter|Saturnus|Neptunus|Uranus
+nat|2|Vilken fågel lägger sina ägg i andra fåglars bon?|Gök|Koltrast|Hackspett|Svala
+nat|2|Vad mäter en barometer?|Lufttryck|Luftfuktighet|Temperatur|Vindhastighet
+nat|3|Vilken gas utgör största delen av luften?|Kväve|Syre|Koldioxid|Argon
+nat|3|Hur många hjärtan har en bläckfisk?|Tre|Ett|Två|Fem
+nat|3|Vilken metall är flytande i rumstemperatur?|Kvicksilver|Bly|Tenn|Zink
+nat|3|Vilket vitamin bildar huden i solljus?|D-vitamin|C-vitamin|A-vitamin|K-vitamin
+nat|3|Vilket grundämne har atomnummer 1?|Väte|Helium|Syre|Litium
+his|1|Vilket år föll Berlinmuren?|1989|1961|1979|1999
+his|1|Vem var den första människan som gick på månen?|Neil Armstrong|Buzz Aldrin|Jurij Gagarin|Michael Collins
+his|1|Vilket fartyg sjönk 1912 efter att ha kolliderat med ett isberg?|Titanic|Lusitania|Bismarck|Santa Maria
+his|1|Vilka byggde Colosseum?|Romarna|Grekerna|Egyptierna|Vikingarna
+his|2|Vilket år nådde Columbus Amerika?|1492|1392|1592|1692
+his|2|Vem var Förbundsrepubliken Tysklands första förbundskansler?|Konrad Adenauer|Ludwig Erhard|Willy Brandt|Helmut Schmidt
+his|2|Vilket år började den franska revolutionen?|1789|1689|1815|1848
+his|2|Vem var USA:s första president?|George Washington|Abraham Lincoln|Thomas Jefferson|John Adams
+his|2|Vilket år slutade andra världskriget?|1945|1918|1939|1949
+his|2|Vilken stad begravdes av Vesuvius år 79?|Pompeji|Rom|Kartago|Troja
+his|3|Vem sägs ha spikat upp de 95 teserna år 1517?|Martin Luther|Jean Calvin|Jan Hus|Thomas Müntzer
+his|3|Vilket år kröntes Karl den store till kejsare?|800|600|1000|1200
+his|3|Vilket fredsavtal avslutade trettioåriga kriget?|Westfaliska freden|Versaillesfreden|Wienkongressen|Augsburgska religionsfreden
+his|3|Vem var den första människan i rymden?|Jurij Gagarin|Alan Shepard|John Glenn|Neil Armstrong
+his|3|Vilken drottning regerade Storbritannien 1837–1901?|Viktoria|Elisabet I|Anna|Maria II
+kul|1|Vem målade Mona Lisa?|Leonardo da Vinci|Vincent van Gogh|Pablo Picasso|Rembrandt
+kul|1|Hur många strängar har en vanlig gitarr?|Sex|Fyra|Fem|Åtta
+kul|1|Vilka samlade sagor som "Hans och Greta"?|Bröderna Grimm|Goethe och Schiller|Wilhelm Busch|Astrid Lindgren
+kul|1|Vilken detektiv bor på Baker Street 221B?|Sherlock Holmes|Hercule Poirot|Miss Marple|Philip Marlowe
+kul|1|Hur många tangenter har ett vanligt piano?|88|66|100|72
+kul|2|Vem skrev "Faust"?|Johann Wolfgang von Goethe|Friedrich Schiller|Thomas Mann|Heinrich Heine
+kul|2|Vem komponerade "Trollflöjten"?|Wolfgang Amadeus Mozart|Ludwig van Beethoven|Richard Wagner|Johann Sebastian Bach
+kul|2|Vem skrev "Romeo och Julia"?|William Shakespeare|Charles Dickens|Oscar Wilde|Molière
+kul|2|Vilken målare skar av sig ett öra?|Vincent van Gogh|Claude Monet|Paul Gauguin|Salvador Dalí
+kul|2|I vilken stad ligger Louvren?|Paris|Madrid|Rom|Wien
+kul|2|Hur många symfonier fullbordade Beethoven?|Nio|Fem|Sju|Tolv
+kul|3|Vem skrev "Förvandlingen"?|Franz Kafka|Hermann Hesse|Robert Musil|Stefan Zweig
+kul|3|Vem målade "Skriet"?|Edvard Munch|Gustav Klimt|Egon Schiele|Paul Klee
+kul|3|Från vilket land kommer den korta dikten haiku?|Japan|Kina|Indien|Korea
+kul|3|Vem skrev "Hundra år av ensamhet"?|Gabriel García Márquez|Pablo Neruda|Isabel Allende|Mario Vargas Llosa
+kul|3|Vilken är Beethovens enda opera?|Fidelio|Tosca|Carmen|Lohengrin
+spo|1|Hur många spelare i ett fotbollslag börjar på planen?|11|9|10|12
+spo|1|Hur många ringar finns i den olympiska symbolen?|Fem|Fyra|Sex|Sju
+spo|1|I vilken sport gör man en slam dunk?|Basket|Volleyboll|Tennis|Handboll
+spo|1|Vilken färg har ledartröjan i Tour de France?|Gul|Grön|Röd|Vit
+spo|2|Hur långt är ett maraton?|42,195 km|40 km|45,5 km|38,195 km
+spo|2|Vilket land vann herrarnas fotbolls-VM 2014?|Tyskland|Argentina|Brasilien|Spanien
+spo|2|I vilken stad spelas tennisturneringen Wimbledon?|London|Paris|New York|Melbourne
+spo|2|Hur många rutor har ett schackbräde?|64|49|81|100
+spo|2|Hur många spelare i ett volleybollag är på planen?|Sex|Fem|Sju|Åtta
+spo|3|Var hölls de första moderna olympiska spelen 1896?|Aten|Paris|London|Rom
+spo|3|Hur många grenar i tiokampen avgörs första dagen?|Fem|Fyra|Sex|Tre
+spo|3|Hur många poäng är den svarta bollen värd i snooker?|Sju|Fem|Sex|Åtta
+spo|3|I vilket land utvecklades judo?|Japan|Kina|Korea|Thailand
+spo|3|Hur tung är herrarnas kula i kulstötning?|7,26 kg|5 kg|6 kg|8,5 kg
+tec|1|Vad står TV för?|Television|Television Video|Tele Video|Tone Video
+tec|1|Hur många bitar finns i en byte?|8|4|10|16
+tec|1|Vilken enhet mäter elektrisk spänning?|Volt|Watt|Ampere|Ohm
+tec|1|Vilket instrument pekar alltid mot norr?|Kompass|Hastighetsmätare|Termometer|Sextant
+tec|2|Hur många pixlar bred är Full HD?|1920|1280|1080|2560
+tec|2|Vem anses ha uppfunnit boktryckarkonsten med lösa typer i Europa?|Johannes Gutenberg|Galileo Galilei|Isaac Newton|Albrecht Dürer
+tec|2|Vad heter Linux maskot?|Tux|Beastie|Clippy|Duke
+tec|2|Vad står "USB" för?|Universal Serial Bus|United System Board|Universal System Base|Unified Serial Board
+tec|2|Vem sökte patent på automobilen 1886?|Carl Benz|Henry Ford|Rudolf Diesel|Ferdinand Porsche
+tec|2|Vilket talsystem använder datorer?|Binärt|Decimalt|Romerska siffror|Duodecimalt
+tec|3|Vad står "DVB" för?|Digital Video Broadcasting|Direct Video Band|Digital Visual Base|Dual Video Broadcast
+tec|3|Vem byggde datorn Z3 år 1941?|Konrad Zuse|Alan Turing|John von Neumann|Charles Babbage
+tec|3|På vilken position står Astra-satelliterna för Tyskland?|19,2° öst|13° öst|28,2° öst|5° väst
+tec|3|Vilket programspråk är uppkallat efter en komikergrupp?|Python|Java|Ruby|Perl
+tec|3|Vilket år presenterades den första iPhonen?|2007|2001|2004|2010
+all|1|Hur många minuter har ett dygn?|1440|1240|1400|2400
+all|1|Vilken färg blir blått och gult?|Grönt|Orange|Lila|Brunt
+all|1|Hur många dagar har ett skottår?|366|365|364|367
+all|1|Hur många hörn har en hexagon?|Sex|Fem|Sju|Åtta
+all|1|Av vilken frukt görs russin?|Vindruva|Plommon|Körsbär|Fikon
+all|2|Vilken romersk siffra står för 50?|L|C|D|X
+all|2|Vilken är huvudingrediensen i hummus?|Kikärtor|Linser|Bönor|Ärtor
+all|2|Vilket är det minsta primtalet?|2|1|3|0
+all|2|Vilken krydda är dyrast?|Saffran|Vanilj|Kanel|Peppar
+all|2|Hur många kort finns i en tysk skatlek?|32|36|52|24
+all|2|Vilket språk har flest modersmålstalare?|Mandarin|Engelska|Spanska|Hindi
+all|3|Vad kallas rädslan för trånga utrymmen?|Klaustrofobi|Akrofobi|Araknofobi|Agorafobi
+all|3|Hur många kanter har varje sida på en tjugosidig tärning?|Tre|Fyra|Fem|Sex
+all|3|Vilken valuta har Schweiz?|Franc|Euro|Krona|Gulden
+all|3|Vad är kvadratroten ur 169?|13|12|14|17
+all|3|Vilken grekisk bokstav kommer sist i alfabetet?|Omega|Alfa|Sigma|Zeta

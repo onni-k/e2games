@@ -1,0 +1,136 @@
+# Las reglas de los juegos tal como se juegan en la mesa (rules.py las muestra bajo las reglas de E2games), GPL-3.0-or-later.
+# Escritas para E2games; los enlaces llevan a más.
+
+[backgammon]
+Dos jugadores, con 15 fichas cada uno, avanzan en sentidos opuestos alrededor de 24 puntas según dos dados; los dobles se juegan cuatro veces. Una ficha sola que es golpeada va a la barra y debe volver a entrar antes de mover nada más. Cuando todas tus fichas están en tu cuadrante de casa, las sacas; el primero en sacarlas todas gana, doble (gammon) o triple (backgammon) si el otro no ha sacado ninguna. Muchos juegan además con un cubo doblador.
+Wikipedia: https://en.wikipedia.org/wiki/Backgammon
+
+[billiards]
+La bola 8 se juega con la bola blanca y quince bolas: siete lisas, siete rayadas y la negra 8. Tras el saque, un jugador se queda un grupo al meter correctamente una de sus bolas, y sigue tirando mientras caiga una bola de su grupo. Las faltas (blanca en una tronera, tocar primero la bola equivocada, ninguna bola a la banda) dan al rival bola en mano. La negra se mete la última en una tronera cantada; meterla antes de tiempo pierde.
+Wikipedia: https://en.wikipedia.org/wiki/Eight-ball
+
+[blackjack]
+Los jugadores juegan contra la banca, no entre sí. Las cartas valen su número, las figuras 10 y el as 1 u 11. Cada jugador pide carta o se planta, intentando acercarse más a 21 que la banca sin pasarse. La banca debe pedir hasta 16 y plantarse con 17. Un as y una carta de diez como primeras dos cartas son un blackjack, que suele pagarse 3 a 2. Doblar, separar parejas y el seguro son opciones habituales.
+Wikipedia: https://en.wikipedia.org/wiki/Blackjack
+
+[bowling]
+En los bolos americanos diez bolos forman un triángulo al final de una pista, y una partida tiene diez cuadros de dos lanzamientos. Derribar todos con el primer lanzamiento es un pleno (10 más los dos lanzamientos siguientes), con los dos un semipleno (10 más el lanzamiento siguiente). El décimo cuadro da uno o dos lanzamientos extra tras un pleno o un semipleno. Una partida perfecta de doce plenos vale 300.
+Wikipedia: https://en.wikipedia.org/wiki/Ten-pin_bowling
+
+[checkers]
+Las damas inglesas se juegan en las casillas oscuras de un tablero de 8 x 8 con 12 fichas cada uno; empiezan las negras. Las fichas avanzan en diagonal una casilla y comen saltando sobre una ficha rival a la casilla vacía de detrás; comer es obligatorio y una ficha puede saltar varias veces en una jugada. Una ficha que llega a la última fila se corona dama y puede moverse y comer también hacia atrás. Quien no puede mover pierde. En muchos países las damas recorren cualquier distancia.
+Wikipedia: https://en.wikipedia.org/wiki/Draughts
+
+[chess]
+Dos jugadores con dieciséis piezas cada uno - rey, dama, dos torres, alfiles y caballos y ocho peones - mueven por turnos, primero las blancas. Cada tipo de pieza se mueve a su manera; una pieza captura al ir a la casilla de una pieza rival. El objetivo es el jaque mate: el rey está atacado y no puede escapar. Jugadas especiales son el enroque, la captura al paso y la coronación del peón en la última fila. Hay tablas por ahogado, acuerdo, triple repetición o la regla de los 50 movimientos.
+Wikipedia: https://es.wikipedia.org/wiki/Ajedrez
+
+[codebreak]
+Toros y vacas es un viejo juego de lápiz y papel para dos: uno piensa un número secreto de cuatro cifras distintas y el otro adivina. Cada intento se responde con el número de toros (cifra correcta en su sitio) y vacas (cifra correcta en otro sitio). Cuantos menos intentos, mejor. Los juegos de tablero con clavijas de colores siguen la misma idea.
+Wikipedia: https://en.wikipedia.org/wiki/Bulls_and_cows
+
+[darts]
+Los dardos se lanzan de tres en tres a una diana redonda dividida en veinte sectores numerados, con un anillo doble, un anillo triple y el centro (25 y 50). El juego más común es el 501: cada jugador empieza en 501 y resta lo que anota; el último dardo debe acertar un doble para llegar exactamente a cero, y pasarse termina el turno sin contar. La vuelta al reloj y el cricket son otros juegos conocidos.
+Wikipedia: https://en.wikipedia.org/wiki/Darts
+
+[dice]
+Los juegos de dados de la familia del Yacht se juegan con cinco dados y una hoja de puntos. En cada turno un jugador puede tirar tres veces, guardando dados entre tiradas, y luego debe apuntar el resultado en una casilla libre: unos a seises, trío y póquer, full, escalera corta y larga, cinco iguales y suerte. Se da un bono por una parte de arriba alta. Cuando todas las casillas están llenas, gana el total más alto.
+Wikipedia: https://en.wikipedia.org/wiki/Yacht_(dice_game)
+
+[domino]
+Un juego de doble seis tiene 28 fichas, cada una con dos lados de 0 a 6 puntos. En el juego cerrado cada uno roba siete fichas (menos con más jugadores) y por turnos se pone una ficha en un extremo de la línea de modo que los lados que se tocan coincidan; quien no puede, pasa. El primero en jugar todas sus fichas gana la mano y se apunta los puntos de las otras manos. En el juego con robo, quien no puede jugar roba del pozo.
+Wikipedia: https://en.wikipedia.org/wiki/Dominoes
+
+[four]
+Dos jugadores dejan caer por turnos fichas de su color en las siete columnas de una rejilla vertical de seis filas; una ficha cae al hueco libre más bajo. El primero en tener cuatro fichas en línea - horizontal, vertical o diagonal - gana; una rejilla llena sin esa línea es empate. Con un juego perfecto, el que empieza siempre puede ganar.
+
+[halma]
+El halma se inventó hacia 1883 y se juega en un tablero de 16 x 16 casillas; las damas chinas son su pariente en forma de estrella. Cada jugador empieza con fichas en una esquina e intenta llevarlas todas a la esquina opuesta. Una ficha avanza un paso a una casilla vecina libre o salta sobre una ficha vecina (de cualquier color) a la casilla libre de detrás; los saltos pueden encadenarse en un turno. No se come nada.
+Wikipedia: https://en.wikipedia.org/wiki/Halma
+
+[hockey]
+El hockey de aire se juega en una mesa por cuyos pequeños agujeros sale aire. Dos jugadores golpean un disco ligero con mazos redondos e intentan meterlo en la ranura de la portería rival; solo se puede golpear el disco en el propio campo. Suele ganar quien llega primero a siete goles.
+Wikipedia: https://en.wikipedia.org/wiki/Air_hockey
+
+[jpoker]
+El videopóquer se juega en una máquina parecida a una tragaperras: se reparten cinco cartas, el jugador guarda las que quiere y las demás se cambian una vez. La mano final se paga según una tabla: pareja de jotas o mejor, doble pareja, trío y así hasta la escalera real. En el póquer con comodín se añade un comodín que vale por cualquier carta, y el premio más bajo suele ser una pareja de reyes.
+Wikipedia: https://en.wikipedia.org/wiki/Video_poker
+
+[ludo]
+De dos a cuatro jugadores tienen cada uno cuatro fichas en su casa. Un seis saca una ficha a la casilla de salida y da otra tirada; las fichas dan la vuelta al tablero según el dado y después suben por el pasillo de su color. Una ficha que cae sobre una rival la manda de vuelta a casa. Gana el primero que lleva sus cuatro fichas a la meta. Muchas familias tienen sus propias reglas, por ejemplo tres tiradas para sacar un seis.
+Wikipedia: https://en.wikipedia.org/wiki/Ludo
+
+[mahjong]
+El solitario mahjong usa las 144 fichas del juego chino mahjong, apiladas en una figura como la tortuga. Una ficha está libre cuando no tiene nada encima y su lado izquierdo o derecho está abierto. Dos fichas libres iguales se quitan (dos flores cualesquiera y dos estaciones también son pareja). Se gana cuando no queda ninguna ficha y se pierde cuando no queda ninguna pareja libre.
+Wikipedia: https://en.wikipedia.org/wiki/Mahjong_solitaire
+
+[maumau]
+El Mau-Mau se juega en Alemania con una baraja de 32 cartas y cinco cartas por jugador. Una carta se pone en el montón cuando coincide en palo o valor; quien no puede, roba una carta. Los sietes hacen robar dos al siguiente, los ochos saltan al siguiente y las sotas van sobre cualquier carta y eligen el palo. Quien tiene una sola carta dice "Mau", y con la última "Mau-Mau"; olvidarlo cuesta cartas de castigo.
+Wikipedia: https://en.wikipedia.org/wiki/Mau-Mau_(card_game)
+
+[memory]
+El juego de memoria se juega con parejas de cartas boca abajo. Un jugador destapa dos cartas; si son iguales se las queda y sigue, si no se vuelven a tapar y prueba el siguiente. Todo el arte está en recordar dónde están las cartas. Gana quien tiene más parejas al final.
+Wikipedia: https://en.wikipedia.org/wiki/Concentration_(card_game)
+
+[mill]
+El molino se juega en un tablero de tres cuadrados unidos por el centro de sus lados, con 24 puntos. Cada jugador coloca primero por turnos nueve fichas, y luego las mueve por las líneas a un punto vecino libre. Tres fichas en una línea son un molino, y el jugador quita una ficha rival (no de un molino si hay otra). Quien se queda con tres fichas puede saltar a cualquier punto libre; con dos fichas o sin movimiento, pierde.
+Wikipedia: https://en.wikipedia.org/wiki/Nine_men%27s_morris
+
+[minigolf]
+El minigolf se juega en hoyos cortos con obstáculos como curvas, cuestas, puentes y agua. Cada jugador lleva la bola desde la salida hasta el hoyo con el menor número posible de golpes; una bola fuera o en el agua suele costar un golpe de castigo. Muchos campos ponen un máximo de golpes por hoyo. Tras todos los hoyos gana el total más bajo.
+Wikipedia: https://en.wikipedia.org/wiki/Miniature_golf
+
+[mustamaija]
+Musta Maija es un juego de cartas finlandés para tres a cinco jugadores con 52 cartas; el as es la más alta. Cada uno tiene cinco cartas, el resto es el mazo, y su carta de abajo muestra el triunfo (las picas nunca son triunfo). El atacante juega al siguiente una o más cartas de un palo, y este las gana con cartas mayores del mismo palo o con triunfos y recoge el resto. Mientras queda mazo, todos completan hasta cinco. La reina de picas no se puede ganar y no gana nada; el último que se queda con cartas - con la reina - pierde.
+Wikipedia: https://en.wikipedia.org/wiki/Musta_Maija
+
+[nonogram]
+Un nonograma es un rompecabezas lógico de imágenes: los números junto a cada fila y sobre cada columna dicen, en orden, la longitud de los tramos de casillas llenas de esa línea, con al menos una casilla vacía entre tramos. Combinando las pistas de filas y columnas se encuentra toda la imagen sin adivinar.
+Wikipedia: https://en.wikipedia.org/wiki/Nonogram
+
+[reversi]
+El reversi se juega en un tablero de 8 x 8 con fichas negras por un lado y blancas por el otro; al principio hay cuatro en el centro. Un jugador pone una ficha de modo que una o más líneas de fichas rivales queden encerradas entre la nueva ficha y otra suya; todas las encerradas se dan la vuelta. Quien no puede hacer tal jugada pasa. Cuando ninguno puede mover, gana el que tiene más fichas.
+Wikipedia: https://en.wikipedia.org/wiki/Reversi
+
+[ristiseiska]
+El Ristiseiska ("siete de tréboles") es un juego finlandés muy popular para tres a cinco jugadores en el que se reparten las 52 cartas. Empieza quien tiene el siete de tréboles. Los sietes abren las filas de los palos; en una fila el seis va antes que el ocho y el ocho antes que el cinco, y luego las cartas se añaden una a una hasta el rey y hasta el as. Quien no puede jugar toma una carta del jugador anterior. Jugar un rey o un as permite una carta más. El primero en quedarse sin cartas gana, y los demás suman los puntos de las cartas que les quedan.
+Wikipedia: https://en.wikipedia.org/wiki/Ristiseiska
+
+[roulette]
+Una bola gira en una rueda de casillas numeradas, del 0 al 36 en la rueda europea. Los jugadores apuestan a números sueltos o a grupos (rojo o negro, par o impar, falta o pasa, docenas, columnas, filas), y una apuesta a un solo número paga 35 a 1. El cero no pertenece a ninguna de las suertes sencillas, lo que da su ventaja al casino.
+Wikipedia: https://en.wikipedia.org/wiki/Roulette
+
+[rummy]
+En el rummy los jugadores roban en cada turno una carta del mazo o del montón de descartes y descartan una, intentando formar combinaciones: tríos o cuartetos del mismo valor y escaleras de tres o más cartas de un palo. Las combinaciones se bajan a la mesa y se pueden añadir cartas a ellas. Quien se queda sin cartas acaba la mano y los demás cuentan sus cartas. El rummy alemán (Rommé) usa dos barajas con comodines y exige 40 puntos para la primera bajada.
+Wikipedia: https://en.wikipedia.org/wiki/Rummy
+
+[same]
+SameGame se juega en un rectángulo lleno de piedras de pocos colores. Un grupo de dos o más piedras de un color se quita; las piedras de encima caen y las columnas vacías se juntan. Los grupos grandes dan muchos más puntos que los pequeños, y un tablero vacío da un bono.
+Wikipedia: https://en.wikipedia.org/wiki/SameGame
+
+[schafkopf]
+El Schafkopf es el juego de cartas clásico de Baviera para cuatro jugadores con 32 cartas de la baraja alemana. Los ober y los unter son siempre los triunfos más altos, después los corazones. En el juego normal el jugador llama un as que no tiene, y quien lo tiene se convierte en su compañero secreto; juntos necesitan 61 de los 120 puntos. El solo y el Wenz son juegos de uno contra los otros tres.
+Wikipedia: https://en.wikipedia.org/wiki/Schafkopf
+
+[seabattle]
+Los barquitos son un viejo juego de lápiz y papel para dos: cada uno dibuja su flota escondida en una cuadrícula de 10 x 10, y por turnos se dispara diciendo coordenadas. El otro responde "agua", "tocado" o "hundido". Gana el primero que hunde toda la flota rival.
+
+[skat]
+El skat es el juego de cartas nacional de Alemania para tres jugadores con 32 cartas. Tras la subasta, el que más ha pujado juega solo contra los otros dos y puede tomar las dos cartas del skat. En el juego de palo los cuatro jotas y el palo elegido son triunfo, en el grand solo las jotas, y en el nulo no hay triunfo y el jugador no debe hacer ninguna baza. El jugador necesita 61 de los 120 puntos.
+Wikipedia: https://en.wikipedia.org/wiki/Skat_(card_game)
+
+[slide]
+El 15-puzle tiene quince piezas numeradas en un marco de 4 x 4 con un hueco. Una pieza junto al hueco se desliza a él, y el objetivo es ordenar las piezas. Solo la mitad de las posiciones mezcladas tienen solución, lo que hizo famoso el rompecabezas en la década de 1880.
+Wikipedia: https://en.wikipedia.org/wiki/15_puzzle
+
+[solitaire]
+El Klondike es el solitario más conocido: se reparten 28 cartas en siete columnas con las de arriba boca arriba, y el resto es el mazo. En las columnas se construye hacia abajo alternando colores, y un rey o una escalera que empiece por un rey puede ir a una columna vacía. Los ases inician cuatro bases que se construyen por palo hasta el rey. Del mazo se vuelven una o tres cartas cada vez. Se gana cuando todas las cartas están en las bases.
+Wikipedia: https://en.wikipedia.org/wiki/Klondike_(solitaire)
+
+[spider]
+La araña es un solitario con dos barajas: se reparten 54 cartas en diez columnas, y el resto es el mazo. Se construye hacia abajo sin importar el palo, pero solo las escaleras de un mismo palo se pueden mover enteras. Una escalera completa del rey al as de un palo se retira. Cuando ninguna jugada ayuda, se reparten diez cartas nuevas, una en cada columna. La araña se puede jugar con uno, dos o cuatro palos.
+Wikipedia: https://en.wikipedia.org/wiki/Spider_(solitaire)
+
+[sudoku]
+En el sudoku, una cuadrícula de 9 x 9 dividida en nueve cajas de 3 x 3 está en parte llena de cifras. Las casillas vacías deben llenarse de modo que cada fila, cada columna y cada caja tenga cada cifra del 1 al 9 exactamente una vez. Un buen sudoku tiene una sola solución, que se encuentra solo con lógica.
+Wikipedia: https://es.wikipedia.org/wiki/Sudoku

@@ -1,0 +1,199 @@
+# Le regole dei giochi (tradotte da rules_en.txt), GPL-3.0-or-later
+
+[2048]
+Le frecce fanno scorrere le tessere, ROSSO = annulla l'ultima mossa, GIALLO = nuova partita, OK = continua dopo 2048 / nuova partita quando non ci sono più mosse, EXIT = salva e torna al menu.
+
+[arrows]
+Le frecce muovono il cursore, OK manda fuori dal tabellone la freccia scelta. Una freccia può uscire quando davanti alla sua punta non c'è niente fino al bordo; scegliere una freccia bloccata costa uno dei tuoi tre cuori. Svuota il tabellone per passare al livello seguente (i tabelloni crescono da 5 x 5 a 12 x 12). VERDE = suggerimento, GIALLO = ricomincia il livello, BLU = scegli il livello (fino a quello dopo il migliore superato), EXIT = torna al menu. Il tuo livello migliore viene salvato.
+
+[backgammon]
+OK lancia i dadi; SINISTRA / DESTRA (o SU / GIÙ) scelgono una pedina, OK la prende, SINISTRA / DESTRA scelgono dove va, OK la muove. ROSSO = annulla una mossa (o rimetti giù la pedina), VERDE = livello del computer (facile / normale; nuova partita), GIALLO = nuova partita (giocatori e posti), EXIT = salva e torna al menu. Il posto 1 gioca con il bianco. Tutte le regole: colpire, la barra, l'uscita delle pedine, i doppi e usare quanti più dadi possibile (il più alto se ne entra solo uno). Il gammon vale 2 punti e il backgammon 3.
+
+[balloon]
+Tieni premuto OK (o SU) per accendere il bruciatore e salire; lascia e la mongolfiera scende piano, GIÙ fa uscire aria calda per scendere più in fretta. Il paesaggio scorre da solo: raccogli le monete e stai lontano da alberi, edifici, uccelli, rocce, pipistrelli, casse, gru e droni. Nove livelli in campagna, in grotte e in capannoni; tre mongolfiere, e ogni 100 monete ne danno una in più. SINISTRA / DESTRA scelgono il livello iniziale tra quelli raggiunti. ROSSO = pausa, VERDE = velocità, GIALLO = nuova partita, EXIT = torna al menu.
+
+[barricade]
+OK lancia il dado, le frecce scelgono la mossa, OK muove. Ogni lancio fa uscire una pedina, va usato tutto e una pedina deve arrivare in cima esattamente. Le barricate non si possono saltare; chi ci finisce sopra la mette da un'altra parte (non nella fila più bassa). GIALLO = nuova partita: 2-4 giocatori e i loro posti, il livello del computer e la velocità.
+
+[billiards]
+SINISTRA / DESTRA mirano, SU / GIÙ mirano con precisione, OK avvia l'indicatore di forza e OK di nuovo tira; la linea tratteggiata mostra dove la biglia bianca colpisce la prima biglia e dove va quella. ROSSO = torna a mirare, VERDE = effetto (nessuno / avanti / indietro), GIALLO = nuova partita (giocatori e posti), BLU = livello del computer (facile / normale), EXIT = torna al menu. Regole della palla 8: piene o rigate le decide la prima biglia imbucata dopo l'apertura; un fallo (bianca imbucata, nessuna biglia colpita, biglia sbagliata colpita per prima) dà all'altro giocatore la biglia in mano (le frecce muovono la bianca, OK la posa). Imbuca la nera dopo le tue biglie per vincere; imbucarla troppo presto o con un fallo fa perdere. L'apertura tocca a turno.
+
+[blackjack]
+SINISTRA / DESTRA impostano la puntata, OK distribuisce e prende una carta, ROSSO = stare, VERDE = prendere una carta, GIALLO = raddoppiare la puntata, BLU = dividere una coppia, SU = un consiglio, EXIT = salva e torna al menu. Il Black Jack paga 3 a 2 e il banco sta a 17. Le fiches sono soldi finti e non si possono comprare.
+
+[blocks]
+SINISTRA / DESTRA = sposta di una casella (tieni premuto per ripetere), SU = ruota in senso orario, ROSSO = ruota al contrario, GIÙ = cadi più in fretta (tieni premuto), OK = fai cadere subito, VERDE = tieni il pezzo per dopo, BLU = pausa, GIALLO = nuova partita, EXIT = torna al menu. 0 cambia tra il campo normale e uno largo con 16 colonne; ognuno ha la sua partita salvata e il suo record.
+
+[bowling]
+Un tiro ha quattro passi, ognuno chiuso da OK: dove ti metti (SINISTRA / DESTRA), la direzione (SINISTRA / DESTRA), l'effetto (SINISTRA / DESTRA; la boccia curva dopo la parte oliata della pista) e la forza (OK quando l'indicatore che oscilla è dove vuoi). ROSSO = un passo indietro, GIALLO = nuova partita, EXIT = torna al menu. Dieci frame con il punteggio solito (strike, spare, tre tiri nel decimo frame); la vista segue la boccia, la striscia a sinistra mostra tutta la pista e la partita migliore viene salvata.
+
+[bricks]
+Tieni premuto SINISTRA / DESTRA per muovere la racchetta, OK lancia la palla. ROSSO = pausa, VERDE = velocità del gioco, GIALLO = nuova partita. Dieci livelli; E, S, 3 e + sono una racchetta più larga, una palla più lenta, più palle e una vita.
+
+[bubble]
+SINISTRA / DESTRA = mira (tieni premuto per ruotare), OK / SU = spara, GIÙ / BLU = scambia con la bolla seguente, VERDE = velocità della mira (lenta / normale / veloce / molto veloce, viene ricordata), GIALLO = nuova partita, EXIT = torna al menu.
+
+[checkers]
+Le frecce muovono il cursore, OK sceglie una pedina e poi la casella dove va. Le pedine avanzano di un passo sulle caselle scure e mangiano saltando sopra una pedina dell'altra parte; mangiare è obbligatorio e una pedina può mangiare più volte di fila. Una pedina che arriva all'ultima fila diventa dama. 0 = le dame volano a qualsiasi distanza o vanno di un passo (nuova partita). ROSSO = annulla una mossa, VERDE = livello del computer, GIALLO = nuova partita (giocatori e posti: posto 1 bianco, posto 2 nero), BLU = scambia i colori. Chi non ha più mosse perde. EXIT = salva e torna al menu.
+
+[chess]
+Le frecce muovono il cursore, OK prende un pezzo e OK su una casella segnata lo muove (un pedone sull'ultima traversa: SINISTRA / DESTRA scelgono il nuovo pezzo, OK), ROSSO = annulla una mossa, VERDE = livello del computer (facile / normale / difficile), GIALLO = nuova partita (giocatori e posti: bianco e nero), BLU = scambia bianco e nero (nuova partita), EXIT = salva e torna al menu. Tutte le regole: arrocco, presa en passant, promozione, scacco, matto, stallo e patta per ripetizione, la regola delle 50 mosse e materiale insufficiente. La partita continua la volta seguente.
+
+[codebreak]
+SINISTRA / DESTRA scelgono un posto della fila, SU / GIÙ o i tasti numerici scelgono il suo colore (un tasto numerico passa anche al posto seguente), OK prova la fila. Un piolo nero è un colore giusto al posto giusto, uno bianco un colore giusto in un altro posto. Facile: 4 posti, 6 colori, nessun colore due volte, 10 tentativi; normale: i colori possono ripetersi; difficile: 5 posti, 8 colori, 12 tentativi. ROSSO = livello, VERDE = suggerimento (mostra un posto del codice), GIALLO = nuova partita, EXIT = torna al menu.
+
+[crocs]
+I coccodrilli del lago vogliono arrivare alla tua tenda. Le frecce muovono, OK mette una pietra sull'erba. Dopo ogni pietra ogni coccodrillo si avvicina di una casella, attraverso l'erba e l'acqua ma mai attraverso alberi o pietre. Quando nessun coccodrillo può più arrivare alla tenda, il campo è al sicuro: più caselle di terra dentro i muri, meglio è. Un coccodrillo alla tenda chiude la partita; ROSSO riprende le pietre. VERDE = la mappa del giorno (uguale per tutti quel giorno), GIALLO = una nuova mappa casuale, BLU = il numero di coccodrilli. I campi migliori vengono salvati.
+
+[crossout]
+Cancella numeri finché quelli rimasti in ogni riga e colonna danno la somma alla sua fine. Le frecce muovono; OK cambia un numero da vuoto a cancellato a tenuto (un cerchio) e indietro; ROSSO cancella, VERDE tiene. Una riga o colonna giusta si illumina. 0 = un suggerimento, GIALLO = nuovo rompicapo, BLU = dimensione (da 3 x 3 a 8 x 8). Il tempo migliore di ogni dimensione viene salvato.
+
+[darts]
+Sul bersaglio da baita con dieci anelli (10 al centro) o sul bersaglio delle freccette con doppi e tripli. Tieni premute le frecce per mirare, OK lancia; la mano non è mai del tutto ferma, quindi aspetta un attimo dopo aver mirato. Tre freccette per turno. Giochi: bersaglio da baita (più punti dopo 5, 10 o 3 turni), 501 e 301 (fino a 0 esatto, l'ultima freccetta un doppio se la chiusura doppia è attiva; viene mostrata una chiusura) e il giro dell'orologio (da 1 a 20, poi il centro). ROSSO = gioco, VERDE = nuova partita (1-4 giocatori: il telecomando, il computer o telefoni), GIALLO = livello del computer, BLU = turni o chiusura doppia.
+
+[dice]
+Tre lanci per turno, poi si scrive il risultato in una riga libera. OK lancia, tiene un dado o scrive, 1-5 tengono un dado, SINISTRA / DESTRA passano tra i dadi e la tabella, SU / GIÙ scelgono. 63 punti nella parte alta ne danno 35 in più. ROSSO o GIALLO = nuova partita (1-4 giocatori e i loro posti), VERDE = lancia, BLU = livello del computer.
+
+[domino]
+Un set doppio sei; tu e da uno a tre giocatori del computer ricevete 7 tessere (5 ciascuno con tre o quattro giocatori). SINISTRA / DESTRA scelgono una tessera (quelle che vanno bene stanno più in alto, e il tavolo mostra dove andrebbe), SU / GIÙ prendono l'altro capo della fila quando la tessera va bene da tutte e due le parti, OK la gioca. Quando niente va bene, OK pesca dal mucchio, e quando il mucchio è vuoto, OK passa. Il primo che gioca tutte le tessere vince i punti delle altre mani; una mano bloccata va alla mano più leggera. Il primo a 100 punti vince l'incontro. ROSSO = livello del computer (facile / normale, nuovo incontro), VERDE = numero di giocatori del computer (nuovo incontro), GIALLO = nuovo incontro, EXIT = torna al menu.
+
+[dots]
+Le frecce muovono; OK su un punto inizia una linea, le frecce la disegnano e finisce sull'altro punto del suo colore (OK smette di disegnare prima). OK su una linea continua da quella casella; disegnare sopra un'altra linea la taglia. Un rompicapo è risolto quando ogni coppia è unita e ogni casella è piena. ROSSO = togli una linea, VERDE = dimensione della griglia (da 5 x 5 a 10 x 10), GIALLO = rompicapo seguente, BLU = suggerimento (disegna una linea), EXIT = torna al menu. I rompicapi nascono da un percorso per tutta la griglia, quindi si possono sempre risolvere; il tuo punto in ogni dimensione viene salvato.
+
+[four]
+SINISTRA / DESTRA = scegli una colonna, OK = lascia cadere il disco, ROSSO = livello del computer (facile / normale / difficile), VERDE o GIALLO = nuova partita (giocatori e posti: contro il computer o in due), EXIT = torna al menu. I giocatori iniziano a turno; vittorie, sconfitte e pareggi vengono contati per ogni livello.
+
+[halma]
+Le frecce muovono il cursore, OK sceglie una pedina e poi dove va. Porta tutte e dieci le pedine nella punta opposta della stella: una pedina fa un passo o salta sopra altre pedine (tue o degli altri) tutte le volte che può in un turno. ROSSO = annulla una mossa, VERDE = livello del computer, GIALLO = nuova partita (giocatori e posti), BLU = scambia rosso e blu (nuova partita). EXIT = salva e torna al menu.
+
+[hexsort]
+In basso aspettano tre pile di tessere esagonali; 1 / 2 / 3 (o VERDE) ne scelgono una, le frecce si muovono sul tabellone e OK posa la pila in un posto vuoto. Pile vicine con lo stesso colore in cima scivolano insieme, e dieci o più tessere di un colore in cima spariscono. Togli abbastanza tessere per finire il livello prima che il tabellone sia pieno; i livelli successivi hanno più colori e tabelloni più grandi. Ogni colore ha un suo segno. GIALLO = ricomincia il livello, MENU = scegli il livello, EXIT = torna al menu. Il gioco inizia con la scelta del livello.
+
+[hockey]
+Tieni premute le frecce per muovere la tua racchetta rossa (anche in diagonale, con due frecce); manda il disco nella porta del computer a destra. Vince il primo a sette gol. OK inizia e continua, ROSSO = pausa, VERDE = livello del computer (facile / normale / difficile, nuova partita), GIALLO = nuova partita, EXIT = torna al menu.
+
+[invaders]
+SINISTRA / DESTRA = muovi (tieni premuto), OK / SU = spara (tieni premuto per continuare), VERDE = velocità del gioco (40-100 %, viene ricordata), GIALLO = nuova partita, BLU = pausa, EXIT = torna al menu. Un solo colpo in aria alla volta. La formazione marcia più in fretta quanto più diventa piccola; gli scudi si consumano dai due lati; il disco volante vale 50-300 punti. Una vita in più ogni 1500 punti.
+
+[jpoker]
+SINISTRA / DESTRA scelgono la puntata o una carta, OK distribuisce, cambia e incassa la vincita, 1-5 o SU / GIÙ tengono una carta. Dopo una vincita: ROSSO = bassa (asso a 6), VERDE = alta (8 a re), un sette perde; GIALLO = incassa metà della vincita. Si può raddoppiare solo una vincita fino a 20000. BLU = tieni le carte buone da solo, EXIT = salva e torna al menu. Solo soldi finti.
+
+[knight]
+SINISTRA / DESTRA camminano (tieni premuto), SU salta nella direzione in cui cammini (dritto in alto se stai fermo) o sale una scala, 1 / 2 / 3 saltano a sinistra / dritto in alto / a destra, GIÙ si accuccia o scende, OK lancia (tieni premuto per continuare). Un colpo toglie l'armatura al cavaliere e un secondo una vita; una buca costa subito una vita. Ogni 1000 punti un nemico lascia una nuova armatura, gli zombi spesso quando non ne hai, e ogni 5000 punti danno una vita in più. I nemici sconfitti a volte lasciano un pugnale, un'ascia, una lancia o un sacchetto d'oro. Il demone alla fine di ogni livello ha la chiave del seguente; dalla quarta stanza di un livello ricominci da lì. Nel titolo, SINISTRA / DESTRA scelgono il livello iniziale tra quelli raggiunti. ROSSO = pausa, GIALLO = nuova partita, EXIT = torna al menu (la partita aspetta, in pausa, la volta seguente).
+
+[lastcard]
+SINISTRA / DESTRA scelgono una carta della mano o il mazzo, OK gioca la carta o ne pesca una. Gioca una carta dello stesso colore o simbolo; salto, cambio di giro e +2 agiscono sul giocatore seguente, un jolly ti fa scegliere il colore (SINISTRA / DESTRA, OK) e un jolly +4 si può giocare solo se non hai carte del colore attuale. Una carta pescata che va bene si può giocare subito. Il primo che svuota la mano vince il turno e segna le carte delle altre mani; il primo a 500 punti vince l'incontro. ROSSO = livello del computer, VERDE o GIALLO = nuovo incontro (2-4 giocatori e i loro posti), EXIT = menu. BLU = regole della casa: dopo uno 0 tutti passano la mano intera al giocatore seguente, dopo un 7 il giocatore scambia la mano con qualcuno (SINISTRA / DESTRA, OK).
+
+Ultima carta con i telefoni: La schermata di un nuovo incontro (VERDE o GIALLO), e il tasto 0 durante il gioco, mostrano un codice QR, l'indirizzo e un codice di quattro cifre. I giocatori aprono l'indirizzo nel browser del telefono (nella stessa rete di casa), scrivono il codice e un nome e prendono un posto; le loro carte e mosse sono sul telefono. Un telefono può prendere anche il posto 1 (nel pannello del tasto 0: tasto 1): allora nessuno gioca con il telecomando e sulla TV non si vede nessuna carta. Le carte del giocatore della TV sono coperte quando non è il suo turno. Un telefono che se ne va, o tace per un minuto e mezzo, restituisce il suo posto al computer.
+
+[ludo]
+OK lancia il dado e muove la pedina, SINISTRA / DESTRA scelgono una pedina. ROSSO o GIALLO = nuova partita (2-4 giocatori e i loro posti), VERDE = livello del computer, BLU = velocità, 0 = inizia con una pedina fuori o tutte a casa, EXIT = salva e torna al menu. Con tutte le pedine a casa ci sono tre lanci per fare sei.
+
+[mahjong]
+Le frecce si muovono tra le tessere libere (quelle che non si possono ancora prendere sono un po' più scure), OK sceglie una tessera e OK su una tessera libera uguale toglie la coppia. Una tessera è libera quando non ha niente sopra e il suo lato sinistro o destro è aperto; due fiori qualsiasi formano una coppia, e così due stagioni. ROSSO = annulla, VERDE = suggerimento, GIALLO = nuova partita, BLU = schema seguente (Tartaruga, Piramide, Muraglia, Fortezza), EXIT = torna al menu. Quando non si può togliere nessuna coppia, OK mescola le tessere rimaste (in modo che si possano ancora togliere). Il tempo migliore di ogni schema viene salvato.
+
+[maumau]
+SINISTRA / DESTRA scelgono una carta o il mazzo, OK gioca o pesca. 7: il giocatore seguente pesca due carte, i sette si sommano; 8: il giocatore seguente salta il turno; un fante va su tutto tranne che su un fante e sceglie il seme. Punti: asso 11, fante 20, re, regina e dieci 10. ROSSO = dì "Mau" prima o subito dopo la penultima carta, altrimenti peschi due carte. GIALLO = nuova partita: il numero di giocatori e le impostazioni; lì si può togliere la chiamata.
+
+[maze]
+Le frecce corrono (il topo gira al prossimo angolo), VERDE = velocità del gioco (40-100 %, viene ricordata), ROSSO = difficoltà (facile / normale / difficile, nuova partita; ognuna ha il suo record), GIALLO = nuova partita, BLU = pausa, OK = nuova partita quando è finita, EXIT = torna al menu. Mangia ogni briciola di formaggio; dopo un grosso pezzo di formaggio i gatti hanno paura e si possono prendere (200, 400, 800, 1600 punti). Una fetta di torta compare due volte per livello. Due labirinti si alternano; i gatti diventano più veloci. Una vita in più ogni 10000 punti.
+
+[memory]
+Le frecce muovono, OK gira una carta; due carte con la stessa figura restano scoperte, e chi trova una coppia continua. ROSSO = dimensione del tabellone, VERDE o GIALLO = nuova partita (un giocatore, due giocatori o contro il computer), BLU = livello del computer, EXIT = salva e torna al menu.
+
+[mill]
+Le frecce muovono il cursore, OK posa, sceglie o prende una pedina. Prima i due giocatori posano nove pedine, poi le spostano lungo le linee su un punto libero vicino. Tre in fila sono un mulino e tolgono una pedina all'altro giocatore. Con tre pedine un giocatore può saltare su qualsiasi punto libero. Chi resta con due pedine o senza mosse perde. ROSSO = annulla una mossa, VERDE = livello del computer, GIALLO = nuova partita (giocatori e posti), BLU = scambia i colori, EXIT = salva e torna al menu.
+
+[mine]
+Le frecce muovono (tieni premuto per continuare), OK + freccia = scava o raccogli senza muoverti, ROSSO = abbandona la grotta (costa una vita), GIALLO = scegli una grotta, BLU = pausa, EXIT = torna al menu. Raccogli abbastanza gemme per aprire l'uscita. Le rocce e le gemme che cadono sono pericolose; lucciole e farfalle esplodono quando ti toccano, e le farfalle diventano gemme. Dieci grotte; ogni grotta superata apre la seguente. La vista è quadrata e tiene sempre il giocatore al centro.
+
+[minigolf]
+SINISTRA / DESTRA mirano, SU / GIÙ mirano con precisione; la linea tratteggiata mostra il percorso (con il primo rimbalzo). OK avvia l'indicatore di forza e OK di nuovo tira; ROSSO = torna a mirare. Ogni giocatore finisce la buca a turno; l'acqua costa un colpo di penalità e la palla torna indietro, e una buca finisce a sette colpi. VERDE o GIALLO = nuova partita (1-4 giocatori, anche con telefoni), BLU = cartellino, EXIT = torna al menu. Il miglior totale di un giocatore viene salvato.
+
+[mustamaija]
+Cinque carte a testa, il resto è il mazzo; la carta sotto mostra la briscola (mai picche). L'attaccante gioca al giocatore seguente una o più carte di un seme (OK sceglie le carte, VERDE attacca), non più carte di quante ne abbia quel giocatore. Il difensore batte una carta con una carta più alta del suo seme o con una briscola (OK su una carta della mano) e prende il resto (VERDE). Tutti e due completano la mano fino a cinque dal mazzo. Chi ha battuto tutto attacca dopo; chi ha preso carte perde il turno. La regina di picche - la Maija Nera - non batte niente e non può essere battuta. Quando il mazzo è finito, un giocatore senza carte esce; l'ultimo con carte perde il turno. 3-5 giocatori; i telefoni possono prendere i posti.
+
+[nonogram]
+OK riempie una casella, ROSSO segna una che resta vuota, 1 / 3 = immagine precedente / seguente, 0 = annulla. VERDE = suggerimento, GIALLO = nuovo rompicapo, BLU = immagini o rompicapi casuali di 5, 10 o 15 caselle.
+
+[pinball]
+SINISTRA / ROSSO = flipper sinistro, DESTRA / BLU = flipper destro, SU = tutti e due i flipper, OK / GIÙ = tieni premuto e lascia per lanciare, GIALLO = cambia tavolo (tra una partita e l'altra), EXIT = torna al menu.
+
+I tavoli: Classic (bersagli fissi), Target Bank (bersagli a scomparsa e una buca), Star Lanes (corsie, paletti e una buca). Ogni tavolo ha il suo record.
+
+[quiz]
+Dodici domande sempre più difficili; SU / GIÙ o 1-4 scelgono, OK risponde. Le risposte veloci danno più punti. ROSSO = togli due risposte sbagliate, VERDE = un'altra domanda (una volta ciascuno), GIALLO = nuova partita, BLU = argomento. Le domande sono nei file quiz_<lingua>.txt, in tutte le otto lingue di E2games.
+
+[racing]
+Otto corse contro sette auto, viste dall'alto. L'auto va da sola: tieni premuto SINISTRA / DESTRA per sterzare, tieni premuto GIÙ per frenare, OK usa un turbo. I primi tre passano alla corsa seguente. Le lattine sulla strada danno un altro turbo; olio, erba e altre auto fanno perdere velocità. ROSSO = pausa, VERDE = livello del computer, GIALLO = nuova partita, BLU = scegli una delle corse raggiunte finora.
+
+[reversi]
+Le frecce muovono il cursore, OK mette un disco su una casella segnata. ROSSO = annulla una mossa, VERDE = livello del computer, GIALLO = nuova partita (giocatori e posti), BLU = scambia i colori.
+
+[ristiseiska]
+Si distribuiscono tutte le 52 carte; inizia il sette di fiori. SINISTRA / DESTRA scelgono una carta, OK la gioca. Le carte si posano in una fila per ogni seme: un sei va accanto al suo sette, l'otto solo dopo il sei, il cinque solo dopo l'otto, e poi le file crescono carta per carta fino all'asso e fino al re. Chi non può giocare preme OK e riceve una carta dal giocatore precedente, che sceglie quale dare. Dopo un re o un asso puoi giocare ancora (VERDE = niente altre carte). Il primo senza carte vince il turno; gli altri contano le loro carte (asso 1, re 13). L'incontro finisce a 100 punti (o 50, 200, un turno): vincono meno punti. 3-5 giocatori; i telefoni possono prendere i posti.
+
+[rings]
+SU / GIÙ scelgono un anello (le sue perle hanno un bordo dorato), SINISTRA / DESTRA lo ruotano di una perla. Ruota gli anelli finché ogni raggio, dal centro verso l'esterno, è di un solo colore (ogni colore ha anche un suo segno). Un segno tra due anelli li collega: ruotando l'anello da cui parte la freccia ruota anche l'altro, verde nello stesso senso, arancione al contrario. I livelli crescono da tre anelli di sei perle a cinque anelli di dodici. ROSSO = annulla, GIALLO = ricomincia il rompicapo, BLU = un nuovo rompicapo dello stesso livello, OK = livello seguente quando è risolto, MENU = scegli il livello, EXIT = torna al menu. Il gioco inizia con la scelta del livello (fino a quello dopo il migliore risolto), dove si può anche continuare un rompicapo non finito.
+
+[roulette]
+Le frecce scelgono un posto sul tavolo, OK posa una fiche, 1-5 o BLU cambiano il suo valore, 0 passa tra le caselle e le linee tra di esse. ROSSO = riprendi, VERDE = gira, GIALLO = le stesse puntate di nuovo. Solo soldi finti.
+
+[rope]
+Una corda pende dalla trave di un'alta impalcatura in mezzo a un lago. OK dà la prima spinta; tieni premuto SINISTRA / DESTRA per piegarti nella direzione in cui oscilli e l'oscillazione cresce: abbastanza veloce e fai il giro completo sopra la trave; piegarsi contro la riduce. OK lascia la corda. In aria la vista segue il saltatore; dritto in alto voli tra le nuvole. In avanti (a destra) i metri contano, all'indietro si sottraggono. Le mani scivolano dopo 25 secondi, e il vento soffia un po' da una parte o dall'altra. I giocatori saltano a turno, tre salti ciascuno (BLU: 3, 5 o 1), e vincono i più metri in tutto. VERDE o GIALLO = nuova partita (1-4 giocatori: il telecomando, il computer o telefoni, che tengono premuto SINISTRA / DESTRA sullo schermo), ROSSO = livello del computer. Il salto più lungo viene salvato.
+
+[rummy]
+OK pesca una carta o sceglie carte della mano. Cala combinazioni di tre o più carte: stesso valore o una scala in un seme; la prima volta devono valere almeno 40 punti. VERDE = cala le carte scelte o aggiungile a una combinazione sul tavolo, ROSSO = scarta una carta (la fine del turno), BLU = annulla, 0 = ordina per seme o valore. La carta scoperta presa va usata subito; l'ultima carta si scarta. Le carte che restano in mano contano contro.
+
+OK pesca e sceglie carte, VERDE cala le carte scelte o le aggiunge al tavolo, ROSSO scarta, BLU riprende quello che è stato calato in questo turno, 0 ordina. La prima volta almeno 40 punti; la carta scoperta va usata nello stesso turno. GIALLO = nuova partita: il numero di giocatori e le impostazioni.
+
+[runner]
+SINISTRA / DESTRA = cammina (tieni premuto per continuare), OK = salta in avanti, SU = salta in alto e colpisci il blocco sopra, GIALLO = nuova partita, BLU = pausa, EXIT = torna al menu. Raggiungi la bandiera alla fine di ognuno degli otto mondi; lo schermo scorre da solo (o l'orologio corre nei mondi a tempo). Salta buche e gusci volanti, aspetta che le fiamme si spengano, sali sugli ascensori e colpisci i blocchi da sotto per una stella (10 s invincibile) o una vita in più. Dopo il mondo 8 inizia il giro seguente, più difficile, con gusci dal giro 2 e una nuvola che lancia martelli dal giro 3. Se stai fermo ti porta avanti il bordo sinistro dello schermo, e cadi solo dove sotto non c'è niente. Una vita in più arriva con ogni quarto mondo superato. La partita viene salvata con EXIT e continua la volta seguente.
+
+[same]
+Le frecce muovono, OK toglie un gruppo di pietre uguali; più grande è il gruppo, più punti, e un tabellone vuoto ne dà 1000 in più. ROSSO = annulla, VERDE = numero di colori, GIALLO = nuova partita.
+
+[schafkopf]
+SINISTRA / DESTRA scelgono, OK lo dice o lo gioca. Gioco a chiamata, Wenz e solo di seme, con i prezzi 20 / 50 / 50 e 10 per schneider, schwarz e ogni matador (da tre, nel Wenz da due); un giro di dichiarazioni. Non ci sono: Farbwenz, Tout, Sie e raddoppio. VERDE = ordina, BLU = l'ultima presa, GIALLO = nuova partita con impostazioni.
+
+[seabattle]
+Prima sistema la tua flotta (5, 4, 3, 3 e 2 caselle): le frecce muovono la nave, ROSSO la ruota, OK la posa, VERDE sistema tutta la flotta a caso. Le navi non possono toccarsi, nemmeno agli angoli. Poi mira al mare del computer con le frecce e spara con OK; un colpo a segno dà un altro tiro, e l'acqua intorno a una nave affondata viene segnata. GIALLO = nuova partita, BLU = livello del computer (facile / normale), EXIT = torna al menu.
+
+[skat]
+Regole e punteggi dell'Ordinamento Internazionale dello Skat, una partita persa conta doppio; senza annunciare schneider e schwarz. SINISTRA / DESTRA scelgono, OK lo dice o lo gioca, ROSSO = passo, o fatto quando sono scelte le due carte per lo skat. VERDE = ordina, BLU = l'ultima presa, GIALLO = nuova partita con impostazioni.
+
+[slide]
+Le frecce fanno scorrere una tessera nella casella vuota (la tessera si muove nel senso della freccia). Metti le tessere in ordine con la casella vuota in basso a destra. ROSSO = numeri o immagine, VERDE = dimensione del tabellone (3 x 3, 4 x 4, 5 x 5), GIALLO = nuova partita, OK = nuova partita quando è risolto, EXIT = torna al menu. Il minor numero di mosse per ogni dimensione viene salvato.
+
+[snake]
+Le frecce girano, OK = inizia / nuova partita, ROSSO = velocità (lenta / normale / veloce), VERDE = muri sì / muri no (il serpente passa attraverso il bordo) / muri e ostacoli (pietre sull'erba), GIALLO = nuova partita, BLU = pausa, EXIT = torna al menu. Ogni mela allunga il serpente e lo rende un po' più veloce; dopo ogni quinta mela una stella dà punti bonus se presa in fretta. I record vengono salvati per ogni velocità e ogni scelta dei muri.
+
+[sokoban]
+Le frecce camminano e spingono le casse sui segni; le casse non si possono tirare. Quaranta livelli, e lo schermo mostra un numero di spinte che basta. ROSSO = annulla un passo, VERDE / BLU = livello seguente / precedente, GIALLO = ricomincia il livello, OK = livello seguente quando è risolto.
+
+[solitaire]
+Le frecce muovono il cursore (SU dentro una colonna sceglie più carte), OK prende e posa carte, OK due volte su una carta la manda alla base, OK sul mazzo gira una carta. ROSSO = annulla, VERDE = carta alla base, GIALLO = nuova partita, BLU = gira una carta del mazzo, EXIT = annulla la scelta / torna al menu.
+
+[spider]
+Le frecce muovono, OK prende e posa carte, OK due volte le sposta nel posto migliore, 0 distribuisce nuove carte. ROSSO = annulla, VERDE = suggerimento, GIALLO = nuova partita, BLU = uno, due o quattro semi.
+
+[sudoku]
+Le frecce muovono, 1-9 scrivono un numero, 0 cancella, OK fa avanzare il numero nella casella, ROSSO = annulla, VERDE = suggerimento, GIALLO = nuova partita, BLU = difficoltà della prossima partita (facile / media / difficile), EXIT = salva e torna al menu. Una partita non finita continua la volta seguente; i tempi migliori vengono salvati per difficoltà (partite risolte senza suggerimenti).
+
+[sweeper]
+Le frecce muovono, OK apre una casella, ROSSO segna una mina (o toglie il segno). Un numero dice quante mine ci sono intorno alla casella; OK su un numero le cui mine sono tutte segnate apre le caselle intorno. La prima casella che apri non è mai una mina. VERDE = livello (facile 9 x 9 con 10 mine, normale 16 x 16 con 40, difficile 24 x 14 con 66), GIALLO = nuova partita, EXIT = torna al menu. Ogni livello conserva la sua partita in corso e il suo tempo migliore.
+
+[tanks]
+SINISTRA / DESTRA girano la canna, SU / GIÙ cambiano la forza (1 / 3 e 2 / 8 a grandi passi), OK spara. Attento al vento; tre turni vincono l'incontro. ROSSO = proiettile normale o grande, VERDE = livello del computer, GIALLO = nuova partita (contro il computer o in due).
+
+[tennis]
+Tieni premuto SU / GIÙ per muovere la racchetta blu a sinistra, OK inizia. La palla parte dal bordo della racchetta di sbieco e diventa più veloce a ogni colpo. ROSSO = pausa, VERDE = livello del computer, GIALLO = nuova partita, BLU = 11, 21 o 5 punti per vincere.
+
+[wanderers]
+I viandanti camminano sempre avanti; portane abbastanza fino alla porta. Le frecce muovono il puntatore (tienile premute, più veloce dopo un attimo), 1-8 o CH+ / CH- scelgono un compito, OK lo dà al viandante sotto il puntatore (il puntatore diventa verde sopra uno che può prenderlo). Gli scalatori salgono sui muri, i fluttuanti aprono un ombrello, un bombarolo esplode dopo cinque secondi, un bloccatore fa tornare indietro gli altri, un costruttore posa una scala di dodici mattoni, uno sfondatore scava in avanti, un minatore scava in diagonale verso il basso e uno scavatore scava dritto in giù; l'acciaio non si può scavare. Una lunga caduta, l'acqua e il fondo del campo sono mortali. ROSSO = pausa, VERDE = avanti veloce, GIALLO = ricomincia il livello, BLU due volte = falli esplodere tutti, MENU = scegli il livello, EXIT = torna al menu. Dodici livelli; il gioco inizia con la scelta del livello (SINISTRA / DESTRA tra quelli raggiunti, OK per giocare), dove si può anche continuare un livello non finito.
+
+[wordguess]
+Le frecce scelgono una lettera della tastiera, OK la scrive, e con cinque lettere OK prova la parola. ROSSO = cancella, VERDE = prova, GIALLO = nuova parola, BLU = lingua (inglese, tedesco, finlandese, svedese, spagnolo, italiano, portoghese o greco), 0 = un suggerimento (una volta).
+
+[wordtiles]
+1-7 posano una tessera sul cursore, 8 = orizzontale / verticale, 9 = mescola, 0 = riprendi l'ultima tessera, OK gioca la parola; prima vengono mostrati i suoi punti. ROSSO = riprendi le tessere, VERDE = cambia tessere o passa, BLU = suggerimento, GIALLO = nuova partita (il numero di giocatori, la lingua e il livello). Ci sono elenchi di parole in inglese, tedesco, finlandese, svedese, spagnolo, italiano, portoghese e greco; in italiano gli accenti non contano, e in finlandese valgono solo le forme base, come d'uso nei giochi di parole finlandesi.

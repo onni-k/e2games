@@ -1,0 +1,136 @@
+# Spelens regler så som de spelas vid bordet (rules.py visar dem under E2games regler), GPL-3.0-or-later.
+# Skrivna för E2games; länkarna leder vidare.
+
+[backgammon]
+Två spelare med 15 pjäser var flyttar åt motsatta håll runt 24 spetsar efter två tärningar; dubbelslag spelas fyra gånger. En ensam pjäs som slås ut hamnar på baren och måste komma in igen innan något annat flyttas. När alla egna pjäser är i hembordet spelas de ut; den som först fått ut alla vinner, dubbelt (gammon) eller tredubbelt (backgammon) om den andra inte fått ut någon. Många spelar också med en dubbleringstärning.
+Wikipedia: https://en.wikipedia.org/wiki/Backgammon
+
+[billiards]
+Åtta-boll spelas med en vit boll och femton bollar: sju hela, sju halva och den svarta 8:an. Efter avslaget får en spelare en grupp genom att på rätt sätt sänka en av dess bollar, och fortsätter så länge en boll ur gruppen går ner. Fouls (vita bollen i ett hål, fel boll träffad först, ingen boll mot vallen) ger motståndaren fri boll. Den svarta sänks sist i ett anmält hål; att sänka den för tidigt förlorar.
+Wikipedia: https://en.wikipedia.org/wiki/Eight-ball
+
+[blackjack]
+Spelarna spelar mot given, inte mot varandra. Korten räknas efter sitt tal, klätt kort 10 och ess 1 eller 11. Varje spelare tar kort eller stannar och försöker komma närmare 21 än given utan att gå över. Given måste ta kort till 16 och stanna på 17. Ett ess och ett tiokort som de två första korten är black jack, oftast betalt 3 till 2. Dubbling, delning av par och försäkring är vanliga val.
+Wikipedia: https://en.wikipedia.org/wiki/Blackjack
+
+[bowling]
+I bowling står tio käglor i en triangel i slutet av en bana, och ett spel har tio rutor med två slag. Alla käglor på första slaget är en strike (10 plus de två följande slagen), på båda slagen en spärr (10 plus nästa slag). Tionde rutan ger ett eller två extra slag efter strike eller spärr. Ett perfekt spel med tolv strikes ger 300 poäng.
+Wikipedia: https://en.wikipedia.org/wiki/Ten-pin_bowling
+
+[checkers]
+Engelsk dam spelas på de mörka rutorna på ett 8 x 8-bräde med 12 pjäser var; svart börjar. Pjäser går snett framåt en ruta och slår genom att hoppa över en motståndarpjäs till den tomma rutan bakom; att slå är tvång och en pjäs får hoppa flera gånger i ett drag. En pjäs som når sista raden kröns till dam och får gå och slå bakåt också. Den som inte kan flytta förlorar. I många länder flyger damerna över valfritt avstånd.
+Wikipedia: https://en.wikipedia.org/wiki/Draughts
+
+[chess]
+Två spelare med sexton pjäser var - kung, dam, två tornen, löpare och springare och åtta bönder - flyttar i tur och ordning, vit först. Varje sorts pjäs går på sitt eget sätt; en pjäs slår genom att gå till en motståndarpjäs ruta. Målet är schackmatt: kungen är hotad och kan inte komma undan. Särskilda drag är rockad, en passant och förvandling av en bonde på sista raden. Remi blir det genom patt, överenskommelse, tre upprepningar eller 50-dragsregeln.
+Wikipedia: https://sv.wikipedia.org/wiki/Schack
+
+[codebreak]
+Bulls and cows är ett gammalt spel för två med papper och penna: den ena tänker på ett hemligt tal med fyra olika siffror, den andra gissar. Varje gissning besvaras med antalet tjurar (rätt siffra på rätt plats) och kor (rätt siffra på fel plats). Ju färre gissningar, desto bättre. Brädspel med färgade pinnar bygger på samma idé.
+Wikipedia: https://en.wikipedia.org/wiki/Bulls_and_cows
+
+[darts]
+Pilar kastas tre åt gången mot en rund tavla med tjugo numrerade fält, en dubbelring, en trippelring och bull i mitten (25 och 50). Det vanligaste spelet är 501: var och en börjar på 501 och drar av det han får; sista pilen måste träffa en dubbel för att nå exakt noll, och för många poäng (bust) avslutar turen utan att räknas. Runt klockan och cricket är andra kända spel.
+Wikipedia: https://en.wikipedia.org/wiki/Darts
+
+[dice]
+Tärningsspel i Yatzy-familjen spelas med fem tärningar och ett protokoll. I varje tur får en spelare kasta tre gånger och spara tärningar mellan kasten, och sedan måste resultatet skrivas i en fri ruta: ettor till sexor, tretal och fyrtal, kåk, liten och stor stege, yatzy och chans. En bonus ges för en bra övre del. När alla rutor är fyllda vinner högsta summa.
+Wikipedia: https://en.wikipedia.org/wiki/Yacht_(dice_game)
+
+[domino]
+Ett dubbel-sex-spel har 28 brickor, var och en med två ändar med 0 till 6 prickar. I blockspelet tar spelarna sju brickor var (färre med fler spelare) och lägger i tur och ordning en bricka i en ände av raden så att de ändar som möts passar; den som inte kan passar. Den som först lagt alla brickor vinner given och får prickarna i de andras händer. I dragspelet drar den som inte kan lägga från högen.
+Wikipedia: https://en.wikipedia.org/wiki/Dominoes
+
+[four]
+Två spelare släpper i tur och ordning brickor i sin färg i de sju kolumnerna i ett stående rutnät med sex rader; en bricka faller till lägsta lediga plats. Den som först får fyra brickor i rad - vågrätt, lodrätt eller snett - vinner; ett fullt rutnät utan en sådan rad är oavgjort. Med perfekt spel kan den som börjar alltid vinna.
+
+[halma]
+Halma uppfanns omkring 1883 och spelas på ett bräde med 16 x 16 rutor; kinaschack är dess stjärnformade släkting. Varje spelare börjar med pjäser i ett hörn och försöker flytta alla till motsatta hörnet. En pjäs går ett steg till en ledig granne eller hoppar över en granne (av vilken färg som helst) till den lediga rutan bakom; hopp får kedjas i en tur. Inget slås.
+Wikipedia: https://en.wikipedia.org/wiki/Halma
+
+[hockey]
+Airhockey spelas på ett bord där luft blåser genom små hål. Två spelare slår en lätt puck med runda klubbor och försöker få in den i motståndarens målspringa; pucken får bara slås på den egna halvan. Oftast vinner den som först gör sju mål.
+Wikipedia: https://en.wikipedia.org/wiki/Air_hockey
+
+[jpoker]
+Videopoker spelas på en automat: fem kort ges, spelaren behåller vilka han vill och de andra byts en gång. Den slutliga handen betalas enligt en tabell: ett par knektar eller bättre, två par, triss och så vidare upp till royal flush. I jokerpoker finns en joker i leken som kan vara vilket kort som helst, och den lägsta vinsten är oftast ett par kungar.
+Wikipedia: https://en.wikipedia.org/wiki/Video_poker
+
+[ludo]
+Två till fyra spelare har fyra pjäser var i sitt bo. En sexa tar ut en pjäs till startrutan och ger ett nytt kast; pjäserna går runt brädet efter tärningen och sedan upp i målfältet i sin färg. En pjäs som landar på en motståndares skickar den tillbaka till boet. Den som först fått hem alla fyra vinner. Många familjer har egna regler, till exempel tre kast för en sexa.
+Wikipedia: https://en.wikipedia.org/wiki/Ludo
+
+[mahjong]
+Mahjong-patiens använder de 144 brickorna från det kinesiska mahjong, staplade i ett mönster som sköldpaddan. En bricka är fri när inget ligger på den och dess vänstra eller högra sida är öppen. Två lika fria brickor tas bort (två blommor och två årstider passar också ihop). Spelet är vunnet när alla brickor är borta och förlorat när inget fritt par finns kvar.
+Wikipedia: https://en.wikipedia.org/wiki/Mahjong_solitaire
+
+[maumau]
+Mau-Mau spelas i Tyskland med en lek på 32 kort och fem kort var. Ett kort läggs på högen när det passar i färg eller valör; den som inte kan drar ett kort. Sjuor får nästa spelare att dra två, åttor hoppar över nästa spelare och knektar får läggas på allt och väljer färg. Den som har ett kort kvar säger "Mau", och med sista kortet "Mau-Mau"; den som glömmer får straffkort.
+Wikipedia: https://en.wikipedia.org/wiki/Mau-Mau_(card_game)
+
+[memory]
+Memory spelas med kortpar som ligger med baksidan upp. En spelare vänder två kort; är de lika får han dem och fortsätter, annars vänds de tillbaka och nästa försöker. Hela konsten är att minnas var korten ligger. Den som har flest par till slut vinner.
+Wikipedia: https://en.wikipedia.org/wiki/Concentration_(card_game)
+
+[mill]
+Kvarn spelas på ett bräde av tre kvadrater som är förbundna mitt på sidorna, med 24 punkter. Varje spelare placerar först nio pjäser i tur och ordning, sedan flyttas de längs linjerna till en ledig grannpunkt. Tre pjäser på en linje är en kvarn, och spelaren tar bort en motståndarpjäs (inte ur en kvarn om det finns andra). Den som har tre pjäser kvar får hoppa till valfri ledig punkt; med två pjäser eller utan drag förlorar han.
+Wikipedia: https://en.wikipedia.org/wiki/Nine_men%27s_morris
+
+[minigolf]
+Minigolf spelas på korta banor med hinder som kurvor, backar, broar och vatten. Varje spelare slår bollen från utslaget till hålet med så få slag som möjligt; en boll utanför eller i vattnet kostar oftast ett straffslag. Många anläggningar har ett högsta antal slag per bana. Efter alla banor vinner lägsta summa.
+Wikipedia: https://en.wikipedia.org/wiki/Miniature_golf
+
+[mustamaija]
+Musta Maija är ett finskt kortspel för tre till fem spelare med 52 kort; ess är högst. Var och en har fem kort, resten är högen, och dess nedersta kort visar trumf (spader är aldrig trumf). Anfallaren spelar ett eller flera kort i en färg till nästa spelare, som slår dem med högre kort i samma färg eller med trumf och tar upp resten. Så länge högen räcker fyller alla på till fem. Spaderdam kan inte slås och slår ingenting; den sista som har kort kvar - med damen - förlorar.
+Wikipedia: https://en.wikipedia.org/wiki/Musta_Maija
+
+[nonogram]
+Ett nonogram är ett logiskt bildpussel: siffrorna bredvid varje rad och ovanför varje kolumn anger i ordning längden på de fyllda rutornas följder i den linjen, med minst en tom ruta emellan. Genom att kombinera radernas och kolumnernas ledtrådar kan hela bilden hittas utan att gissa.
+Wikipedia: https://en.wikipedia.org/wiki/Nonogram
+
+[reversi]
+Reversi spelas på ett 8 x 8-bräde med brickor som är svarta på ena sidan och vita på den andra; fyra står i mitten från början. En spelare lägger en bricka så att en eller flera rader av motståndarens brickor blir inneslutna mellan den nya och en egen bricka; alla inneslutna vänds. Den som inte kan göra ett sådant drag passar. När ingen kan flytta vinner den med flest brickor.
+Wikipedia: https://en.wikipedia.org/wiki/Reversi
+
+[ristiseiska]
+Ristiseiska ("klöversjuan") är ett populärt finskt spel för tre till fem spelare där alla 52 kort delas ut. Den som har klöversjuan börjar. Sjuorna börjar färgernas rader; i en rad kommer sexan före åttan och åttan före femman, och sedan läggs korten ett i taget upp till kungen och ner till esset. Den som inte kan spela tar ett kort från spelaren före. En kung eller ett ess ger rätt till ett kort till. Den som först blir av med korten vinner, och de andra får poäng för korten de har kvar.
+Wikipedia: https://en.wikipedia.org/wiki/Ristiseiska
+
+[roulette]
+En kula snurrar runt i ett hjul med numrerade fack, 0 till 36 på det europeiska hjulet. Spelarna satsar på enskilda nummer eller grupper av dem (rött eller svart, udda eller jämnt, lågt eller högt, dussin, kolumner, rader), och en insats på ett nummer betalar 35 till 1. Nollan hör inte till någon av de enkla chanserna, vilket ger kasinot dess fördel.
+Wikipedia: https://en.wikipedia.org/wiki/Roulette
+
+[rummy]
+I rummy drar spelarna i varje tur ett kort från högen eller slänghögen och slänger ett, och försöker bilda kombinationer: tre eller fyra kort av samma valör och följder av tre eller fler kort i samma färg. Kombinationerna läggs ut på bordet, och kort får läggas till dem. Den som blir av med alla kort avslutar given, och de andra räknar sina kort. Tyskt rummy (Rommé) spelas med två lekar med jokrar och kräver 40 poäng för första utläggningen.
+Wikipedia: https://en.wikipedia.org/wiki/Rummy
+
+[same]
+SameGame spelas på en rektangel full av stenar i några få färger. En grupp av två eller fler stenar i samma färg tas bort; stenarna ovanför faller ner och tomma kolumner trycks ihop. Stora grupper ger mycket fler poäng än små, och ett tomt bräde ger bonus.
+Wikipedia: https://en.wikipedia.org/wiki/SameGame
+
+[schafkopf]
+Schafkopf är Bayerns klassiska kortspel för fyra spelare med 32 kort i tyska färger. Ober och unter är alltid de högsta trumferna, sedan hjärter. I det vanliga spelet ropar spelaren ett ess han inte har, och den som har det blir hans hemliga partner; tillsammans behöver de 61 av de 120 kortpoängen. Solo och Wenz är spel där en spelar mot de tre andra.
+Wikipedia: https://en.wikipedia.org/wiki/Schafkopf
+
+[seabattle]
+Sänka skepp är ett gammalt spel för två med papper och penna: var och en ritar sin flotta dold i ett rutnät med 10 x 10 rutor, och spelarna skjuter i tur och ordning genom att säga koordinater. Den andra svarar "miss", "träff" eller "sänkt". Den som först sänker hela motståndarens flotta vinner.
+
+[skat]
+Skat är Tysklands nationella kortspel för tre spelare med 32 kort. Efter budgivningen blir den som bjudit högst spelförare och spelar ensam mot de två andra; han får ta upp skattens två kort. I färgspel är de fyra knektarna och den valda färgen trumf, i grand bara knektarna, och i nollspel finns ingen trumf och spelföraren får inte ta något stick. Spelföraren behöver 61 av de 120 kortpoängen.
+Wikipedia: https://en.wikipedia.org/wiki/Skat_(card_game)
+
+[slide]
+Femtonspelet har femton numrerade brickor i en ram på 4 x 4 med en tom plats. En bricka bredvid den tomma platsen glider in i den, och målet är att lägga brickorna i ordning. Bara hälften av alla blandade lägen kan lösas, vilket gjorde pusslet berömt på 1880-talet.
+Wikipedia: https://en.wikipedia.org/wiki/15_puzzle
+
+[solitaire]
+Klondike är den mest kända patiensen: 28 kort läggs i sju kolumner med de översta uppvända, resten är högen. I kolumnerna byggs korten nedåt i växlande färg, och en kung eller en följd som börjar med en kung får flyttas till en tom kolumn. Essen börjar fyra grundhögar som byggs uppåt i färg till kungen. Från högen vänds ett eller tre kort åt gången. Spelet är vunnet när alla kort ligger på grundhögarna.
+Wikipedia: https://en.wikipedia.org/wiki/Klondike_(solitaire)
+
+[spider]
+Spindel är en patiens med två lekar: 54 kort läggs i tio kolumner, resten är högen. Korten byggs nedåt oavsett färg, men bara följder i samma färg kan flyttas som helhet. En hel följd från kung till ess i samma färg tas bort. När inget drag hjälper delas tio nya kort ut, ett på varje kolumn. Spindel kan spelas med en, två eller fyra färger.
+Wikipedia: https://en.wikipedia.org/wiki/Spider_(solitaire)
+
+[sudoku]
+I sudoku är ett rutnät med 9 x 9 rutor, uppdelat i nio rutor på 3 x 3, delvis ifyllt med siffror. De tomma rutorna ska fyllas så att varje rad, varje kolumn och varje box innehåller varje siffra från 1 till 9 exakt en gång. Ett bra pussel har bara en lösning, som kan hittas enbart med logik.
+Wikipedia: https://sv.wikipedia.org/wiki/Sudoku
